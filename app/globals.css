@@ -1,27 +1,49 @@
-/* BUILD Ventures: the palette and type of the ACU /build-ventures brief.
-   Cream ground, navy ink, bronze accent; Zuume Edge (Adobe Fonts kit axv1uuz)
-   for display, Helvetica for body, a monospace for small labels. */
+/* BUILD — the brand.
+   Bone ground, carbon ink, one signal colour (hi-vis orange) used sparingly.
+   Photography is black and white until you touch it.
+   Zuume Edge (the wordmark's face) for the big type, Archivo (narrowed for labels) for
+   everything else. Zuume comes from Adobe Fonts, Archivo from next/font (app/layout.tsx). */
 :root {
-  --bg: #faf9f2;
-  --ink: #1f303e;
-  --muted: #55636e;
-  --line: rgba(31, 48, 62, 0.16);
-  --panel: rgba(31, 48, 62, 0.045);
-  --accent: #976230;
-  --display: 'zuume-edge', 'Arial Narrow', 'Helvetica Neue', sans-serif;
-  --body: Helvetica, 'Helvetica Neue', Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  --bone: #eceae3;
+  --paper: #f5f3ee;
+  --ink: #0e0e0c;
+  --ink-2: #5b5a54;
+  --ink-3: #a3a19a;
+  --line: rgba(14, 14, 12, 0.14);
+  --signal: #ff4f12;
+  --display: 'zuume-edge', 'Arial Narrow', sans-serif;
+  --sans: var(--font-sans), Helvetica, Arial, sans-serif;
+  --pad: clamp(16px, 2.6vw, 36px);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
-  background: var(--bg);
+  background: var(--bone);
   color: var(--ink);
-  font-family: var(--body);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 a { color: inherit; }
-img { max-width: 100%; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+::selection { background: var(--signal); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* Scroll reveals (components/bv/Reveal.tsx). Only once JS has said so, so
+   nothing is ever hidden for a reader without it. `--d` staggers siblings. */
+html[data-motion='on'] [data-reveal] {
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transition-delay: calc(var(--d, 0) * 70ms);
+}
+html[data-motion='on'] [data-reveal]:not(.in) { opacity: 0; transform: translateY(36px); }

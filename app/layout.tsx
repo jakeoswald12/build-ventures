@@ -1,13 +1,16 @@
 import type { Metadata } from 'next'
+import { Archivo } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import './globals.css'
 
+const sans = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-sans' })
+
 const DESCRIPTION = 'Proven founders + brilliant students = great companies. BUILD Ventures is a venture studio for the Kingdom economy.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://build-ventures.com'),
-  title: { default: 'BUILD Ventures', template: '%s · BUILD Ventures' },
+  metadataBase: new URL('https://www.build-ventures.com'),
+  title: { default: 'BUILD Ventures', template: '%s — BUILD' },
   description: DESCRIPTION,
   openGraph: {
     title: 'BUILD Ventures',
@@ -20,9 +23,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={sans.variable}>
       <head>
-        {/* Zuume Edge, the brand's display face (Adobe Fonts kit axv1uuz). */}
+        {/* Zuume Edge, the BUILD display face and wordmark (Adobe Fonts kit axv1uuz). */}
         <link rel="stylesheet" href="https://use.typekit.net/axv1uuz.css" />
       </head>
       <body>

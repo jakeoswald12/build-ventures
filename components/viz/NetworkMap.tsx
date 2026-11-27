@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { MAP_HEIGHT, MAP_WIDTH, PARTNER_HIGH_SCHOOLS, PARTNER_UNIVERSITIES, US_PATHS, type MapSchool } from '@/lib/data/venture-studio-map'
 import { MONTHS, networkAt } from '@/lib/data/build-ventures-network'
-import styles from './build.module.css'
+import styles from './viz.module.css'
 
-const NAVY = '#1F303E'
-const BRONZE = '#976230'
+const NAVY = '#0E0E0C'
+const BRONZE = '#FF4F12'
 
 /**
  * BUILD's universities in the order they join: ACU first, then the Minnesota
@@ -101,7 +101,7 @@ export function NetworkMap() {
       r={3.4}
       fill={kind === 'univ' ? BRONZE : NAVY}
       fillOpacity={kind === 'univ' ? 0.95 : 0.75}
-      stroke="#FAF9F2"
+      stroke="#ECEAE3"
       strokeWidth={0.8}
       className={styles.mapDot}
       tabIndex={0}
@@ -147,8 +147,8 @@ export function NetworkMap() {
 
         <div className={styles.mapFrame}>
           <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" aria-label={`Map of BUILD partner schools in ${point.label}: ${point.highSchools} high schools and ${point.colleges} colleges.`} className={styles.mapSvg}>
-            <path d={US_PATHS.nation} fill="rgba(31, 48, 62, 0.045)" stroke="rgba(31, 48, 62, 0.16)" strokeWidth={1} strokeLinejoin="round" />
-            <path d={US_PATHS.borders} fill="none" stroke="rgba(31, 48, 62, 0.16)" strokeWidth={0.8} strokeLinejoin="round" />
+            <path d={US_PATHS.nation} fill="rgba(14, 14, 12, 0.05)" stroke="rgba(14, 14, 12, 0.16)" strokeWidth={1} strokeLinejoin="round" />
+            <path d={US_PATHS.borders} fill="none" stroke="rgba(14, 14, 12, 0.16)" strokeWidth={0.8} strokeLinejoin="round" />
             {hs.map((s) => dot(s, 'hs'))}
             {univ.map((s) => dot(s, 'univ'))}
           </svg>

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
-import { Plain, styles } from '@/components/site/Plain'
+import { Page } from '@/components/bv/Page'
+import { PageHero, Section } from '@/components/bv/Section'
+import styles from '@/components/bv/bv.module.css'
 
 export const metadata: Metadata = {
   title: 'Pitch Competition',
@@ -16,26 +18,37 @@ const PRIZES = [
 
 export default function PitchPage() {
   return (
-    <Plain
-      eyebrow="2027 · Title sponsor: BUILD Ventures"
-      title={<>Pitch <em>Competition</em></>}
-      lede="Christian high schools enter teams of juniors and seniors, and each team pitches a startup idea in a 2-minute video. Hosted by Austin Christian University with ACSI and SeedTree Group."
-    >
-      <section className={styles.section}>
-        <div className={styles.cards}>
-          {PRIZES.map((p) => (
-            <div key={p.big} className={styles.card}>
-              <div className={styles.big}>{p.big}</div>
-              <h3 style={{ marginTop: 12 }}>{p.t}</h3>
+    <Page>
+      <PageHero
+        label="(2027) Pitch Competition"
+        meta={['Title sponsor: BUILD Ventures', 'Christian high schools', '2-minute video']}
+        title={<>Pitch <em>Comp</em></>}
+        lede="Christian high schools enter teams of juniors and seniors, and each team pitches a startup idea in a 2-minute video. Hosted by Austin Christian University with ACSI and SeedTree Group."
+      />
+      <Section n="01" label="What's at stake" aside="$25,000 + seats in the studio" tone="ink" title={<>Three ways <em>to win.</em></>}>
+        <ol className={styles.prizes}>
+          {PRIZES.map((p, i) => (
+            <li key={p.big} data-reveal style={{ '--d': i } as React.CSSProperties}>
+              <b>{p.big}</b>
+              <h3>{p.t}</h3>
               <p>{p.d}</p>
-            </div>
+            </li>
           ))}
+        </ol>
+      </Section>
+      <Section n="02" label="Enter" aside="austinchristianuniversity.org/pitch" title={<>Register <em>your school.</em></>}>
+        <div className={styles.split}>
+          <p className={styles.splitSide} data-reveal>The competition, its timeline and registration live on Austin Christian University&apos;s site.</p>
+          <div className={styles.linkStack}>
+            <a className={styles.bigLink} href={ACU_PITCH} data-reveal>
+              See the competition <span aria-hidden="true">↗</span>
+            </a>
+            <a className={styles.bigLink} href={`${ACU_PITCH}#register`} data-reveal>
+              Register your school <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
-        <div className={styles.btnRow}>
-          <a className={styles.btn} href={ACU_PITCH}>See the competition →</a>
-          <a className={`${styles.btn} ${styles.btnGhost}`} href={`${ACU_PITCH}#register`}>Register your school</a>
-        </div>
-      </section>
-    </Plain>
+      </Section>
+    </Page>
   )
 }

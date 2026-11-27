@@ -1,0 +1,39 @@
+/* Forms: ruled fields on paper, no boxes. The submit is the one orange pill. */
+.form { display: grid; gap: 18px; background: var(--paper); padding: clamp(20px, 3vw, 36px); }
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+.label { display: block; font-stretch: 72%; font-size: 0.74rem; font-weight: 500; text-transform: uppercase; color: var(--ink-2); margin-bottom: 2px; }
+.input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 0 9px;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input:focus { border-bottom-color: var(--signal); box-shadow: 0 1px 0 var(--signal); }
+textarea.input { min-height: 110px; resize: vertical; }
+select.input { appearance: none; background: linear-gradient(45deg, transparent 50%, var(--ink) 50%) right 6px center / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, var(--ink) 50%) right 0 center / 6px 6px no-repeat; }
+.fieldset { border: 0; border-top: 1px solid var(--line); margin: 8px 0 0; padding: 16px 0 0; display: grid; gap: 18px; }
+.legend { font-family: var(--display); font-weight: 700; font-size: 1.5rem; text-transform: uppercase; padding: 0 8px 0 0; }
+.note { font-stretch: 72%; font-size: 0.74rem; text-transform: uppercase; color: var(--signal); font-weight: 600; }
+.btn {
+  border: 0;
+  border-radius: 999px;
+  background: var(--signal);
+  color: var(--ink);
+  padding: 14px 26px;
+  font-weight: 600;
+  font-stretch: 80%;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn:hover { background: var(--ink); color: var(--bone); }
+.btnGhost { background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }

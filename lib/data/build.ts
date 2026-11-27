@@ -1,0 +1,213 @@
+/**
+ * Every word and list on build-ventures.com that is not a page's own prose.
+ * The pages and components arrange these; the copy lives here.
+ */
+import { VENTURE_CARDS } from './portfolio-projects'
+import type { OrgCard } from './portfolio.types'
+import { STARTUPS_DECK } from './startups-deck'
+
+/* ─── People ────────────────────────────────────────────────────────────── */
+
+const slugOf = (name: string) => name.toLowerCase().replace(/^dr\. /, '').replace(/'/g, '').replace(/[^a-z]+/g, '-')
+const HAS_PHOTO = new Set([
+  'alex-ammons', 'allie-vaughan', 'anthony-ruffner', 'ben-peays', 'connor-champion', 'elijah-bervik', 'ethan-woo',
+  'hyzer-taylor', 'jake-jadlot', 'jake-oswald', 'jake-thomsen', 'jeff-johns', 'landen-enns', 'lars-ostervold',
+  'marshall-cunningham', 'mary-brownlee', 'max-gangestad', 'nate-steele', 'nick-daniel', 'riley-simpson', 'ryan-okeefe',
+  'sam-lacrosse', 'steve-french', 'stevie-fahle', 'tanner-dobbs', 'taylore-hopkins', 'tommy-denn', 'travis-manderfield',
+  'trent-sikute', 'trey-achterhoff', 'adam-richardson', 'renji-bijoy', 'luke-mangan', 'mark-nelson', 'john-wylie',
+  'benjamin-jacob', 'jeff-carver', 'justin-earley', 'mark-mcclain', 'aimee-minnich', 'tony-wang', 'tim-popadic', 'scott-beck',
+])
+/** A person's headshot, if we have one. */
+export const photoOf = (name: string) => (HAS_PHOTO.has(slugOf(name)) ? `/images/build-ventures/people/${slugOf(name)}.jpg` : undefined)
+
+export const linkedInSearch = (name: string, org: string) =>
+  `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(`${name.replace(/^Dr\. /, '')} ${org}`)}`
+
+export type Person = { name: string; role: string; org?: string }
+
+export const BOARD: Person[] = [
+  { name: 'Ben Peays', role: 'Chief Executive Officer', org: 'Convene' },
+  { name: 'Connor Champion', role: 'President', org: 'ACU' },
+  { name: 'Steve French', role: 'President & CEO', org: 'The Signatry' },
+  { name: 'Aimee Minnich', role: 'Co-Founder', org: 'Impact Foundation' },
+  { name: 'Scott Beck', role: 'Founder & CEO', org: 'Gloo' },
+  { name: 'Renji Bijoy', role: 'Founder & CEO', org: 'Immersed' },
+  { name: 'Mark McClain', role: 'Founder & CEO', org: 'SailPoint' },
+]
+
+/** People advising on the corporation's legal and charitable structure. */
+export const STRUCTURE_ADVISORS: Person[] = [
+  { name: 'Aimee Minnich', role: 'Co-Founder', org: 'Impact Foundation' },
+  { name: 'Steve French', role: 'President & CEO', org: 'The Signatry' },
+  { name: 'John Wylie', role: 'Partner', org: 'Taft' },
+  { name: 'Benjamin Jacob', role: 'Attorney', org: 'Fourscore Law' },
+  { name: 'Justin Earley', role: 'Founder', org: 'Avodah Legal' },
+  { name: 'Tony Wang', role: 'Managing Partner', org: 'Mission Law' },
+  { name: 'Jeff Carver', role: 'President', org: 'NCF MN' },
+  { name: 'Tim Popadic', role: 'Director', org: 'NCF FL' },
+]
+
+export const ADVISORS: Person[] = [
+  { name: 'Marshall Cunningham', role: 'VP of People', org: 'Faith Driven Movements' },
+  { name: 'Nate Steele', role: 'Creative Director', org: 'Area 15 Ventures' },
+  { name: 'Ethan Woo', role: 'Applied AI Lead', org: 'Servant' },
+  { name: 'Jake Jadlot', role: 'Former Senior Startup Coach', org: 'IDEA Center, Notre Dame' },
+  { name: 'Mary Brownlee', role: 'Community Manager', org: "Solving the World's Greatest Problems" },
+  { name: 'Max Gangestad', role: 'COO & Co-Founder', org: 'Gross-Wen Technologies' },
+  { name: 'Nick Daniel', role: 'Founder & Director', org: 'Exodus Creative Co' },
+  { name: 'Trey Achterhoff', role: 'Senior R&D Engineer', org: 'Boston Scientific' },
+  { name: 'Anthony Ruffner', role: 'Founder & CEO', org: 'TURN' },
+  { name: 'Hyzer Taylor', role: 'AI Growth Strategist', org: 'Servant' },
+  { name: 'Alex Ammons', role: 'Director of Data & Analytics', org: 'Gloo' },
+  { name: 'Trent Sikute', role: 'Director of Assessment', org: 'Austin Christian University' },
+  { name: 'Elijah Bervik', role: 'Senior Investment Analyst', org: 'Federated Insurance' },
+  { name: 'Travis Manderfield', role: 'Director of Sales', org: 'Safe Step' },
+  { name: 'Tommy Denn', role: 'Director, Innovation & Technology', org: 'GLM' },
+  { name: 'Mark Nelson', role: 'President', org: 'Paris Painting' },
+  { name: 'Luke Mangan', role: 'Content Strategist', org: 'ShareYourStory' },
+  { name: "Ryan O'Keefe", role: 'Account Executive', org: 'Serval' },
+  { name: 'Stevie Fahle', role: 'Acquisitions Project Manager', org: 'LaunchPad Home Group' },
+  { name: 'Sam LaCrosse', role: 'Account Executive, Data and AI', org: 'IBM' },
+]
+
+/** The founders' direct lines: only on the unlisted /partners brief. */
+export const FOUNDERS = [
+  { name: 'Jake Oswald', email: 'jake@austinchristianu.org', tel: '+16127035157', telText: '612-703-5157', li: 'https://www.linkedin.com/in/jake-oswald/' },
+  { name: 'Lars Ostervold', email: 'lars@austinchristianu.org', tel: '+19188453010', telText: '918-845-3010', li: 'https://www.linkedin.com/in/larsostervold/' },
+]
+export const BOOK_URL = 'https://cortex.austinchristianu.org/book/jake/lars'
+
+/* ─── The idea ──────────────────────────────────────────────────────────── */
+
+export const NEEDS: { who: string; what: string }[] = [
+  { who: 'Investors', what: 'Early-stage, disruptive deal flow' },
+  { who: 'Founders', what: 'Cutting-edge help, products and R&D' },
+  { who: 'Employers', what: 'Godly young talent with real-world experience' },
+  { who: 'Acquirers', what: 'Proven businesses to buy and scale' },
+  { who: 'Students', what: 'A world-class portfolio and network' },
+]
+
+export const MODEL: { own: string; pct: number; t: string; d: string }[] = [
+  { own: 'No ownership', pct: 0, t: 'Free projects for founders', d: 'No equity, no IP, no cash. Students get college credit.' },
+  { own: 'Partial ownership', pct: 50, t: 'Joint ventures', d: 'We build a company together with a founder and share ownership.' },
+  { own: 'Full ownership', pct: 100, t: 'Studio companies', d: 'We identify an opportunity and build it ourselves.' },
+]
+export const FREEMIUM = 'The “freemium” offer drives network growth and deal flow for the ventures we own.'
+
+/* ─── Students ──────────────────────────────────────────────────────────── */
+
+/** The pathway, ground floor first. */
+export const STEPS: { t: string; d: string }[] = [
+  { t: 'Nominated', d: 'Nominations made by teachers, principals, professors and deans.' },
+  { t: 'Reviewed', d: 'Nominations reviewed and filtered by AI.' },
+  { t: 'Interviewed', d: 'Strong applicants complete an async interview.' },
+  { t: 'Builder Scholar', d: 'Elite high school and college students from across the country.' },
+  { t: 'Team leader', d: 'On-campus ACU students only, immersed in the culture.' },
+  { t: 'Fellow', d: "Recent graduates who stay on ACU's campus to build studio companies." },
+]
+
+/** Student spotlight: one real story, start to finish. */
+export const STORY: { t: string; d: string }[] = [
+  { t: 'Nominated', d: 'Connor Dore is nominated at Jupiter Christian High School in FL.' },
+  { t: 'Builder Scholar', d: 'Connor joins BUILD and works on several studio projects.' },
+  { t: 'Gloo Hackathon', d: 'A standout, he joins the Unify team, which wins the Agentic Track for $20k.' },
+  { t: 'Paired with a founder', d: "Connor builds HALLEE, an agentic AI interface that revolutionizes Tevin Lucas's startup, the CARE app." },
+  { t: 'On stage', d: 'Tevin brings Connor on stage to help give the HALLEE launch keynote.' },
+  { t: 'Equity', d: 'Tevin gifts Connor 100k shares of CARE and a full-time offer for his work.' },
+]
+export const STORY_PHOTOS: { src: string; alt: string; pos?: string }[] = [
+  { src: '/images/build-ventures/spotlight/connor-6.jpg', alt: 'The BUILD team at the Gloo AI Hackathon' },
+  { src: '/images/build-ventures/spotlight/connor-1.jpg', alt: 'Building at the hackathon', pos: '40% 40%' },
+  { src: '/images/build-ventures/spotlight/connor-2.jpg', alt: 'The team huddles before the Gloo AI Hackathon' },
+  { src: '/images/build-ventures/spotlight/connor-4.jpg', alt: 'The team at work around a table' },
+  { src: '/images/build-ventures/spotlight/connor-3.jpg', alt: 'Working late at the hackathon' },
+]
+
+/* ─── Portfolio ─────────────────────────────────────────────────────────── */
+
+export type Venture = { name: string; label: string; href?: string; image?: string; pos?: string; logo?: string }
+
+const LOGO: Record<string, string> = {
+  YouVersion: 'youversion', 'Lifetime Fitness': 'lifetime', 'Regent Bank': 'regent-bank', Burlebo: 'burlebo', Overflow: 'overflow',
+  'The Care App': 'care-app', HeavyTech: 'heavytech', Tektones: 'tektones', 'Athletes Ocean': 'athletes-ocean', 'launch.kids': 'launch-kids',
+  Unify: 'unify', 'Waterside by Ulteum': 'waterside', Evergreen: 'evergreen', Baxo: 'baxo', TourCaddy: 'tourcaddy',
+  'Today Matters': 'today-matters', PermCap: 'permcap', Turn: 'turn', ShareYourStory: 'shareyourstory', Minneoats: 'minneoats',
+  "Sovereign's Capital": 'sovereigns-capital', 'Eagle Venture Fund': 'eagle-venture-fund', Praxis: 'praxis',
+  'Faith Driven Entrepreneur': 'faith-driven-entrepreneur', "Solving the World's Greatest Problems": 'solving', 'Wave Ventures': 'wave-ventures',
+  'Mission 3A': 'mission-3a', 'Waterstone Impact Fund': 'waterstone', '11 Tribes': '11-tribes', 'Keystone Capital': 'keystone',
+  'Missional Labs': 'missional-labs', Convene: 'convene', C12: 'c12', 'Christian Economic Forum': 'cef', "The Lion's Den": 'lions-den',
+  'Stackhouse Ventures': 'stackhouse', 'Our Appologies': 'our-appologies', 'Startup Garage': 'startup-garage', Fireroad: 'fireroad',
+  Commissioned: 'commissioned',
+}
+const logo = (name: string) => (LOGO[name] ? `/images/build-ventures/logos/${LOGO[name]}.png` : undefined)
+
+const PORTFOLIO_NAMES = [
+  'Lifetime Fitness', 'Burlebo', 'Overflow', 'YouVersion', 'Regent Bank', 'The Care App', 'HeavyTech', 'Tektones', 'Athletes Ocean',
+  'launch.kids', 'Unify', 'Waterside by Ulteum', 'Evergreen', 'Baxo', 'TourCaddy', 'Today Matters', 'PermCap', 'Turn', 'ShareYourStory', 'Minneoats',
+]
+const EXTRA: OrgCard[] = [{ name: 'Unify', image: '/images/build-ventures/unify.jpg', objectPosition: 'center 40%' }]
+const LABEL: Record<string, string> = { 'launch.kids': 'Launch', 'Waterside by Ulteum': 'Waterside', 'The Care App': 'CARE' }
+
+export const PORTFOLIO: Venture[] = PORTFOLIO_NAMES.map((n) => {
+  const c = [...VENTURE_CARDS, ...EXTRA].find((x) => x.name === n) ?? { name: n }
+  return { name: n, label: LABEL[n] ?? n, href: c.href, image: c.image, pos: c.objectPosition, logo: logo(n) }
+})
+
+const ECOSYSTEM_ORDER = [
+  "Sovereign's Capital", 'Praxis', 'Faith Driven Entrepreneur', "Solving the World's Greatest Problems", 'Mission 3A', 'Fireroad',
+  'Wave Ventures', '11 Tribes', 'Keystone Capital', 'Eagle Venture Fund', 'Waterstone Impact Fund', 'Missional Labs',
+  'Stackhouse Ventures', "The Lion's Den", 'Convene', 'C12', 'Christian Economic Forum', 'Our Appologies', 'Startup Garage', 'Commissioned',
+]
+const ECOSYSTEM_IMAGES: Record<string, string> = { Convene: '/images/build-ventures/convene.jpg', Fireroad: '/images/build-ventures/fireroad.jpg' }
+const ECOSYSTEM_CARDS = (STARTUPS_DECK.find((s) => s.slug === 'networking') as { cards: OrgCard[] } | undefined)?.cards ?? []
+export const ECOSYSTEM: Venture[] = ECOSYSTEM_ORDER.map((n) => {
+  const c = ECOSYSTEM_CARDS.find((x) => x.name === n) ?? { name: n }
+  return { name: n, label: n, href: c.href, image: ECOSYSTEM_IMAGES[n] ?? c.image, pos: c.objectPosition, logo: logo(n) }
+})
+
+/* ─── Reach ─────────────────────────────────────────────────────────────── */
+
+export const CAMPUSES: { name: string; key: string; aspect: number }[] = [
+  { name: 'Wheaton', key: 'wheaton', aspect: 3.72 },
+  { name: 'GCU', key: 'gcu', aspect: 5 },
+  { name: 'Liberty', key: 'liberty', aspect: 1.16 },
+  { name: 'IWU', key: 'iwu', aspect: 2.12 },
+  { name: 'Pepperdine', key: 'pepperdine', aspect: 3.95 },
+  { name: 'Biola', key: 'biola', aspect: 3.65 },
+  { name: 'Abilene Christian', key: 'abilene', aspect: 2.25 },
+  { name: 'Taylor', key: 'taylor', aspect: 3.42 },
+  { name: 'Grove City', key: 'grovecity', aspect: 3.62 },
+  { name: 'Bethel', key: 'bethel', aspect: 3.62 },
+  { name: 'Cedarville', key: 'cedarville', aspect: 4.92 },
+  { name: 'Southeastern', key: 'southeastern', aspect: 5.2 },
+]
+
+export const GATEKEEPERS: { name: string; href: string; reach: string; desc: string; people: { name: string; org: string }[] }[] = [
+  { name: 'ACSI', href: 'https://www.acsi.org', reach: '2,200+ high schools', desc: 'The largest association of Christian schools, and home of the ACSI Venture student program.', people: [{ name: 'Tammie Mihet', org: 'ACSI' }] },
+  { name: 'Classic Learning Test', href: 'https://www.cltexam.com', reach: '360+ universities', desc: 'The college entrance exam built for classical and Christian schools, accepted nationwide.', people: [{ name: 'Taylore Hopkins', org: 'Classic Learning Test' }] },
+  { name: 'Schools United', href: 'https://schoolsunited.org', reach: '200+ high schools', desc: 'The largest peer network for Christian school educators, allied with ACSI.', people: [{ name: 'Kevin Macki', org: 'Calvary Christian Academy' }] },
+  { name: 'CCCU', href: 'https://www.cccu.org', reach: '180+ universities', desc: 'The Council for Christian Colleges & Universities, the hub of Christian higher ed.', people: [{ name: 'Dr. Jeff Clawson', org: 'CCCU' }] },
+  { name: 'CESA', href: 'https://cesaschools.org', reach: '70+ high schools', desc: 'High-performing Christian schools that hold one another to shared standards.', people: [{ name: 'Dr. Katie Wiens', org: 'CESA' }] },
+  { name: 'SeedTree', href: 'https://seedtreegroup.com', reach: '50+ high schools', desc: 'A K-12 school entrepreneurship network already sharing BUILD with its schools.', people: [{ name: 'Stephen Carter', org: 'SeedTree' }] },
+  { name: 'Living and Learning', href: 'https://landli.org', reach: '50+ universities', desc: 'Christian study abroad in Quito, Seville, London and Rome, and our partner for summers abroad.', people: [{ name: 'Greg Belgum', org: 'Living and Learning International' }] },
+  { name: 'High School Hustle', href: 'https://highschoolhustle.org', reach: '25+ high schools', desc: 'Mentors high school students as they start and grow their own businesses each summer.', people: [{ name: 'Hunter Beale', org: 'High School Hustle' }] },
+]
+
+export const PLACES: { key: string; city: string; country: string; note?: string }[] = [
+  { key: 'Quito', city: 'Quito', country: 'Ecuador', note: 'First pilot, summer 2027' },
+  { key: 'Seville', city: 'Seville', country: 'Spain' },
+  { key: 'London', city: 'London', country: 'England' },
+  { key: 'Rome', city: 'Rome', country: 'Italy' },
+]
+export const ABROAD_NOTES = [
+  'Living and Learning International already runs Christian study abroad in all four cities: housing, staff, programs and safety are in place. They are prepared to host a pilot with us of around 10 students in summer 2027.',
+  'Christian colleges already send students with them, including Liberty, Azusa Pacific, Concordia University Irvine, George Fox, Messiah, Missouri Baptist and Seattle Pacific.',
+]
+
+/* ─── Structure (investor brief only) ───────────────────────────────────── */
+
+export const STRUCTURE_POINTS: { t: string; d: string }[] = [
+  { t: 'Partners', d: 'Other universities and elite high schools will likely partner with a venture studio more readily than with an unaccredited, competing university.' },
+  { t: 'Commercialization', d: 'Give ACU a clean way to commercialize the ideas and opportunities coming out of its network.' },
+  { t: 'Protection', d: 'Holding equity and running companies in a separate entity keeps lawsuits, UBIT and threats to its tax-exempt status away from ACU.' },
+]

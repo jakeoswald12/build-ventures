@@ -1,10 +1,6 @@
-import { BuildVentures } from '@/components/build-ventures/BuildVentures'
+import { Story } from '@/components/bv/Story'
 
-/**
- * Home: the BUILD deck without the investor material (structure, budget) and
- * without the founders' direct phone numbers (the closing contact slide).
- * The full deck is the unlisted investor brief at /partners.
- */
+/** Home: the whole BUILD story, without the investor chapters (see /partners). */
 export default function Home() {
-  return <BuildVentures hide={['structure', 'budget', 'contact']} />
+  return <Story />
 }

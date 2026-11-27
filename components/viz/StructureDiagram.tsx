@@ -1,4 +1,4 @@
-import styles from './build.module.css'
+import styles from './viz.module.css'
 
 /**
  * Slide 11: how BUILD sits among its owners, partners and companies. Every

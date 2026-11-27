@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import { feature, mesh } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import countries110 from 'world-atlas/countries-110m.json'
-import styles from './build.module.css'
+import styles from './viz.module.css'
 
 /**
  * A small globe for the summers-abroad section, drawn like the US map on
@@ -22,15 +22,15 @@ import styles from './build.module.css'
 
 const SIZE = 440
 const R = SIZE / 2 - 8
-const NAVY = '#1F303E'
-const BRONZE = '#976230'
-const CREAM = '#FAF9F2'
+const NAVY = '#0E0E0C'
+const BRONZE = '#FF4F12'
+const CREAM = '#ECEAE3'
 
 const topo = countries110 as unknown as Topology<{ countries: GeometryCollection; land: GeometryCollection }>
 const LAND = feature(topo, topo.objects.land) as GeoPermissibleObjects
 const BORDERS = mesh(topo, topo.objects.countries, (a, b) => a !== b) as GeoPermissibleObjects
-const LINE = 'rgba(31, 48, 62, 0.16)'
-const FILL = 'rgba(31, 48, 62, 0.045)'
+const LINE = 'rgba(14, 14, 12, 0.16)'
+const FILL = 'rgba(14, 14, 12, 0.05)'
 
 type Place = { name: string; lon: number; lat: number; big?: 'hq'; gold?: boolean; dx?: number; dy?: number; anchor?: 'start' | 'end' }
 const PLACES: Place[] = [

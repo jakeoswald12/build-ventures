@@ -1,18 +1,27 @@
 import type { Metadata } from 'next'
-import { Plain, styles } from '@/components/site/Plain'
+import { Page } from '@/components/bv/Page'
+import { PageHero, Section } from '@/components/bv/Section'
 import { NominationForm } from '@/components/forms/Wireframe'
+import styles from '@/components/bv/bv.module.css'
 
 export const metadata: Metadata = {
   title: 'Builder Scholars',
   description: 'Builder Scholars: 100 of the highest-potential juniors and seniors in the country, building real companies alongside Christian founders.',
 }
 
+const STATS = [
+  { big: '100', t: 'Builder Scholars nationwide' },
+  { big: '$10K', t: 'Scholarship per Builder Scholar' },
+  { big: '$1K', t: 'Scholarship for every nominee' },
+  { big: '3', t: 'Transferable college credits through ACU' },
+]
+
 const PERKS = [
   { t: 'Scholarship money', d: 'Every nominee is awarded a $1,000 scholarship. Students selected as Builder Scholars receive $10,000 scholarships.' },
   { t: 'Dual college credit', d: 'Fully remote, project-based learning: 3 transferable college credits through Austin Christian University, plus high school credit at participating schools.' },
   { t: 'An elite portfolio', d: 'Real projects, real companies, real results. A portfolio that sets students apart long before college applications.' },
   { t: 'A powerful network', d: 'Direct access to founders, investors and mentors: the kind of relationships that open doors for decades.' },
-  { t: 'Zero admin burden', d: "Schools just nominate. BUILD Ventures runs the program end to end." },
+  { t: 'Zero admin burden', d: 'Schools just nominate. BUILD Ventures runs the program end to end.' },
 ]
 
 const STEPS = [
@@ -27,79 +36,72 @@ const DISCIPLINES = ['Research', 'Strategy', 'UX/UI', 'Software', 'Branding', 'M
 
 export default function BuilderScholarsPage() {
   return (
-    <Plain
-      eyebrow="Builder Scholars · 100 students nationwide"
-      title={<>Builder <em>Scholars</em></>}
-      lede="An honorary seat in the BUILD Ventures studio for 100 of the highest-potential Christian high school juniors and seniors in the country, building real companies shoulder to shoulder with proven Christian founders."
-    >
-      <section className={styles.section}>
-        <div className={styles.split}>
-          <div>
-            <p className={styles.eyebrow}>What scholars get</p>
-            <h2 className={styles.h2}>Learn by building.</h2>
+    <Page>
+      <PageHero
+        label="(Program) Builder Scholars"
+        meta={['100 students nationwide', 'Juniors & seniors', 'Hosted by BUILD Ventures']}
+        title={<>Builder <em>Scholars</em></>}
+        lede="An honorary seat in the BUILD Ventures studio for 100 of the highest-potential Christian high school juniors and seniors in the country, building real companies shoulder to shoulder with proven Christian founders."
+      />
+
+      <section className={styles.stats}>
+        {STATS.map((s, i) => (
+          <div key={s.t} data-reveal style={{ '--d': i } as React.CSSProperties}>
+            <b>{s.big}</b>
+            <span>{s.t}</span>
           </div>
-          <div className={styles.cards}>
-            {PERKS.map((p) => (
-              <div key={p.t} className={styles.card}>
-                <h3>{p.t}</h3>
-                <p>{p.d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        ))}
       </section>
 
-      <section className={styles.section}>
-        <div className={styles.split}>
-          <div>
-            <p className={styles.eyebrow}>How it works</p>
-            <h2 className={styles.h2}>From nomination to the studio.</h2>
-            <p className={styles.lede} style={{ marginTop: 0 }}>Studio disciplines: {DISCIPLINES.join(' · ')}.</p>
-          </div>
-          <ol className={styles.steps}>
-            {STEPS.map((s) => (
-              <li key={s.t}>
-                <div>
-                  <h3>{s.t}</h3>
-                  <p>{s.d}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <Section n="01" label="What scholars get" aside="Learn by building" title={<>Learn by <em>building.</em></>}>
+        <ol className={styles.needs}>
+          {PERKS.map((p, i) => (
+            <li key={p.t} data-reveal style={{ '--d': i } as React.CSSProperties}>
+              <span className={styles.needN}>{String(i + 1).padStart(2, '0')}</span>
+              <span className={styles.needWho}>{p.t}</span>
+              <span className={styles.needWhatSmall}>{p.d}</span>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
-      <section className={styles.section}>
-        <div className={styles.split}>
-          <div>
-            <p className={styles.eyebrow}>A second way in</p>
-            <h2 className={styles.h2}>Win your seat.</h2>
-          </div>
-          <div className={styles.callout}>
-            <p style={{ margin: 0 }}>
-              <strong>Top 3 teams in the National High School Pitch Competition</strong> skip nomination and interviews: every student on those
-              teams is invited to be a Builder Scholar.
-            </p>
-            <div className={styles.btnRow}>
-              <a className={`${styles.btn} ${styles.btnGhost}`} href="/pitch">About the competition →</a>
-            </div>
-          </div>
+      <Section n="02" label="How it works" aside="Spring selection · fall cohort" tone="ink" title={<>From nomination to <em>the studio.</em></>}>
+        <ol className={styles.timeline}>
+          {STEPS.map((s, i) => (
+            <li key={s.t} data-reveal style={{ '--d': i } as React.CSSProperties}>
+              <span>{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+        <div className={styles.chips} data-reveal>
+          <span>Studio disciplines</span>
+          {DISCIPLINES.map((d) => (
+            <b key={d}>{d}</b>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      <section className={styles.section} id="nominate">
+      <Section n="03" label="A second way in" aside="Pitch Competition" tone="paper" title={<>Win <em>your seat.</em></>}>
         <div className={styles.split}>
-          <div>
-            <p className={styles.eyebrow}>For schools</p>
-            <h2 className={styles.h2}>Nominate your students.</h2>
-            <p className={styles.body}>
-              Space is limited. Nominate up to three of your best and brightest juniors or seniors. We&apos;ll reach out to each student by email
-              and text to walk them through next steps.
-            </p>
-          </div>
+          <p className={styles.callout} data-reveal>
+            <strong>Top 3 teams in the National High School Pitch Competition</strong> skip nomination and interviews: every student on those teams is invited to be a Builder Scholar.
+          </p>
+          <a className={styles.bigLink} href="/pitch" data-reveal>
+            About the competition <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </Section>
+
+      <Section id="nominate" n="04" label="For schools" aside="Space is limited" title={<>Nominate <em>your students.</em></>}>
+        <div className={styles.split}>
+          <p className={styles.splitSide} data-reveal>
+            Nominate up to three of your best and brightest juniors or seniors. We&apos;ll reach out to each student by email and text to walk them through next steps.
+          </p>
           <NominationForm />
         </div>
-      </section>
-    </Plain>
+      </Section>
+    </Page>
   )
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { styles } from '@/components/site/Plain'
+import styles from './forms.module.css'
 
 /**
  * Form wireframes. They look and behave like the real forms but send nothing
