@@ -1,0 +1,27 @@
+/* BUILD Ventures: the palette and type of the ACU /build-ventures brief.
+   Cream ground, navy ink, bronze accent; Zuume Edge (Adobe Fonts kit axv1uuz)
+   for display, Helvetica for body, a monospace for small labels. */
+:root {
+  --bg: #faf9f2;
+  --ink: #1f303e;
+  --muted: #55636e;
+  --line: rgba(31, 48, 62, 0.16);
+  --panel: rgba(31, 48, 62, 0.045);
+  --accent: #976230;
+  --display: 'zuume-edge', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --body: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+img { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

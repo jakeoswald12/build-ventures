@@ -1,0 +1,857 @@
+/* Build Ventures founding-partner brief. One light theme by choice, matching
+   ACU's cream and navy. Layout: a centered title screen, then numbered
+   sections, each a narrow mono label rail beside a wide content column. */
+
+.page {
+  --bg: #faf9f2;
+  --ink: #1f303e;
+  --muted: #55636e;
+  --line: rgba(31, 48, 62, 0.16);
+  --panel: rgba(31, 48, 62, 0.045);
+  --accent: #976230;
+  --display: 'zuume-edge', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --body: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  min-height: 100svh;
+  color-scheme: light;
+  overscroll-behavior: none;
+}
+.page :where(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
+.page :where(ul, ol) { padding: 0; list-style: none; }
+.page a { color: inherit; }
+.page a:focus-visible, .page button:focus-visible, .page input:focus-visible, .page circle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 44px); }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Title screen */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+  padding-top: 48px;
+  padding-bottom: 72px;
+}
+.hero h1 { font-family: var(--display); color: var(--ink); text-wrap: balance; }
+.heroPre { display: block; font-size: clamp(1.15rem, 2.8vw, 1.9rem); font-weight: 340; letter-spacing: -0.012em; line-height: 1.25; }
+.heroMain { display: block; font-size: clamp(4.2rem, 16vw, 10rem); font-weight: 430; letter-spacing: -0.035em; line-height: 0.95; margin-top: 0.08em; }
+.heroMain { letter-spacing: 0.02em; }
+.heroUnder { display: block; font-size: clamp(1.6rem, 4.6vw, 3rem); font-weight: 340; font-style: italic; letter-spacing: -0.01em; line-height: 1; margin-top: 0.12em; color: var(--ink); }
+.heroSub { margin-top: clamp(10px, 1.4vw, 18px); max-width: 46ch; color: var(--muted); font-family: var(--mono); font-size: clamp(0.62rem, 1.3vw, 0.9rem); letter-spacing: 0.22em; text-transform: uppercase; line-height: 1.8; }
+.equation { margin-top: clamp(24px, 3vw, 34px); }
+.heroMeta { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
+.cue {
+  position: absolute;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  opacity: 0;
+  animation: cueIn 1.2s cubic-bezier(0.22, 0.61, 0.21, 1) 1.2s forwards;
+}
+.cueArrow { font-family: var(--body); font-size: 1rem; letter-spacing: 0; color: var(--accent); animation: cueDrop 2.2s ease-in-out 2.4s infinite; }
+@keyframes cueIn { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes cueDrop { 0%, 100% { transform: translateY(0); opacity: 1; } 55% { transform: translateY(7px); opacity: 0.45; } }
+
+/* Sections */
+.section { border-top: 1px solid var(--line); padding-top: clamp(48px, 7vw, 88px); padding-bottom: clamp(48px, 7vw, 88px); }
+.grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 18px clamp(24px, 4vw, 56px); }
+.rail { display: flex; flex-direction: column; gap: 8px; }
+.num { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.24em; color: var(--accent); }
+.body > * + * { margin-top: 26px; }
+.full { grid-column: 1 / -1; }
+.section h2 {
+  font-family: var(--display);
+  font-weight: 360;
+  font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.lead { font-size: 1.125rem; line-height: 1.55; max-width: 62ch; }
+.muted { color: var(--muted); }
+.small { font-size: 0.92rem; line-height: 1.5; color: var(--muted); max-width: 66ch; }
+
+.points { display: grid; gap: 12px; max-width: 64ch; }
+.points li { position: relative; }
+.points strong { font-weight: 700; }
+
+/* The goal, beside the flywheel */
+.goal { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(20px, 3vw, 40px); align-items: center; }
+.goalText > * + * { margin-top: 24px; }
+.goalWheel { display: flex; justify-content: center; }
+.wheelSvg { display: block; width: 100%; height: auto; max-height: min(58svh, 560px); }
+
+/* Three kinds of work */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.share { font-family: var(--display); font-weight: 340; font-size: clamp(2.4rem, 4.4vw, 3.4rem); line-height: 1; color: var(--accent); font-variant-numeric: lining-nums; }
+
+/* Student pipeline, as a table */
+.stepsTable { display: grid; max-width: 820px; border-top: 1px solid var(--ink); }
+.stepRow { display: grid; grid-template-columns: 40px 170px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; padding: 14px 4px; border-bottom: 1px solid var(--line); }
+.stepRow h3 { font-family: var(--display); font-weight: 420; font-size: 1.1rem; line-height: 1.2; }
+.stepRow p { font-size: 0.93rem; line-height: 1.45; color: var(--muted); }
+.chipRows { display: grid; gap: 10px; }
+.chipRows .chips { flex-wrap: nowrap; }
+
+/* Freemium arrows under the three kinds of work */
+.flow { position: relative; margin-top: 6px !important; }
+.flowSvg { display: block; width: 100%; height: 34px; overflow: visible; }
+.flowSvg line { stroke: var(--accent); stroke-width: 1.4; }
+.flowLabel { font-family: var(--display); font-style: italic; font-size: 1.02rem; color: var(--accent); text-align: center; margin-top: 8px !important; }
+
+/* Student funnel */
+.funnel { --row: 60px; position: relative; display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
+.funnelSvg { position: absolute; left: 0; top: 0; width: 100%; height: calc(6 * var(--row)); overflow: visible; pointer-events: none; }
+.funnel .stepsTable { grid-column: 2; max-width: none; border-top: 0; }
+.funnel .stepRow { height: var(--row); align-items: center; padding: 0 4px; border-bottom: 0; }
+
+/* Student pipeline, stacked */
+.stepsV { display: grid; gap: 8px; max-width: 760px; }
+.stepV { display: grid; grid-template-columns: 34px 150px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; background: var(--panel); }
+.stepV h3 { font-family: var(--display); font-weight: 420; font-size: 1.08rem; line-height: 1.2; }
+.stepV p { font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
+.stepMid { background: rgba(151, 98, 48, 0.1); border-color: rgba(151, 98, 48, 0.32); }
+.stepDeep { background: rgba(151, 98, 48, 0.24); border-color: rgba(151, 98, 48, 0.55); }
+.stepDeep p { color: var(--ink); }
+
+/* Summers abroad: globe beside the cities */
+.abroad { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 44px); align-items: center; }
+.abroadText > * + * { margin-top: 20px; }
+.abroadText .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.globeWrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.globe { width: min(100%, 52svh, 440px); height: auto; display: block; cursor: grab; touch-action: none; user-select: none; }
+.globe:active { cursor: grabbing; }
+.globeHint { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+
+/* Portfolio grid */
+.portfolio { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.portCard { position: relative; border-radius: 8px; overflow: hidden; background: var(--ink); aspect-ratio: 16 / 10; }
+.portCard::after { content: ''; position: absolute; inset: 0 0 auto 0; height: 55%; background: linear-gradient(to bottom, rgba(10, 16, 22, 0.62), rgba(10, 16, 22, 0)); pointer-events: none; }
+.portName { position: absolute; top: 12px; left: 14px; right: 14px; z-index: 1; font-family: var(--display); font-weight: 420; font-size: 1.05rem; line-height: 1.2; color: #fff; }
+.portCard img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.portCardBrand::after { display: none; }
+.portBrand { display: grid; place-items: center; width: 100%; height: 100%; background: #1F303E; }
+
+/* Two-column comparisons */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.card h3 { font-family: var(--display); font-weight: 420; font-size: 1.3rem; line-height: 1.2; letter-spacing: -0.01em; }
+.card p { font-size: 0.97rem; line-height: 1.55; color: var(--muted); }
+.cardGold { background: rgba(151, 98, 48, 0.1); border-color: rgba(151, 98, 48, 0.32); }
+.tag { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+
+/* Timeline (free now, paid later) */
+.timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.timeline li { padding: 16px 18px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.timeline li + li { border-left: 1px solid var(--line); padding-left: 18px; }
+.timeline h3 { font-family: var(--display); font-weight: 420; font-size: 1.2rem; line-height: 1.2; }
+.timeline p { font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
+
+/* Story callout */
+.story { display: flex; gap: 18px; align-items: center; padding: 6px 0 6px 18px; border-left: 2px solid var(--accent); max-width: 64ch; }
+.storyBig { flex: none; font-family: var(--display); font-weight: 340; font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 0.95; color: var(--accent); font-variant-numeric: lining-nums; }
+.storyText { font-family: var(--display); font-weight: 400; font-size: 1.2rem; line-height: 1.35; }
+
+/* Pipeline */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.step { border: 1px solid var(--line); border-radius: 8px; padding: 14px 12px; background: var(--panel); display: flex; flex-direction: column; gap: 6px; }
+.stepN { font-family: var(--mono); font-size: 0.66rem; color: var(--accent); letter-spacing: 0.1em; }
+.step h3 { font-family: var(--display); font-weight: 420; font-size: 1.02rem; line-height: 1.2; }
+.step p { font-size: 0.82rem; line-height: 1.4; color: var(--muted); }
+.stepGold { background: rgba(151, 98, 48, 0.1); border-color: rgba(151, 98, 48, 0.32); }
+
+/* Build at ... */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { font-family: var(--display); font-size: clamp(1rem, 1.8vw, 1.3rem); font-weight: 400; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); letter-spacing: -0.01em; }
+.chip em { font-style: italic; color: var(--accent); }
+
+/* Partners */
+.orgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.orgs > li { display: grid; grid-template-rows: subgrid; grid-row: span 4; align-content: start; }
+.org { position: relative; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.org h3 { align-self: end; }
+.org .contacts { align-self: start; }
+.reach { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-top: -4px !important; }
+.temp { position: absolute; top: 14px; right: 14px; font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.tempHot { color: #b0452a; background: rgba(176, 69, 42, 0.08); }
+.tempWarm { color: var(--accent); background: rgba(151, 98, 48, 0.08); }
+.tempCold { color: #4f6f8a; background: rgba(79, 111, 138, 0.08); }
+.org h3 { font-family: var(--display); font-weight: 420; font-size: 1.25rem; line-height: 1.2; }
+.org h3 a { text-decoration: none; }
+.org h3 a:hover { color: var(--accent); }
+.orgDesc { font-size: 0.92rem; line-height: 1.5; color: var(--muted); }
+.contacts { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+.contacts li { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.liSmall { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); color: var(--muted); }
+.liSmall svg { width: 10px; height: 10px; fill: currentColor; }
+.liSmall:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.contactName { font-weight: 700; font-size: 0.95rem; }
+.contactRole { font-size: 0.86rem; color: var(--muted); line-height: 1.4; }
+
+/* Map */
+.mapWrap { display: flex; flex-direction: column; gap: 18px; }
+.counters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(14px, 2.5vw, 28px); border-top: 1px solid var(--ink); }
+.counters div { padding-top: 14px; }
+.counters dt { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.counters dd { font-family: var(--display); font-weight: 340; font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.05; font-variant-numeric: tabular-nums lining-nums; margin-top: 4px; }
+.bronze { color: var(--accent); }
+.mapLayout { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: clamp(18px, 3vw, 40px); align-items: center; }
+.countersV { display: grid; gap: 0; }
+.countersV div { padding: 8px 0; border-top: 1px solid var(--line); }
+.countersV dt { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.countersV dd { font-family: var(--display); font-weight: 340; font-size: clamp(1.4rem, 2.2vw, 1.8rem); line-height: 1.05; font-variant-numeric: tabular-nums lining-nums; margin-top: 2px; }
+.mapFrame { position: relative; }
+.mapSvg { width: 100%; height: auto; display: block; }
+.mapDot { cursor: pointer; transition: r 0.15s ease; animation: dotIn 0.5s ease both; }
+.mapDot:hover { r: 9; }
+@keyframes dotIn { from { opacity: 0; } to { opacity: 1; } }
+.mapCard { position: absolute; transform: translate(-50%, calc(-100% - 12px)); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; box-shadow: 0 8px 24px rgba(31, 48, 62, 0.14); min-width: 190px; max-width: 260px; z-index: 2; }
+.mapCardKind { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.mapCardName { font-family: var(--display); font-weight: 420; font-size: 1.02rem; line-height: 1.25; margin-top: 2px !important; }
+.mapCardCity { font-size: 0.82rem; color: var(--muted); }
+.mapCard a { display: inline-block; margin-top: 6px; font-size: 0.82rem; font-weight: 700; text-decoration: none; }
+.mapCard a:hover { color: var(--accent); }
+.sliderRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+.sliderCol { display: flex; flex-direction: column; gap: 4px; }
+.slider { width: 100%; accent-color: var(--accent); cursor: pointer; }
+.sliderTicks span { position: absolute; top: 0; }
+.sliderTicks { position: relative; height: 1.2em; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.14em; color: var(--muted); }
+.sliderLabel { display: flex; flex-direction: column; align-items: flex-end; min-width: 120px; font-family: var(--display); font-size: 1.15rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.sliderTerm { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+/* Bars: companies per year */
+.bars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: end; height: 260px; border-bottom: 1px solid var(--ink); }
+.bar { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; height: 100%; gap: 6px; }
+.barValue { font-family: var(--display); font-size: clamp(1.2rem, 2.4vw, 1.7rem); font-weight: 380; text-align: center; font-variant-numeric: lining-nums; }
+.barFill { background: rgba(151, 98, 48, 0.22); border: 1px solid rgba(151, 98, 48, 0.45); border-bottom: 0; border-radius: 6px 6px 0 0; }
+.barYears { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 8px !important; }
+.barYears span { text-align: center; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.14em; color: var(--muted); }
+
+/* Locations (Living and Learning) */
+.places { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.place { border: 1px solid var(--line); border-radius: 8px; padding: 18px; background: var(--panel); }
+.place h3 { font-family: var(--display); font-weight: 420; font-size: 1.35rem; line-height: 1.1; }
+.place p { font-size: 0.86rem; color: var(--muted); margin-top: 4px !important; }
+.placeGold { background: rgba(151, 98, 48, 0.12); border-color: rgba(151, 98, 48, 0.36); }
+
+/* People */
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.peopleDense { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
+.person { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 14px; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 14px; }
+.person img, .initials { grid-row: 1 / span 4; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; display: block; }
+.initials { display: grid; place-items: center; background: var(--ink); color: var(--bg); font-family: var(--display); font-size: 1.1rem; }
+.personName { grid-column: 2; font-family: var(--display); font-weight: 420; font-size: 1.08rem; line-height: 1.2; }
+.personRole { grid-column: 2; font-size: 0.86rem; line-height: 1.4; color: var(--muted); }
+.personMeta { grid-column: 2; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-top: 2px; }
+.personSmall { grid-template-columns: 40px minmax(0, 1fr); padding: 10px 12px; column-gap: 12px; }
+.personSmall img, .personSmall .initials { width: 40px; height: 40px; }
+.personSmall .personName { font-size: 0.98rem; }
+.personSmall .personRole { font-size: 0.8rem; }
+
+/* Budget table */
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; font-size: 0.95rem; min-width: 640px; }
+.table th, .table td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.table th:first-child, .table td:first-child { text-align: left; white-space: normal; width: 24%; }
+.table thead th { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 400; border-bottom: 1px solid var(--ink); }
+.table tbody td:first-child span { display: block; font-size: 0.8rem; color: var(--muted); }
+.table tfoot td { font-weight: 700; border-top: 1px solid var(--ink); border-bottom: 0; }
+.table .colTotal { background: rgba(151, 98, 48, 0.08); }
+.table tr.sub td { color: var(--muted); font-size: 0.86rem; }
+
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(14px, 2.5vw, 28px); border-top: 1px solid var(--ink); }
+.facts div { padding-top: 14px; }
+.facts dt { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.facts dd { font-family: var(--display); font-weight: 340; font-size: clamp(1.8rem, 3.8vw, 2.6rem); line-height: 1.1; margin-top: 4px; font-variant-numeric: lining-nums; }
+
+/* Closing */
+.closing { border-top: 1px solid var(--ink); padding-top: clamp(48px, 7vw, 88px); padding-bottom: clamp(56px, 8vw, 100px); display: grid; gap: clamp(28px, 4vw, 44px); justify-items: stretch; text-align: center; width: min(100%, calc(62ch + 2 * clamp(18px, 4vw, 44px))); margin-inline: auto; }
+.closing h2 { font-family: var(--display); font-weight: 340; font-size: clamp(1.9rem, 4.6vw, 3.3rem); line-height: 1.05; letter-spacing: -0.022em; text-wrap: balance; margin-top: 12px !important; }
+.closing h2 em { font-style: italic; }
+.contactCards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; text-align: left; }
+.contactCard { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 18px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.contactCard img { grid-row: 1 / span 3; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.contactCard h3 { grid-column: 2; padding-right: 28px; margin-bottom: 3px !important; font-family: var(--display); font-weight: 420; font-size: 1.12rem; line-height: 1.2; white-space: nowrap; }
+.contactCard a.line { grid-column: 2; font-size: 0.86rem; line-height: 1.45; color: var(--muted); text-decoration: none; white-space: nowrap; -webkit-text-fill-color: var(--muted); }
+.contactCard a.line:hover { color: var(--ink); -webkit-text-fill-color: var(--ink); }
+.li { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); color: var(--muted); }
+.li svg { width: 12px; height: 12px; fill: currentColor; }
+.li:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.book { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 13px 24px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg) !important; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; }
+.book:hover { background: transparent; color: var(--ink) !important; }
+
+/* The brief is a deck at every size: sections sit side by side and swipe (or
+   wheel, or arrow-key) horizontally; a section taller than the screen scrolls
+   inside itself. Deck rules are further down with the dot bar. */
+.panel { display: flex; flex-direction: column; justify-content: center; }
+.section.panel { padding-top: clamp(38px, 6.5vh, 78px); padding-bottom: clamp(30px, 5vh, 64px); }
+.closingPanel { display: flex; }
+.closingPanel .closing { border-top: 0; }
+@media (min-width: 900px) and (min-height: 640px) {
+  .orgs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .org { padding: 14px 16px; gap: 6px; }
+  .orgDesc { font-size: 0.86rem; line-height: 1.45; }
+  .contacts { gap: 6px; padding-top: 10px; }
+  .contactRole { font-size: 0.8rem; }
+  .peopleDense { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .personSmall { padding: 8px 10px; column-gap: 10px; }
+  .personSmall .personRole { font-size: 0.76rem; }
+  .mapFrame { width: min(84%, calc((100svh - 300px) * 1.36)); margin-inline: auto; padding: 18px 0 30px; }
+  .heroSub { max-width: none; white-space: nowrap; }
+  #network .small { font-size: 0.8rem; }
+  #network h2 + p { margin-top: 6px; }
+  #network .body > * + * { margin-top: 14px; }
+  .mapWrap { gap: 10px; }
+  .counters dd { font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
+  .table th, .table td { padding: 5px 10px; }
+  .table { font-size: 0.9rem; }
+  .org h3 { font-size: 1.12rem; }
+  .table tbody td:first-child span { font-size: 0.74rem; }
+  .section.panel .body > * + * { margin-top: 18px; }
+}
+.rv { opacity: 0; transform: translateY(26px); transition: opacity 0.9s cubic-bezier(0.22, 0.61, 0.21, 1), transform 1s cubic-bezier(0.22, 0.61, 0.21, 1); transition-delay: calc(120ms + var(--i, 0) * 90ms); }
+.in .rv { opacity: 1; transform: none; }
+.rvItem { opacity: 0; transform: translateY(16px) scale(0.985); transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.21, 1), transform 0.8s cubic-bezier(0.22, 0.61, 0.21, 1); transition-delay: calc(160ms + var(--i, 0) * 90ms + var(--j, 0) * 45ms); }
+.in .rvItem { opacity: 1; transform: none; }
+
+@media (max-width: 899px) {
+  .grid { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+  .rail { flex-direction: row; gap: 14px; align-items: baseline; }
+  .pair, .orgs, .people, .contactCards, .trio, .goal, .mapLayout, .abroad { grid-template-columns: minmax(0, 1fr); }
+  .stepRow { grid-template-columns: 30px minmax(0, 1fr); }
+  .funnel { grid-template-columns: minmax(0, 1fr); }
+  .funnelSvg { display: none; }
+  .funnel .stepsTable { grid-column: 1; border-top: 1px solid var(--line); }
+  .funnel .stepRow { height: auto; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+  .chipRows .chips { flex-wrap: wrap; }
+  .stepRow p { grid-column: 2; }
+  .globe { width: min(100%, 40svh); }
+  .countersV { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .stepV { grid-template-columns: 30px minmax(0, 1fr); }
+  .stepV p { grid-column: 2; }
+  .wheelSvg { width: 100%; margin-right: 0; max-height: 44svh; }
+  .peopleDense { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .timeline { grid-template-columns: minmax(0, 1fr); }
+  .timeline li + li { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 14px; margin-top: 14px; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .counters, .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+  .sliderRow { grid-template-columns: minmax(0, 1fr); }
+  .sliderLabel { grid-column: 1 / -1; align-items: flex-start; flex-direction: row; gap: 10px; align-items: baseline; }
+  .bars { height: 200px; gap: 8px; }
+  .barYears { gap: 8px; }
+}
+@media (max-width: 520px) {
+  .peopleDense { grid-template-columns: minmax(0, 1fr); }
+  .book { font-size: 0.64rem; letter-spacing: 0.12em; padding: 13px 18px; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(html):has(.page) { scroll-behavior: auto; }
+  .rv, .rvItem { opacity: 1; transform: none; filter: none; transition: none; }
+  .cue { animation: none; opacity: 1; }
+  .cueArrow, .mapDot { animation: none; }
+}
+.ecosystem { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.ecosystem .portCard { aspect-ratio: 16 / 9; }
+.ecosystem .portName { font-size: 0.86rem; top: 9px; left: 11px; right: 11px; }
+@media (max-width: 899px) { .ecosystem { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.portMore { grid-column: 1 / -1; justify-self: end; margin-top: 4px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); }
+
+.org .contactName { font-family: var(--mono); font-size: 0.64rem; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); }
+.portfolioGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.portfolioGrid .portCard { aspect-ratio: 16 / 9; }
+.portfolioGrid .portName { font-size: 0.86rem; top: 9px; left: 11px; right: 11px; }
+@media (max-width: 899px) { .portfolioGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Brand face: Zuume Edge (Adobe Fonts kit axv1uuz, loaded by
+   app/build-ventures/page.tsx). Reserved for the hero (bold italic, one row)
+   and the section titles (bold, upright). Everything else that used to take
+   the display face now uses the body face, a step bolder. */
+.hero h1 { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 0.24em; }
+.hero h1 .heroMain,
+.hero h1 .heroUnder { display: inline-block; font-size: clamp(4.2rem, 13vw, 9rem); font-weight: 700; font-style: italic; letter-spacing: 0.01em; line-height: 0.95; margin-top: 0; }
+.section h2,
+.closing h2 { font-weight: 700; font-style: normal; letter-spacing: 0.01em; font-size: clamp(2.05rem, 4vw, 3.05rem); line-height: 1.03; }
+.share,
+.stepRow h3,
+.flowLabel,
+.stepV h3,
+.portName,
+.card h3,
+.timeline h3,
+.storyBig,
+.storyText,
+.step h3,
+.chip,
+.chip em,
+.org h3,
+.counters dd,
+.countersV dd,
+.mapCardName,
+.sliderLabel,
+.barValue,
+.place h3,
+.initials,
+.personName,
+.facts dd,
+.contactCard h3 { font-family: var(--body); font-weight: 600; font-style: normal; letter-spacing: -0.005em; }
+.flowLabel { font-weight: 500; font-size: 0.92rem; }
+.wheelSvg text { font-family: var(--body); font-style: normal; }
+.card h3, .stepRow h3, .stepV h3, .step h3, .timeline h3, .org h3, .place h3, .contactCard h3 { font-size: 0.97rem; line-height: 1.35; }
+.chip { font-family: var(--body); font-weight: 400; font-size: clamp(1rem, 1.6vw, 1.2rem); padding: 8px 16px; letter-spacing: 0; }
+.chipBrand { font-family: var(--display); font-weight: 700; font-style: italic; font-size: 1.12em; letter-spacing: 0.02em; color: var(--ink); }
+.hero h1 .heroMain { color: var(--accent); }
+/* The italic letters lean past their own box (the top right of BUILD's D). While a word fades in it is
+   drawn as its own layer, which some browsers crop to that box, so the corner appeared only once the
+   fade ended. Padding grows the box to hold the whole letter; the negative margin keeps the spacing. */
+.hero h1 .heroMain, .hero h1 .heroUnder { padding: 0.08em 0.14em; margin: -0.08em -0.14em; }
+.brandWord { font-style: italic; color: var(--accent); }
+.hl { color: var(--accent); }
+/* Flywheel on slide 01: title-case stations in bold, centre label in gold.
+   The connector phrases (on textPaths) stay lowercase. */
+.wheelSvg g text { text-transform: capitalize; font-weight: 700; }
+.wheelSvg > text[text-anchor='middle'] { text-transform: capitalize; fill: var(--accent); fill-opacity: 1; }
+
+/* ---------- The deck ---------- */
+:global(html):has(.page), :global(body):has(.page) { height: 100%; overflow: hidden; scroll-snap-type: none; }
+.page { --bar: calc(30px + env(safe-area-inset-bottom, 0px)); display: flex; height: 100svh; min-height: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; }
+.page::-webkit-scrollbar { display: none; }
+.panel { flex: 0 0 100%; width: 100%; max-width: none; height: calc(100svh - var(--bar)); min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; scroll-snap-align: start; scroll-snap-stop: always; justify-content: flex-start; }
+/* Each slide is the full width; its content keeps the 1120px column. */
+.panel.wrap { margin: 0; padding-inline: max(clamp(18px, 4vw, 44px), calc((100% - 1120px) / 2 + clamp(18px, 4vw, 44px))); }
+/* Centre a short slide; a tall one starts at the top and scrolls. */
+.hero.panel { justify-content: center; }
+.hero.panel > :first-child { margin-top: 0; }
+/* Slides 01–15 start at the same height, so the number, label and title sit
+   in one place from slide to slide. The closing slide stays centred. */
+.closingPanel > :first-child { margin-top: auto; }
+.closingPanel > :last-child { margin-bottom: auto; }
+.deckBar { position: fixed; inset: auto 0 0 0; z-index: 30; height: var(--bar); padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--ink); display: flex; align-items: center; justify-content: center; gap: 9px; }
+.deckBar button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(250, 249, 242, 0.35); cursor: pointer; transition: transform 0.25s ease, background 0.25s ease; }
+.deckBar button.deckDotOn { background: #fff; transform: scale(1.25); }
+@media (max-width: 899px) { .section.panel { padding-top: 28px; padding-bottom: 28px; } }
+
+/* Hero subtitle as a sum, and the swipe cue (phones only). */
+.heroEq { display: none; }
+.cue { flex-direction: row; align-items: center; gap: 10px; }
+.cueArrowSide { display: inline-block; font-family: var(--body); font-size: 1rem; letter-spacing: 0; color: var(--accent); animation: cueSide 2.2s ease-in-out 2.4s infinite; }
+@media (max-width: 899px) {
+  .heroSub { display: none; }
+  .heroEq { display: grid; grid-template-columns: 1.4em auto 1.4em; justify-content: center; align-items: center; row-gap: 6px; margin-top: 34px; color: var(--muted); font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase; line-height: 1.5; text-align: center; }
+  .eqA { grid-column: 2; grid-row: 1; }
+  .eqPlus { grid-column: 1; grid-row: 2; color: var(--accent); letter-spacing: 0; font-size: 0.95rem; text-align: left; }
+  .eqB { grid-column: 2; grid-row: 2; }
+  .eqRule { grid-column: 1 / -1; grid-row: 3; height: 1px; background: var(--ink); opacity: 0.55; margin: 4px 0 2px; }
+  .eqSum { grid-column: 2; grid-row: 4; color: var(--ink); }
+  .cue { bottom: 22px; }
+}
+@keyframes cueSide { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .cueArrowSide { animation: none; } }
+
+/* Slide 02 on phones: narrower cards with the arrows down the right edge. */
+.flowSide { display: none; }
+@media (max-width: 899px) {
+  .trioWrap { display: grid; grid-template-columns: minmax(0, 1fr) 26px; }
+  .trioWrap .trio { grid-auto-rows: 1fr; gap: 12px; }
+  .trioWrap .card { padding: 14px 16px; }
+  .flowSide { display: block; width: 26px; height: 100%; overflow: visible; }
+  .flowSide line { stroke: var(--accent); stroke-width: 1.4; }
+  .flowSvg { display: none; }
+  .flow { margin-top: 14px !important; }
+}
+
+/* Slides 03 and 04 on phones: tighter, shorter tiles so the grid fits the
+   screen. Slide 07: the campus chips stack in one column. */
+@media (max-width: 899px) {
+  .portfolioGrid, .ecosystem { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .portfolioGrid .portCard, .ecosystem .portCard { aspect-ratio: auto; height: clamp(40px, calc((100svh - 330px) / 10), 72px); border-radius: 6px; }
+  .portfolioGrid .portName, .ecosystem .portName { font-size: 0.72rem; top: 6px; left: 8px; right: 8px; line-height: 1.2; }
+  .portMore { margin-top: 2px; font-size: 0.62rem; }
+  .chipRows { gap: 8px; }
+  .chipRows .chips { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+@media (max-width: 899px) {
+  .deskOnly { display: none !important; }
+
+  /* Body copy a step or two smaller on phones. */
+  .page { font-size: 0.94rem; line-height: 1.5; }
+  .points { gap: 9px; }
+  .lead { font-size: 0.98rem; }
+  .small, .orgDesc, .stepRow p, .stepV p { font-size: 0.84rem; }
+  .card p { font-size: 0.86rem; line-height: 1.45; }
+  .personRole, .contactRole, .place p, .contactCard a.line { font-size: 0.8rem; }
+  .card h3, .stepRow h3, .stepV h3, .step h3, .timeline h3, .org h3, .place h3, .contactCard h3 { font-size: 0.9rem; }
+  .flowLabel { font-size: 0.84rem; }
+
+  /* Budget: fits the screen, so a swipe on it moves to the next slide. */
+  .tableWrap { overflow-x: visible; }
+  .table { min-width: 0; font-size: 0.68rem; table-layout: fixed; }
+  .table th, .table td { padding: 6px 3px; }
+  .table th:first-child, .table td:first-child { width: 31%; padding-left: 0; }
+  .table thead th { font-size: 0.54rem; letter-spacing: 0.08em; }
+  .table tr.sub td { font-size: 0.66rem; }
+}
+
+/* Slides 03 and 04: a seamless wall of one-colour logos. Hovering (or tapping)
+   a tile crossfades its photo in behind the whole wall; the logos turn white. */
+.logoWall { position: relative; overflow: hidden; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
+.logoPhotos { position: absolute; inset: 0; }
+.logoPhotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease; }
+.logoPhotos img.logoPhotoOn { opacity: 1; }
+.logoPhotos::after { content: ''; position: absolute; inset: 0; background: rgba(23, 36, 48, 0.58); opacity: 0; transition: opacity 0.45s ease; }
+.logoWallOn .logoPhotos::after { opacity: 1; }
+.logoGrid { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.logoGrid li { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: inset 0 0 0 0.5px rgba(31, 48, 62, 0.09); transition: box-shadow 0.4s ease; }
+.logoWallOn .logoGrid li { box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1); }
+.logoMark { display: block; width: 66%; height: 38%; background: #7b899b; -webkit-mask: no-repeat center / contain; mask: no-repeat center / contain; transition: background-color 0.35s ease, opacity 0.35s ease; }
+.logoWallOn .logoMark { background: rgba(255, 255, 255, 0.26); }
+.logoTileOn .logoMark { background: #fff; }
+p.portMore { text-align: right; margin-top: 8px !important; }
+@media (max-width: 899px) {
+  .logoGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .logoGrid li { aspect-ratio: 1.25; }
+  .logoMark { width: 74%; height: 42%; }
+}
+
+/* Slide 11: structure diagram. Dots drift along each line in the direction
+   of flow. */
+.sd { margin-top: 18px !important; }
+.sdSvg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--body); }
+.sdPhone { display: none; }
+.sdDesk { width: 100%; height: auto; max-height: calc(100svh - 330px); }
+.sdBox { fill: var(--panel); stroke: var(--line); stroke-width: 1; }
+.sdBoxGold { fill: #f3e9dc; stroke: rgba(151, 98, 48, 0.5); stroke-width: 1; }
+.sdFrame { fill: none; stroke: var(--line); stroke-width: 1; }
+.sdTitle { font-size: 15.5px; font-weight: 600; fill: var(--ink); }
+.sdSmall { font-size: 13px; font-weight: 600; fill: var(--ink); }
+.sdSub { font-size: 12px; fill: var(--muted); }
+.sdLabel { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--accent); }
+.sdFlow { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0 8; animation: sdFlow 1.4s linear infinite; }
+@keyframes sdFlow { to { stroke-dashoffset: -16; } }
+@media (max-width: 899px) {
+  .sdDesk { display: none; }
+  .sdPhone { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .sdFlow { animation: none; } }
+
+/* Slide 05: the funnel draws in step by step, top to bottom: each row's curve
+   and rule draw while the row floats in. */
+.fTop, .fStep path, .fStep line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.funnel .stepRow { opacity: 0; transform: translateY(10px); }
+.in .fTop { animation: fDraw 0.5s ease 0.2s forwards; }
+.in .fStep path, .in .fStep line { animation: fDraw 0.45s ease forwards; animation-delay: calc(0.45s + var(--s) * 0.24s); }
+.in .fStep line { animation-delay: calc(0.6s + var(--s) * 0.24s); }
+.in .funnel .stepRow { animation: fRow 0.5s cubic-bezier(0.22, 0.61, 0.21, 1) forwards; animation-delay: calc(0.5s + var(--s) * 0.24s); }
+@keyframes fDraw { to { stroke-dashoffset: 0; } }
+@keyframes fRow { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .fTop, .fStep path, .fStep line { stroke-dashoffset: 0; }
+  .funnel .stepRow { opacity: 1; transform: none; }
+  .in .fTop, .in .fStep path, .in .fStep line, .in .funnel .stepRow { animation: none; }
+}
+/* Slide 01: the flywheel's four circles take the card grey (opaque, so the
+   ring doesn't show through). */
+.wheelSvg g circle[fill="#FAF9F2"] { fill: #f0f0ea; }
+
+/* Hero: BUILD, then ventures, then the sum piece by piece. */
+.heroBit { display: inline-block; opacity: 0; transform: translateY(14px); transition: opacity 0.8s cubic-bezier(0.22, 0.61, 0.21, 1), transform 0.9s cubic-bezier(0.22, 0.61, 0.21, 1); transition-delay: calc(0.15s + var(--k, 0) * 0.42s); }
+.in .heroBit { opacity: 1; transform: none; }
+.heroEq .eqRule.heroBit { display: block; transform: scaleX(0); transform-origin: center; }
+.in .heroEq .eqRule.heroBit { transform: none; }
+.heroOp { color: var(--accent); }
+.cue { opacity: 0; transition: opacity 0.8s ease 1.8s; }
+.in .cue { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .heroBit, .cue { opacity: 1; transform: none; transition: none; }
+}
+
+/* Slides 10, 12 and 13: people span the page, four across. */
+@media (min-width: 900px) {
+  .peopleWide { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Logo and campus walls cascade in, top left to bottom right; hover lines
+   still respond at once. */
+.logoGrid li.rvItem { transition: opacity 0.6s cubic-bezier(0.22, 0.61, 0.21, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.21, 1), box-shadow 0.4s ease; transition-delay: calc(160ms + var(--i, 0) * 90ms + var(--j, 0) * 35ms), calc(160ms + var(--i, 0) * 90ms + var(--j, 0) * 35ms), 0s; }
+
+/* Slide 07: twelve campuses, four by three. */
+.campusWall .logoGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.campusWall .logoGrid li { aspect-ratio: 2 / 1; }
+.campusCell { font-family: var(--body); font-size: clamp(1rem, 1.5vw, 1.2rem); color: #7b899b; white-space: nowrap; display: flex; align-items: center; gap: 0.4em; width: 84%; justify-content: center; transition: color 0.35s ease, opacity 0.35s ease; }
+.campusAt { flex: none; }
+.campusLogo { flex: 0 1 auto; min-width: 0; max-width: 60%; height: auto; background: #7b899b; -webkit-mask: no-repeat left center / contain; mask: no-repeat left center / contain; transition: background-color 0.35s ease; }
+.logoWallOn .campusLogo { background: rgba(255, 255, 255, 0.4); }
+.logoTileOn .campusLogo { background: #fff; }
+.campusCell .chipBrand { color: #7b899b; transition: color 0.35s ease; }
+.logoWallOn .campusCell, .logoWallOn .campusCell .chipBrand { color: rgba(255, 255, 255, 0.4); }
+.logoTileOn .campusCell, .logoTileOn .campusCell .chipBrand { color: #fff; }
+@media (max-width: 899px) {
+  .campusWall .logoGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .campusWall .logoGrid li { aspect-ratio: 2.3 / 1; }
+  .campusCell { font-size: 0.8rem; width: 92%; gap: 0.3em; }
+}
+
+/* Slide 09: the four cities as one 2 x 2 wall; Quito's cell is tinted gold. */
+.placeWall .logoGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.placeWall .logoGrid li { aspect-ratio: 2.4 / 1; justify-content: flex-start; align-items: flex-start; padding: 14px 16px; }
+.placeCell { display: flex; flex-direction: column; gap: 3px; color: var(--ink); transition: color 0.35s ease; }
+.placeCell strong { font-family: var(--body); font-weight: 600; font-size: 1rem; }
+.placeCell span { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); transition: color 0.35s ease; }
+.logoWallOn .placeCell, .logoWallOn .placeCell span { color: rgba(255, 255, 255, 0.45); }
+.logoTileOn .placeCell, .logoTileOn .placeCell span { color: #fff; }
+.placeWall .logoGrid li:first-child { background: rgba(151, 98, 48, 0.08); }
+.logoWallOn .logoGrid li:first-child { background: transparent; }
+/* Globe pins grow when their city is hovered. */
+.pin { transform-origin: 0 0; transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.21, 1); }
+.pinOn { transform: scale(1.6); }
+@media (max-width: 899px) {
+  .placeWall .logoGrid li { aspect-ratio: 2 / 1; padding: 10px 12px; }
+  .placeCell strong { font-size: 0.88rem; }
+}
+
+/* Slide 11: diagram on the left, reasoning on the right. */
+.structSplit { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(24px, 3.5vw, 52px); align-items: center; }
+.structSplit .sd { margin-top: 0 !important; }
+.structSplit .points { font-size: 0.95rem; }
+@media (max-width: 899px) {
+  .structSplit { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .sdPhone .sdTitle { font-size: 13.5px; }
+  .sdPhone .sdSmall { font-size: 11.5px; }
+  .sdPhone .sdSub { font-size: 11px; }
+  .sdPhone .sdLabel { font-size: 8.5px; }
+}
+
+/* Slide 02: the freemium arrows draw in from left to right (down the edge on
+   phones) instead of fading. */
+.flow.rv { opacity: 1; transform: none; }
+.flowSvg { clip-path: inset(-12px 100% -12px 0); }
+.in .flowSvg { animation: flowWipe 1.2s cubic-bezier(0.45, 0, 0.25, 1) 0.75s forwards; }
+.flowLabel { opacity: 0; transform: translateY(8px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 0.61, 0.21, 1); }
+.in .flowLabel { opacity: 1; transform: none; transition-delay: 1.6s; }
+@keyframes flowWipe { to { clip-path: inset(-12px 0 -12px 0); } }
+.flowSide { clip-path: inset(0 -12px 100% -12px); }
+.in .flowSide { animation: flowWipeDown 1.1s cubic-bezier(0.45, 0, 0.25, 1) 1s forwards; }
+@keyframes flowWipeDown { to { clip-path: inset(0 -12px 0 -12px); } }
+@media (prefers-reduced-motion: reduce) {
+  .flowSvg, .flowSide { clip-path: none; animation: none; }
+  .flowLabel { opacity: 1; transform: none; transition: none; }
+}
+
+/* Slide 05: the funnel's rows are filled in card grey, closed on the right. */
+.fFill { opacity: 0; }
+.in .fFill { animation: fFade 0.5s ease forwards; animation-delay: calc(0.5s + var(--s) * 0.24s); }
+.fEdge { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.in .fEdge { animation: fDraw 1.4s linear 0.45s forwards; }
+@keyframes fFade { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .fFill { opacity: 1; } .fEdge { stroke-dashoffset: 0; }
+  .in .fFill, .in .fEdge { animation: none; }
+}
+@media (max-width: 899px) {
+  .funnel .stepsTable { border-right: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .funnel .stepRow { background: var(--panel); }
+}
+
+/* The title stays at the top of every slide; whatever sits under it is
+   centred in the rest of the screen, across and down. */
+.section.panel > .full { margin-top: auto; margin-bottom: auto; padding-top: 18px; }
+@media (max-width: 899px) { .section.panel > .full { padding-top: 10px; } }
+.full > .trioWrap, .full > .flow { width: 100%; max-width: 880px; margin-inline: auto; }
+
+/* Logo walls: the logos inside the cells cascade in (the cells stay put). */
+.logoGrid li > .rvItem {
+  transition: opacity 0.6s cubic-bezier(0.22, 0.61, 0.21, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.21, 1), background-color 0.35s ease, color 0.35s ease;
+  transition-delay: calc(160ms + var(--i, 0) * 90ms + var(--j, 0) * 35ms), calc(160ms + var(--i, 0) * 90ms + var(--j, 0) * 35ms), 0s, 0s;
+}
+/* Card grids of people: an unfinished last row sits in the middle. */
+@media (min-width: 900px) {
+  .people.peopleWide { display: flex; flex-wrap: wrap; justify-content: center; }
+  .people.peopleWide > li { flex: 0 0 calc((100% - 3 * 12px) / 4); }
+}
+@media (max-width: 899px) {
+  .peopleWide { gap: 6px; }
+  .peopleWide .person { padding: 7px 12px; column-gap: 12px; grid-template-columns: 44px minmax(0, 1fr); }
+  .peopleWide .person img, .peopleWide .initials { width: 44px; height: 44px; }
+  .peopleWide .personRole { font-size: 0.8rem; line-height: 1.3; }
+  .peopleWide .personName { font-size: 0.98rem; }
+}
+/* Slide 05 on phones: the funnel table is a rounded card like the logo walls. */
+@media (max-width: 899px) {
+  .funnel .stepsTable { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+  .funnel .stepRow { background: transparent; padding: 12px 14px; }
+  .funnel .stepRow:last-child { border-bottom: 0; }
+}
+/* Slide 08 on phones: the map shrinks on shorter screens so the slide never scrolls. */
+@media (max-width: 899px) {
+  .mapFrame { width: min(100%, calc((100svh - 512px) * 1.6)); margin-inline: auto; }
+}
+
+/* Slide 01B: the supply-side goal. A compact "who needs it" list beside the
+   Kingdom flywheel. */
+.needsLead { font-size: 1.02rem; line-height: 1.5; max-width: 46ch; }
+.needs { display: grid; border-top: 1px solid var(--ink); max-width: 46ch; }
+.needs li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 4px 14px; align-items: baseline; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+.needWho { font-weight: 700; color: var(--accent); }
+.needWhat { font-size: 0.95rem; line-height: 1.4; color: var(--muted); }
+.needsClose { font-size: 0.98rem; line-height: 1.5; max-width: 46ch; }
+.needsClose strong { font-weight: 700; color: var(--ink); }
+.kWheelSvg { display: block; width: 100%; height: auto; max-height: min(58svh, 560px); }
+
+/* Slide 01B: the flywheel as a black hole. A square of deep space; labels are
+   HTML laid over the WebGL canvas and placed from script. */
+.bh { position: relative; width: min(100%, 58svh, 560px); aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: radial-gradient(circle at 50% 46%, #1a1410 0%, #0b0b0e 55%, #050507 100%); box-shadow: 0 24px 60px -30px rgba(10, 8, 6, 0.6); isolation: isolate; }
+.bhCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bhStation, .bhLink, .bhJet { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; white-space: nowrap; }
+.bhStation { display: flex; flex-direction: column; align-items: center; padding: 6px 12px 7px; border-radius: 999px; background: rgba(12, 11, 13, 0.62); border: 1px solid rgba(224, 160, 96, 0.45); backdrop-filter: blur(3px); color: #f4ede0; line-height: 1.15; text-align: center; }
+.bhStation span { font-size: clamp(0.58rem, 1.1vw, 0.72rem); color: rgba(244, 237, 224, 0.72); }
+.bhStation strong { font-size: clamp(0.72rem, 1.4vw, 0.92rem); font-weight: 700; text-transform: capitalize; }
+.bhLink { font-style: italic; font-size: clamp(0.6rem, 1.1vw, 0.76rem); color: #e8b47c; text-shadow: 0 0 6px #000, 0 0 10px #000; }
+.bhJet { font-family: var(--mono); font-size: clamp(0.5rem, 0.95vw, 0.64rem); letter-spacing: 0.2em; text-transform: uppercase; color: #fff4dc; text-shadow: 0 0 8px #000; transform-origin: left center; }
+.bhJet { margin-left: 0; }
+.bhCore { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -40%); font-family: var(--display); font-weight: 700; font-style: italic; letter-spacing: 0.04em; font-size: clamp(0.9rem, 1.8vw, 1.2rem); color: #f4ede0; pointer-events: none; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bhJetTop { left: 50%; top: 5.5%; transform: translateX(10px); }
+.bhJetBottom { left: 50%; top: auto; bottom: 5.5%; transform: translateX(10px); }
+
+/* Slide 01B, take 3: the flat 2D drain. Canvas paints the page cream, so the
+   diagram sits straight on the slide; labels sit in the four corners. */
+.vx { position: relative; width: min(100%, 58svh, 560px); aspect-ratio: 1; }
+.vxCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vxLabel { position: absolute; max-width: 15em; font-size: clamp(0.72rem, 1.25vw, 0.88rem); line-height: 1.3; font-weight: 600; color: #7d868c; pointer-events: none; }
+.vxNW { left: 2%; top: 3%; }
+.vxSW { left: 2%; bottom: 3%; }
+.vxSE { right: 2%; bottom: 3%; text-align: right; }
+.vxNE { right: 2%; top: 3%; text-align: right; max-width: 13em; color: var(--ink); font-weight: 700; }
+.vxLabel { text-shadow: 0 0 4px #faf9f2, 0 0 8px #faf9f2, 0 0 12px #faf9f2; z-index: 1; }
+.vx { width: min(100%, 70svh, 700px); }
+@media (min-width: 900px) { .goal:has(.vx) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); } }
+
+/* Slide 01B labels as cards, drawn in from the corners. Grey and gold match
+   .card / .cardGold (slide 02), made opaque so particles pass behind them. */
+.vxLabel { max-width: 12.5em; padding: 9px 13px; border-radius: 8px; border: 1px solid rgba(31, 48, 62, 0.16); background: #f0f0ea; color: var(--ink); font-weight: 600; text-shadow: none; box-shadow: 0 6px 18px -12px rgba(31, 48, 62, 0.35); }
+.vxGold { background: #f0eadf; border-color: rgba(151, 98, 48, 0.32); color: var(--ink); font-weight: 700; max-width: 14em; }
+.vxNW { left: 9%; top: 10%; }
+.vxSW { left: 9%; bottom: 10%; }
+.vxSE { right: 9%; bottom: 10%; }
+.vxNE { right: 7%; top: 8%; }
+.vxLabel, .vxNE, .vxSE { text-align: center; }
+/* Cards placed by their centres, all the same distance from the vortex. */
+.vxNW, .vxNE, .vxSW, .vxSE { right: auto; bottom: auto; transform: translate(-50%, -50%); }
+.vxNW { left: 23%; top: 23%; }
+.vxNE { left: 77%; top: 23%; }
+.vxSW { left: 23%; top: 77%; }
+.vxSE { left: 77%; top: 77%; }
+.vxNW, .vxNE, .vxSW, .vxSE { width: max-content; max-width: 12.5em; } .vxNE { max-width: 15em; }
+.vxNW, .vxNE, .vxSW, .vxSE { max-width: 13rem; } .vxNE { max-width: 15.5rem; }
+/* Grey cards stay on one line at every size. */
+.vxNW, .vxSW, .vxSE { max-width: none; white-space: nowrap; }
+.vxNE { max-width: none; white-space: nowrap; }
+.vxGold { color: var(--accent); }
+/* BUILD at the eye of the vortex, in the brand display face. */
+.vxCore { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1; pointer-events: none; font-family: var(--display); font-weight: 700; font-style: italic; letter-spacing: 0.02em; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1; color: var(--ink); }
+.vxCore { font-size: clamp(2.2rem, 4.2vw, 3.2rem); }
+/* 01B list: navy "For …:" labels, a light rule above each row and none below the last. */
+.needs { border-top: 0; }
+.needs li { border-bottom: 0; border-top: 1px solid var(--line); grid-template-columns: 8.5em minmax(0, 1fr); }
+.needWho { color: var(--ink); }
+
+/* Slide 05: the funnel's right-hand corners rounded to match slide 04's frame
+   (10px). The clip rounds the fills and trims the straight rules; the two
+   small arcs draw the rounded stroke, appearing as their rules finish. */
+.funnelSvg { clip-path: inset(-2px 0 -2px -4px round 0 10px 10px 0); }
+.fCornerTop, .fCornerBottom { position: absolute; right: 0; width: 10px; height: 10px; border: 1px solid var(--line); border-left: 0; pointer-events: none; opacity: 0; }
+.fCornerTop { top: 0; border-bottom: 0; border-top-right-radius: 10px; }
+.fCornerBottom { top: calc(6 * var(--row) - 10px); border-top: 0; border-bottom-right-radius: 10px; }
+.in .fCornerTop { animation: fFade 0.3s ease 0.6s forwards; }
+.in .fCornerBottom { animation: fFade 0.3s ease 2.1s forwards; }
+@media (prefers-reduced-motion: reduce) { .fCornerTop, .fCornerBottom { opacity: 1; } .in .fCornerTop, .in .fCornerBottom { animation: none; } }
+@media (max-width: 899px) { .fCornerTop, .fCornerBottom { display: none; } }
+/* Closing call to action: the button is as wide as its label, centred. */
+.closing .book { justify-self: center; width: fit-content; }
+
+/* Slide 06: student spotlight. The story as a numbered list beside a photo
+   montage (one large photo, five small), with the takeaway in a gold card. */
+.spot { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 18px clamp(24px, 3.5vw, 44px); align-items: start; }
+.spotStory { display: grid; border-top: 1px solid var(--line); }
+.spotStory li { display: grid; grid-template-columns: 30px 9.5em minmax(0, 1fr); gap: 2px 12px; align-items: baseline; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+.spotStory h3 { font-family: var(--body); font-weight: 600; font-size: 0.95rem; line-height: 1.3; }
+.spotStory p { font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
+.spotPhotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(72px, 15.5svh, 150px); gap: 8px; }
+.spotPhotos li { position: relative; overflow: hidden; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); }
+.spotPhotos li:first-child { grid-column: span 2; grid-row: span 2; }
+.spotPhotos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.spotEmpty { display: grid; place-items: center; }
+.spotEmpty span { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); text-align: center; padding: 6px; }
+.spotWin { grid-column: 1 / -1; border: 1px solid rgba(151, 98, 48, 0.32); background: rgba(151, 98, 48, 0.1); border-radius: 8px; padding: 14px 18px; font-size: 0.97rem; line-height: 1.5; text-align: center; }
+.spotWin strong { font-weight: 700; color: var(--accent); }
+@media (max-width: 899px) {
+  .spot { grid-template-columns: minmax(0, 1fr); }
+  .spotStory li { grid-template-columns: 30px minmax(0, 1fr); }
+  .spotStory p { grid-column: 2; }
+  .spotPhotos { grid-auto-rows: 84px; }
+}
+
+/* Slide 06, take 2: photos on the left as a pile of prints. Each card has its
+   own angle; the one on top (last hovered or tapped) sits above the rest, and
+   the lifted one straightens a little and grows 10%. */
+.spot { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+.pile { position: relative; width: 100%; aspect-ratio: 1.2; align-self: center; }
+.pileCard { position: absolute; width: 55%; aspect-ratio: 4 / 3; padding: 0; border: 5px solid #fff; border-radius: 4px; background: #fff; box-shadow: 0 10px 24px -12px rgba(31, 48, 62, 0.45), 0 1px 3px rgba(31, 48, 62, 0.18); transform: rotate(var(--rot)); transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.21, 1), box-shadow 0.35s ease; cursor: pointer; overflow: hidden; }
+.pileCard img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.pileLifted { transform: rotate(calc(var(--rot) * 0.4)) scale(1.1); box-shadow: 0 22px 44px -16px rgba(31, 48, 62, 0.55), 0 2px 6px rgba(31, 48, 62, 0.2); }
+.pileCard:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .pileCard { transition: none; } }
+@media (max-width: 899px) {
+  .spot { grid-template-columns: minmax(0, 1fr); }
+  .pile { width: 92%; margin-inline: auto; }
+}
+
+/* Slide 06 story: a rule above each step only, as elsewhere in the deck. */
+.spotStory { border-top: 0; }
+.spotStory li { border-bottom: 0; border-top: 1px solid var(--line); }
+
+/* Phones: slides 03, 04 and 05 start their grid at one height (where slide 03's
+   sits), instead of each centring it in whatever space its title leaves. */
+@media (max-width: 899px) {
+  /* The title stays at the top of this taller box (as on every slide); only the grid below moves. */
+  .section.panel[id='portfolio'] > .grid, .section.panel[id='ecosystem'] > .grid, .section.panel[id='students'] > .grid { min-height: 155px; align-content: start; }
+  /* …and below that same-height box, each grid is centred in the space that's left, on any phone. */
+  /* …and each grid starts the same distance below that box (not centred on its own height), so all three line up. */
+  .section.panel[id='portfolio'] > .full, .section.panel[id='ecosystem'] > .full, .section.panel[id='students'] > .full { padding-top: 0; margin-top: max(0px, calc((100svh - 742px) / 2)); margin-bottom: auto; }
+  /* Slide 15: the subtitle sits closer to the title, with more room before the advisors. */
+  .section.panel[id='advisors'] .body > p { margin-top: 16px; }
+  .section.panel[id='advisors'] > .full { padding-top: 20px; }
+}
