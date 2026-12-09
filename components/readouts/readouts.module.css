@@ -405,9 +405,9 @@
 .table td a { white-space: nowrap; }
 
 /* ── Team, avatars, week picker, questions ───────────── */
-.headGrid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+.headGrid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: start; }
 @media (max-width: 760px) { .headGrid { grid-template-columns: 1fr; gap: 22px; } }
-.team { display: grid; gap: 12px; justify-self: end; }
+.team { display: grid; gap: 12px; justify-self: end; margin-top: 4px; }
 @media (max-width: 760px) { .team { justify-self: start; } }
 .avatarWrap { position: relative; flex: none; display: inline-flex; }
 .inBadge {
