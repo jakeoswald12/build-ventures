@@ -407,8 +407,8 @@
 /* ── Team, avatars, week picker, questions ───────────── */
 .headGrid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: start; }
 @media (max-width: 760px) { .headGrid { grid-template-columns: 1fr; gap: 22px; } }
-.team { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
-.memberCard { display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; }
+.team { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.memberCard { display: flex; align-items: center; gap: 12px; }
 @media (max-width: 760px) { .team { justify-self: start; } }
 .avatarWrap { position: relative; flex: none; display: inline-flex; }
 .inBadge {
