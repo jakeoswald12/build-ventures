@@ -523,7 +523,9 @@ function StudentCard({
                 ))}
               </ul>
             ) : (
-              <p className={`${s.none} ${s.noneBad}`}>None</p>
+              <ul>
+                <li>None</li>
+              </ul>
             )}
           </div>
           <div className={s.sBlock}>
@@ -535,7 +537,9 @@ function StudentCard({
                 ))}
               </ul>
             ) : (
-              <p className={`${s.none} ${s.noneGood}`}>None</p>
+              <ul>
+                <li>None</li>
+              </ul>
             )}
           </div>
         </div>
@@ -564,19 +568,16 @@ function StudentCard({
 
 function Lists({ w }: { w: Week }) {
   const blocks: [string, string, string[]][] = [
-    ["✅", "Wins", [...w.done, ...w.wins]],
-    ["⚠️", "Risks", [...w.problems, ...w.concerns]],
-    ["📋", "Next", w.next],
+    ["win", "Wins", [...w.done, ...w.wins]],
+    ["risk", "Risks", [...w.problems, ...w.concerns]],
+    ["next", "Next", w.next],
   ];
   const shown = blocks.filter(([, , items]) => items.length);
   if (!shown.length) return null;
   return (
     <div className={s.lists}>
-      {shown.map(([emoji, title, items]) => (
-        <div key={title} className={s.list}>
-          <span className={s.emoji} aria-hidden>
-            {emoji}
-          </span>
+      {shown.map(([tone, title, items]) => (
+        <div key={title} className={`${s.list} ${s[tone]}`}>
           <h3>{title}</h3>
           <ul>
             {items.map((i) => (
@@ -665,7 +666,7 @@ export function Readout({
   const featured = [
     ...(w.featured && FEATURED[w.featured] ? [FEATURED[w.featured]] : []),
     ...Object.values(FEATURED).filter((f) => f.slug !== w.featured),
-  ];
+  ].filter((f) => f.slug !== p.slug);
   const ownFlag =
     viewer?.role === "student"
       ? mine.map((st) => w.students[st.id]).find((x) => x?.flag)
