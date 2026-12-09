@@ -107,12 +107,11 @@
 .list > * { position: relative; z-index: 1; }
 .list::after { content: ""; position: absolute; right: -12%; bottom: -60%; width: 70%; height: 160%; pointer-events: none;
   background: radial-gradient(closest-side, var(--wash), transparent); opacity: .9; }
-.win { --wash: rgba(76, 175, 80, .16); }
-.risk { --wash: rgba(240, 196, 40, .22); }
-.next { --wash: rgba(150, 160, 172, .22); }
-:global(html.readout-dark) .win { --wash: rgba(76, 175, 80, .14); }
-:global(html.readout-dark) .risk { --wash: rgba(240, 196, 40, .12); }
-:global(html.readout-dark) .next { --wash: rgba(190, 200, 212, .10); }
+.win { --wash: rgba(76, 175, 80, .26); }
+.risk { --wash: rgba(240, 196, 40, .32); }
+.next { --wash: transparent; }
+:global(html.readout-dark) .win { --wash: rgba(76, 175, 80, .20); }
+:global(html.readout-dark) .risk { --wash: rgba(240, 196, 40, .18); }
 .list li { position: relative; padding-left: 16px; margin-top: 8px; }
 .list li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
 .listProblem li::before { background: var(--signal); }
