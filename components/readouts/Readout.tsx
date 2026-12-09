@@ -483,6 +483,7 @@ function StudentCard({
     s.student,
     mine ? s.studentMine : "",
     flagged ? s.studentFlag : "",
+    sw.status === "standout" ? s.studentStar : "",
     left ? s.studentLeft : "",
   ].join(" ");
   const seen = [
