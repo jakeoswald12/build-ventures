@@ -1,8 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Children, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronDown, Moon, Sun } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Moon,
+  Sun,
+} from "lucide-react";
 import { track } from "@vercel/analytics";
 import s from "./readouts.module.css";
 
@@ -275,4 +281,66 @@ export function RevealObserver() {
     return () => io.disconnect();
   }, []);
   return null;
+}
+
+/** Featured projects: one at a time, arrows on either side, advances every 4.5 seconds. */
+export function FeaturedCarousel({
+  children,
+  interval = 4500,
+}: {
+  children: React.ReactNode;
+  interval?: number;
+}) {
+  const slides = Children.toArray(children);
+  const n = slides.length;
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (n < 2 || paused) return;
+    const t = window.setTimeout(() => setI((x) => (x + 1) % n), interval);
+    return () => window.clearTimeout(t);
+  }, [i, n, paused, interval]);
+  const go = (d: number) => setI((x) => (x + d + n) % n);
+  return (
+    <div
+      className={s.carousel}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      aria-roledescription="carousel"
+    >
+      {n > 1 ? (
+        <button
+          type="button"
+          className={`${s.carouselArrow} ${s.carouselPrev}`}
+          onClick={() => go(-1)}
+          aria-label="Previous project"
+        >
+          <ChevronLeft size={22} />
+        </button>
+      ) : null}
+      <div className={s.carouselTrack}>
+        {slides.map((slide, k) => (
+          <div
+            key={k}
+            className={`${s.carouselSlide} ${k === i ? s.carouselOn : ""}`}
+            aria-hidden={k !== i}
+          >
+            {slide}
+          </div>
+        ))}
+      </div>
+      {n > 1 ? (
+        <button
+          type="button"
+          className={`${s.carouselArrow} ${s.carouselNext}`}
+          onClick={() => go(1)}
+          aria-label="Next project"
+        >
+          <ChevronRight size={22} />
+        </button>
+      ) : null}
+    </div>
+  );
 }

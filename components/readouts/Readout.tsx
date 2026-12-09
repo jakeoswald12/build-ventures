@@ -21,6 +21,7 @@ import {
 } from "@/lib/readouts/registry";
 import {
   Beacon,
+  FeaturedCarousel,
   LiveScreen,
   RevealObserver,
   ThemeToggle,
@@ -588,31 +589,42 @@ function Lists({ w }: { w: Week }) {
   );
 }
 
-function FeaturedCard({ f }: { f: Featured }) {
+function FeaturedSlide({ f }: { f: Featured }) {
   return (
-    <section className={`${s.section} ${s.ruled}`}>
-      <div className={s.other}>
-        <h2 className={s.otherLabel}>Another BUILD project</h2>
-        <div className={s.otherGrid}>
-          <Devices
-            name={f.name}
-            embed={f.embed}
-            image={f.image}
-            full={f.fullImage}
-          />
-          <div className={s.otherText}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className={s.otherLogo} src={f.logo} alt={f.name} />
-            <p className={s.otherOne}>{f.oneLine}</p>
-            <ul>
-              {f.built.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-            <Buttons links={f.links} />
-          </div>
+    <div className={s.other}>
+      <div className={s.otherGrid}>
+        <Devices
+          name={f.name}
+          embed={f.embed}
+          image={f.image}
+          full={f.fullImage}
+        />
+        <div className={s.otherText}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className={s.otherLogo} src={f.logo} alt={f.name} />
+          <p className={s.otherOne}>{f.oneLine}</p>
+          <ul>
+            {f.built.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+          <Buttons links={f.links} />
         </div>
       </div>
+    </div>
+  );
+}
+
+function FeaturedProjects({ items }: { items: Featured[] }) {
+  if (!items.length) return null;
+  return (
+    <section className={`${s.section} ${s.ruled}`}>
+      <h2 className={s.h2}>Featured projects</h2>
+      <FeaturedCarousel>
+        {items.map((f) => (
+          <FeaturedSlide key={f.slug} f={f} />
+        ))}
+      </FeaturedCarousel>
     </section>
   );
 }
@@ -649,7 +661,11 @@ export function Readout({
   };
   const ordered = [...roster].sort((a, b) => score(a) - score(b));
   const mine = roster.filter((st) => mineIds.includes(st.id));
-  const featured = w.featured ? FEATURED[w.featured] : undefined;
+  // This week's pick first, then the rest of the term's featured projects.
+  const featured = [
+    ...(w.featured && FEATURED[w.featured] ? [FEATURED[w.featured]] : []),
+    ...Object.values(FEATURED).filter((f) => f.slug !== w.featured),
+  ];
   const ownFlag =
     viewer?.role === "student"
       ? mine.map((st) => w.students[st.id]).find((x) => x?.flag)
@@ -786,7 +802,7 @@ export function Readout({
         </section>
       ) : null}
 
-      {featured ? <FeaturedCard f={featured} /> : null}
+      <FeaturedProjects items={featured} />
 
       {staff ? (
         <section className={s.section}>

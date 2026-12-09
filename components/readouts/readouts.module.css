@@ -572,3 +572,28 @@
 .sBlock h4 { color: var(--ink); }
 .sBlock li, .list li, .qCard li, .other li, .task { color: var(--ink-2); }
 .sBlock li::before { background: var(--ink-3); }
+
+/* Featured projects carousel */
+.carousel { position: relative; }
+.carouselTrack { display: grid; }
+.carouselSlide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.1, 1), visibility 0s linear 0.6s; }
+.carouselOn { opacity: 1; visibility: visible; transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.1, 1), visibility 0s; }
+.carouselArrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer;
+  transition: border-color 0.2s;
+}
+.carouselArrow:hover { border-color: var(--ink); }
+.carouselPrev { left: -56px; }
+.carouselNext { right: -56px; }
+@media (max-width: 1180px) {
+  .carouselPrev { left: 10px; }
+  .carouselNext { right: 10px; }
+}
+@media (max-width: 760px) {
+  .carouselArrow { top: auto; bottom: 18px; transform: none; }
+  .carouselPrev { left: auto; right: 62px; }
+  .carouselNext { right: 14px; }
+}

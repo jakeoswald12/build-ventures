@@ -51,9 +51,9 @@ export const careApp: Project = {
     image: { phone: '/images/readouts/care-phone.webp', laptop: '/images/readouts/care-laptop.webp' },
   },
   students: [
-    { id: 'addy', name: 'Addy Jeffers', first: 'Addy', line: 'Junior, Austin Christian University', schoolId: 'acu', role: 'Team leader', joinedWeek: 1, state: 'Texas', linkedin: 'https://www.linkedin.com/search/results/people/?keywords=Adylyn%20Jeffers' },
+    { id: 'addy', photo: '/images/readouts/addy-jeffers.webp', name: 'Addy Jeffers', first: 'Addy', line: 'Junior, Austin Christian University', schoolId: 'acu', role: 'Team leader', joinedWeek: 1, state: 'Texas', linkedin: 'https://www.linkedin.com/search/results/people/?keywords=Adylyn%20Jeffers' },
     {
-      id: 'connor',
+      id: 'connor', photo: '/images/readouts/connor-dore.webp',
       name: 'Connor Dore',
       first: 'Connor',
       line: 'Senior, Jupiter Christian School',
@@ -64,10 +64,10 @@ export const careApp: Project = {
       linkedin: 'https://www.linkedin.com/in/connor-dore-9205b23a9/',
       otherProjects: ['launch-kids'],
     },
-    { id: 'merci', name: 'Merci Wymore', first: 'Merci', line: 'Senior, San Marcos High School', schoolId: 'san-marcos', role: 'Builder Scholar', joinedWeek: 1, state: 'California', linkedin: 'https://www.linkedin.com/search/results/people/?keywords=Merci%20Wymore' },
-    { id: 'iva', name: 'Iva Garza', first: 'Iva', line: 'Senior, Midland Christian School', schoolId: 'midland-christian', role: 'Builder Scholar', joinedWeek: 1, state: 'Texas', linkedin: 'https://www.linkedin.com/search/results/people/?keywords=Iva%20Garza' },
+    { id: 'merci', photo: '/images/readouts/merci-wymore.webp', name: 'Merci Wymore', first: 'Merci', line: 'Senior, San Marcos High School', schoolId: 'san-marcos', role: 'Builder Scholar', joinedWeek: 1, state: 'California', linkedin: 'https://www.linkedin.com/search/results/people/?keywords=Merci%20Wymore' },
+    { id: 'iva', photo: '/images/readouts/iva-garza.webp', name: 'Iva Garza', first: 'Iva', line: 'Senior, Midland Christian School', schoolId: 'midland-christian', role: 'Builder Scholar', joinedWeek: 1, state: 'Texas', linkedin: 'https://www.linkedin.com/search/results/people/?keywords=Iva%20Garza' },
     {
-      id: 'mackenzie',
+      id: 'mackenzie', photo: '/images/readouts/mackenzie-kendall.webp',
       name: 'Mackenzie Kendall',
       first: 'Mackenzie',
       line: 'Senior, Jupiter Christian School',
