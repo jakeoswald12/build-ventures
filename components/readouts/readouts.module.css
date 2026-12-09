@@ -2212,6 +2212,15 @@
   color: var(--ink-2);
   white-space: nowrap;
 }
-.pickerCompact { display: block; }
-.pickerCompact .pickerText { display: flex; align-items: center; line-height: 1.2; }
-.pickerCompact .pickerText svg { display: block; flex: none; }
+.pickerCompact {
+  display: block;
+}
+.pickerCompact .pickerText {
+  display: flex;
+  align-items: center;
+  line-height: 1.2;
+}
+.pickerCompact .pickerText svg {
+  display: block;
+  flex: none;
+}

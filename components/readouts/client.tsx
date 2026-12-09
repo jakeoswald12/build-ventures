@@ -385,8 +385,11 @@ export function FeaturedCarousel({
 export function ReadoutHeader({
   titles = [],
   week,
+  name,
 }: {
   titles?: string[];
+  /** Shown in place of BUILD on the first section: the project's name. */
+  name?: string;
   week?: {
     current: number;
     total: number;
@@ -413,14 +416,23 @@ export function ReadoutHeader({
   return (
     <header className={s.top}>
       <div className={s.hStack}>
-        <Link
-          href="/"
-          className={`${s.mark} ${s.hItem} ${pos(0)}`}
-          aria-label="BUILD Ventures"
-          tabIndex={active === 0 ? 0 : -1}
-        >
-          BUILD
-        </Link>
+        {name ? (
+          <span
+            className={`${s.hTitle} ${s.hItem} ${pos(0)}`}
+            aria-hidden={active !== 0}
+          >
+            {name}
+          </span>
+        ) : (
+          <Link
+            href="/"
+            className={`${s.mark} ${s.hItem} ${pos(0)}`}
+            aria-label="BUILD Ventures"
+            tabIndex={active === 0 ? 0 : -1}
+          >
+            BUILD
+          </Link>
+        )}
         {titles.map((t, i) => (
           <span
             key={t}

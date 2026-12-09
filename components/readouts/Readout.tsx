@@ -722,6 +722,7 @@ export function Readout({
       <RevealObserver />
       <SnapScroller />
       <ReadoutHeader
+        name={p.name}
         titles={SECTION_TITLES}
         week={{
           current: w.n,
