@@ -2187,7 +2187,8 @@
 .topWeek {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   gap: 1px;
   margin-right: 4px;
   min-width: 0;
@@ -2211,3 +2212,6 @@
   color: var(--ink-2);
   white-space: nowrap;
 }
+.pickerCompact { display: block; }
+.pickerCompact .pickerText { display: flex; align-items: center; line-height: 1.2; }
+.pickerCompact .pickerText svg { display: block; flex: none; }
