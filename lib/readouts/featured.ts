@@ -7,7 +7,7 @@ export const FEATURED: Record<string, Featured> = {
   'adoption-is-an-option': {
     slug: 'adoption-is-an-option',
     name: 'Adoption Is An Option',
-    logo: '/images/readouts/adoption-is-logo.svg',
+    logo: '/images/readouts/adoption-is-logo-light.svg',
     oneLine: 'A nonprofit that promotes adoption. The team is building a TikTok ad competition for its awareness campaign.',
     built: [
       'A working demo of the competition site: creators submit ads, supporters fund the ad spend, and a leaderboard ranks daily and weekly winners.',
@@ -17,11 +17,12 @@ export const FEATURED: Record<string, Featured> = {
     ],
     links: [{ label: 'View the website', url: 'https://www.adoption.is' }],
     image: { phone: '/images/readouts/adoption-is-phone.webp', laptop: '/images/readouts/adoption-is-laptop.webp' },
+    fullImage: { phone: '/images/readouts/adoption-is-phone-full.webp', laptop: '/images/readouts/adoption-is-laptop-full.webp' },
   },
   velora: {
     slug: 'velora',
     name: 'Velora',
-    logo: '/images/readouts/velora-logo.svg',
+    logo: '/images/readouts/velora-logo-light.svg',
     oneLine: 'An AI Bible app that follows along during sermons and answers questions from the church’s own teaching.',
     built: [
       'About ten short ads, filmed and edited by the students.',
@@ -33,21 +34,21 @@ export const FEATURED: Record<string, Featured> = {
       { label: 'View the app', url: 'https://apps.apple.com/app/id6747405780' },
       { label: 'View the website', url: 'https://velorabible.com' },
     ],
+    embed: 'https://velorabible.com',
     image: { phone: '/images/readouts/velora-phone.webp', laptop: '/images/readouts/velora-laptop.webp' },
   },
   'athletes-ocean': {
     slug: 'athletes-ocean',
     name: 'Athletes Ocean',
-    logo: '/images/readouts/athletes-ocean-logo.png',
+    logo: '/images/readouts/athletes-ocean-logo-light.png',
     oneLine: 'Online courses taught by athletes. The team is making the athletes easier to find on Google and in AI search.',
     built: [
       '132 instructor bios written, 97 of them final.',
-      'A shared research library with a folder for each athlete.',
-      'Articles about featured athletes, revised with the founder.',
-      'Tracking in Google Analytics, PostHog and Search Console so sign-ups and purchases can be traced to their source.',
+      'Tracking in Google Analytics, PostHog and Search Console so sign-ups can be traced to their source.',
       'The founder has asked the team to keep working with him after the term ends.',
     ],
     links: [{ label: 'View the website', url: 'https://athletesocean.com' }],
+    embed: 'https://app.athletesocean.com/home',
     image: { phone: '/images/readouts/athletes-ocean-phone.webp', laptop: '/images/readouts/athletes-ocean-laptop.webp' },
   },
 }

@@ -70,7 +70,7 @@ function questionsFor(sw: StudentWeek | undefined, w: Week, outstanding: string[
 
 
 function Checkpoints({ p, week }: { p: Project; week: number }) {
-  const { done, total, pct } = progress(p, week)
+  const { total } = progress(p, week)
   const current = p.milestones.find((m) => !(m.doneWeek && m.doneWeek <= week) && m.startedWeek && m.startedWeek <= week)
   const lastDone = p.milestones.reduce((acc, m, i) => (m.doneWeek && m.doneWeek <= week ? i : acc), -1)
   const fill = lastDone < 0 ? 0 : (lastDone / (total - 1)) * 100
@@ -94,28 +94,21 @@ function Checkpoints({ p, week }: { p: Project; week: number }) {
           )
         })}
       </ol>
-      <p className={s.trackSum}>
-        <b>
-          {done} of {total} checkpoints done
-        </b>{' '}
-        ({pct}%) · Week {week} of {p.termWeeks}
-        {current ? ` · Working on: ${current.title.toLowerCase()}` : ''}
-      </p>
     </div>
   )
 }
 
-function Devices({ name, embed, image }: { name: string; embed?: string; image: { phone: string; laptop: string } }) {
+function Devices({ name, embed, image, full }: { name: string; embed?: string; image: { phone: string; laptop: string }; full?: { phone: string; laptop: string } }) {
   return (
     <div className={`${s.devices} ${s.devicesBoth}`}>
       <div className={s.laptop}>
         <div className={s.laptopScreen}>
-          <LiveScreen src={embed} shot={image.laptop} alt={`${name} on a laptop`} width={1440} />
+          <LiveScreen src={embed} shot={image.laptop} full={full?.laptop} alt={`${name} on a laptop`} width={1440} />
         </div>
         <div className={s.laptopBase} />
       </div>
       <div className={s.phone}>
-        <LiveScreen src={embed} shot={image.phone} alt={`${name} on a phone`} width={390} />
+        <LiveScreen src={embed} shot={image.phone} full={full?.phone} alt={`${name} on a phone`} width={390} />
       </div>
     </div>
   )
@@ -187,11 +180,9 @@ function Deliverables({ p, week }: { p: Project; week: number }) {
                   <div className={s.dPlaceholder} aria-hidden />
                 )}
               </div>
+              <span className={`${s.chip} ${s.dTag} ${st === 'complete' ? s.chipComplete : st === 'progress' ? s.chipProgress : s.chipScoped}`}>{D_LABEL[st]}</span>
               <div className={s.dBody}>
-                <div className={s.dHead}>
-                  <h3>{d.title}</h3>
-                  <span className={`${s.chip} ${st === 'complete' ? s.chipComplete : st === 'progress' ? s.chipProgress : s.chipScoped}`}>{D_LABEL[st]}</span>
-                </div>
+                <h3>{d.title}</h3>
                 <p className={s.muted}>{d.detail}</p>
                 {st !== 'scoped' && d.url ? (
                   <a className={s.btn} href={d.url} target="_blank" rel="noreferrer">
@@ -316,7 +307,7 @@ function FeaturedCard({ f }: { f: Featured }) {
       <div className={s.other}>
         <h2 className={s.otherLabel}>Another BUILD project</h2>
         <div className={s.otherGrid}>
-          <Devices name={f.name} image={f.image} />
+          <Devices name={f.name} embed={f.embed} image={f.image} full={f.fullImage} />
           <div className={s.otherText}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className={s.otherLogo} src={f.logo} alt={f.name} />

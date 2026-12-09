@@ -35,7 +35,7 @@ export function Beacon({ token, project, week, view }: { token?: string; project
 }
 
 /** A screenshot in a device frame that becomes the live site once it scrolls into view. */
-export function LiveScreen({ src, shot, alt, width }: { src?: string; shot?: string; alt: string; width: number }) {
+export function LiveScreen({ src, shot, full, alt, width }: { src?: string; shot?: string; full?: string; alt: string; width: number }) {
   const box = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0)
   const [boxH, setBoxH] = useState(0)
@@ -70,6 +70,14 @@ export function LiveScreen({ src, shot, alt, width }: { src?: string; shot?: str
   }, [src])
 
   const h = boxH / (scale || 1)
+  if (!src && full) {
+    return (
+      <div className={s.scrollShot}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={full} alt={alt} />
+      </div>
+    )
+  }
   return (
     <div ref={box} style={{ position: 'absolute', inset: 0 }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}

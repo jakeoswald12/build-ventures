@@ -135,7 +135,11 @@ export type Featured = {
   oneLine: string
   built: string[]
   links: { label: string; url: string }[]
+  /** Live site framed in the devices, when the site allows it. */
+  embed?: string
   image: { phone: string; laptop: string }
+  /** Full-page screenshots, scrolled inside the devices when the site can't be framed. */
+  fullImage?: { phone: string; laptop: string }
 }
 
 export type ViewerRole = 'public' | 'parent' | 'teacher' | 'principal' | 'student' | 'staff'
