@@ -16,7 +16,8 @@ export type Student = {
   leftWeek?: number;
   leftNote?: string;
   photo?: string;
-  /** Home state, shown on the team card. */
+  /** Home city and state, shown on the team card. City falls back to the school's. */
+  city?: string;
   state?: string;
   linkedin?: string;
   /** Other projects this term, by project slug. */
@@ -138,6 +139,8 @@ export type Week = {
 export type TeamMember = {
   name: string;
   role: "Founder" | "Advisor";
+  /** Home city, shown with the state on the team card. */
+  city?: string;
   state?: string;
   photo?: string;
   linkedin?: string;

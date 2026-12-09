@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import type {
   Deliverable,
   Featured,
@@ -14,6 +14,7 @@ import {
   canSeeDetail,
   fmtDay,
   fmtLong,
+  getSchool,
   progress,
   publishedWeeks,
   readoutHref,
@@ -101,7 +102,8 @@ function questionsFor(
 
 /** Header titles for each section after the first, in page order. */
 const SECTION_TITLES = [
-  "Team & Progress",
+  "Team",
+  "Progress",
   "Deliverables",
   "Student Updates",
   "Featured Projects",
@@ -179,12 +181,18 @@ const STATE_ABBR: Record<string, string> = {
 
 /** Founder, advisor, team leader and team members, in a grid with no lonely last row. */
 function TeamGrid({ p, roster }: { p: Project; roster: Student[] }) {
+  const where = (city?: string, state?: string) => {
+    const st = state ? (STATE_ABBR[state] ?? state) : "";
+    return [city, st].filter(Boolean).join(", ");
+  };
+  const schoolCity = (st: Student) =>
+    getSchool(st.schoolId)?.city.split(",")[0];
   const people = [
     ...p.team.map((m) => ({
       key: m.name,
       name: m.name,
       role: m.role,
-      state: m.state,
+      place: where(m.city, m.state),
       photo: m.photo,
       linkedin: m.linkedin,
     })),
@@ -198,52 +206,63 @@ function TeamGrid({ p, roster }: { p: Project; roster: Student[] }) {
         key: st.id,
         name: st.name,
         role: st.role === "Team leader" ? "Team Leader" : "Team Member",
-        state: st.state,
+        place: where(st.city ?? schoolCity(st), st.state),
         photo: st.photo,
         linkedin: st.linkedin,
       })),
   ];
   const n = people.length;
-  const cols = [5, 4, 3].reduce((best, c) => {
+  const cols = [4, 5, 3].reduce((best, c) => {
     const fill = (n % c || c) / c;
     const bestFill = (n % best || best) / best;
     return fill > bestFill ? c : best;
-  }, 5);
+  }, 4);
   return (
     <section className={s.section}>
-      <h2 className={s.h2}>Team</h2>
-      <div className={s.teamCard}>
-        <ul
-          className={s.teamGrid}
-          style={{ ["--cols" as string]: Math.min(cols, n) }}
-        >
-          {people.map((m) => (
-            <li key={m.key} className={s.teamPerson}>
-              <span className={s.avatarWrap}>
-                <Avatar name={m.name} photo={m.photo} size={48} />
-                {m.linkedin ? (
-                  <a
-                    className={s.inBadge}
-                    href={m.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${m.name} on LinkedIn`}
-                  >
-                    in
-                  </a>
-                ) : null}
-              </span>
-              <div className={s.memberText}>
-                <b>{m.name}</b>
-                <span>
-                  {m.role}
-                  {m.state ? ` · ${STATE_ABBR[m.state] ?? m.state}` : ""}
+      <ul
+        className={s.teamCards}
+        style={{ ["--cols" as string]: Math.min(cols, n) }}
+      >
+        {people.map((m) => (
+          <li key={m.key} className={s.tCard}>
+            <div className={s.tFrame}>
+              {m.photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={m.photo} alt={m.name} loading="lazy" />
+              ) : (
+                <span aria-hidden>
+                  {m.name
+                    .split(" ")
+                    .map((x) => x[0])
+                    .slice(0, 2)
+                    .join("")}
                 </span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+              )}
+              {m.linkedin ? (
+                <a
+                  className={s.tIn}
+                  href={m.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${m.name} on LinkedIn`}
+                >
+                  in
+                </a>
+              ) : null}
+            </div>
+            <div className={s.tText}>
+              <b>{m.name}</b>
+              <span>{m.role}</span>
+              {m.place ? (
+                <span className={s.tPlace}>
+                  <MapPin size={13} aria-hidden />
+                  {m.place}
+                </span>
+              ) : null}
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -285,9 +304,17 @@ function Checkpoints({ p, week }: { p: Project; week: number }) {
             isNew ? s.stopNew : "",
           ].join(" ");
           return (
-            <li key={m.id} className={cls} title={m.detail}>
+            <li key={m.id} className={cls}>
               <span className={s.dot}>{isDone ? "✓" : i + 1}</span>
-              <span className={s.stopLabel}>{m.title}</span>
+              <span className={s.stopText}>
+                <span className={s.stopLabel}>{m.title}</span>
+                <span
+                  className={`${s.stopState} ${isDone ? s.stateDone : isNow ? s.stateNow : ""}`}
+                >
+                  {isDone ? "Complete" : isNow ? "In progress" : "Up next"}
+                </span>
+                <span className={s.stopDetail}>{m.detail}</span>
+              </span>
             </li>
           );
         })}
@@ -766,9 +793,10 @@ export function Readout({
 
       <section className={s.snap} data-snap id="team">
         <TeamGrid p={p} roster={roster} />
+      </section>
 
+      <section className={s.snap} data-snap id="progress">
         <section className={s.section}>
-          <h2 className={s.h2}>Progress</h2>
           <Checkpoints p={p} week={w.n} />
         </section>
 

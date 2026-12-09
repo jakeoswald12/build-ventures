@@ -69,9 +69,13 @@
   pointer-events: none;
 }
 .hTitle {
-  font-size: 1.25rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-family: var(--display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.9rem;
+  line-height: 1;
+  text-transform: uppercase;
+  padding-right: 0.12em;
   color: var(--ink);
 }
 .mark {
@@ -1817,3 +1821,141 @@
 .carouselSlide .otherGrid {
   width: 100%;
 }
+
+/* ── Team cards: photo in a frame, then name, role and place ── */
+.teamCards {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 860px) {
+  .teamCards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .teamCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.tCard {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.tFrame {
+  position: relative;
+  aspect-ratio: 4 / 4.4;
+  border-radius: 10px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ink) 8%, var(--paper));
+  display: grid;
+  place-items: center;
+}
+.tFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+}
+.tFrame > span {
+  font-size: 2rem;
+  font-weight: 650;
+  color: var(--ink-3);
+}
+.tIn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #0a66c2;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+.tText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 6px;
+  min-width: 0;
+}
+.tText b {
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tText span {
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+.tText .tPlace {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-3);
+  font-size: 0.82rem;
+}
+
+/* ── Checkpoint text: name, status, description ── */
+.stopText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.stopState {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.stateDone {
+  color: #1f7a3a;
+}
+.stateNow {
+  color: var(--signal);
+}
+.stopDetail {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  max-width: 20ch;
+}
+:global(html.readout-dark) .stateDone {
+  color: #7fd89a;
+}
+@media (max-width: 760px) {
+  .stopText {
+    align-items: flex-start;
+  }
+  .stopDetail {
+    max-width: none;
+  }
+}
+
+/* ── Featured projects float on the page like the hero, no card ── */
+.carouselSlide > .other {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+/* Progress has its own screen now, so it reads a size up. */
+#progress .stopLabel { font-size: 0.98rem; }
+#progress .stopState { font-size: 0.78rem; }
+#progress .stopDetail { font-size: 0.88rem; max-width: 22ch; }

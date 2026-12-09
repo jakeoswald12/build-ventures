@@ -38,6 +38,7 @@ export const careApp: Project = {
     {
       name: "Jake Oswald",
       role: "Advisor",
+      city: "Minneapolis",
       state: "Minnesota",
       photo: "/images/readouts/jake-oswald.webp",
       linkedin: "https://www.linkedin.com/in/jake-oswald",
@@ -161,8 +162,7 @@ export const careApp: Project = {
     {
       id: "team",
       title: "Team Kick-off",
-      detail:
-        "Kickoff with Tevin Lucas, then a one-on-one with each student to place them on his team.",
+      detail: "Met the founder, who placed each student on his team.",
       doneWeek: 3,
     },
     {
@@ -175,21 +175,20 @@ export const careApp: Project = {
     {
       id: "church-research",
       title: "Church Research",
-      detail:
-        "Meetings with lead pastors, with findings delivered to the founder.",
+      detail: "Met lead pastors and gave the founder their feedback.",
       startedWeek: 7,
       doneWeek: 9,
     },
     {
       id: "ambassadors",
       title: "Ambassador Outreach",
-      detail: "Recruit health and wellness creators as CARE ambassadors.",
+      detail: "Recruiting health and wellness creators to represent CARE.",
       startedWeek: 7,
     },
     {
       id: "hallee",
       title: "HALLEE in Beta",
-      detail: "CARE’s AI assistant released to testers.",
+      detail: "CARE’s AI assistant, released to the team for testing.",
       startedWeek: 9,
       doneWeek: 12,
     },
