@@ -516,7 +516,7 @@ function StudentCard({
       {!left ? (
         <div className={s.sCols}>
           <div className={s.sBlock}>
-            <h4>Completed this week</h4>
+            <h4>Completed This Week</h4>
             {sw.did.length ? (
               <ul>
                 {sw.did.map((d) => (
@@ -548,7 +548,7 @@ function StudentCard({
 
       {sw.clip ? (
         <div className={s.sBlock}>
-          <h4>From the call</h4>
+          <h4>From the Call</h4>
           <div className={s.clip}>
             <video
               src={sw.clip.src}
@@ -621,7 +621,7 @@ function FeaturedProjects({ items }: { items: Featured[] }) {
   if (!items.length) return null;
   return (
     <section className={`${s.section} ${s.ruled}`}>
-      <h2 className={s.h2}>Featured projects</h2>
+      <h2 className={s.h2}>Featured Projects</h2>
       <FeaturedCarousel>
         {items.map((f) => (
           <FeaturedSlide key={f.slug} f={f} />
@@ -759,7 +759,7 @@ export function Readout({
       <Deliverables p={p} week={w.n} />
 
       <section className={s.section}>
-        <h2 className={s.h2}>Student updates</h2>
+        <h2 className={s.h2}>Student Updates</h2>
         <div className={s.students}>
           {ordered.map((st) => (
             <StudentCard
@@ -781,8 +781,8 @@ export function Readout({
               <div key={st.id} className={s.qGroup}>
                 <h2 className={s.h2}>
                   {mine.length > 1
-                    ? `Questions to ask ${st.first}`
-                    : "Questions to ask your student"}
+                    ? `Questions to Ask ${st.first}`
+                    : "Questions to Ask"}
                 </h2>
                 <ul className={s.qCard}>
                   {questionsFor(w.students[st.id], w, out(st)).map((qq) => (
@@ -793,7 +793,7 @@ export function Readout({
             ))
           ) : (
             <>
-              <h2 className={s.h2}>Questions to ask your student</h2>
+              <h2 className={s.h2}>Questions to Ask</h2>
               <ul className={s.qCard}>
                 {w.questions.map((qq) => (
                   <li key={qq}>{qq}</li>
