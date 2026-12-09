@@ -132,16 +132,17 @@ function Buttons({ links, light }: { links: { label: string; url: string }[]; li
   )
 }
 
-function ProductCard({ product }: { product: Product }) {
+function ProductCard({ product, team }: { product: Product; team: TeamMember[] }) {
   return (
-    <section className={s.section}>
-      <div className={s.feature}>
+    <section className={s.hero}>
+      <div className={s.heroGrid}>
         <Devices name={product.name} embed={product.embed} image={product.image} />
         <div className={s.featureText}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className={`${s.logo} ${product.darkenLogo ? s.logoDark : ''}`} src={product.logo} alt={`${product.name} logo`} />
           <p className={s.muted}>{product.oneLine}</p>
           <Buttons links={product.links} />
+          <Team team={team} />
         </div>
       </div>
     </section>
@@ -348,8 +349,8 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
       <TopBar right={previewLabel ?? `${p.termLabel} readout`} />
 
       <header className={s.head}>
-        <h1 className={s.title}>{p.name}</h1>
-        <Team team={p.team} />
+        <h1 className={s.srOnly}>{p.name}</h1>
+        <ProductCard product={p.product} team={p.team} />
         {w.status === 'draft' ? (
           <div className={`${s.banner} ${s.bannerDraft}`}>This week is a draft waiting for review. It goes out Friday afternoon once approved.</div>
         ) : null}
@@ -413,7 +414,6 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
         </section>
       ) : null}
 
-      <ProductCard product={p.product} />
       <Deliverables p={p} week={w.n} />
 
       <section className={s.section}>

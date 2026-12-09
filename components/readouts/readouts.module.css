@@ -492,3 +492,10 @@
 .scrollShot { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; background: #fff; }
 .scrollShot::-webkit-scrollbar { display: none; }
 .scrollShot img { display: block; width: 100%; height: auto; }
+
+/* Startup hero at the top: floats on the page, no card */
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hero { padding-top: 8px; }
+.heroGrid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+@media (max-width: 760px) { .heroGrid { grid-template-columns: 1fr; gap: 24px; } }
+.hero .team { margin-top: 10px; }
