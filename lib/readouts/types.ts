@@ -30,25 +30,32 @@ export type Milestone = {
   doneWeek?: number
 }
 
-export type ShowcaseKind = 'website' | 'app' | 'video' | 'internal' | 'social' | 'document'
+/** The company the team works for. Shown once, the same every week. */
+export type Product = {
+  name: string
+  logo: string
+  /** Render a light logo dark on the paper card. */
+  darkenLogo?: boolean
+  oneLine: string
+  links: { label: string; url: string }[]
+  embed?: string
+  image: { phone: string; laptop: string }
+}
 
-export type Showcase = {
+export type DeliverableMedia = { type: 'image' | 'video'; src: string; caption?: string }
+
+/** Something the team is building this term. Status comes from the week being viewed. */
+export type Deliverable = {
   id: string
-  addedWeek: number
-  kind: ShowcaseKind
   title: string
   detail: string
   by?: string[]
+  startedWeek?: number
+  doneWeek?: number
   url?: string
   cta?: string
-  /** Live page framed in a device. */
-  embed?: string
-  image?: { phone?: string; laptop?: string; poster?: string }
-  device?: 'phone' | 'laptop' | 'both'
-  /** Shown when the item cannot be opened publicly. */
   note?: string
-  /** Social posts: one card per post. */
-  posts?: { url: string; image: string; caption: string; platform: 'Instagram' | 'TikTok' | 'LinkedIn' | 'YouTube' }[]
+  media?: DeliverableMedia[]
 }
 
 export type Status = 'active' | 'standout' | 'flag' | 'quiet' | 'left'
@@ -114,22 +121,21 @@ export type Project = {
   termWeeks: number
   flagRule: string
   pilotNotes?: string[]
+  product: Product
   students: Student[]
   milestones: Milestone[]
-  showcase: Showcase[]
+  deliverables: Deliverable[]
   weeks: Week[]
 }
 
 export type Featured = {
   slug: string
   name: string
+  logo: string
   oneLine: string
-  asOf: string
   built: string[]
-  note?: string
-  url?: string
-  cta?: string
-  progress?: { done: number; total: number }
+  links: { label: string; url: string }[]
+  image: { phone: string; laptop: string }
 }
 
 export type ViewerRole = 'public' | 'parent' | 'teacher' | 'principal' | 'student' | 'staff'

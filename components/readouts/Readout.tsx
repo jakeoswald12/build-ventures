@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import type { Project, Recipient, Showcase, Student, StudentWeek, TeamMember, Week } from '@/lib/readouts/types'
+import type { Deliverable, Featured, Product, Project, Recipient, Student, StudentWeek, TeamMember, Week } from '@/lib/readouts/types'
 import { FEATURED } from '@/lib/readouts/featured'
 import { canSeeDetail, fmtDay, fmtLong, progress, publishedWeeks, readoutHref } from '@/lib/readouts/registry'
 import { Beacon, LiveScreen, WeekPicker } from './client'
@@ -33,7 +33,7 @@ function Team({ team }: { team: TeamMember[] }) {
   return (
     <ul className={s.team}>
       {team.map((m) => (
-        <li key={m.name} className={s.member}>
+        <li key={m.name} className={s.memberCard}>
           <span className={s.avatarWrap}>
             <Avatar name={m.name} photo={m.photo} size={44} />
             {m.linkedin ? (
@@ -53,28 +53,21 @@ function Team({ team }: { team: TeamMember[] }) {
 }
 
 /** Three questions for a parent or teacher, tied to what this student did this week. */
-function questionsFor(sw: StudentWeek | undefined, w: Week): string[] {
-  if (sw?.questions?.length) return sw.questions
-  let qs = [...w.questions]
+function questionsFor(sw: StudentWeek | undefined, w: Week, outstanding: string[]): string[] {
+  // Two questions about this week's work, one about the project at large (always the week's third).
+  let qs = sw?.questions?.length ? [sw.questions[0], sw.questions[1], w.questions[2]] : [...w.questions]
   if (sw?.status === 'flag' && sw.lastUpdate) {
     qs = [
       `How’s your project going? I noticed you haven’t posted an update to your team since ${sw.lastUpdate}.`,
-      'What are you working on for CARE right now?',
+      outstanding[0] ? `Where are you on “${outstanding[0].replace(/\.$/, '')}”?` : 'What have you been asked to work on next?',
       'Is anything getting in the way?',
     ]
   }
   const missed = sw?.missed?.[0]?.match(/^(\w{3} \d{1,2}) meeting/)
-  if (missed) qs = [`I saw you missed the ${missed[1]} team meeting. Did you catch up on what you missed?`, ...qs].slice(0, 3)
+  if (missed && !qs.some((q) => q.includes('missed'))) qs = [`I saw you missed the ${missed[1]} team meeting. Did you catch up on what you missed?`, qs[0], qs[2]]
   return qs
 }
 
-const STATUS_LABEL: Record<StudentWeek['status'], string> = {
-  active: 'Active',
-  standout: 'Standout contributor',
-  flag: 'Not contributing',
-  quiet: 'No update this week',
-  left: 'Left the team',
-}
 
 function Checkpoints({ p, week }: { p: Project; week: number }) {
   const { done, total, pct } = progress(p, week)
@@ -117,151 +110,166 @@ function Checkpoints({ p, week }: { p: Project; week: number }) {
   )
 }
 
-function Devices({ item }: { item: Showcase }) {
-  const both = item.device === 'both'
+function Devices({ name, embed, image }: { name: string; embed?: string; image: { phone: string; laptop: string } }) {
   return (
-    <div className={`${s.devices} ${both ? s.devicesBoth : ''}`}>
-      {item.device !== 'phone' && (
-        <div className={s.laptop}>
-          <div className={s.laptopScreen}>
-            <LiveScreen src={item.embed} shot={item.image?.laptop} alt={`${item.title} on a laptop`} width={1440} />
-          </div>
-          <div className={s.laptopBase} />
+    <div className={`${s.devices} ${s.devicesBoth}`}>
+      <div className={s.laptop}>
+        <div className={s.laptopScreen}>
+          <LiveScreen src={embed} shot={image.laptop} alt={`${name} on a laptop`} width={1440} />
         </div>
-      )}
-      {item.device !== 'laptop' && (
-        <div className={s.phone}>
-          <LiveScreen src={item.embed} shot={item.image?.phone} alt={`${item.title} on a phone`} width={390} />
-        </div>
-      )}
+        <div className={s.laptopBase} />
+      </div>
+      <div className={s.phone}>
+        <LiveScreen src={embed} shot={image.phone} alt={`${name} on a phone`} width={390} />
+      </div>
     </div>
   )
 }
 
-function ShowcaseSection({ p, week, names }: { p: Project; week: number; names: Record<string, string> }) {
-  const items = p.showcase.filter((i) => i.addedWeek <= week)
-  if (!items.length) return null
-  const framed = items.filter((i) => i.device)
-  const rest = items.filter((i) => !i.device)
-  const by = (i: Showcase) => (i.by?.length ? `By ${i.by.map((id) => names[id]).join(', ')}` : null)
+function Buttons({ links, light }: { links: { label: string; url: string }[]; light?: boolean }) {
+  return (
+    <div className={s.btnRow}>
+      {links.map((l, i) => (
+        <a
+          key={l.url}
+          className={[s.btn, i > 0 ? s.btnGhost : '', light ? s.btnLight : ''].join(' ')}
+          href={l.url}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {l.label} <ArrowUpRight size={16} />
+        </a>
+      ))}
+    </div>
+  )
+}
+
+function ProductCard({ product }: { product: Product }) {
   return (
     <section className={s.section}>
-      <h2 className={s.h2}>What the team has built</h2>
-      <div className={s.showcase}>
-        {framed.map((i) => (
-          <div key={i.id} className={s.feature}>
-            <Devices item={i} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {i.addedWeek === week ? <span className={`${s.tag} ${s.tagNew}`}>New this week</span> : null}
-              <h3>{i.title}</h3>
-              <p className={s.muted}>{i.detail}</p>
-              {by(i) ? <p className={s.muted}>{by(i)}</p> : null}
-              <div className={s.btnRow}>
-                {i.url ? (
-                  <a className={s.btn} href={i.url} target="_blank" rel="noreferrer">
-                    {i.cta ?? 'View it'} <ArrowUpRight size={16} />
-                  </a>
-                ) : null}
-                {i.embed && i.embed !== i.url ? (
-                  <a className={`${s.btn} ${s.btnGhost}`} href={i.embed} target="_blank" rel="noreferrer">
-                    View the website <ArrowUpRight size={16} />
-                  </a>
-                ) : null}
-              </div>
-            </div>
-          </div>
-        ))}
-        {rest.length ? (
-          <div className={s.cardGrid}>
-            {rest.map((i) => (
-              <div key={i.id} className={s.card}>
-                {i.addedWeek === week ? <span className={`${s.tag} ${s.tagNew}`}>New this week</span> : <span className={s.tag}>Week {i.addedWeek}</span>}
-                <h3>{i.title}</h3>
-                <p className={s.muted}>{i.detail}</p>
-                {by(i) ? <p className={s.muted}>{by(i)}</p> : null}
-                {i.kind === 'video' && !i.url ? <div className={s.placeholder}>{i.note}</div> : i.note ? <p className={s.muted}>{i.note}</p> : null}
-                {i.posts?.length ? (
-                  <div className={s.posts}>
-                    {i.posts.map((post) => (
-                      <a key={post.url} className={s.post} href={post.url} target="_blank" rel="noreferrer">
-                        <img src={post.image} alt="" />
-                        <span>{post.caption}</span>
-                      </a>
-                    ))}
-                  </div>
-                ) : null}
-                {i.url ? (
-                  <a className={s.btn} href={i.url} target="_blank" rel="noreferrer">
-                    {i.cta ?? 'View it'} <ArrowUpRight size={16} />
-                  </a>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        ) : null}
+      <div className={s.feature}>
+        <Devices name={product.name} embed={product.embed} image={product.image} />
+        <div className={s.featureText}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className={`${s.logo} ${product.darkenLogo ? s.logoDark : ''}`} src={product.logo} alt={`${product.name} logo`} />
+          <p className={s.productName}>{product.name}</p>
+          <p className={s.muted}>{product.oneLine}</p>
+          <Buttons links={product.links} />
+        </div>
       </div>
     </section>
   )
 }
 
-function StudentCard({ st, sw, mine, detail }: { st: Student; sw: StudentWeek; mine: boolean; detail: boolean }) {
-  // Without permission a flag shows as a plain "no update", never as a warning.
-  const status = sw.status === 'flag' && !detail ? 'quiet' : sw.status
-  const chip =
-    status === 'standout' ? s.chipStandout : status === 'flag' ? s.chipFlag : status === 'quiet' ? s.chipQuiet : status === 'left' ? s.chipLeft : s.chipActive
-  const cls = [s.student, mine ? s.studentMine : '', status === 'flag' ? s.studentFlag : '', status === 'left' ? s.studentLeft : ''].join(' ')
+type DStatus = 'complete' | 'progress' | 'scoped'
+const deliverableStatus = (d: Deliverable, week: number): DStatus =>
+  d.doneWeek && d.doneWeek <= week ? 'complete' : d.startedWeek && d.startedWeek <= week ? 'progress' : 'scoped'
+const D_LABEL: Record<DStatus, string> = { complete: 'Complete', progress: 'In progress', scoped: 'Scoped' }
+
+function Deliverables({ p, week, names }: { p: Project; week: number; names: Record<string, string> }) {
+  if (!p.deliverables.length) return null
+  const order: Record<DStatus, number> = { complete: 0, progress: 1, scoped: 2 }
+  const items = [...p.deliverables].sort((a, b) => order[deliverableStatus(a, week)] - order[deliverableStatus(b, week)])
+  return (
+    <section className={s.section}>
+      <h2 className={s.h2}>Deliverables</h2>
+      <div className={s.deliverables}>
+        {items.map((d) => {
+          const st = deliverableStatus(d, week)
+          return (
+            <article key={d.id} className={s.deliverable}>
+              <div className={s.dHead}>
+                <h3>{d.title}</h3>
+                <span className={`${s.chip} ${st === 'complete' ? s.chipComplete : st === 'progress' ? s.chipProgress : s.chipScoped}`}>{D_LABEL[st]}</span>
+              </div>
+              <p className={s.muted}>{d.detail}</p>
+              {d.by?.length ? <p className={s.by}>By {d.by.map((id) => names[id]).join(', ')}</p> : null}
+              {st !== 'scoped' && d.media?.length ? (
+                <div className={s.media}>
+                  {d.media.map((m) =>
+                    m.type === 'video' ? (
+                      <video key={m.src} src={m.src} controls preload="none" playsInline />
+                    ) : (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img key={m.src} src={m.src} alt={m.caption ?? d.title} />
+                    ),
+                  )}
+                </div>
+              ) : null}
+              {st !== 'scoped' && d.note ? <p className={s.note}>{d.note}</p> : null}
+              {st !== 'scoped' && d.url ? (
+                <a className={s.btn} href={d.url} target="_blank" rel="noreferrer">
+                  {d.cta ?? 'View it'} <ArrowUpRight size={16} />
+                </a>
+              ) : null}
+            </article>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+/** Work a student still owes: assigned tasks not done, plus their deliverables in progress. */
+function outstandingFor(p: Project, st: Student, sw: StudentWeek, week: number): string[] {
+  const tasks = (sw.assigned ?? []).filter((t) => t.done !== true).map((t) => t.task)
+  const open = p.deliverables.filter((d) => d.by?.includes(st.id) && deliverableStatus(d, week) === 'progress').map((d) => d.title)
+  return [...tasks, ...open]
+}
+
+function StudentCard({ st, sw, mine, detail, outstanding }: { st: Student; sw: StudentWeek; mine: boolean; detail: boolean; outstanding: string[] }) {
+  const flagged = sw.status === 'flag' && detail
+  const left = sw.status === 'left'
+  const cls = [s.student, mine ? s.studentMine : '', flagged ? s.studentFlag : '', left ? s.studentLeft : ''].join(' ')
+  const seen = [
+    sw.lastUpdate ? `Last seen ${sw.lastUpdate}` : null,
+    ...(sw.missed ?? []).map((m) => `Missed the ${m.replace(/ \(.*\)$/, '')}`),
+  ].filter(Boolean)
   return (
     <article className={cls} id={`student-${st.id}`}>
       <div className={s.sHead}>
-        <Avatar name={st.name} photo={st.photo} size={52} />
+        <Avatar name={st.name} photo={st.photo} size={56} />
         <div className={s.sWho}>
           <h3 className={s.sName}>{st.name}</h3>
           <p className={s.sLine}>
             {st.line} · {st.role}
           </p>
+          {!left && seen.length ? <p className={s.sSeen}>{seen.join(' · ')}</p> : null}
         </div>
-        <span className={`${s.chip} ${chip}`}>{STATUS_LABEL[status]}</span>
+        {sw.status === 'standout' ? <span className={`${s.chip} ${s.chipStandout}`}>Standout</span> : null}
+        {flagged ? <span className={`${s.chip} ${s.chipFlag}`}>Concern</span> : null}
       </div>
 
-      {status === 'left' ? <p className={s.empty}>{st.leftNote}</p> : null}
+      {left ? <p className={s.empty}>{st.leftNote}</p> : null}
+      {flagged && sw.flag ? <div className={s.alert}>{sw.flag}</div> : null}
+      {sw.standout ? <div className={s.praise}>{sw.standout}</div> : null}
 
-      {detail && sw.flag ? (
-        <div className={s.alert}>
-          <strong>Not contributing.</strong> {sw.flag}
-        </div>
-      ) : null}
-      {sw.standout ? (
-        <div className={s.praise}>
-          <strong>Standout.</strong> {sw.standout}
-        </div>
-      ) : null}
-
-      {status !== 'left' ? (
-        sw.did.length ? (
+      {!left ? (
+        <div className={s.sCols}>
           <div className={s.sBlock}>
-            <h4>Done this week</h4>
-            <ul>
-              {sw.did.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ul>
+            <h4>Completed this week</h4>
+            {sw.did.length ? (
+              <ul>
+                {sw.did.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className={s.empty}>None</p>
+            )}
           </div>
-        ) : (
-          <p className={s.empty}>No work update this week.</p>
-        )
-      ) : null}
-
-      {sw.assigned?.length ? (
-        <div className={s.sBlock}>
-          <h4>Assigned</h4>
-          {sw.assigned.map((t) => (
-            <div key={t.task} className={s.task}>
-              <span className={`${s.taskState} ${t.done ? s.taskDone : t.done === false ? s.taskMissed : ''}`}>
-                {t.done ? 'Done' : t.done === false ? 'Not done' : 'Not reported'}
-              </span>
-              <span>{t.task}</span>
-            </div>
-          ))}
+          <div className={s.sBlock}>
+            <h4>Outstanding</h4>
+            {outstanding.length ? (
+              <ul>
+                {outstanding.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className={s.empty}>None</p>
+            )}
+          </div>
         </div>
       ) : null}
 
@@ -276,30 +284,12 @@ function StudentCard({ st, sw, mine, detail }: { st: Student; sw: StudentWeek; m
           </p>
         </div>
       ) : null}
-
-      {status !== 'left' ? (
-        <div className={s.facts}>
-          <span>
-            Last work update: <b>{sw.lastUpdate ?? '—'}</b>
-          </span>
-          {detail || mine ? (
-            <span>
-              Messages this week: <b>{sw.messages}</b>
-            </span>
-          ) : null}
-          {sw.missed?.length ? (
-            <span>
-              Missed: <b>{sw.missed.join('; ')}</b>
-            </span>
-          ) : null}
-        </div>
-      ) : null}
     </article>
   )
 }
 
 function Lists({ w }: { w: Week }) {
-  const blocks: [string, string, string[], string?][] = [
+  const blocks: [string, string, string[]][] = [
     ['✅', 'Wins', w.wins],
     ['⚠️', 'Risks', [...w.problems, ...w.concerns]],
     ['📋', 'Next', w.next],
@@ -308,8 +298,8 @@ function Lists({ w }: { w: Week }) {
   if (!shown.length) return null
   return (
     <div className={s.lists}>
-      {shown.map(([emoji, title, items, extra]) => (
-        <div key={title} className={`${s.list} ${extra ?? ''}`}>
+      {shown.map(([emoji, title, items]) => (
+        <div key={title} className={s.list}>
           <span className={s.emoji} aria-hidden>
             {emoji}
           </span>
@@ -325,13 +315,37 @@ function Lists({ w }: { w: Week }) {
   )
 }
 
+function FeaturedCard({ f }: { f: Featured }) {
+  return (
+    <section className={s.section}>
+      <div className={s.other}>
+        <h2 className={s.otherLabel}>Another BUILD project</h2>
+        <div className={s.otherGrid}>
+          <div className={s.otherText}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className={s.otherLogo} src={f.logo} alt={f.name} />
+            <p className={s.otherOne}>{f.oneLine}</p>
+            <ul>
+              {f.built.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+            <Buttons links={f.links} light />
+          </div>
+          <Devices name={f.name} image={f.image} />
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; viewer?: Recipient; previewLabel?: string }) {
   const staff = viewer?.role === 'staff'
   const weeks = publishedWeeks(p, staff)
   const names = Object.fromEntries(p.students.map((x) => [x.id, x.name]))
   const roster = p.students.filter((st) => st.joinedWeek <= w.n && (!st.leftWeek || st.leftWeek >= w.n) && w.students[st.id])
   const mineIds = viewer && viewer.role !== 'staff' ? viewer.students : []
-  // Team leader first, then by contribution: standouts, active, no update, not contributing, left.
+  // Team leader first, then by contribution: standouts, active, no update, concerns, left.
   const rank = { standout: 0, active: 1, quiet: 2, flag: 3, left: 4 } as const
   const score = (st: Student) => {
     const sw = w.students[st.id]
@@ -342,6 +356,7 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
   const featured = w.featured ? FEATURED[w.featured] : undefined
   const ownFlag = viewer?.role === 'student' ? mine.map((st) => w.students[st.id]).find((x) => x?.flag) : undefined
   const prev = weeks.filter((x) => x.n < w.n).at(-1)
+  const out = (st: Student) => outstandingFor(p, st, w.students[st.id], w.n)
 
   return (
     <main className={s.page}>
@@ -349,27 +364,18 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
       <TopBar right={previewLabel ?? `${p.termLabel} readout`} />
 
       <header className={s.head}>
-        <div className={s.headGrid}>
-          <div>
-            <h1 className={s.title}>{p.name}</h1>
-            <p className={s.lede}>{p.oneLine}</p>
-          </div>
-          <Team team={p.team} />
-        </div>
-
+        <h1 className={s.title}>{p.name}</h1>
+        <Team team={p.team} />
         {w.status === 'draft' ? (
-          <div className={`${s.banner} ${s.bannerDraft}`}>
-            This week is a draft waiting for review. It goes out Friday afternoon once approved.
-          </div>
+          <div className={`${s.banner} ${s.bannerDraft}`}>This week is a draft waiting for review. It goes out Friday afternoon once approved.</div>
         ) : null}
         {ownFlag ? (
           <div className={`${s.banner} ${s.bannerFlag}`}>
-            <strong>Heads-up before Friday.</strong> Your card is marked “Not contributing”: {ownFlag.flag} Your parents and teacher will see this in Friday’s
-            update. Post a work update in your team’s Slack channel before Friday at 9 am to clear it.
+            <strong>Heads-up before Friday.</strong> Your card is marked as a concern: {ownFlag.flag} Your parents and teacher will see this in Friday’s update.
+            Post a work update in your team’s Slack channel before Friday at 9 am to clear it.
           </div>
         ) : null}
       </header>
-
 
       <section className={s.section}>
         <WeekPicker
@@ -423,34 +429,39 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
         </section>
       ) : null}
 
-      <ShowcaseSection p={p} week={w.n} names={names} />
+      <ProductCard product={p.product} />
+      <Deliverables p={p} week={w.n} names={names} />
 
       <section className={s.section}>
         <h2 className={s.h2}>Students</h2>
         <div className={s.students}>
           {ordered.map((st) => (
-            <StudentCard key={st.id} st={st} sw={w.students[st.id]} mine={mineIds.includes(st.id)} detail={canSeeDetail(viewer, st.id)} />
+            <StudentCard
+              key={st.id}
+              st={st}
+              sw={w.students[st.id]}
+              mine={mineIds.includes(st.id)}
+              detail={canSeeDetail(viewer, st.id)}
+              outstanding={out(st)}
+            />
           ))}
         </div>
       </section>
 
-      {viewer?.role !== 'staff' ? (
+      {viewer?.role !== 'staff' && viewer?.role !== 'student' ? (
         <section className={s.section}>
-          {mine.length && viewer?.role !== 'student' ? (
-            mine.map((st) => {
-              const qs = questionsFor(w.students[st.id], w)
-              return (
-                <div key={st.id} className={s.qGroup}>
-                  <h2 className={s.h2}>Questions to ask {st.first} this week</h2>
-                  <ul className={s.qCard}>
-                    {qs.map((qq) => (
-                      <li key={qq}>{qq}</li>
-                    ))}
-                  </ul>
-                </div>
-              )
-            })
-          ) : viewer?.role === 'student' ? null : (
+          {mine.length ? (
+            mine.map((st) => (
+              <div key={st.id} className={s.qGroup}>
+                <h2 className={s.h2}>Questions to ask {st.first} this week</h2>
+                <ul className={s.qCard}>
+                  {questionsFor(w.students[st.id], w, out(st)).map((qq) => (
+                    <li key={qq}>{qq}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          ) : (
             <>
               <h2 className={s.h2}>Questions to ask your student this week</h2>
               <ul className={s.qCard}>
@@ -463,22 +474,7 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
         </section>
       ) : null}
 
-      {featured ? (
-        <section className={s.section}>
-          <div className={s.other}>
-            <h2 className={s.h2}>Another BUILD project</h2>
-            <p className={s.otherName}>{featured.name}</p>
-            <p className={s.otherOne}>{featured.oneLine}</p>
-            <ul>
-              {featured.built.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-            {featured.note ? <p className={s.otherNote}>{featured.note}</p> : null}
-            <p className={s.otherNote}>As of {featured.asOf}.</p>
-          </div>
-        </section>
-      ) : null}
+      {featured ? <FeaturedCard f={featured} /> : null}
 
       {staff ? (
         <section className={s.section}>
