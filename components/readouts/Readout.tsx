@@ -240,11 +240,8 @@ function TeamGrid({ p, roster }: { p: Project; roster: Student[] }) {
       })),
   ];
   const n = people.length;
-  const cols = [4, 5, 3].reduce((best, c) => {
-    const fill = (n % c || c) / c;
-    const bestFill = (n % best || best) / best;
-    return fill > bestFill ? c : best;
-  }, 4);
+  // Seven or fewer people fit on one row; larger teams wrap four to a row.
+  const cols = n <= 7 ? n : 4;
   return (
     <section className={s.section}>
       <ul
@@ -309,12 +306,16 @@ function Checkpoints({ p, week }: { p: Project; week: number }) {
     -1,
   );
   const fill = lastDone < 0 ? 0 : (lastDone / (total - 1)) * 100;
-  const edge = `${50 / total}%`;
+  // Dots sit at the left of each column, so the bar runs from the first dot to the last.
+  const dotCenter = 16;
   return (
     <div className={s.track}>
       <div
         className={s.trackBar}
-        style={{ marginLeft: edge, marginRight: edge }}
+        style={{
+          marginLeft: dotCenter,
+          marginRight: `calc(${100 / total}% - ${dotCenter}px)`,
+        }}
       >
         <div className={s.trackFill} style={{ width: `${fill}%` }} />
       </div>
@@ -538,118 +539,113 @@ function outstandingFor(
   return [...tasks, ...open];
 }
 
-function StudentCard({
-  st,
-  sw,
-  mine,
-  detail,
-  outstanding,
-  questions,
-}: {
+type StudentRow = {
   st: Student;
   sw: StudentWeek;
   mine: boolean;
   detail: boolean;
   outstanding: string[];
   questions: string[];
+};
+
+/** Who each student is sits to the left; their week sits in one shared table to the right. */
+function StudentTable({
+  rows,
+  showQuestions,
+}: {
+  rows: StudentRow[];
+  showQuestions: boolean;
 }) {
-  const flagged = sw.status === "flag" && detail;
-  const left = sw.status === "left";
-  const cls = [
-    s.student,
-    mine ? s.studentMine : "",
-    flagged ? s.studentFlag : "",
-    sw.status === "standout" ? s.studentStar : "",
-    left ? s.studentLeft : "",
-  ].join(" ");
-  const seen = [
-    sw.lastUpdate ? `Last seen ${sw.lastUpdate}` : null,
-    ...(sw.missed ?? []).map((m) => `Missed the ${m.replace(/ \(.*\)$/, "")}`),
-  ].filter(Boolean);
+  const heads = [
+    "Completed This Week",
+    "Outstanding",
+    ...(showQuestions ? ["Questions to Ask"] : []),
+  ];
+  const list = (items: string[]) => (
+    <ul>
+      {(items.length ? items : ["None"]).map((x) => (
+        <li key={x}>{x}</li>
+      ))}
+    </ul>
+  );
   return (
-    <article className={cls} id={`student-${st.id}`}>
-      <div className={s.sHead}>
-        <Avatar name={st.name} photo={st.photo} size={56} />
-        <div className={s.sWho}>
-          <h3 className={s.sName}>{st.name}</h3>
-          <p className={s.sLine}>
-            {st.line} · {st.role}
-          </p>
-          {!left && seen.length ? (
-            <p className={s.sSeen}>{seen.join(" · ")}</p>
-          ) : null}
+    <div className={s.sTable} style={{ ["--n" as string]: heads.length }}>
+      <div className={`${s.sRow} ${s.sRowHead}`}>
+        <div />
+        <div className={s.sCells}>
+          {heads.map((h) => (
+            <span key={h} className={s.sCell}>
+              {h}
+            </span>
+          ))}
         </div>
-        {sw.status === "standout" ? (
-          <span className={`${s.chip} ${s.chipStandout}`}>Standout</span>
-        ) : null}
-        {flagged ? (
-          <span className={`${s.chip} ${s.chipFlag}`}>Concern</span>
-        ) : null}
       </div>
-
-      {left ? <p className={s.empty}>{st.leftNote}</p> : null}
-
-      {!left ? (
-        <div className={s.sCols}>
-          <div className={s.sBlock}>
-            <h4>Completed This Week</h4>
-            {sw.did.length ? (
-              <ul>
-                {sw.did.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
-            ) : (
-              <ul>
-                <li>None</li>
-              </ul>
-            )}
-          </div>
-          <div className={s.sBlock}>
-            <h4>Outstanding</h4>
-            {outstanding.length ? (
-              <ul>
-                {outstanding.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
-            ) : (
-              <ul>
-                <li>None</li>
-              </ul>
-            )}
-          </div>
-          {questions.length ? (
-            <div className={s.sBlock}>
-              <h4>Questions to Ask</h4>
-              <ul>
-                {questions.map((q) => (
-                  <li key={q}>{q}</li>
-                ))}
-              </ul>
+      {rows.map(({ st, sw, mine, detail, outstanding, questions }) => {
+        const left = sw.status === "left";
+        const flagged = sw.status === "flag" && detail;
+        const seen = [
+          sw.lastUpdate ? `Last seen ${sw.lastUpdate}` : null,
+          ...(sw.missed ?? []).map(
+            (m) => `Missed the ${m.replace(/ \(.*\)$/, "")}`,
+          ),
+        ].filter(Boolean);
+        return (
+          <div
+            key={st.id}
+            id={`student-${st.id}`}
+            className={[
+              s.sRow,
+              mine ? s.sRowMine : "",
+              left ? s.sRowLeft : "",
+              sw.status === "standout" ? s.sRowStar : "",
+              flagged ? s.sRowFlag : "",
+            ].join(" ")}
+          >
+            <div className={s.sInfo}>
+              <Avatar name={st.name} photo={st.photo} size={44} />
+              <div className={s.sInfoText}>
+                <b>{st.name}</b>
+                <span>
+                  {st.role === "Team leader" ? "Team Leader" : "Team Member"}
+                </span>
+                {!left && seen.length ? (
+                  <span className={s.sSeenSmall}>{seen.join(" · ")}</span>
+                ) : null}
+                {sw.status === "standout" ? (
+                  <span className={`${s.chip} ${s.chipStandout} ${s.sChip}`}>
+                    Standout
+                  </span>
+                ) : null}
+                {flagged ? (
+                  <span className={`${s.chip} ${s.chipFlag} ${s.sChip}`}>
+                    Concern
+                  </span>
+                ) : null}
+              </div>
             </div>
-          ) : null}
-        </div>
-      ) : null}
-
-      {sw.clip ? (
-        <div className={s.sBlock}>
-          <h4>From the Call</h4>
-          <div className={s.clip}>
-            <video
-              src={sw.clip.src}
-              poster={sw.clip.poster}
-              controls
-              preload="none"
-              playsInline
-            />
+            <div className={s.sCells}>
+              {left ? (
+                <div className={`${s.sCell} ${s.sCellWide}`}>{st.leftNote}</div>
+              ) : (
+                <>
+                  <div className={s.sCell} data-label={heads[0]}>
+                    {list(sw.did)}
+                  </div>
+                  <div className={s.sCell} data-label={heads[1]}>
+                    {list(outstanding)}
+                  </div>
+                  {showQuestions ? (
+                    <div className={s.sCell} data-label={heads[2]}>
+                      {list(questions)}
+                    </div>
+                  ) : null}
+                </>
+              )}
+            </div>
           </div>
-          <p className={s.clipText}>
-            {sw.clip.meeting} · {sw.clip.summary}
-          </p>
-        </div>
-      ) : null}
-    </article>
+        );
+      })}
+    </div>
   );
 }
 
@@ -853,28 +849,25 @@ export function Readout({
 
       <section className={s.snap} data-snap id="students">
         <section className={s.section}>
-          <div className={s.students}>
-            {ordered.map((st) => (
-              <StudentCard
-                key={st.id}
-                st={st}
-                sw={w.students[st.id]}
-                mine={mineIds.includes(st.id)}
-                detail={canSeeDetail(viewer, st.id)}
-                outstanding={out(st)}
-                questions={
-                  viewer?.role === "student"
-                    ? []
-                    : studentQuestions(
-                        w.students[st.id],
-                        w,
-                        out(st),
-                        canSeeDetail(viewer, st.id),
-                      )
-                }
-              />
-            ))}
-          </div>
+          <StudentTable
+            rows={ordered.map((st) => ({
+              st,
+              sw: w.students[st.id],
+              mine: mineIds.includes(st.id),
+              detail: canSeeDetail(viewer, st.id),
+              outstanding: out(st),
+              questions:
+                viewer?.role === "student"
+                  ? []
+                  : studentQuestions(
+                      w.students[st.id],
+                      w,
+                      out(st),
+                      canSeeDetail(viewer, st.id),
+                    ),
+            }))}
+            showQuestions={viewer?.role !== "student"}
+          />
         </section>
       </section>
 
@@ -908,8 +901,8 @@ export function Readout({
 
         <footer className={s.foot}>
           <span>
-            Questions? Reply to the email or write to{" "}
-            <a href="mailto:jake@buildventures.com">jake@buildventures.com</a>.
+            Questions? Contact Jake Oswald at{" "}
+            <a href="mailto:jake@build.ventures">jake@build.ventures</a>.
           </span>
         </footer>
       </section>

@@ -134,8 +134,8 @@ export default async function SchoolPage({ params, searchParams }: Props) {
       <footer className={s.foot}>
         <span>Each project name opens that team’s full readout.</span>
         <span>
-          Questions? Write to{" "}
-          <a href="mailto:jake@buildventures.com">jake@buildventures.com</a>.
+          Questions? Contact Jake Oswald at{" "}
+          <a href="mailto:jake@build.ventures">jake@build.ventures</a>.
         </span>
       </footer>
     </main>

@@ -7,7 +7,7 @@ import { OTHER_PROJECTS, PROJECTS, getSchool, latestWeek } from "./registry";
 
 export const SITE = "https://www.build-ventures.com";
 export const FROM = "BUILD Ventures <updates@build-ventures.com>";
-export const REPLY_TO = "jake@buildventures.com";
+export const REPLY_TO = "jake@build.ventures";
 
 export type EmailLink = { label: string; href?: string; note?: string };
 export type Email = {

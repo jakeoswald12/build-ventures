@@ -2,7 +2,7 @@
    Same brand as the site: bone ground, carbon ink, hi-vis orange only for flags. */
 
 .page {
-  max-width: 1040px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 0 var(--pad) 96px;
 }
@@ -1957,13 +1957,13 @@
   padding: 0;
 }
 /* Progress has its own screen now, so it reads a size up. */
-#progress .stopLabel {
+:global(#progress) .stopLabel {
   font-size: 0.98rem;
 }
-#progress .stopState {
+:global(#progress) .stopState {
   font-size: 0.78rem;
 }
-#progress .stopDetail {
+:global(#progress) .stopDetail {
   font-size: 0.88rem;
   max-width: 22ch;
 }
@@ -1988,3 +1988,176 @@
 .tAffil a:hover {
   text-decoration-color: currentColor;
 }
+
+/* ── Wider layout: progress text reads left, the bar runs dot to dot ── */
+:global(#progress) .stop {
+  align-items: flex-start;
+  text-align: left;
+}
+:global(#progress) .stopText {
+  align-items: flex-start;
+}
+:global(#progress) .stopDetail {
+  max-width: 24ch;
+}
+
+/* Featured is the last screen: nothing scrolls past it. */
+.snapPage {
+  padding-bottom: 0;
+}
+.snapPage > .snap:last-of-type {
+  padding-bottom: 24px;
+}
+
+/* ── Student updates: people on the left, one shared table on the right ── */
+.sTable {
+  display: grid;
+}
+.sRow {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 20px;
+}
+.sCells {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 0;
+}
+.sRowHead .sCells {
+  border-top: 1px solid var(--line);
+  border-radius: 16px 16px 0 0;
+}
+.sTable > .sRow:last-child .sCells {
+  border-radius: 0 0 16px 16px;
+}
+.sCell {
+  padding: 14px 18px;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  min-width: 0;
+}
+.sCell + .sCell {
+  border-left: 1px solid var(--line);
+}
+.sRowHead .sCell {
+  padding: 12px 18px;
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.sCell ul {
+  display: grid;
+  gap: 6px;
+}
+.sCell li {
+  position: relative;
+  padding-left: 14px;
+}
+.sCell li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+.sCellWide {
+  grid-column: 1 / -1;
+  font-style: italic;
+}
+.sInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  min-width: 0;
+}
+.sInfoText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.sInfoText b {
+  font-size: 0.98rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+.sInfoText span {
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+.sInfoText .sSeenSmall {
+  font-size: 0.76rem;
+  color: var(--ink-3);
+}
+.sChip {
+  align-self: flex-start;
+  margin-top: 5px;
+  font-size: 0.68rem;
+  padding: 2px 8px;
+}
+.sRowMine .sInfoText b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.sRowLeft {
+  opacity: 0.6;
+}
+.sRowStar .sCells {
+  background: linear-gradient(
+    90deg,
+    var(--paper) 40%,
+    color-mix(in srgb, rgba(76, 175, 80, 0.16) 100%, var(--paper))
+  );
+}
+.sRowFlag .sCells {
+  background: linear-gradient(
+    90deg,
+    var(--paper) 40%,
+    color-mix(in srgb, var(--signal) 8%, var(--paper))
+  );
+}
+@media (max-width: 860px) {
+  .sRow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .sRowHead {
+    display: none;
+  }
+  .sCells {
+    grid-template-columns: 1fr;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-bottom: 18px;
+  }
+  .sTable > .sRow:last-child .sCells {
+    border-radius: 14px;
+  }
+  .sCell + .sCell {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .sCell::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.68rem;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+}
+.sInfoText .chipStandout { color: #fff; }
+.sInfoText .chipFlag { color: #b42318; }
+.tText b { white-space: normal; }
