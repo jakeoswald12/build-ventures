@@ -2236,3 +2236,61 @@
 .pickerCompact .pickerText {
   gap: 6px;
 }
+
+/* Section rail: one tick per section on the right edge; the current one grows longer, heavier and darker. */
+.rail {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.railTick {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 40px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.railTick span {
+  display: block;
+  width: 14px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 30%, transparent);
+  transition:
+    width 0.45s var(--ease),
+    height 0.45s var(--ease),
+    background-color 0.45s var(--ease);
+}
+.railTick:hover span {
+  background: color-mix(in srgb, var(--ink) 50%, transparent);
+}
+.railOn span,
+.railOn:hover span {
+  width: 30px;
+  height: 3px;
+  background: var(--ink);
+}
+@media (max-width: 860px) {
+  .rail {
+    display: none;
+  }
+}
+
+/* Dark mode: the standout row's wash is a brighter lime so it reads on the dark table. */
+:global(html.readout-dark) .sRowStar .sCells {
+  background: linear-gradient(
+    90deg,
+    var(--paper) 50%,
+    color-mix(in srgb, rgba(160, 245, 70, 0.3) 100%, var(--paper))
+  );
+}

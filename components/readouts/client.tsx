@@ -427,52 +427,77 @@ export function ReadoutHeader({
   }, [titles.length]);
   const pos = (i: number) =>
     i < active ? s.hUp : i > active ? s.hDown : s.hOn;
+  const names = [name ?? "Top", ...titles];
+  const goTo = (i: number) => {
+    const el = document.querySelectorAll<HTMLElement>("[data-snap]")[i];
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 64;
+    window.scrollTo({ top, behavior: "smooth" });
+  };
   return (
-    <header className={s.top}>
-      <div className={s.hStack}>
-        {name ? (
-          <span
-            className={`${s.hTitle} ${s.hItem} ${pos(0)}`}
-            aria-hidden={active !== 0}
-          >
-            {name}
-          </span>
-        ) : (
-          <Link
-            href="/"
-            className={`${s.mark} ${s.hItem} ${pos(0)}`}
-            aria-label="BUILD Ventures"
-            tabIndex={active === 0 ? 0 : -1}
-          >
-            BUILD
-          </Link>
-        )}
-        {titles.map((t, i) => (
-          <span
-            key={t}
-            className={`${s.hTitle} ${s.hItem} ${pos(i + 1)}`}
-            aria-hidden={active !== i + 1}
-          >
-            {t}
-          </span>
-        ))}
-      </div>
-      <div className={s.topRight}>
-        {week ? (
-          <div className={s.topWeek}>
-            <WeekPicker
-              compact
-              current={week.current}
-              total={week.total}
-              options={week.options}
-              dates={week.dates}
-            />
-          </div>
-        ) : null}
-        <ThemeToggle />
-        <SiteMenu className={s.topBurger} />
-      </div>
-    </header>
+    <>
+      {titles.length ? (
+        <nav className={s.rail} aria-label="Sections">
+          {names.map((t, i) => (
+            <button
+              key={t}
+              type="button"
+              className={`${s.railTick} ${i === active ? s.railOn : ""}`}
+              onClick={() => goTo(i)}
+              aria-label={t}
+              aria-current={i === active ? "true" : undefined}
+            >
+              <span />
+            </button>
+          ))}
+        </nav>
+      ) : null}
+      <header className={s.top}>
+        <div className={s.hStack}>
+          {name ? (
+            <span
+              className={`${s.hTitle} ${s.hItem} ${pos(0)}`}
+              aria-hidden={active !== 0}
+            >
+              {name}
+            </span>
+          ) : (
+            <Link
+              href="/"
+              className={`${s.mark} ${s.hItem} ${pos(0)}`}
+              aria-label="BUILD Ventures"
+              tabIndex={active === 0 ? 0 : -1}
+            >
+              BUILD
+            </Link>
+          )}
+          {titles.map((t, i) => (
+            <span
+              key={t}
+              className={`${s.hTitle} ${s.hItem} ${pos(i + 1)}`}
+              aria-hidden={active !== i + 1}
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+        <div className={s.topRight}>
+          {week ? (
+            <div className={s.topWeek}>
+              <WeekPicker
+                compact
+                current={week.current}
+                total={week.total}
+                options={week.options}
+                dates={week.dates}
+              />
+            </div>
+          ) : null}
+          <ThemeToggle />
+          <SiteMenu className={s.topBurger} />
+        </div>
+      </header>
+    </>
   );
 }
 
