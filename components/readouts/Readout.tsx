@@ -15,7 +15,6 @@ import {
   fmtDay,
   fmtLong,
   getSchool,
-  progress,
   publishedWeeks,
   readoutHref,
 } from "@/lib/readouts/registry";
@@ -101,13 +100,7 @@ function questionsFor(
 }
 
 /** Header titles for each section after the first, in page order. */
-const SECTION_TITLES = [
-  "Team",
-  "Progress",
-  "Deliverables",
-  "Student Updates",
-  "Featured Projects",
-];
+const SECTION_TITLES = ["Updates", "Deliverables", "Team", "Featured Projects"];
 
 /** One or two questions a parent or teacher could ask this student about this week. */
 function studentQuestions(
@@ -290,66 +283,6 @@ function TeamGrid({ p, roster }: { p: Project; roster: Student[] }) {
         ))}
       </ul>
     </section>
-  );
-}
-
-function Checkpoints({ p, week }: { p: Project; week: number }) {
-  const { total } = progress(p, week);
-  const current = p.milestones.find(
-    (m) =>
-      !(m.doneWeek && m.doneWeek <= week) &&
-      m.startedWeek &&
-      m.startedWeek <= week,
-  );
-  const lastDone = p.milestones.reduce(
-    (acc, m, i) => (m.doneWeek && m.doneWeek <= week ? i : acc),
-    -1,
-  );
-  const fill = lastDone < 0 ? 0 : (lastDone / (total - 1)) * 100;
-  // Dots sit at the left of each column, so the bar runs from the first dot to the last.
-  const dotCenter = 16;
-  return (
-    <div className={s.track}>
-      <div
-        className={s.trackBar}
-        style={{
-          marginLeft: dotCenter,
-          marginRight: `calc(${100 / total}% - ${dotCenter}px)`,
-        }}
-      >
-        <div className={s.trackFill} style={{ width: `${fill}%` }} />
-      </div>
-      <ol
-        className={s.stops}
-        style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}
-      >
-        {p.milestones.map((m, i) => {
-          const isDone = !!m.doneWeek && m.doneWeek <= week;
-          const isNow = !isDone && current?.id === m.id;
-          const isNew = isDone && m.doneWeek === week;
-          const cls = [
-            s.stop,
-            isDone ? s.stopDone : "",
-            isNow ? s.stopNow : "",
-            isNew ? s.stopNew : "",
-          ].join(" ");
-          return (
-            <li key={m.id} className={cls}>
-              <span className={s.dot}>{isDone ? "✓" : i + 1}</span>
-              <span className={s.stopText}>
-                <span className={s.stopLabel}>{m.title}</span>
-                <span
-                  className={`${s.stopState} ${isDone ? s.stateDone : isNow ? s.stateNow : ""}`}
-                >
-                  {isDone ? "Complete" : isNow ? "In progress" : "Up next"}
-                </span>
-                <span className={s.stopDetail}>{m.detail}</span>
-              </span>
-            </li>
-          );
-        })}
-      </ol>
-    </div>
   );
 }
 
@@ -676,7 +609,7 @@ function StudentTable({
 function Lists({ w }: { w: Week }) {
   const blocks: [string, string, string[]][] = [
     ["win", "Wins", [...w.done, ...w.wins]],
-    ["risk", "Risks", [...w.problems, ...w.concerns]],
+    ["risk", "Concerns", [...w.problems, ...w.concerns]],
     ["next", "Next", w.next],
   ];
   const shown = blocks.filter(([, , items]) => items.length);
@@ -840,38 +773,7 @@ export function Readout({
         </section>
       </section>
 
-      <section className={s.snap} data-snap id="team">
-        <TeamGrid p={p} roster={roster} />
-      </section>
-
-      <section className={s.snap} data-snap id="progress">
-        <section className={s.section}>
-          <Checkpoints p={p} week={w.n} />
-        </section>
-
-        {w.metrics?.length ? (
-          <section className={s.section}>
-            <h2 className={s.h2}>Numbers</h2>
-            <div className={s.stats}>
-              {w.metrics.map((m) => (
-                <div key={m.label} className={s.stat}>
-                  <b>
-                    {m.value.toLocaleString()}
-                    {m.unit ?? ""}
-                  </b>
-                  <span>{m.label}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
-      </section>
-
-      <section className={s.snap} data-snap id="deliverables">
-        <Deliverables p={p} week={w.n} />
-      </section>
-
-      <section className={s.snap} data-snap id="students">
+      <section className={s.snap} data-snap id="updates">
         <section className={s.section}>
           <StudentTable
             weekEnd={w.end}
@@ -894,6 +796,14 @@ export function Readout({
             showQuestions={viewer?.role !== "student"}
           />
         </section>
+      </section>
+
+      <section className={s.snap} data-snap id="deliverables">
+        <Deliverables p={p} week={w.n} />
+      </section>
+
+      <section className={s.snap} data-snap id="team">
+        <TeamGrid p={p} roster={roster} />
       </section>
 
       <section className={s.snap} data-snap id="featured">

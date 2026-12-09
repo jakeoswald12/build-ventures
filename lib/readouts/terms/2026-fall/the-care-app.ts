@@ -42,9 +42,9 @@ export const careApp: Project = {
     {
       name: "Jake Oswald",
       role: "Advisor",
-      title: "Director of the Accelerator Program",
-      org: "Austin Christian University",
-      orgUrl: "https://www.austinchristianuniversity.org",
+      title: "Managing Partner",
+      org: "BUILD Ventures",
+      orgUrl: "https://www.build-ventures.com",
       city: "Minneapolis",
       state: "Minnesota",
       photo: "/images/readouts/jake-oswald.webp",
