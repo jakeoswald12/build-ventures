@@ -1,7 +1,9 @@
 "use client";
 
 import { Children, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { SiteMenu } from "@/components/site/SiteMenu";
 import {
   ChevronDown,
   ChevronLeft,
@@ -343,4 +345,119 @@ export function FeaturedCarousel({
       ) : null}
     </div>
   );
+}
+
+/**
+ * Full-width header. BUILD sits far left; the theme toggle and the site menu sit far right.
+ * On a page with sections, the BUILD mark lifts out as you leave the first section and the
+ * current section's title lifts in, and the reverse on the way back up.
+ */
+export function ReadoutHeader({ titles = [] }: { titles?: string[] }) {
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    if (!titles.length) return;
+    const els = [...document.querySelectorAll<HTMLElement>("[data-snap]")];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries)
+          if (e.isIntersecting) setActive(els.indexOf(e.target as HTMLElement));
+      },
+      { rootMargin: "-45% 0px -54% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [titles.length]);
+  const pos = (i: number) =>
+    i < active ? s.hUp : i > active ? s.hDown : s.hOn;
+  return (
+    <header className={s.top}>
+      <div className={s.hStack}>
+        <Link
+          href="/"
+          className={`${s.mark} ${s.hItem} ${pos(0)}`}
+          aria-label="BUILD Ventures"
+          tabIndex={active === 0 ? 0 : -1}
+        >
+          BUILD
+        </Link>
+        {titles.map((t, i) => (
+          <span
+            key={t}
+            className={`${s.hTitle} ${s.hItem} ${pos(i + 1)}`}
+            aria-hidden={active !== i + 1}
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+      <div className={s.topRight}>
+        <ThemeToggle />
+        <SiteMenu className={s.topBurger} />
+      </div>
+    </header>
+  );
+}
+
+/**
+ * Snaps between the page's sections. Short sections jump to the next one on any scroll;
+ * a section taller than the screen scrolls freely and moves on once its end is in view.
+ * Done in script because CSS snapping can trap the reader at the end of a tall section.
+ */
+export function SnapScroller({ header = 64 }: { header?: number }) {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let last = window.scrollY;
+    let dir = 0;
+    let timer = 0;
+    let busyUntil = 0;
+    const sections = () =>
+      [...document.querySelectorAll<HTMLElement>("[data-snap]")].map((el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          top: r.top + window.scrollY,
+          bottom: r.bottom + window.scrollY,
+        };
+      });
+    const go = (y: number) => {
+      const target = Math.round(y - header);
+      if (Math.abs(target - window.scrollY) < 2) return;
+      busyUntil = Date.now() + 900;
+      window.scrollTo({ top: target, behavior: "smooth" });
+    };
+    const settle = () => {
+      if (Date.now() < busyUntil) return;
+      const vh = window.innerHeight - header;
+      const topLine = window.scrollY + header;
+      const bottomLine = window.scrollY + window.innerHeight;
+      const list = sections();
+      const i = list.findIndex(
+        (x) => topLine >= x.top - 1 && topLine < x.bottom - 1,
+      );
+      if (i < 0) return;
+      const cur = list[i];
+      const next = list[i + 1];
+      const fits = cur.bottom - cur.top <= vh + 2;
+      const into = topLine - cur.top;
+      if (dir > 0) {
+        if (into < 2) return;
+        if (next && (fits || next.top < bottomLine - 2)) go(next.top);
+      } else if (dir < 0) {
+        if (into < 2) return;
+        if (fits || into < vh * 0.5) go(cur.top);
+      }
+    };
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y !== last) dir = y > last ? 1 : -1;
+      last = y;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(settle, 140);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer);
+    };
+  }, [header]);
+  return null;
 }

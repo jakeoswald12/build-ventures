@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type {
   Deliverable,
@@ -23,22 +22,17 @@ import {
   Beacon,
   FeaturedCarousel,
   LiveScreen,
+  ReadoutHeader,
   RevealObserver,
-  ThemeToggle,
+  SnapScroller,
   WeekPicker,
 } from "./client";
 import s from "./readouts.module.css";
 
+/** The readout header. `right` is kept for older callers and no longer shown. */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function TopBar({ right }: { right?: React.ReactNode }) {
-  return (
-    <div className={s.top}>
-      <Link href="/" className={s.mark} aria-label="BUILD Ventures">
-        BUILD
-      </Link>
-      <ThemeToggle />
-    </div>
-  );
+  return <ReadoutHeader />;
 }
 
 function Avatar({
@@ -103,6 +97,31 @@ function questionsFor(
       qs[2],
     ];
   return qs;
+}
+
+/** Header titles for each section after the first, in page order. */
+const SECTION_TITLES = [
+  "Team & Progress",
+  "Deliverables",
+  "Student Updates",
+  "Featured Projects",
+];
+
+/** One or two questions a parent or teacher could ask this student about this week. */
+function studentQuestions(
+  sw: StudentWeek | undefined,
+  w: Week,
+  outstanding: string[],
+  detail: boolean,
+): string[] {
+  if (!sw || sw.status === "left") return [];
+  // A concern stays private to the people who can see it, so others get neutral questions.
+  const hidden = !detail && sw.status === "flag";
+  if (!hidden && (sw.questions?.length || sw.status === "flag"))
+    return questionsFor(sw, w, outstanding).slice(0, 2);
+  if (outstanding[0])
+    return [`Where are you on “${outstanding[0].replace(/\.$/, "")}”?`];
+  return [w.questions[2] ?? w.questions[0]].filter(Boolean);
 }
 
 const STATE_ABBR: Record<string, string> = {
@@ -393,7 +412,6 @@ function Deliverables({ p, week }: { p: Project; week: number }) {
   );
   return (
     <section className={s.section}>
-      <h2 className={s.h2}>Deliverables</h2>
       <div className={s.deliverables}>
         {items.map((d) => {
           const st = deliverableStatus(d, week);
@@ -470,12 +488,14 @@ function StudentCard({
   mine,
   detail,
   outstanding,
+  questions,
 }: {
   st: Student;
   sw: StudentWeek;
   mine: boolean;
   detail: boolean;
   outstanding: string[];
+  questions: string[];
 }) {
   const flagged = sw.status === "flag" && detail;
   const left = sw.status === "left";
@@ -543,6 +563,16 @@ function StudentCard({
               </ul>
             )}
           </div>
+          {questions.length ? (
+            <div className={s.sBlock}>
+              <h4>Questions to Ask</h4>
+              <ul>
+                {questions.map((q) => (
+                  <li key={q}>{q}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </div>
       ) : null}
 
@@ -620,8 +650,7 @@ function FeaturedSlide({ f }: { f: Featured }) {
 function FeaturedProjects({ items }: { items: Featured[] }) {
   if (!items.length) return null;
   return (
-    <section className={`${s.section} ${s.ruled}`}>
-      <h2 className={s.h2}>Featured Projects</h2>
+    <section className={s.section}>
       <FeaturedCarousel>
         {items.map((f) => (
           <FeaturedSlide key={f.slug} f={f} />
@@ -675,7 +704,7 @@ export function Readout({
   const out = (st: Student) => outstandingFor(p, st, w.students[st.id], w.n);
 
   return (
-    <main className={s.page}>
+    <main className={`${s.page} ${s.snapPage}`}>
       <Beacon
         token={viewer?.token}
         project={`${p.term}/${p.slug}`}
@@ -683,160 +712,150 @@ export function Readout({
         view={viewer?.role ?? "public"}
       />
       <RevealObserver />
-      <TopBar right={previewLabel ?? `${p.termLabel} readout`} />
+      <SnapScroller />
+      <ReadoutHeader titles={SECTION_TITLES} />
 
-      <header className={s.head}>
-        <h1 className={s.srOnly}>{p.name}</h1>
-        <ProductCard product={p.product} />
-        {w.status === "draft" ? (
-          <div className={`${s.banner} ${s.bannerDraft}`}>
-            This week is a draft waiting for review. It goes out Friday
-            afternoon once approved.
-          </div>
-        ) : null}
-        {ownFlag ? (
-          <div className={`${s.banner} ${s.bannerFlag}`}>
-            <strong>Heads-up before Friday.</strong> Your card is marked as a
-            concern: {ownFlag.flag} Your parents and teacher will see this in
-            Friday’s update. Post a work update in your team’s Slack channel
-            before Friday at 9 am to clear it.
-          </div>
-        ) : null}
-      </header>
+      <section className={s.snap} data-snap id="overview">
+        <header className={s.head}>
+          <h1 className={s.srOnly}>{p.name}</h1>
+          <ProductCard product={p.product} />
+          {w.status === "draft" ? (
+            <div className={`${s.banner} ${s.bannerDraft}`}>
+              This week is a draft waiting for review. It goes out Friday
+              afternoon once approved.
+            </div>
+          ) : null}
+          {ownFlag ? (
+            <div className={`${s.banner} ${s.bannerFlag}`}>
+              <strong>Heads-up before Friday.</strong> Your card is marked as a
+              concern: {ownFlag.flag} Your parents and teacher will see this in
+              Friday’s update. Post a work update in your team’s Slack channel
+              before Friday at 9 am to clear it.
+            </div>
+          ) : null}
+        </header>
 
-      <section className={s.section}>
-        <WeekPicker
-          current={w.n}
-          total={p.termWeeks}
-          options={[...weeks].reverse().map((x) => ({
-            n: x.n,
-            href: readoutHref(p, { w: x.n, r: viewer?.token }),
-            draft: x.status === "draft",
-          }))}
-        />
-        <p className={s.weekDates}>
-          {fmtDay(w.start)} – {fmtDay(w.end)} ·{" "}
-          {w.status === "draft"
-            ? "Draft, not sent"
-            : `Published ${fmtLong(w.published)}`}
-        </p>
-        <Lists w={w} />
-        {w.founderNote ? (
-          <blockquote className={s.quote}>
-            <p>“{w.founderNote.quote}”</p>
-            <footer>
-              {w.founderNote.by}, {p.founder.title.toLowerCase()} of{" "}
-              {p.founder.company} · {w.founderNote.source}
-            </footer>
-          </blockquote>
-        ) : null}
-      </section>
-
-      <TeamGrid p={p} roster={roster} />
-
-      <section className={s.section}>
-        <h2 className={s.h2}>Progress</h2>
-        <Checkpoints p={p} week={w.n} />
-      </section>
-
-      {w.metrics?.length ? (
         <section className={s.section}>
-          <h2 className={s.h2}>Numbers</h2>
-          <div className={s.stats}>
-            {w.metrics.map((m) => (
-              <div key={m.label} className={s.stat}>
-                <b>
-                  {m.value.toLocaleString()}
-                  {m.unit ?? ""}
-                </b>
-                <span>{m.label}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      <Deliverables p={p} week={w.n} />
-
-      <section className={s.section}>
-        <h2 className={s.h2}>Student Updates</h2>
-        <div className={s.students}>
-          {ordered.map((st) => (
-            <StudentCard
-              key={st.id}
-              st={st}
-              sw={w.students[st.id]}
-              mine={mineIds.includes(st.id)}
-              detail={canSeeDetail(viewer, st.id)}
-              outstanding={out(st)}
-            />
-          ))}
-        </div>
-      </section>
-
-      {viewer?.role !== "staff" && viewer?.role !== "student" ? (
-        <section className={s.section}>
-          {mine.length ? (
-            mine.map((st) => (
-              <div key={st.id} className={s.qGroup}>
-                <h2 className={s.h2}>
-                  {mine.length > 1
-                    ? `Questions to Ask ${st.first}`
-                    : "Questions to Ask"}
-                </h2>
-                <ul className={s.qCard}>
-                  {questionsFor(w.students[st.id], w, out(st)).map((qq) => (
-                    <li key={qq}>{qq}</li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          ) : (
-            <>
-              <h2 className={s.h2}>Questions to Ask</h2>
-              <ul className={s.qCard}>
-                {w.questions.map((qq) => (
-                  <li key={qq}>{qq}</li>
-                ))}
-              </ul>
-            </>
-          )}
-        </section>
-      ) : null}
-
-      <FeaturedProjects items={featured} />
-
-      {staff ? (
-        <section className={s.section}>
-          <h2 className={s.h2}>Sources</h2>
-          <p className={s.sub}>
-            Staff only. Every line above comes from one of these.
+          <WeekPicker
+            current={w.n}
+            total={p.termWeeks}
+            options={[...weeks].reverse().map((x) => ({
+              n: x.n,
+              href: readoutHref(p, { w: x.n, r: viewer?.token }),
+              draft: x.status === "draft",
+            }))}
+          />
+          <p className={s.weekDates}>
+            {fmtDay(w.start)} – {fmtDay(w.end)} ·{" "}
+            {w.status === "draft"
+              ? "Draft, not sent"
+              : `Published ${fmtLong(w.published)}`}
           </p>
-          <ul className={s.sources}>
-            {w.sources.map((src, i) => (
-              <li key={i}>
-                <span>{src.channel}</span>
-                <span>{src.date}</span>
-                <span>
-                  {src.by}: {src.note}{" "}
-                  {src.url ? (
-                    <a href={src.url} target="_blank" rel="noreferrer">
-                      Open
-                    </a>
-                  ) : null}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <Lists w={w} />
+          {w.founderNote ? (
+            <blockquote className={s.quote}>
+              <p>“{w.founderNote.quote}”</p>
+              <footer>
+                {w.founderNote.by}, {p.founder.title.toLowerCase()} of{" "}
+                {p.founder.company} · {w.founderNote.source}
+              </footer>
+            </blockquote>
+          ) : null}
         </section>
-      ) : null}
+      </section>
 
-      <footer className={s.foot}>
-        <span>
-          Questions? Reply to the email or write to{" "}
-          <a href="mailto:jake@buildventures.com">jake@buildventures.com</a>.
-        </span>
-      </footer>
+      <section className={s.snap} data-snap id="team">
+        <TeamGrid p={p} roster={roster} />
+
+        <section className={s.section}>
+          <h2 className={s.h2}>Progress</h2>
+          <Checkpoints p={p} week={w.n} />
+        </section>
+
+        {w.metrics?.length ? (
+          <section className={s.section}>
+            <h2 className={s.h2}>Numbers</h2>
+            <div className={s.stats}>
+              {w.metrics.map((m) => (
+                <div key={m.label} className={s.stat}>
+                  <b>
+                    {m.value.toLocaleString()}
+                    {m.unit ?? ""}
+                  </b>
+                  <span>{m.label}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
+      </section>
+
+      <section className={s.snap} data-snap id="deliverables">
+        <Deliverables p={p} week={w.n} />
+      </section>
+
+      <section className={s.snap} data-snap id="students">
+        <section className={s.section}>
+          <div className={s.students}>
+            {ordered.map((st) => (
+              <StudentCard
+                key={st.id}
+                st={st}
+                sw={w.students[st.id]}
+                mine={mineIds.includes(st.id)}
+                detail={canSeeDetail(viewer, st.id)}
+                outstanding={out(st)}
+                questions={
+                  viewer?.role === "student"
+                    ? []
+                    : studentQuestions(
+                        w.students[st.id],
+                        w,
+                        out(st),
+                        canSeeDetail(viewer, st.id),
+                      )
+                }
+              />
+            ))}
+          </div>
+        </section>
+      </section>
+
+      <section className={s.snap} data-snap id="featured">
+        <FeaturedProjects items={featured} />
+
+        {staff ? (
+          <section className={s.section}>
+            <h2 className={s.h2}>Sources</h2>
+            <p className={s.sub}>
+              Staff only. Every line above comes from one of these.
+            </p>
+            <ul className={s.sources}>
+              {w.sources.map((src, i) => (
+                <li key={i}>
+                  <span>{src.channel}</span>
+                  <span>{src.date}</span>
+                  <span>
+                    {src.by}: {src.note}{" "}
+                    {src.url ? (
+                      <a href={src.url} target="_blank" rel="noreferrer">
+                        Open
+                      </a>
+                    ) : null}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        <footer className={s.foot}>
+          <span>
+            Questions? Reply to the email or write to{" "}
+            <a href="mailto:jake@buildventures.com">jake@buildventures.com</a>.
+          </span>
+        </footer>
+      </section>
     </main>
   );
 }
