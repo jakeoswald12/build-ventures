@@ -89,12 +89,7 @@ function Checkpoints({ p, week }: { p: Project; week: number }) {
           return (
             <li key={m.id} className={cls} title={m.detail}>
               <span className={s.dot}>{isDone ? '✓' : i + 1}</span>
-              <span className={s.stopLabel}>
-                {m.title}
-                <span className={s.stopWhen}>
-                  {isDone ? (isNew ? `Done this week` : `Done week ${m.doneWeek}`) : isNow ? 'In progress' : 'Not started'}
-                </span>
-              </span>
+              <span className={s.stopLabel}>{m.title}</span>
             </li>
           )
         })}
@@ -166,7 +161,7 @@ const deliverableStatus = (d: Deliverable, week: number): DStatus =>
   d.doneWeek && d.doneWeek <= week ? 'complete' : d.startedWeek && d.startedWeek <= week ? 'progress' : 'scoped'
 const D_LABEL: Record<DStatus, string> = { complete: 'Complete', progress: 'In progress', scoped: 'Scoped' }
 
-function Deliverables({ p, week, names }: { p: Project; week: number; names: Record<string, string> }) {
+function Deliverables({ p, week }: { p: Project; week: number }) {
   if (!p.deliverables.length) return null
   const order: Record<DStatus, number> = { complete: 0, progress: 1, scoped: 2 }
   const items = [...p.deliverables].sort((a, b) => order[deliverableStatus(a, week)] - order[deliverableStatus(b, week)])
@@ -178,30 +173,32 @@ function Deliverables({ p, week, names }: { p: Project; week: number; names: Rec
           const st = deliverableStatus(d, week)
           return (
             <article key={d.id} className={s.deliverable}>
-              <div className={s.dHead}>
-                <h3>{d.title}</h3>
-                <span className={`${s.chip} ${st === 'complete' ? s.chipComplete : st === 'progress' ? s.chipProgress : s.chipScoped}`}>{D_LABEL[st]}</span>
-              </div>
-              <p className={s.muted}>{d.detail}</p>
-              {d.by?.length ? <p className={s.by}>By {d.by.map((id) => names[id]).join(', ')}</p> : null}
-              {st !== 'scoped' && d.media?.length ? (
-                <div className={s.media}>
-                  {d.media.map((m) =>
+              <div className={s.dVisual}>
+                {st !== 'scoped' && d.media?.length ? (
+                  d.media.map((m) =>
                     m.type === 'video' ? (
                       <video key={m.src} src={m.src} controls preload="none" playsInline />
                     ) : (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img key={m.src} src={m.src} alt={m.caption ?? d.title} />
                     ),
-                  )}
+                  )
+                ) : (
+                  <div className={s.dPlaceholder} aria-hidden />
+                )}
+              </div>
+              <div className={s.dBody}>
+                <div className={s.dHead}>
+                  <h3>{d.title}</h3>
+                  <span className={`${s.chip} ${st === 'complete' ? s.chipComplete : st === 'progress' ? s.chipProgress : s.chipScoped}`}>{D_LABEL[st]}</span>
                 </div>
-              ) : null}
-              {st !== 'scoped' && d.note ? <p className={s.note}>{d.note}</p> : null}
-              {st !== 'scoped' && d.url ? (
-                <a className={s.btn} href={d.url} target="_blank" rel="noreferrer">
-                  {d.cta ?? 'View it'} <ArrowUpRight size={16} />
-                </a>
-              ) : null}
+                <p className={s.muted}>{d.detail}</p>
+                {st !== 'scoped' && d.url ? (
+                  <a className={s.btn} href={d.url} target="_blank" rel="noreferrer">
+                    {d.cta ?? 'View it'} <ArrowUpRight size={16} />
+                  </a>
+                ) : null}
+              </div>
             </article>
           )
         })}
@@ -241,8 +238,6 @@ function StudentCard({ st, sw, mine, detail, outstanding }: { st: Student; sw: S
       </div>
 
       {left ? <p className={s.empty}>{st.leftNote}</p> : null}
-      {flagged && sw.flag ? <div className={s.alert}>{sw.flag}</div> : null}
-      {sw.standout ? <div className={s.praise}>{sw.standout}</div> : null}
 
       {!left ? (
         <div className={s.sCols}>
@@ -255,7 +250,7 @@ function StudentCard({ st, sw, mine, detail, outstanding }: { st: Student; sw: S
                 ))}
               </ul>
             ) : (
-              <p className={s.empty}>None</p>
+              <p className={`${s.none} ${s.noneBad}`}>None</p>
             )}
           </div>
           <div className={s.sBlock}>
@@ -267,7 +262,7 @@ function StudentCard({ st, sw, mine, detail, outstanding }: { st: Student; sw: S
                 ))}
               </ul>
             ) : (
-              <p className={s.empty}>None</p>
+              <p className={`${s.none} ${s.noneGood}`}>None</p>
             )}
           </div>
         </div>
@@ -317,10 +312,11 @@ function Lists({ w }: { w: Week }) {
 
 function FeaturedCard({ f }: { f: Featured }) {
   return (
-    <section className={s.section}>
+    <section className={`${s.section} ${s.ruled}`}>
       <div className={s.other}>
         <h2 className={s.otherLabel}>Another BUILD project</h2>
         <div className={s.otherGrid}>
+          <Devices name={f.name} image={f.image} />
           <div className={s.otherText}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className={s.otherLogo} src={f.logo} alt={f.name} />
@@ -330,9 +326,8 @@ function FeaturedCard({ f }: { f: Featured }) {
                 <li key={b}>{b}</li>
               ))}
             </ul>
-            <Buttons links={f.links} light />
+            <Buttons links={f.links} />
           </div>
-          <Devices name={f.name} image={f.image} />
         </div>
       </div>
     </section>
@@ -342,7 +337,6 @@ function FeaturedCard({ f }: { f: Featured }) {
 export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; viewer?: Recipient; previewLabel?: string }) {
   const staff = viewer?.role === 'staff'
   const weeks = publishedWeeks(p, staff)
-  const names = Object.fromEntries(p.students.map((x) => [x.id, x.name]))
   const roster = p.students.filter((st) => st.joinedWeek <= w.n && (!st.leftWeek || st.leftWeek >= w.n) && w.students[st.id])
   const mineIds = viewer && viewer.role !== 'staff' ? viewer.students : []
   // Team leader first, then by contribution: standouts, active, no update, concerns, left.
@@ -430,7 +424,7 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
       ) : null}
 
       <ProductCard product={p.product} />
-      <Deliverables p={p} week={w.n} names={names} />
+      <Deliverables p={p} week={w.n} />
 
       <section className={s.section}>
         <h2 className={s.h2}>Students</h2>
@@ -500,7 +494,6 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
       ) : null}
 
       <footer className={s.foot}>
-        <span>BUILD Ventures sends this readout every Friday during the term.</span>
         <span>
           Questions? Reply to the email or write to <a href="mailto:jake@buildventures.com">jake@buildventures.com</a>.
         </span>

@@ -352,17 +352,18 @@
 
 /* ── Featured project ────────────────────────────────── */
 .other {
-  background: var(--ink);
-  color: var(--bone);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
   border-radius: 18px;
   padding: clamp(22px, 4vw, 40px);
 }
-.other .h2 { color: var(--bone); }
+
 .otherName { font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 0.9; text-transform: uppercase; }
-.otherOne { margin-top: 10px; max-width: 56ch; color: rgba(236, 234, 227, 0.78); }
+.otherOne { max-width: 56ch; color: var(--ink-2); }
 .other ul { margin-top: 18px; display: grid; gap: 8px; }
 .other li { position: relative; padding-left: 16px; }
-.other li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--bone); }
+.other li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
 .otherNote { margin-top: 16px; font-size: 0.9rem; color: rgba(236, 234, 227, 0.7); }
 
 /* ── Sources (staff) ─────────────────────────────────── */
@@ -450,7 +451,12 @@
 .btnLight.btnGhost:hover { background: var(--bone); color: var(--ink); }
 
 .deliverables { display: grid; gap: 12px; }
-.deliverable { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.deliverable { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 760px) { .deliverable { grid-template-columns: 1fr; } }
+.dBody { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+.dVisual { display: flex; gap: 8px; overflow-x: auto; }
+.dVisual img, .dVisual video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+.dPlaceholder { width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; border: 1.5px dashed rgba(14, 14, 12, 0.22); }
 .dHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .dHead h3 { font-size: 1.08rem; font-weight: 650; }
 .by { font-size: 0.85rem; color: var(--ink-2); }
@@ -467,9 +473,15 @@
 .sBlock .empty { font-size: 0.92rem; }
 
 /* Featured project */
-.otherLabel { font-size: 0.95rem; font-weight: 600; color: rgba(236, 234, 227, 0.7); margin-bottom: 18px; }
-.otherGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px; align-items: center; }
+.otherLabel { font-size: 0.95rem; font-weight: 600; color: var(--ink-2); margin-bottom: 18px; }
+.otherGrid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: center; }
 @media (max-width: 760px) { .otherGrid { grid-template-columns: 1fr; } }
 .otherText { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
 .otherText ul { margin-top: 0; }
-.otherLogo { height: 40px; width: auto; max-width: 240px; object-fit: contain; }
+.otherLogo { height: 40px; width: auto; max-width: 240px; object-fit: contain; filter: invert(1) hue-rotate(180deg); }
+
+.ruled { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
+.none { font-weight: 650; font-size: 0.95rem; }
+.noneBad { color: #b42318; }
+.noneGood { color: #1f6b34; }
+@media (min-width: 761px) { .sCols { margin-left: 70px; } }
