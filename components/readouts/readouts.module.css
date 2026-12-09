@@ -442,7 +442,7 @@
 
 /* ── Product card, deliverables, student columns ─────── */
 .featureText { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-.logo { height: 34px; width: auto; max-width: 220px; object-fit: contain; }
+.logo { height: 52px; width: auto; max-width: 280px; object-fit: contain; margin-bottom: 4px; }
 .logoDark { filter: brightness(0); }
 .productName { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 0.9; text-transform: uppercase; }
 .btnLight { background: var(--bone); color: var(--ink); }
