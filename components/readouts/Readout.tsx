@@ -240,8 +240,8 @@ function TeamGrid({ p, roster }: { p: Project; roster: Student[] }) {
       })),
   ];
   const n = people.length;
-  // Seven or fewer people fit on one row; larger teams wrap four to a row.
-  const cols = n <= 7 ? n : 4;
+  // Two rows, the first one no shorter than the second.
+  const cols = Math.ceil(n / 2);
   return (
     <section className={s.section}>
       <ul
