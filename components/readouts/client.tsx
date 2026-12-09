@@ -164,28 +164,58 @@ export function LiveScreen({
 }
 
 /** "Week 12 of 14" as a dropdown that jumps to another week. */
+/** The section in view right now, so a week switch can land on the same one. */
+const sectionInView = () => {
+  const els = [...document.querySelectorAll<HTMLElement>("[data-snap]")];
+  const mid = window.innerHeight / 2;
+  return els.find((el) => {
+    const r = el.getBoundingClientRect();
+    return r.top <= mid && r.bottom > mid;
+  })?.id;
+};
+
 export function WeekPicker({
   current,
   total,
   options,
+  compact,
 }: {
   current: number;
   total: number;
   options: { n: number; href: string; draft?: boolean }[];
+  compact?: boolean;
 }) {
   const router = useRouter();
+  // After a week switch, put the reader back on the section they were reading.
+  useEffect(() => {
+    let id: string | null = null;
+    try {
+      id = sessionStorage.getItem("readout-section");
+      sessionStorage.removeItem("readout-section");
+    } catch {}
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 64;
+    window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
+  }, [current]);
   return (
-    <label className={s.picker}>
+    <label className={`${s.picker} ${compact ? s.pickerCompact : ""}`}>
       <span className={s.pickerText}>
         Week {current} of {total}
-        <ChevronDown size={22} strokeWidth={2.4} />
+        <ChevronDown size={compact ? 16 : 22} strokeWidth={2.4} />
       </span>
       <select
         aria-label="Choose a week"
         value={current}
         onChange={(e) => {
           const o = options.find((x) => x.n === Number(e.target.value));
-          if (o) router.push(o.href, { scroll: false });
+          if (!o) return;
+          try {
+            const id = sectionInView();
+            if (id) sessionStorage.setItem("readout-section", id);
+          } catch {}
+          router.push(o.href, { scroll: false });
         }}
       >
         {options.map((o) => (
@@ -352,7 +382,18 @@ export function FeaturedCarousel({
  * On a page with sections, the BUILD mark lifts out as you leave the first section and the
  * current section's title lifts in, and the reverse on the way back up.
  */
-export function ReadoutHeader({ titles = [] }: { titles?: string[] }) {
+export function ReadoutHeader({
+  titles = [],
+  week,
+}: {
+  titles?: string[];
+  week?: {
+    current: number;
+    total: number;
+    options: { n: number; href: string; draft?: boolean }[];
+    dates: string;
+  };
+}) {
   const [active, setActive] = useState(0);
   useEffect(() => {
     if (!titles.length) return;
@@ -391,6 +432,17 @@ export function ReadoutHeader({ titles = [] }: { titles?: string[] }) {
         ))}
       </div>
       <div className={s.topRight}>
+        {week ? (
+          <div className={s.topWeek}>
+            <WeekPicker
+              compact
+              current={week.current}
+              total={week.total}
+              options={week.options}
+            />
+            <span className={s.topDates}>{week.dates}</span>
+          </div>
+        ) : null}
         <ThemeToggle />
         <SiteMenu className={s.topBurger} />
       </div>

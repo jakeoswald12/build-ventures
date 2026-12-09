@@ -25,7 +25,6 @@ import {
   ReadoutHeader,
   RevealObserver,
   SnapScroller,
-  WeekPicker,
 } from "./client";
 import s from "./readouts.module.css";
 
@@ -722,7 +721,23 @@ export function Readout({
       />
       <RevealObserver />
       <SnapScroller />
-      <ReadoutHeader titles={SECTION_TITLES} />
+      <ReadoutHeader
+        titles={SECTION_TITLES}
+        week={{
+          current: w.n,
+          total: p.termWeeks,
+          options: [...weeks].reverse().map((x) => ({
+            n: x.n,
+            href: readoutHref(p, { w: x.n, r: viewer?.token }),
+            draft: x.status === "draft",
+          })),
+          dates: `${fmtDay(w.start)} – ${fmtDay(w.end)} · ${
+            w.status === "draft"
+              ? "Draft, not sent"
+              : `Published ${fmtLong(w.published)}`
+          }`,
+        }}
+      />
 
       <section className={s.snap} data-snap id="overview">
         <header className={s.head}>
@@ -745,21 +760,6 @@ export function Readout({
         </header>
 
         <section className={s.section}>
-          <WeekPicker
-            current={w.n}
-            total={p.termWeeks}
-            options={[...weeks].reverse().map((x) => ({
-              n: x.n,
-              href: readoutHref(p, { w: x.n, r: viewer?.token }),
-              draft: x.status === "draft",
-            }))}
-          />
-          <p className={s.weekDates}>
-            {fmtDay(w.start)} – {fmtDay(w.end)} ·{" "}
-            {w.status === "draft"
-              ? "Draft, not sent"
-              : `Published ${fmtLong(w.published)}`}
-          </p>
           <Lists w={w} />
           {w.founderNote ? (
             <blockquote className={s.quote}>

@@ -2182,3 +2182,35 @@
     color-mix(in srgb, rgba(240, 196, 40, 0.22) 100%, var(--paper))
   );
 }
+
+/* Week switcher in the header bar */
+.topWeek {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-right: 8px;
+  min-width: 0;
+}
+.pickerCompact .pickerText {
+  font-size: 0.95rem;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  gap: 4px;
+  color: var(--ink);
+}
+.pickerCompact:hover .pickerText {
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.topDates {
+  font-size: 0.8rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .topDates {
+    display: none;
+  }
+}
