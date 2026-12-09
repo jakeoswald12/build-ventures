@@ -278,19 +278,19 @@
   );
 }
 .win {
-  --wash: rgba(76, 175, 80, 0.26);
+  --wash: transparent;
 }
 .risk {
-  --wash: rgba(240, 196, 40, 0.32);
+  --wash: transparent;
 }
 .next {
   --wash: transparent;
 }
 :global(html.readout-dark) .win {
-  --wash: rgba(76, 175, 80, 0.2);
+  --wash: transparent;
 }
 :global(html.readout-dark) .risk {
-  --wash: rgba(240, 196, 40, 0.18);
+  --wash: transparent;
 }
 .list li {
   position: relative;
@@ -2166,4 +2166,19 @@
   .sCellWide {
     grid-column: 1 / -1;
   }
+}
+/* Not seen for over a week */
+.chipAway {
+  background: #f2c230;
+  color: #3a2c00;
+}
+.sInfoText .chipAway {
+  color: #3a2c00;
+}
+.sRowAway .sCells {
+  background: linear-gradient(
+    90deg,
+    var(--paper) 50%,
+    color-mix(in srgb, rgba(240, 196, 40, 0.22) 100%, var(--paper))
+  );
 }

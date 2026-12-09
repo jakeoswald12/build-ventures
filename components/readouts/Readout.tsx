@@ -549,12 +549,28 @@ type StudentRow = {
 };
 
 /** Who each student is sits to the left; their week sits in one shared table to the right. */
+/** Days between a "Nov 23" style date and the week's last day (YYYY-MM-DD). */
+function daysSince(lastSeen: string | undefined, weekEnd: string): number {
+  if (!lastSeen) return Infinity;
+  const end = new Date(`${weekEnd}T12:00:00`);
+  let seen = new Date(`${lastSeen}, ${end.getFullYear()} 12:00:00`);
+  if (Number.isNaN(seen.getTime())) return 0;
+  if (seen > end)
+    seen = new Date(`${lastSeen}, ${end.getFullYear() - 1} 12:00:00`);
+  return Math.round((end.getTime() - seen.getTime()) / 86400000);
+}
+
+/** A student not seen for more than this many days is marked Disengaged. */
+const DISENGAGED_AFTER_DAYS = 7;
+
 function StudentTable({
   rows,
   showQuestions,
+  weekEnd,
 }: {
   rows: StudentRow[];
   showQuestions: boolean;
+  weekEnd: string;
 }) {
   const heads = [
     "Completed This Week",
@@ -581,7 +597,10 @@ function StudentTable({
       </div>
       {rows.map(({ st, sw, mine, detail, outstanding, questions }) => {
         const left = sw.status === "left";
-        const flagged = sw.status === "flag" && detail;
+        const disengaged =
+          !left && daysSince(sw.lastUpdate, weekEnd) > DISENGAGED_AFTER_DAYS;
+        // Disengaged says the same thing as a concern, so a row shows one or the other.
+        const flagged = sw.status === "flag" && detail && !disengaged;
         const seen = [
           sw.lastUpdate ? `Last seen ${sw.lastUpdate}` : null,
           ...(sw.missed ?? []).map(
@@ -598,6 +617,7 @@ function StudentTable({
               left ? s.sRowLeft : "",
               sw.status === "standout" ? s.sRowStar : "",
               flagged ? s.sRowFlag : "",
+              disengaged ? s.sRowAway : "",
             ].join(" ")}
           >
             <div className={s.sCells}>
@@ -614,6 +634,11 @@ function StudentTable({
                   {sw.status === "standout" ? (
                     <span className={`${s.chip} ${s.chipStandout} ${s.sChip}`}>
                       Standout
+                    </span>
+                  ) : null}
+                  {disengaged ? (
+                    <span className={`${s.chip} ${s.chipAway} ${s.sChip}`}>
+                      Disengaged
                     </span>
                   ) : null}
                   {flagged ? (
@@ -849,6 +874,7 @@ export function Readout({
       <section className={s.snap} data-snap id="students">
         <section className={s.section}>
           <StudentTable
+            weekEnd={w.end}
             rows={ordered.map((st) => ({
               st,
               sw: w.students[st.id],
