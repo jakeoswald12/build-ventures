@@ -2294,3 +2294,7 @@
     color-mix(in srgb, rgba(160, 245, 70, 0.3) 100%, var(--paper))
   );
 }
+/* Header week picker: no underline on hover; the caret grows a touch instead. */
+.pickerCompact:hover .pickerText { text-decoration: none; }
+.pickerCompact .pickerText svg { transition: transform 0.25s var(--ease); }
+.pickerCompact:hover .pickerText svg { transform: scale(1.25); }
