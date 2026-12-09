@@ -569,3 +569,8 @@
 @media (prefers-reduced-motion: reduce) {
   :global(html.reveal-ready) [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
 }
+
+/* Hierarchy: titles are always darker than the text under them. */
+.sBlock h4 { color: var(--ink); }
+.sBlock li, .list li, .qCard li, .other li, .task { color: var(--ink-2); }
+.sBlock li::before { background: var(--ink-3); }
