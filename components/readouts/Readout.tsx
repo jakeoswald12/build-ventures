@@ -571,9 +571,8 @@ function StudentTable({
   return (
     <div className={s.sTable} style={{ ["--n" as string]: heads.length }}>
       <div className={`${s.sRow} ${s.sRowHead}`}>
-        <div />
         <div className={s.sCells}>
-          {heads.map((h) => (
+          {["Student", ...heads].map((h) => (
             <span key={h} className={s.sCell}>
               {h}
             </span>
@@ -601,29 +600,29 @@ function StudentTable({
               flagged ? s.sRowFlag : "",
             ].join(" ")}
           >
-            <div className={s.sInfo}>
-              <Avatar name={st.name} photo={st.photo} size={44} />
-              <div className={s.sInfoText}>
-                <b>{st.name}</b>
-                <span>
-                  {st.role === "Team leader" ? "Team Leader" : "Team Member"}
-                </span>
-                {!left && seen.length ? (
-                  <span className={s.sSeenSmall}>{seen.join(" · ")}</span>
-                ) : null}
-                {sw.status === "standout" ? (
-                  <span className={`${s.chip} ${s.chipStandout} ${s.sChip}`}>
-                    Standout
-                  </span>
-                ) : null}
-                {flagged ? (
-                  <span className={`${s.chip} ${s.chipFlag} ${s.sChip}`}>
-                    Concern
-                  </span>
-                ) : null}
-              </div>
-            </div>
             <div className={s.sCells}>
+              <div className={`${s.sCell} ${s.sInfo}`}>
+                <Avatar name={st.name} photo={st.photo} size={44} />
+                <div className={s.sInfoText}>
+                  <b>{st.name}</b>
+                  <span>
+                    {st.role === "Team leader" ? "Team Leader" : "Team Member"}
+                  </span>
+                  {!left && seen.length ? (
+                    <span className={s.sSeenSmall}>{seen.join(" · ")}</span>
+                  ) : null}
+                  {sw.status === "standout" ? (
+                    <span className={`${s.chip} ${s.chipStandout} ${s.sChip}`}>
+                      Standout
+                    </span>
+                  ) : null}
+                  {flagged ? (
+                    <span className={`${s.chip} ${s.chipFlag} ${s.sChip}`}>
+                      Concern
+                    </span>
+                  ) : null}
+                </div>
+              </div>
               {left ? (
                 <div className={`${s.sCell} ${s.sCellWide}`}>{st.leftNote}</div>
               ) : (

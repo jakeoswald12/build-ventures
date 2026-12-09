@@ -2015,12 +2015,10 @@
 }
 .sRow {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 20px;
 }
 .sCells {
   display: grid;
-  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  grid-template-columns: 230px repeat(var(--n, 3), minmax(0, 1fr));
   background: var(--paper);
   border: 1px solid var(--line);
   border-top: 0;
@@ -2069,14 +2067,13 @@
   background: var(--ink-3);
 }
 .sCellWide {
-  grid-column: 1 / -1;
+  grid-column: 2 / -1;
   font-style: italic;
 }
 .sInfo {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 0;
   min-width: 0;
 }
 .sInfoText {
@@ -2103,11 +2100,6 @@
   margin-top: 5px;
   font-size: 0.68rem;
   padding: 2px 8px;
-}
-.sRowMine .sInfoText b {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
 }
 .sRowLeft {
   opacity: 0.6;
@@ -2158,6 +2150,20 @@
     color: var(--ink);
   }
 }
-.sInfoText .chipStandout { color: #fff; }
-.sInfoText .chipFlag { color: #b42318; }
-.tText b { white-space: normal; }
+.sInfoText .chipStandout {
+  color: #fff;
+}
+.sInfoText .chipFlag {
+  color: #b42318;
+}
+.tText b {
+  white-space: normal;
+}
+@media (max-width: 860px) {
+  .sInfo::before {
+    display: none;
+  }
+  .sCellWide {
+    grid-column: 1 / -1;
+  }
+}
