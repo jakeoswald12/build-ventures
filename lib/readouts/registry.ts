@@ -1,64 +1,179 @@
-import type { Project, Recipient, School, Week } from './types'
-import { careApp } from './terms/2026-fall/the-care-app'
+import type { Project, Recipient, School, Week } from "./types";
+import { careApp } from "./terms/2026-fall/the-care-app";
 
-export const PROJECTS: Project[] = [careApp]
+export const PROJECTS: Project[] = [careApp];
+
+/* The progress bar holds six checkpoints at most. Fail the build if a project has more. */
+const MAX_CHECKPOINTS = 6;
+for (const p of PROJECTS) {
+  if (p.milestones.length > MAX_CHECKPOINTS) {
+    throw new Error(
+      `${p.name} has ${p.milestones.length} checkpoints; the progress bar holds ${MAX_CHECKPOINTS} at most.`,
+    );
+  }
+}
 
 export const SCHOOLS: School[] = [
-  { id: 'acu', name: 'Austin Christian University', city: 'Georgetown, TX', kind: 'university' },
-  { id: 'jupiter-christian', name: 'Jupiter Christian School', city: 'Jupiter, FL', kind: 'high-school' },
-  { id: 'san-marcos', name: 'San Marcos High School', city: 'San Diego, CA', kind: 'high-school' },
-  { id: 'midland-christian', name: 'Midland Christian School', city: 'Midland, TX', kind: 'high-school' },
-]
+  {
+    id: "acu",
+    name: "Austin Christian University",
+    city: "Georgetown, TX",
+    kind: "university",
+  },
+  {
+    id: "jupiter-christian",
+    name: "Jupiter Christian School",
+    city: "Jupiter, FL",
+    kind: "high-school",
+  },
+  {
+    id: "san-marcos",
+    name: "San Marcos High School",
+    city: "San Diego, CA",
+    kind: "high-school",
+  },
+  {
+    id: "midland-christian",
+    name: "Midland Christian School",
+    city: "Midland, TX",
+    kind: "high-school",
+  },
+];
 
 /* Projects outside the pilot that a pilot student is also on. They appear in emails
    and school summaries as plain text until their readouts exist. */
-export const OTHER_PROJECTS: Record<string, string> = { 'launch-kids': 'Launch.kids' }
+export const OTHER_PROJECTS: Record<string, string> = {
+  "launch-kids": "Launch.kids",
+};
 
 /* Pilot recipients. Names of parents are not known yet, so they are labeled by relationship.
    In production these come from the roster, one row per person, each with a random token. */
 export const RECIPIENTS: Recipient[] = [
-  { token: 'p7c2d9a4', role: 'parent', name: 'Parent of Connor Dore', email: 'parent.connor@example.com', students: ['connor'] },
-  { token: 'p3k8m1x6', role: 'parent', name: 'Parent of Mackenzie Kendall', email: 'parent.mackenzie@example.com', students: ['mackenzie'] },
-  { token: 'p5w2r9e1', role: 'parent', name: 'Parent of Merci Wymore', email: 'parent.merci@example.com', students: ['merci'] },
-  { token: 'p9g4v7i2', role: 'parent', name: 'Parent of Iva Garza', email: 'parent.iva@example.com', students: ['iva'] },
-  { token: 'p1a6j3y8', role: 'parent', name: 'Parent of Addy Jeffers', email: 'parent.addy@example.com', students: ['addy'] },
-  { token: 't4r8c2h5', role: 'teacher', name: 'Adam Richardson', email: 'adam.richardson@example.com', students: ['connor'], schoolId: 'jupiter-christian' },
-  { token: 'h6j1c9s3', role: 'principal', name: 'Principal, Jupiter Christian School', email: 'principal@example.com', students: ['connor', 'mackenzie'], schoolId: 'jupiter-christian' },
-  { token: 's2m7k4d1', role: 'student', name: 'Mackenzie Kendall', email: 'mackenzie@example.com', students: ['mackenzie'] },
-  { token: 's8c3d6r2', role: 'student', name: 'Connor Dore', email: 'connor@example.com', students: ['connor'] },
-  { token: 'x0staff1', role: 'staff', name: 'ACU staff', email: 'staff@example.com', students: [] },
-]
+  {
+    token: "p7c2d9a4",
+    role: "parent",
+    name: "Parent of Connor Dore",
+    email: "parent.connor@example.com",
+    students: ["connor"],
+  },
+  {
+    token: "p3k8m1x6",
+    role: "parent",
+    name: "Parent of Mackenzie Kendall",
+    email: "parent.mackenzie@example.com",
+    students: ["mackenzie"],
+  },
+  {
+    token: "p5w2r9e1",
+    role: "parent",
+    name: "Parent of Merci Wymore",
+    email: "parent.merci@example.com",
+    students: ["merci"],
+  },
+  {
+    token: "p9g4v7i2",
+    role: "parent",
+    name: "Parent of Iva Garza",
+    email: "parent.iva@example.com",
+    students: ["iva"],
+  },
+  {
+    token: "p1a6j3y8",
+    role: "parent",
+    name: "Parent of Addy Jeffers",
+    email: "parent.addy@example.com",
+    students: ["addy"],
+  },
+  {
+    token: "t4r8c2h5",
+    role: "teacher",
+    name: "Adam Richardson",
+    email: "adam.richardson@example.com",
+    students: ["connor"],
+    schoolId: "jupiter-christian",
+  },
+  {
+    token: "h6j1c9s3",
+    role: "principal",
+    name: "Principal, Jupiter Christian School",
+    email: "principal@example.com",
+    students: ["connor", "mackenzie"],
+    schoolId: "jupiter-christian",
+  },
+  {
+    token: "s2m7k4d1",
+    role: "student",
+    name: "Mackenzie Kendall",
+    email: "mackenzie@example.com",
+    students: ["mackenzie"],
+  },
+  {
+    token: "s8c3d6r2",
+    role: "student",
+    name: "Connor Dore",
+    email: "connor@example.com",
+    students: ["connor"],
+  },
+  {
+    token: "x0staff1",
+    role: "staff",
+    name: "ACU staff",
+    email: "staff@example.com",
+    students: [],
+  },
+];
 
-export const getProject = (term: string, slug: string) => PROJECTS.find((p) => p.term === term && p.slug === slug)
-export const getRecipient = (token?: string | null) => (token ? RECIPIENTS.find((r) => r.token === token) : undefined)
-export const getSchool = (id: string) => SCHOOLS.find((s) => s.id === id)
+export const getProject = (term: string, slug: string) =>
+  PROJECTS.find((p) => p.term === term && p.slug === slug);
+export const getRecipient = (token?: string | null) =>
+  token ? RECIPIENTS.find((r) => r.token === token) : undefined;
+export const getSchool = (id: string) => SCHOOLS.find((s) => s.id === id);
 
 export const publishedWeeks = (p: Project, includeDrafts = false): Week[] =>
-  p.weeks.filter((w) => includeDrafts || w.status === 'published')
+  p.weeks.filter((w) => includeDrafts || w.status === "published");
 
 export const latestWeek = (p: Project, includeDrafts = false) => {
-  const ws = publishedWeeks(p, includeDrafts)
-  return ws[ws.length - 1]
-}
+  const ws = publishedWeeks(p, includeDrafts);
+  return ws[ws.length - 1];
+};
 
 /** Who may see a student's flag, personal questions and full engagement facts. */
 export const canSeeDetail = (r: Recipient | undefined, studentId: string) =>
-  !!r && (r.role === 'staff' || r.students.includes(studentId))
+  !!r && (r.role === "staff" || r.students.includes(studentId));
 
 export const progress = (p: Project, week: number) => {
-  const done = p.milestones.filter((m) => m.doneWeek && m.doneWeek <= week).length
-  return { done, total: p.milestones.length, pct: Math.round((done / p.milestones.length) * 100) }
-}
+  const done = p.milestones.filter(
+    (m) => m.doneWeek && m.doneWeek <= week,
+  ).length;
+  return {
+    done,
+    total: p.milestones.length,
+    pct: Math.round((done / p.milestones.length) * 100),
+  };
+};
 
-const DAY = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
-const LONG = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' })
-export const fmtDay = (iso: string) => DAY.format(new Date(iso + 'T12:00:00Z'))
-export const fmtLong = (iso: string) => LONG.format(new Date(iso + 'T12:00:00Z'))
+const DAY = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+const LONG = new Intl.DateTimeFormat("en-US", {
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+export const fmtDay = (iso: string) => DAY.format(new Date(iso + "T12:00:00Z"));
+export const fmtLong = (iso: string) =>
+  LONG.format(new Date(iso + "T12:00:00Z"));
 
-export const readoutHref = (p: { term: string; slug: string }, opts: { r?: string; w?: number } = {}) => {
-  const qs = new URLSearchParams()
-  if (opts.w) qs.set('w', String(opts.w))
-  if (opts.r) qs.set('r', opts.r)
-  const s = qs.toString()
-  return `/readouts/${p.term}/${p.slug}${s ? `?${s}` : ''}`
-}
+export const readoutHref = (
+  p: { term: string; slug: string },
+  opts: { r?: string; w?: number } = {},
+) => {
+  const qs = new URLSearchParams();
+  if (opts.w) qs.set("w", String(opts.w));
+  if (opts.r) qs.set("r", opts.r);
+  const s = qs.toString();
+  return `/readouts/${p.term}/${p.slug}${s ? `?${s}` : ""}`;
+};

@@ -2,157 +2,192 @@
    One Project per team per term. Each Week is a frozen snapshot once published.
    Everything a parent or teacher reads is written plainly and tied to a source. */
 
-export type ProgramRole = 'Team leader' | 'Contributor' | 'Builder Scholar'
+export type ProgramRole = "Team leader" | "Contributor" | "Builder Scholar";
 
 export type Student = {
-  id: string
-  name: string
-  first: string
+  id: string;
+  name: string;
+  first: string;
   /** e.g. "Senior, Jupiter Christian School" */
-  line: string
-  schoolId: string
-  role: ProgramRole
-  joinedWeek: number
-  leftWeek?: number
-  leftNote?: string
-  photo?: string
+  line: string;
+  schoolId: string;
+  role: ProgramRole;
+  joinedWeek: number;
+  leftWeek?: number;
+  leftNote?: string;
+  photo?: string;
   /** Home state, shown on the team card. */
-  state?: string
-  linkedin?: string
+  state?: string;
+  linkedin?: string;
   /** Other projects this term, by project slug. */
-  otherProjects?: string[]
-}
+  otherProjects?: string[];
+};
 
-export type School = { id: string; name: string; city: string; kind: 'high-school' | 'university' }
+export type School = {
+  id: string;
+  name: string;
+  city: string;
+  kind: "high-school" | "university";
+};
 
 export type Milestone = {
-  id: string
-  title: string
-  detail: string
-  startedWeek?: number
-  doneWeek?: number
-}
+  id: string;
+  title: string;
+  detail: string;
+  startedWeek?: number;
+  doneWeek?: number;
+};
 
 /** The company the team works for. Shown once, the same every week. */
 export type Product = {
-  name: string
-  logo: string
+  name: string;
+  logo: string;
   /** Render a light logo dark on the paper card. */
-  darkenLogo?: boolean
-  oneLine: string
-  links: { label: string; url: string }[]
-  embed?: string
-  image: { phone: string; laptop: string }
-}
+  darkenLogo?: boolean;
+  oneLine: string;
+  links: { label: string; url: string }[];
+  embed?: string;
+  image: { phone: string; laptop: string };
+};
 
-export type DeliverableMedia = { type: 'image' | 'video'; src: string; caption?: string }
+export type DeliverableMedia = {
+  type: "image" | "video";
+  src: string;
+  caption?: string;
+};
 
 /** Something the team is building this term. Status comes from the week being viewed. */
 export type Deliverable = {
-  id: string
-  title: string
-  detail: string
-  by?: string[]
-  startedWeek?: number
-  doneWeek?: number
-  url?: string
-  cta?: string
-  note?: string
-  media?: DeliverableMedia[]
-}
+  id: string;
+  title: string;
+  detail: string;
+  by?: string[];
+  startedWeek?: number;
+  doneWeek?: number;
+  url?: string;
+  cta?: string;
+  note?: string;
+  media?: DeliverableMedia[];
+};
 
-export type Status = 'active' | 'standout' | 'flag' | 'quiet' | 'left'
+export type Status = "active" | "standout" | "flag" | "quiet" | "left";
 
-export type Task = { task: string; done: boolean | null }
+export type Task = { task: string; done: boolean | null };
 
-export type Clip = { title: string; meeting: string; start: string; src: string; poster?: string; summary: string }
+export type Clip = {
+  title: string;
+  meeting: string;
+  start: string;
+  src: string;
+  poster?: string;
+  summary: string;
+};
 
 export type StudentWeek = {
-  status: Status
-  did: string[]
-  assigned?: Task[]
+  status: Status;
+  did: string[];
+  assigned?: Task[];
   /** Facts behind the status. */
-  lastUpdate?: string
-  messages: number
-  missed?: string[]
+  lastUpdate?: string;
+  messages: number;
+  missed?: string[];
   /** Only shown to the student, their parents, their teacher, their principal and staff. */
-  flag?: string
-  standout?: string
-  questions?: string[]
-  clip?: Clip
-}
+  flag?: string;
+  standout?: string;
+  questions?: string[];
+  clip?: Clip;
+};
 
-export type Source = { channel: string; date: string; by: string; note: string; url?: string }
+export type Source = {
+  channel: string;
+  date: string;
+  by: string;
+  note: string;
+  url?: string;
+};
 
-export type Metric = { label: string; value: number; unit?: string; series: { week: number; value: number }[] }
+export type Metric = {
+  label: string;
+  value: number;
+  unit?: string;
+  series: { week: number; value: number }[];
+};
 
 export type Week = {
-  n: number
-  start: string
-  end: string
-  published: string
-  status: 'published' | 'draft'
+  n: number;
+  start: string;
+  end: string;
+  published: string;
+  status: "published" | "draft";
   /** True when nothing material changed. The page says so and stays short. */
-  noChange?: boolean
-  summary: string
-  done: string[]
-  wins: string[]
-  problems: string[]
-  concerns: string[]
-  next: string[]
-  founderNote?: { quote: string; by: string; source: string }
-  questions: string[]
-  students: Record<string, StudentWeek>
-  featured?: string
-  metrics?: Metric[]
-  sources: Source[]
-}
+  noChange?: boolean;
+  summary: string;
+  done: string[];
+  wins: string[];
+  problems: string[];
+  concerns: string[];
+  next: string[];
+  founderNote?: { quote: string; by: string; source: string };
+  questions: string[];
+  students: Record<string, StudentWeek>;
+  featured?: string;
+  metrics?: Metric[];
+  sources: Source[];
+};
 
-export type TeamMember = { name: string; role: 'Founder' | 'Advisor'; state?: string; photo?: string; linkedin?: string }
+export type TeamMember = {
+  name: string;
+  role: "Founder" | "Advisor";
+  state?: string;
+  photo?: string;
+  linkedin?: string;
+};
 
 export type Project = {
-  slug: string
-  term: string
-  termLabel: string
-  name: string
-  founder: { name: string; title: string; company: string }
-  advisors: string[]
+  slug: string;
+  term: string;
+  termLabel: string;
+  name: string;
+  founder: { name: string; title: string; company: string };
+  advisors: string[];
   /** Shown at the top of the readout: founder, advisors, team leader. */
-  team: TeamMember[]
-  oneLine: string
-  scope: string
-  termWeeks: number
-  flagRule: string
-  pilotNotes?: string[]
-  product: Product
-  students: Student[]
-  milestones: Milestone[]
-  deliverables: Deliverable[]
-  weeks: Week[]
-}
+  team: TeamMember[];
+  oneLine: string;
+  scope: string;
+  termWeeks: number;
+  flagRule: string;
+  pilotNotes?: string[];
+  product: Product;
+  students: Student[];
+  /** Checkpoints on the progress bar. Six at most. */
+  milestones: Milestone[];
+  deliverables: Deliverable[];
+  weeks: Week[];
+};
 
 export type Featured = {
-  slug: string
-  name: string
-  logo: string
-  oneLine: string
-  built: string[]
-  links: { label: string; url: string }[]
+  slug: string;
+  name: string;
+  logo: string;
+  oneLine: string;
+  built: string[];
+  links: { label: string; url: string }[];
   /** Live site framed in the devices, when the site allows it. */
-  embed?: string
-  image: { phone: string; laptop: string }
+  embed?: string;
+  image: { phone: string; laptop: string };
   /** Full-page screenshots, scrolled inside the devices when the site can't be framed. */
-  fullImage?: { phone: string; laptop: string }
-}
+  fullImage?: { phone: string; laptop: string };
+};
 
-export type ViewerRole = 'public' | 'parent' | 'teacher' | 'principal' | 'student' | 'staff'
+export type ViewerRole =
+  "public" | "parent" | "teacher" | "principal" | "student" | "staff";
 
 export type Recipient = {
-  token: string
-  role: ViewerRole
-  name: string
-  email: string
+  token: string;
+  role: ViewerRole;
+  name: string;
+  email: string;
   /** Students this person is connected to. */
-  students: string[]
-  schoolId?: string
-}
+  students: string[];
+  schoolId?: string;
+};
