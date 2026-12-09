@@ -105,8 +105,9 @@
 .list h3 { font-size: 1rem; font-weight: 650; margin-bottom: 10px; padding-right: 36px; }
 .list { overflow: hidden; }
 .list > * { position: relative; z-index: 1; }
-.list::after { content: ""; position: absolute; right: -17%; top: -75%; width: 60%; height: 170%; pointer-events: none;
-  background: radial-gradient(closest-side, var(--wash), transparent); opacity: .9; }
+.list::after { content: ""; position: absolute; right: -22%; top: -110%; width: 80%; height: 240%; pointer-events: none;
+  background: radial-gradient(closest-side, var(--wash) 0%, color-mix(in srgb, var(--wash) 70%, transparent) 25%,
+    color-mix(in srgb, var(--wash) 38%, transparent) 50%, color-mix(in srgb, var(--wash) 14%, transparent) 75%, transparent 100%); }
 .win { --wash: rgba(76, 175, 80, .26); }
 .risk { --wash: rgba(240, 196, 40, .32); }
 .next { --wash: transparent; }
