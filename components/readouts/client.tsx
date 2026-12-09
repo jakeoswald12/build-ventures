@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { ChevronDown } from 'lucide-react'
 import { track } from '@vercel/analytics'
 import s from './readouts.module.css'
 
@@ -84,5 +86,33 @@ export function LiveScreen({ src, shot, alt, width }: { src?: string; shot?: str
         />
       ) : null}
     </div>
+  )
+}
+
+/** "Week 12 of 14" as a dropdown that jumps to another week. */
+export function WeekPicker({ current, total, options }: { current: number; total: number; options: { n: number; href: string; draft?: boolean }[] }) {
+  const router = useRouter()
+  return (
+    <label className={s.picker}>
+      <span className={s.pickerText}>
+        Week {current} of {total}
+        <ChevronDown size={22} strokeWidth={2.4} />
+      </span>
+      <select
+        aria-label="Choose a week"
+        value={current}
+        onChange={(e) => {
+          const o = options.find((x) => x.n === Number(e.target.value))
+          if (o) router.push(o.href, { scroll: false })
+        }}
+      >
+        {options.map((o) => (
+          <option key={o.n} value={o.n}>
+            Week {o.n} of {total}
+            {o.draft ? ' (draft)' : ''}
+          </option>
+        ))}
+      </select>
+    </label>
   )
 }

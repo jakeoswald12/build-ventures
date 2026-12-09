@@ -1,9 +1,9 @@
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
-import type { Project, Recipient, Showcase, Student, StudentWeek, Week } from '@/lib/readouts/types'
+import { ArrowUpRight, Linkedin } from 'lucide-react'
+import type { Project, Recipient, Showcase, Student, StudentWeek, TeamMember, Week } from '@/lib/readouts/types'
 import { FEATURED } from '@/lib/readouts/featured'
 import { canSeeDetail, fmtDay, fmtLong, progress, publishedWeeks, readoutHref } from '@/lib/readouts/registry'
-import { Beacon, LiveScreen } from './client'
+import { Beacon, LiveScreen, WeekPicker } from './client'
 import s from './readouts.module.css'
 
 export function TopBar({ right }: { right?: React.ReactNode }) {
@@ -14,6 +14,42 @@ export function TopBar({ right }: { right?: React.ReactNode }) {
       </Link>
       <span>{right}</span>
     </div>
+  )
+}
+
+function Avatar({ name, photo, size = 48 }: { name: string; photo?: string; size?: number }) {
+  const initials = name.split(' ').map((x) => x[0]).slice(0, 2).join('')
+  return photo ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img className={s.avatar} src={photo} alt={name} width={size} height={size} style={{ width: size, height: size }} />
+  ) : (
+    <span className={s.avatar} style={{ width: size, height: size, fontSize: size * 0.36 }} aria-hidden>
+      {initials}
+    </span>
+  )
+}
+
+function Team({ team }: { team: TeamMember[] }) {
+  return (
+    <ul className={s.team}>
+      {team.map((m) => (
+        <li key={m.name} className={s.member}>
+          <Avatar name={m.name} photo={m.photo} />
+          <div className={s.memberText}>
+            <b>{m.name}</b>
+            <span>
+              {m.role}
+              {m.org ? `, ${m.org}` : ''}
+            </span>
+          </div>
+          {m.linkedin ? (
+            <a className={s.linkedin} href={m.linkedin} target="_blank" rel="noreferrer" aria-label={`${m.name} on LinkedIn`}>
+              <Linkedin size={16} /> LinkedIn
+            </a>
+          ) : null}
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -157,12 +193,13 @@ function StudentCard({ st, sw, mine, detail }: { st: Student; sw: StudentWeek; m
   // Without permission a flag shows as a plain "no update", never as a warning.
   const status = sw.status === 'flag' && !detail ? 'quiet' : sw.status
   const chip =
-    status === 'standout' ? s.chipStandout : status === 'flag' ? s.chipFlag : status === 'quiet' || status === 'left' ? s.chipQuiet : ''
+    status === 'standout' ? s.chipStandout : status === 'flag' ? s.chipFlag : status === 'quiet' ? s.chipQuiet : status === 'left' ? s.chipLeft : s.chipActive
   const cls = [s.student, mine ? s.studentMine : '', status === 'flag' ? s.studentFlag : '', status === 'left' ? s.studentLeft : ''].join(' ')
   return (
     <article className={cls} id={`student-${st.id}`}>
       <div className={s.sHead}>
-        <div>
+        <Avatar name={st.name} photo={st.photo} size={52} />
+        <div className={s.sWho}>
           <h3 className={s.sName}>{st.name}</h3>
           <p className={s.sLine}>
             {st.line} · {st.role}
@@ -247,20 +284,23 @@ function StudentCard({ st, sw, mine, detail }: { st: Student; sw: StudentWeek; m
 }
 
 function Lists({ w }: { w: Week }) {
-  const blocks: [string, string[], string?][] = [
-    ['Done', w.done],
-    ['Wins', w.wins],
-    ['Problems', w.problems, s.listProblem],
-    ['Concerns', w.concerns, s.listProblem],
-    ['Next', w.next],
+  const blocks: [string, string, string[], string?][] = [
+    ['✅', 'Wins', w.wins],
+    ['⚠️', 'Concerns', [...w.problems, ...w.concerns], s.listProblem],
+    ['📋', 'Next', w.next],
   ]
-  const shown = blocks.filter(([, items]) => items.length)
+  const shown = blocks.filter(([, , items]) => items.length)
   if (!shown.length) return null
   return (
     <div className={s.lists}>
-      {shown.map(([title, items, extra]) => (
-        <div key={title} className={`${s.list} ${extra ?? ''} ${title === 'Done' && items.length > 2 ? s.listWide : ''}`}>
-          <h3>{title}</h3>
+      {shown.map(([emoji, title, items, extra]) => (
+        <div key={title} className={`${s.list} ${extra ?? ''}`}>
+          <h3>
+            <span className={s.emoji} aria-hidden>
+              {emoji}
+            </span>
+            {title}
+          </h3>
           <ul>
             {items.map((i) => (
               <li key={i}>{i}</li>
@@ -291,19 +331,8 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
 
       <header className={s.head}>
         <h1 className={s.title}>{p.name}</h1>
-        <div className={s.meta}>
-          <span>
-            <b>Week {w.n}</b> of {p.termWeeks}
-          </span>
-          <span>
-            {fmtDay(w.start)} – {fmtDay(w.end)}
-          </span>
-          <span>{w.status === 'draft' ? 'Draft, not sent' : `Published ${fmtLong(w.published)}`}</span>
-        </div>
         <p className={s.lede}>{p.oneLine}</p>
-        <p className={s.lede}>
-          Founder: {p.founder.name}, {p.founder.company} · Advisors: {p.advisors.join(', ')}
-        </p>
+        <Team team={p.team} />
 
         {w.status === 'draft' ? (
           <div className={`${s.banner} ${s.bannerDraft}`}>
@@ -318,22 +347,16 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
         ) : null}
       </header>
 
-      <nav className={s.weeks} aria-label="Weeks">
-        {[...weeks].reverse().map((x) => (
-          <Link
-            key={x.n}
-            href={readoutHref(p, { w: x.n, r: viewer?.token })}
-            className={[s.wk, x.n === w.n ? s.wkOn : '', x.status === 'draft' ? s.wkDraft : ''].join(' ')}
-            aria-current={x.n === w.n ? 'page' : undefined}
-            scroll={false}
-          >
-            Week {x.n}
-          </Link>
-        ))}
-      </nav>
 
       <section className={s.section}>
-        <h2 className={s.h2}>This week</h2>
+        <WeekPicker
+          current={w.n}
+          total={p.termWeeks}
+          options={[...weeks].reverse().map((x) => ({ n: x.n, href: readoutHref(p, { w: x.n, r: viewer?.token }), draft: x.status === 'draft' }))}
+        />
+        <p className={s.weekDates}>
+          {fmtDay(w.start)} – {fmtDay(w.end)} · {w.status === 'draft' ? 'Draft, not sent' : `Published ${fmtLong(w.published)}`}
+        </p>
         <p className={`${s.summary} ${w.noChange ? s.summaryNoChange : ''}`}>{w.summary}</p>
         {w.noChange && prev ? (
           <p className={s.sub} style={{ marginTop: 12 }}>
@@ -363,26 +386,22 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
               return (
                 <div key={st.id} className={s.qGroup}>
                   <h2 className={s.h2}>Questions to ask {st.first} this week</h2>
-                  <div className={s.questions}>
+                  <ul className={s.qCard}>
                     {qs.map((qq) => (
-                      <p key={qq} className={s.q}>
-                        {qq}
-                      </p>
+                      <li key={qq}>{qq}</li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               )
             })
           ) : viewer?.role === 'student' ? null : (
             <>
               <h2 className={s.h2}>Questions to ask your student this week</h2>
-              <div className={s.questions}>
+              <ul className={s.qCard}>
                 {w.questions.map((qq) => (
-                  <p key={qq} className={s.q}>
-                    {qq}
-                  </p>
+                  <li key={qq}>{qq}</li>
                 ))}
-              </div>
+              </ul>
             </>
           )}
         </section>
