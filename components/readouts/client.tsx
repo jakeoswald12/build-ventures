@@ -136,10 +136,10 @@ export function ThemeToggle() {
   return (
     <button type="button" className={s.themeToggle} onClick={flip} aria-label="Switch between light and dark mode">
       <span className={s.toDark}>
-        <Moon size={16} /> Dark
+        <Moon size={17} />
       </span>
       <span className={s.toLight}>
-        <Sun size={16} /> Light
+        <Sun size={17} />
       </span>
     </button>
   )
