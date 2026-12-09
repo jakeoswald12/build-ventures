@@ -1,0 +1,88 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { track } from '@vercel/analytics'
+import s from './readouts.module.css'
+
+/** Records that a recipient opened a readout, and how long they stayed. */
+export function Beacon({ token, project, week, view }: { token?: string; project: string; week: number; view: string }) {
+  useEffect(() => {
+    const t0 = Date.now()
+    const body = (event: string, extra: Record<string, unknown> = {}) =>
+      JSON.stringify({ event, token: token ?? null, project, week, view, at: new Date().toISOString(), ...extra })
+    const send = (data: string) => {
+      try {
+        if (navigator.sendBeacon) navigator.sendBeacon('/api/readouts/open', new Blob([data], { type: 'application/json' }))
+        else fetch('/api/readouts/open', { method: 'POST', body: data, keepalive: true, headers: { 'content-type': 'application/json' } })
+      } catch {}
+    }
+    send(body('open'))
+    try {
+      track('readout_open', { project, week, view, recipient: token ?? 'none' })
+    } catch {}
+    let sent = false
+    const leave = () => {
+      if (sent || document.visibilityState !== 'hidden') return
+      sent = true
+      send(body('leave', { seconds: Math.round((Date.now() - t0) / 1000) }))
+    }
+    document.addEventListener('visibilitychange', leave)
+    return () => document.removeEventListener('visibilitychange', leave)
+  }, [token, project, week, view])
+  return null
+}
+
+/** A screenshot in a device frame that becomes the live site once it scrolls into view. */
+export function LiveScreen({ src, shot, alt, width }: { src?: string; shot?: string; alt: string; width: number }) {
+  const box = useRef<HTMLDivElement>(null)
+  const [scale, setScale] = useState(0)
+  const [boxH, setBoxH] = useState(0)
+  const [live, setLive] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const ro = new ResizeObserver(() => {
+      setScale(el.clientWidth / width)
+      setBoxH(el.clientHeight)
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [width])
+
+  useEffect(() => {
+    const el = box.current
+    if (!el || !src) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setLive(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '200px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [src])
+
+  const h = boxH / (scale || 1)
+  return (
+    <div ref={box} style={{ position: 'absolute', inset: 0 }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {shot ? <img className={s.shot} src={shot} alt={alt} style={{ opacity: loaded ? 0 : 1, transition: 'opacity .4s' }} /> : null}
+      {live && src && scale > 0 ? (
+        <iframe
+          className={s.live}
+          src={src}
+          title={alt}
+          loading="lazy"
+          onLoad={() => setLoaded(true)}
+          style={{ width, height: h, transform: `scale(${scale})`, opacity: loaded ? 1 : 0, transition: 'opacity .4s' }}
+          sandbox="allow-scripts allow-same-origin allow-popups"
+        />
+      ) : null}
+    </div>
+  )
+}

@@ -44,6 +44,9 @@ export function SiteHeader() {
     }
   }, [open])
 
+  // Readouts carry their own plain header.
+  if (path?.startsWith('/readouts')) return null
+
   return (
     <>
       <Wordmark />
