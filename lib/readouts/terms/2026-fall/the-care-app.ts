@@ -23,7 +23,7 @@ export const careApp: Project = {
   founder: { name: 'Tevin Lucas', title: 'Founder', company: 'CARE' },
   advisors: ['Jake Jadlot', 'Jake Oswald'],
   team: [
-    { name: 'Tevin Lucas', role: 'Founder', photo: '/images/readouts/tevin-lucas.webp', linkedin: 'https://www.linkedin.com/in/tevin-lucas-71a08310a/' },
+    { name: 'Tevin Lucas', role: 'Founder', state: 'Florida', photo: '/images/readouts/tevin-lucas.webp', linkedin: 'https://www.linkedin.com/in/tevin-lucas-71a08310a/' },
     { name: 'Jake Oswald', role: 'Advisor', state: 'Minnesota', photo: '/images/readouts/jake-oswald.webp', linkedin: 'https://www.linkedin.com/in/jake-oswald' },
   ],
   oneLine: 'CARE is an all-in-one wellness app. Students work inside the company on marketing, sales to churches and AI features.',
