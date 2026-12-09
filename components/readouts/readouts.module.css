@@ -371,7 +371,7 @@
 .sources li { display: grid; grid-template-columns: 140px 110px 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
 @media (max-width: 760px) { .sources li { grid-template-columns: 1fr; gap: 2px; } }
 
-.foot { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.88rem; display: grid; gap: 6px; }
+.foot { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.88rem; display: grid; gap: 6px;; text-align: center; justify-items: center; }
 
 /* ── Tables (school + staff) ─────────────────────────── */
 .tableWrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
