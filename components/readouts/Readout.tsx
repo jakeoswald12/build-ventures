@@ -19,7 +19,13 @@ import {
   publishedWeeks,
   readoutHref,
 } from "@/lib/readouts/registry";
-import { Beacon, LiveScreen, ThemeToggle, WeekPicker } from "./client";
+import {
+  Beacon,
+  LiveScreen,
+  RevealObserver,
+  ThemeToggle,
+  WeekPicker,
+} from "./client";
 import s from "./readouts.module.css";
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -658,6 +664,7 @@ export function Readout({
         week={w.n}
         view={viewer?.role ?? "public"}
       />
+      <RevealObserver />
       <TopBar right={previewLabel ?? `${p.termLabel} readout`} />
 
       <header className={s.head}>
