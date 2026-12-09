@@ -615,3 +615,7 @@
   .carouselPrev { left: auto; right: 62px; }
   .carouselNext { right: 14px; }
 }
+/* Every featured card fills the carousel's height, so the devices sit in the same spot on each slide. */
+.carouselSlide { display: flex; }
+.carouselSlide > .other { flex: 1; display: flex; align-items: center; }
+.carouselSlide .otherGrid { width: 100%; }
