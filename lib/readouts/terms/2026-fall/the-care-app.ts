@@ -160,21 +160,21 @@ export const careApp: Project = {
   milestones: [
     {
       id: "team",
-      title: "Team placed with the founder",
+      title: "Team Kick-off",
       detail:
         "Kickoff with Tevin Lucas, then a one-on-one with each student to place them on his team.",
       doneWeek: 3,
     },
     {
       id: "marketing",
-      title: "AI marketing system",
+      title: "AI Marketing System",
       detail: "A tool that drafts CARE’s social media posts.",
       startedWeek: 6,
       doneWeek: 7,
     },
     {
       id: "church-research",
-      title: "Church research delivered",
+      title: "Church Research",
       detail:
         "Meetings with lead pastors, with findings delivered to the founder.",
       startedWeek: 7,
@@ -182,20 +182,20 @@ export const careApp: Project = {
     },
     {
       id: "ambassadors",
-      title: "Ambassador outreach",
+      title: "Ambassador Outreach",
       detail: "Recruit health and wellness creators as CARE ambassadors.",
       startedWeek: 7,
     },
     {
       id: "hallee",
-      title: "HALLEE in beta testing",
+      title: "HALLEE in Beta",
       detail: "CARE’s AI assistant released to testers.",
       startedWeek: 9,
       doneWeek: 12,
     },
     {
       id: "final",
-      title: "Final summary for the founder",
+      title: "Final Summary",
       detail: "A record of everything the team built this term.",
     },
   ],
@@ -271,7 +271,7 @@ export const careApp: Project = {
     },
     {
       id: "final-summary",
-      title: "Final summary for the founder",
+      title: "Final Summary",
       detail:
         "A record of everything the team built this term, handed to Tevin in the last week.",
     },
