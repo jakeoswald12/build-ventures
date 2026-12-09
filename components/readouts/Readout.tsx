@@ -731,11 +731,7 @@ export function Readout({
             href: readoutHref(p, { w: x.n, r: viewer?.token }),
             draft: x.status === "draft",
           })),
-          dates: `${fmtDay(w.start)} – ${fmtDay(w.end)} · ${
-            w.status === "draft"
-              ? "Draft, not sent"
-              : `Published ${fmtLong(w.published)}`
-          }`,
+          dates: `${fmtDay(w.start)} – ${fmtDay(w.end)}${w.status === "draft" ? " · Draft" : ""}`,
         }}
       />
 

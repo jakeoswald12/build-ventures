@@ -2186,10 +2186,12 @@
 /* Week switcher in the header bar */
 .topWeek {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin-right: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  margin-right: 4px;
   min-width: 0;
+  line-height: 1.15;
 }
 .pickerCompact .pickerText {
   font-size: 0.95rem;
@@ -2203,14 +2205,9 @@
   text-underline-offset: 4px;
 }
 .topDates {
-  font-size: 0.8rem;
+  font-size: 0.74rem;
   font-style: italic;
   font-weight: 300;
   color: var(--ink-2);
   white-space: nowrap;
-}
-@media (max-width: 760px) {
-  .topDates {
-    display: none;
-  }
 }
