@@ -31,6 +31,10 @@ export const careApp: Project = {
     {
       name: "Tevin Lucas",
       role: "Founder",
+      title: "Founder",
+      org: "CARE",
+      orgUrl: "https://thecare.app",
+      city: "Orlando",
       state: "Florida",
       photo: "/images/readouts/tevin-lucas.webp",
       linkedin: "https://www.linkedin.com/in/tevin-lucas-71a08310a/",
@@ -38,6 +42,9 @@ export const careApp: Project = {
     {
       name: "Jake Oswald",
       role: "Advisor",
+      title: "Director of the Accelerator Program",
+      org: "Austin Christian University",
+      orgUrl: "https://www.austinchristianuniversity.org",
       city: "Minneapolis",
       state: "Minnesota",
       photo: "/images/readouts/jake-oswald.webp",
@@ -235,13 +242,6 @@ export const careApp: Project = {
       by: ["merci"],
       startedWeek: 7,
       doneWeek: 9,
-    },
-    {
-      id: "church-staff-version",
-      title: "CARE for church staff",
-      detail: "A version of CARE shaped by what pastors said they need.",
-      by: ["merci"],
-      startedWeek: 9,
     },
     {
       id: "ambassadors",

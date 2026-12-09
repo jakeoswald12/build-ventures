@@ -28,6 +28,7 @@ export type School = {
   id: string;
   name: string;
   city: string;
+  url?: string;
   kind: "high-school" | "university";
 };
 
@@ -139,6 +140,10 @@ export type Week = {
 export type TeamMember = {
   name: string;
   role: "Founder" | "Advisor";
+  /** Job title and employer, shown on the team card. The employer links to `orgUrl`. */
+  title?: string;
+  org?: string;
+  orgUrl?: string;
   /** Home city, shown with the state on the team card. */
   city?: string;
   state?: string;

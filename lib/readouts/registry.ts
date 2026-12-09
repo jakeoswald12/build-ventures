@@ -3,12 +3,18 @@ import { careApp } from "./terms/2026-fall/the-care-app";
 
 export const PROJECTS: Project[] = [careApp];
 
-/* The progress bar holds six checkpoints at most. Fail the build if a project has more. */
+/* The progress bar holds six checkpoints at most, and a project shows 3 to 8 deliverables.
+   Fail the build if a project breaks either limit. */
 const MAX_CHECKPOINTS = 6;
 for (const p of PROJECTS) {
   if (p.milestones.length > MAX_CHECKPOINTS) {
     throw new Error(
       `${p.name} has ${p.milestones.length} checkpoints; the progress bar holds ${MAX_CHECKPOINTS} at most.`,
+    );
+  }
+  if (p.deliverables.length < 3 || p.deliverables.length > 8) {
+    throw new Error(
+      `${p.name} has ${p.deliverables.length} deliverables; a project shows 3 to 8.`,
     );
   }
 }
@@ -18,24 +24,28 @@ export const SCHOOLS: School[] = [
     id: "acu",
     name: "Austin Christian University",
     city: "Georgetown, TX",
+    url: "https://www.austinchristianuniversity.org",
     kind: "university",
   },
   {
     id: "jupiter-christian",
     name: "Jupiter Christian School",
     city: "Jupiter, FL",
+    url: "https://www.jupiterchristian.org",
     kind: "high-school",
   },
   {
     id: "san-marcos",
     name: "San Marcos High School",
-    city: "San Diego, CA",
+    city: "San Marcos, CA",
+    url: "https://sanmarcoshigh.smusd.org",
     kind: "high-school",
   },
   {
     id: "midland-christian",
     name: "Midland Christian School",
     city: "Midland, TX",
+    url: "https://www.midlandchristianschool.org",
     kind: "high-school",
   },
 ];

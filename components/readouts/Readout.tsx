@@ -185,6 +185,21 @@ function TeamGrid({ p, roster }: { p: Project; roster: Student[] }) {
     const st = state ? (STATE_ABBR[state] ?? state) : "";
     return [city, st].filter(Boolean).join(", ");
   };
+  // "Senior, Jupiter Christian School" with the school name linking to the school's site.
+  const affiliation = (st: Student) => {
+    const school = getSchool(st.schoolId);
+    if (!school?.url || !st.line.includes(school.name)) return st.line;
+    const [before, after] = st.line.split(school.name);
+    return (
+      <>
+        {before}
+        <a href={school.url} target="_blank" rel="noreferrer">
+          {school.name}
+        </a>
+        {after}
+      </>
+    );
+  };
   const schoolCity = (st: Student) =>
     getSchool(st.schoolId)?.city.split(",")[0];
   const people = [
@@ -192,6 +207,18 @@ function TeamGrid({ p, roster }: { p: Project; roster: Student[] }) {
       key: m.name,
       name: m.name,
       role: m.role,
+      affil: m.org ? (
+        <>
+          {m.title ? `${m.title}, ` : ""}
+          {m.orgUrl ? (
+            <a href={m.orgUrl} target="_blank" rel="noreferrer">
+              {m.org}
+            </a>
+          ) : (
+            m.org
+          )}
+        </>
+      ) : null,
       place: where(m.city, m.state),
       photo: m.photo,
       linkedin: m.linkedin,
@@ -206,6 +233,7 @@ function TeamGrid({ p, roster }: { p: Project; roster: Student[] }) {
         key: st.id,
         name: st.name,
         role: st.role === "Team leader" ? "Team Leader" : "Team Member",
+        affil: affiliation(st),
         place: where(st.city ?? schoolCity(st), st.state),
         photo: st.photo,
         linkedin: st.linkedin,
@@ -253,6 +281,7 @@ function TeamGrid({ p, roster }: { p: Project; roster: Student[] }) {
             <div className={s.tText}>
               <b>{m.name}</b>
               <span>{m.role}</span>
+              {m.affil ? <span className={s.tAffil}>{m.affil}</span> : null}
               {m.place ? (
                 <span className={s.tPlace}>
                   <MapPin size={13} aria-hidden />
