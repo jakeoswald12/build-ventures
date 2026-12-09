@@ -8,7 +8,6 @@ import type {
   Recipient,
   Student,
   StudentWeek,
-  TeamMember,
   Week,
 } from "@/lib/readouts/types";
 import { FEATURED } from "@/lib/readouts/featured";
@@ -67,35 +66,6 @@ function Avatar({
     >
       {initials}
     </span>
-  );
-}
-
-function Team({ team }: { team: TeamMember[] }) {
-  return (
-    <ul className={s.team}>
-      {team.map((m) => (
-        <li key={m.name} className={s.memberCard}>
-          <span className={s.avatarWrap}>
-            <Avatar name={m.name} photo={m.photo} size={44} />
-            {m.linkedin ? (
-              <a
-                className={s.inBadge}
-                href={m.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${m.name} on LinkedIn`}
-              >
-                in
-              </a>
-            ) : null}
-          </span>
-          <div className={s.memberText}>
-            <b>{m.name}</b>
-            <span>{m.role}</span>
-          </div>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -224,7 +194,7 @@ function TeamGrid({ p, roster }: { p: Project; roster: Student[] }) {
           {people.map((m) => (
             <li key={m.key} className={s.teamPerson}>
               <span className={s.avatarWrap}>
-                <Avatar name={m.name} photo={m.photo} size={64} />
+                <Avatar name={m.name} photo={m.photo} size={48} />
                 {m.linkedin ? (
                   <a
                     className={s.inBadge}
@@ -237,11 +207,13 @@ function TeamGrid({ p, roster }: { p: Project; roster: Student[] }) {
                   </a>
                 ) : null}
               </span>
-              <b>{m.name}</b>
-              <span>
-                {m.role}
-                {m.state ? ` · ${STATE_ABBR[m.state] ?? m.state}` : ""}
-              </span>
+              <div className={s.memberText}>
+                <b>{m.name}</b>
+                <span>
+                  {m.role}
+                  {m.state ? ` · ${STATE_ABBR[m.state] ?? m.state}` : ""}
+                </span>
+              </div>
             </li>
           ))}
         </ul>
@@ -364,13 +336,7 @@ function Buttons({
   );
 }
 
-function ProductCard({
-  product,
-  team,
-}: {
-  product: Product;
-  team: TeamMember[];
-}) {
+function ProductCard({ product }: { product: Product }) {
   return (
     <section className={s.hero}>
       <div className={s.heroGrid}>
@@ -388,7 +354,6 @@ function ProductCard({
           />
           <p className={s.muted}>{product.oneLine}</p>
           <Buttons links={product.links} />
-          <Team team={team} />
         </div>
       </div>
     </section>
@@ -698,7 +663,7 @@ export function Readout({
 
       <header className={s.head}>
         <h1 className={s.srOnly}>{p.name}</h1>
-        <ProductCard product={p.product} team={p.team} />
+        <ProductCard product={p.product} />
         {w.status === "draft" ? (
           <div className={`${s.banner} ${s.bannerDraft}`}>
             This week is a draft waiting for review. It goes out Friday
@@ -719,13 +684,11 @@ export function Readout({
         <WeekPicker
           current={w.n}
           total={p.termWeeks}
-          options={[...weeks]
-            .reverse()
-            .map((x) => ({
-              n: x.n,
-              href: readoutHref(p, { w: x.n, r: viewer?.token }),
-              draft: x.status === "draft",
-            }))}
+          options={[...weeks].reverse().map((x) => ({
+            n: x.n,
+            href: readoutHref(p, { w: x.n, r: viewer?.token }),
+            draft: x.status === "draft",
+          }))}
         />
         <p className={s.weekDates}>
           {fmtDay(w.start)} – {fmtDay(w.end)} ·{" "}

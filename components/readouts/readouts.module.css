@@ -504,11 +504,9 @@
 .teamCard { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 26px 24px; }
 .teamGrid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 24px 16px; }
 @media (max-width: 760px) { .teamGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.teamPerson { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
-.teamPerson .avatarWrap { margin-bottom: 8px; }
-.teamPerson b { font-weight: 650; font-size: 0.98rem; line-height: 1.25; }
-.teamPerson > span:last-child { color: var(--ink-2); font-size: 0.85rem; }
-.teamPerson .inBadge { right: -2px; bottom: -2px; width: 24px; height: 24px; font-size: 12px; }
+.teamPerson { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.teamPerson .memberText { min-width: 0; }
+.teamPerson .memberText b, .teamPerson .memberText span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Light / dark */
 .themeToggle { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 0.85rem; cursor: pointer; }
