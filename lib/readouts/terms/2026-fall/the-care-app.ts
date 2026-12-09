@@ -23,10 +23,8 @@ export const careApp: Project = {
   founder: { name: 'Tevin Lucas', title: 'Founder', company: 'CARE' },
   advisors: ['Jake Jadlot', 'Jake Oswald'],
   team: [
-    { name: 'Tevin Lucas', role: 'Founder', org: 'CARE', linkedin: 'https://www.linkedin.com/in/tevin-lucas-71a08310a/' },
-    { name: 'Jake Jadlot', role: 'Project advisor', photo: '/images/readouts/jake-jadlot.webp', linkedin: 'https://www.linkedin.com/in/jakejadlot' },
-    { name: 'Jake Oswald', role: 'Project advisor', photo: '/images/readouts/jake-oswald.webp', linkedin: 'https://www.linkedin.com/in/jake-oswald' },
-    { name: 'Addy Jeffers', role: 'Team leader', org: 'Austin Christian University' },
+    { name: 'Tevin Lucas', role: 'Founder', linkedin: 'https://www.linkedin.com/in/tevin-lucas-71a08310a/' },
+    { name: 'Jake Oswald', role: 'Advisor', photo: '/images/readouts/jake-oswald.webp', linkedin: 'https://www.linkedin.com/in/jake-oswald' },
   ],
   oneLine: 'CARE is an all-in-one wellness app. Students work inside the company on marketing, sales to churches and AI features.',
   scope:
@@ -153,7 +151,7 @@ export const careApp: Project = {
       concerns: [],
       next: ['Kickoff call with the founder on Tuesday, Sep 22.'],
       founderNote: { quote: 'So excited to have y’all on board and can’t wait to get started.', by: 'Tevin Lucas', source: 'Slack, Sep 16' },
-      questions: ['What do you know about CARE so far?', 'Which part of the project do you want to work on?', 'What are you hoping to learn from working with a founder?'],
+      questions: ['What do you know about CARE so far?', 'What did you think of Tevin, the founder?', 'Which part of the project do you want to work on?'],
       students: {
         addy: q(['Welcomed the team and led introductions.', 'Set the kickoff call time with the founder.'], { messages: 9, lastUpdate: 'Sep 16' }),
         connor: q(['Posted his introduction and portfolio.'], { lastUpdate: 'Sep 14', messages: 3 }),
@@ -186,7 +184,7 @@ export const careApp: Project = {
       concerns: [],
       next: ['One-on-one calls between the founder and each student, Sep 28–30.'],
       founderNote: { quote: 'Great to meet you yesterday! Wanted to invite y’all to join the app before we launch next week!', by: 'Tevin Lucas', source: 'Slack, Sep 23' },
-      questions: ['What did the founder say he wants from the team this fall?', 'Which of the three workstreams fits you best?', 'What surprised you most on the kickoff call?'],
+      questions: ['How did the kickoff call with Tevin go?', 'What does Tevin want your team to get done this fall?', 'Which of the three areas of the project fits you best?'],
       students: {
         addy: q(['Shared the project scope before the kickoff call.', 'Sent the founder one summary of everyone’s strengths and availability.'], { messages: 8, lastUpdate: 'Sep 25' }),
         connor: q(['Shared his strengths (AI engineering, product design) and 8–10 hours a week of availability.'], { lastUpdate: 'Sep 22', messages: 1 }),
@@ -217,10 +215,10 @@ export const careApp: Project = {
       problems: ['Microsoft Teams settings kept the founder and students in the waiting room, which delayed the Sep 28 calls.'],
       concerns: [],
       next: ['Set a recurring weekly team meeting.'],
-      questions: ['What did you and the founder talk about in your one-on-one?', 'What role do you think you will have on his team?', 'How many hours a week do you plan to give the project?'],
+      questions: ['How was your first one-on-one with Tevin?', 'What role do you think you’ll have on his team?', 'How many hours a week are you planning to give the project?'],
       students: {
         addy: q(['Scheduled the founder’s one-on-ones.', 'Fixed the meeting invites after a time-zone mix-up.'], { messages: 9, lastUpdate: 'Oct 2' }),
-        connor: q(['Started his one-on-one with the founder; it was moved to give it the full 30 minutes.'], { lastUpdate: 'Oct 2', messages: 2 }),
+        connor: q(['Started his one-on-one with the founder; it was moved to give it the full 30 minutes.'], { lastUpdate: 'Oct 2', messages: 2, questions: ['Did you get to finish your one-on-one with Tevin?', 'What role do you think you’ll have on his team?', 'How many hours a week are you planning to give the project?'] }),
         merci: q(['Had her one-on-one with the founder.', 'Caught a time-zone error in the meeting schedule.'], { lastUpdate: 'Sep 28', messages: 1 }),
         iva: q(['Had her one-on-one with the founder.'], { lastUpdate: 'Sep 28', messages: 0 }),
         gavin: q(['One-on-one with the founder scheduled for Sep 30.', 'Shared his availability for the weekly meeting.'], { lastUpdate: 'Oct 2', messages: 1 }),
@@ -267,7 +265,7 @@ export const careApp: Project = {
       problems: [],
       concerns: ['Three weeks have passed without a work update in Slack. Students work with CARE in Microsoft Teams, which this report cannot see.'],
       next: [],
-      questions: ['What did the team cover at Tuesday’s meeting?', 'What is your next task for CARE?', 'What is slowing the team down right now?'],
+      questions: ['How was Tuesday’s team meeting?', 'What’s your next task for CARE?', 'Is anything slowing you down right now?'],
       students: {
         addy: q(['Ran the Oct 13 team meeting while traveling.'], { messages: 2, lastUpdate: 'Oct 13' }),
         connor: none({ lastUpdate: 'Oct 2' }),
@@ -293,7 +291,7 @@ export const careApp: Project = {
       problems: ['The shared account needs a code sent to one phone to sign in. Merci is working out how everyone can get in.'],
       concerns: [],
       next: ['Everyone signs in to the shared CARE account.'],
-      questions: ['Have you signed in to CARE’s tools yet?', 'Who on CARE’s team are you working with?', 'How is the team adjusting to the new members?'],
+      questions: ['Have you been able to sign in to CARE’s company accounts?', 'Who on CARE’s staff are you working with?', 'How is the team doing with the change in members?'],
       students: {
         addy: q(['Checked in with the team.', 'Asked everyone to sign in to the shared CARE account.'], { messages: 5, lastUpdate: 'Oct 23' }),
         connor: none({ lastUpdate: 'Oct 2' }),
@@ -327,7 +325,7 @@ export const careApp: Project = {
       problems: ['Many possible ambassadors do not list an email address, which slows outreach.', 'Merci does not yet have all the sales materials she needs for pastor meetings.'],
       concerns: [],
       next: ['Connor: add workouts and AI fitness plans to CARE.', 'Merci: more intro calls with pastors.'],
-      questions: ['What did pastors say when they first heard about CARE?', 'How does the marketing dashboard decide what to post?', 'What would make it easier to reach creators?'],
+      questions: ['What did pastors say when they first heard about CARE?', 'Have you seen the tool Connor built that writes CARE’s social posts?', 'What did you share in this week’s team check-in?'],
       students: {
         addy: q(['Started a weekly written check-in for the team.', 'Collected everyone’s updates before the Tuesday meeting.'], { messages: 3, lastUpdate: 'Oct 27' }),
         connor: {
@@ -337,7 +335,7 @@ export const careApp: Project = {
           standout: 'Shipped two internal tools for CARE this week.',
           lastUpdate: 'Oct 27',
           messages: 1,
-          questions: ['How does the marketing dashboard work, and who at CARE uses it?', 'What is Atlas, and why does the team need it?', 'How will adding workouts and AI fitness plans change CARE?'],
+          questions: ['How does your marketing dashboard work, and who at CARE uses it?', 'What is Atlas, and why does the team need it?', 'How is adding workouts and AI fitness plans going?'],
         },
         merci: {
           status: 'standout',
@@ -345,14 +343,14 @@ export const careApp: Project = {
           standout: 'Opened CARE’s first conversations with churches.',
           lastUpdate: 'Oct 29',
           messages: 3,
-          questions: ['How do you open a sales call with a pastor?', 'What would help you most in those meetings?', 'What did you learn from making the intro video?'],
+          questions: ['How did your first meetings with pastors go?', 'How do you start a sales call with a pastor?', 'How did you make the intro video for church staff?'],
         },
         iva: q(['Contacted possible social media ambassadors.', 'Researched social media content that works for other brands.'], {
           lastUpdate: 'Oct 27',
           messages: 1,
-          questions: ['How do you pick which creators to contact?', 'How are you finding contact info for creators who do not list an email?', 'What have you learned about what works on social media?'],
+          questions: ['How are you choosing which creators to reach out to?', 'Has any creator written back yet?', 'How are you finding contact info for creators who don’t list an email?'],
         }),
-        mackenzie: none({ lastUpdate: 'Oct 20', questions: ['What part of CARE’s work have you been given?', 'What would help you get started on the team?', 'Who on the team have you talked with so far?'] }),
+        mackenzie: none({ lastUpdate: 'Oct 20', questions: ['How are your first two weeks on the CARE team going?', 'What part of CARE’s work have you been given?', 'Who on the team have you talked with so far?'] }),
       },
       sources: [
         { channel: '#the-care-app', date: 'Oct 27', by: 'Addy Jeffers', note: 'Check-in format' },
@@ -373,7 +371,7 @@ export const careApp: Project = {
       problems: [],
       concerns: ['Little new work was posted this week.'],
       next: ['Iva uses the outreach guide to contact creators.'],
-      questions: ['What happened at Tuesday’s meeting?', 'Has the team started using the marketing dashboard?', 'What is the team focused on next?'],
+      questions: ['How was Tuesday’s team meeting?', 'Has anyone on the team started using the new marketing dashboard?', 'What is the team focused on next?'],
       students: {
         addy: none({ lastUpdate: 'Oct 27' }),
         connor: q(['Offered to train Iva on the marketing dashboard and Atlas.'], { lastUpdate: 'Nov 3', messages: 1, missed: ['Nov 3 meeting (told the team ahead of time)'] }),
@@ -381,7 +379,7 @@ export const careApp: Project = {
         iva: none({
           lastUpdate: 'Oct 27',
           assigned: [{ task: 'Use the influencer outreach guide for ambassador outreach', done: null }],
-          questions: ['Have you had a chance to use the outreach guide?', 'Has any creator replied yet?', 'What kind of creator would be the best fit for CARE?'],
+          questions: ['Have you had a chance to use the influencer outreach guide Jake sent?', 'Has any creator written back yet?', 'What kind of creator would be the best fit for CARE?'],
         }),
         mackenzie: none({ lastUpdate: 'Oct 20' }),
       },
@@ -404,13 +402,13 @@ export const careApp: Project = {
       problems: ['Churches pushed back on CARE as it is offered today.'],
       concerns: [],
       next: ['Merci: work with the founder on a version of CARE for church staff.', 'Team: test new CARE features.'],
-      questions: ['What did pastors push back on?', 'What would a version of CARE for church staff need?', 'Which new CARE features is the team testing?'],
+      questions: ['What did pastors push back on about CARE?', 'Have you downloaded the CARE app yet? What do you think of it?', 'Which new CARE features is the team testing?'],
       students: {
         addy: q(['Asked every student to download the CARE app and shared the link.'], { lastUpdate: 'Nov 10', messages: 3 }),
         connor: q(['Recruited teammates to test new CARE features before release.'], {
           lastUpdate: 'Nov 8',
           messages: 1,
-          questions: ['Which new CARE features are you testing?', 'What does testing involve on your end?', 'What are you building for CARE next?'],
+          questions: ['Which new CARE features are you testing?', 'How many teammates signed up to test?', 'What are you building for CARE next?'],
         }),
         merci: {
           status: 'standout',
@@ -419,7 +417,7 @@ export const careApp: Project = {
           lastUpdate: 'Nov 10',
           messages: 1,
           missed: ['Nov 10 meeting (travel; told the team that day)'],
-          questions: ['What did pastors push back on?', 'What will you change about CARE for church staff?', 'What did the founder say about your research?'],
+          questions: ['How did it go when you shared your pastor research with Tevin?', 'What did pastors push back on?', 'I saw you missed Tuesday’s team meeting while traveling. Did you catch up with the team?'],
         },
         iva: none({ lastUpdate: 'Oct 27' }),
         mackenzie: {
@@ -428,7 +426,7 @@ export const careApp: Project = {
           messages: 0,
           lastUpdate: 'Oct 20',
           flag: 'No work update since joining on Oct 20 (3 weeks). Needs to be re-engaged.',
-          questions: ['What have you been asked to work on for CARE?', 'Is anything keeping you from posting updates to the team?', 'What would help you get more involved?'],
+          questions: ['How’s your project going? I noticed you haven’t posted an update to your team since you joined.', 'What have you been asked to work on for CARE?', 'Is anything getting in the way?'],
         },
       },
       sources: [
@@ -450,7 +448,7 @@ export const careApp: Project = {
       problems: ['The team leader had trouble joining the Nov 17 call.'],
       concerns: [],
       next: [],
-      questions: ['What did the team cover at Tuesday’s meeting?', 'What is your next task for CARE?', 'Is anything blocking your work right now?'],
+      questions: ['How was Tuesday’s team meeting?', 'What’s your next task for CARE?', 'Is anything blocking your work right now?'],
       students: {
         addy: none({ lastUpdate: 'Nov 10', messages: 1 }),
         connor: none({ lastUpdate: 'Nov 8' }),
@@ -461,7 +459,7 @@ export const careApp: Project = {
           messages: 0,
           lastUpdate: 'Oct 27',
           flag: 'No work update since Oct 27 (3 weeks). Needs to be re-engaged.',
-          questions: ['How is ambassador outreach going?', 'Is anything keeping you from posting updates to the team?', 'What would help you get back on track?'],
+          questions: ['How’s ambassador outreach going? I noticed you haven’t posted an update to your team since Oct 27.', 'Has any creator agreed to be an ambassador?', 'Is anything getting in the way?'],
         },
         mackenzie: { status: 'flag', did: [], messages: 0, lastUpdate: 'Oct 20', flag: 'No work update since joining on Oct 20 (4 weeks). Needs to be re-engaged.' },
       },
@@ -480,7 +478,7 @@ export const careApp: Project = {
       problems: [],
       concerns: [],
       next: ['HALLEE testing over the break.'],
-      questions: ['Have you tried HALLEE? What did you ask it?', 'What feedback will you give Connor?', 'What do you want to finish before the term ends?'],
+      questions: ['Have you tried HALLEE over the break? What did you ask it?', 'What feedback will you give Connor?', 'What do you want to finish before the term ends?'],
       students: {
         addy: q(['Assigned the team to test HALLEE over the break.'], { lastUpdate: 'Nov 23', messages: 1 }),
         connor: none({ lastUpdate: 'Nov 8', messages: 1 }),
@@ -517,7 +515,7 @@ export const careApp: Project = {
       problems: [],
       concerns: ['Three of the four high school students have not posted a work update in at least three weeks.'],
       next: ['Everyone tests HALLEE and sends Connor feedback.', 'Final summary for the founder, due the last week of the term.'],
-      questions: ['Have you tried HALLEE? What did you ask it?', 'What will the team hand the founder at the end of the term?', 'What part of your work this term are you proudest of?'],
+      questions: ['Have you tried HALLEE yet? What did you ask it?', 'What will your team hand Tevin at the end of the term?', 'What part of your work this term are you proudest of?'],
       students: {
         addy: none({ lastUpdate: 'Nov 23' }),
         connor: {
@@ -526,7 +524,7 @@ export const careApp: Project = {
           standout: 'Took HALLEE from development to testing.',
           lastUpdate: 'Dec 1',
           messages: 1,
-          questions: ['What can HALLEE do today?', 'What feedback have you gotten from testers so far?', 'What will HALLEE need before it is released to the public?'],
+          questions: ['What can HALLEE do today?', 'What feedback have testers given you so far?', 'What does HALLEE need before it’s released to the public?'],
         },
         merci: {
           status: 'flag',
@@ -535,7 +533,7 @@ export const careApp: Project = {
           lastUpdate: 'Nov 10',
           assigned: [{ task: 'Test HALLEE and send Connor feedback', done: null }],
           flag: 'No work update since Nov 10 (3 weeks). Needs to be re-engaged.',
-          questions: ['Where does the church staff version of CARE stand?', 'Is anything keeping you from posting updates to the team?', 'What would help you finish the term strong?'],
+          questions: ['How’s the church staff version of CARE coming along? I noticed you haven’t posted an update to your team since Nov 10.', 'Have you had a chance to test HALLEE?', 'Is anything getting in the way?'],
         },
         iva: {
           status: 'flag',
@@ -570,7 +568,7 @@ export const careApp: Project = {
       problems: [],
       concerns: ['Three of the four high school students have not posted a work update in at least four weeks.', 'One week remains in the term and the final summary for the founder has not been started.'],
       next: ['Final summary for the founder.'],
-      questions: ['What will the team hand the founder at the end of the term?', 'What part of your work this term are you proudest of?', 'Would you want to keep working with CARE after the term?'],
+      questions: ['What will your team hand Tevin at the end of the term?', 'What part of your work this term are you proudest of?', 'Would you want to keep working with CARE after the term?'],
       students: {
         addy: none({ lastUpdate: 'Nov 23', messages: 1 }),
         connor: none({ lastUpdate: 'Dec 1' }),

@@ -98,7 +98,7 @@ export type Week = {
   sources: Source[]
 }
 
-export type TeamMember = { name: string; role: 'Founder' | 'Project advisor' | 'Team leader'; org?: string; photo?: string; linkedin?: string }
+export type TeamMember = { name: string; role: 'Founder' | 'Advisor'; photo?: string; linkedin?: string }
 
 export type Project = {
   slug: string

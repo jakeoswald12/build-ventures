@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowUpRight, Linkedin } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import type { Project, Recipient, Showcase, Student, StudentWeek, TeamMember, Week } from '@/lib/readouts/types'
 import { FEATURED } from '@/lib/readouts/featured'
 import { canSeeDetail, fmtDay, fmtLong, progress, publishedWeeks, readoutHref } from '@/lib/readouts/registry'
@@ -34,23 +34,38 @@ function Team({ team }: { team: TeamMember[] }) {
     <ul className={s.team}>
       {team.map((m) => (
         <li key={m.name} className={s.member}>
-          <Avatar name={m.name} photo={m.photo} />
+          <span className={s.avatarWrap}>
+            <Avatar name={m.name} photo={m.photo} size={44} />
+            {m.linkedin ? (
+              <a className={s.inBadge} href={m.linkedin} target="_blank" rel="noreferrer" aria-label={`${m.name} on LinkedIn`}>
+                in
+              </a>
+            ) : null}
+          </span>
           <div className={s.memberText}>
             <b>{m.name}</b>
-            <span>
-              {m.role}
-              {m.org ? `, ${m.org}` : ''}
-            </span>
+            <span>{m.role}</span>
           </div>
-          {m.linkedin ? (
-            <a className={s.linkedin} href={m.linkedin} target="_blank" rel="noreferrer" aria-label={`${m.name} on LinkedIn`}>
-              <Linkedin size={16} /> LinkedIn
-            </a>
-          ) : null}
         </li>
       ))}
     </ul>
   )
+}
+
+/** Three questions for a parent or teacher, tied to what this student did this week. */
+function questionsFor(sw: StudentWeek | undefined, w: Week): string[] {
+  if (sw?.questions?.length) return sw.questions
+  let qs = [...w.questions]
+  if (sw?.status === 'flag' && sw.lastUpdate) {
+    qs = [
+      `How’s your project going? I noticed you haven’t posted an update to your team since ${sw.lastUpdate}.`,
+      'What are you working on for CARE right now?',
+      'Is anything getting in the way?',
+    ]
+  }
+  const missed = sw?.missed?.[0]?.match(/^(\w{3} \d{1,2}) meeting/)
+  if (missed) qs = [`I saw you missed the ${missed[1]} team meeting. Did you catch up on what you missed?`, ...qs].slice(0, 3)
+  return qs
 }
 
 const STATUS_LABEL: Record<StudentWeek['status'], string> = {
@@ -316,7 +331,13 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
   const names = Object.fromEntries(p.students.map((x) => [x.id, x.name]))
   const roster = p.students.filter((st) => st.joinedWeek <= w.n && (!st.leftWeek || st.leftWeek >= w.n) && w.students[st.id])
   const mineIds = viewer && viewer.role !== 'staff' ? viewer.students : []
-  const ordered = [...roster].sort((a, b) => Number(mineIds.includes(b.id)) - Number(mineIds.includes(a.id)))
+  // Team leader first, then by contribution: standouts, active, no update, not contributing, left.
+  const rank = { standout: 0, active: 1, quiet: 2, flag: 3, left: 4 } as const
+  const score = (st: Student) => {
+    const sw = w.students[st.id]
+    return (st.role === 'Team leader' ? -100 : 0) + rank[sw.status] * 10 - Math.min(sw.messages, 9)
+  }
+  const ordered = [...roster].sort((a, b) => score(a) - score(b))
   const mine = roster.filter((st) => mineIds.includes(st.id))
   const featured = w.featured ? FEATURED[w.featured] : undefined
   const ownFlag = viewer?.role === 'student' ? mine.map((st) => w.students[st.id]).find((x) => x?.flag) : undefined
@@ -328,9 +349,13 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
       <TopBar right={previewLabel ?? `${p.termLabel} readout`} />
 
       <header className={s.head}>
-        <h1 className={s.title}>{p.name}</h1>
-        <p className={s.lede}>{p.oneLine}</p>
-        <Team team={p.team} />
+        <div className={s.headGrid}>
+          <div>
+            <h1 className={s.title}>{p.name}</h1>
+            <p className={s.lede}>{p.oneLine}</p>
+          </div>
+          <Team team={p.team} />
+        </div>
 
         {w.status === 'draft' ? (
           <div className={`${s.banner} ${s.bannerDraft}`}>
@@ -376,35 +401,6 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
         ) : null}
       </section>
 
-      {viewer?.role !== 'staff' ? (
-        <section className={s.section}>
-          {mine.length && viewer?.role !== 'student' ? (
-            mine.map((st) => {
-              const qs = w.students[st.id]?.questions ?? w.questions
-              return (
-                <div key={st.id} className={s.qGroup}>
-                  <h2 className={s.h2}>Questions to ask {st.first} this week</h2>
-                  <ul className={s.qCard}>
-                    {qs.map((qq) => (
-                      <li key={qq}>{qq}</li>
-                    ))}
-                  </ul>
-                </div>
-              )
-            })
-          ) : viewer?.role === 'student' ? null : (
-            <>
-              <h2 className={s.h2}>Questions to ask your student this week</h2>
-              <ul className={s.qCard}>
-                {w.questions.map((qq) => (
-                  <li key={qq}>{qq}</li>
-                ))}
-              </ul>
-            </>
-          )}
-        </section>
-      ) : null}
-
       <section className={s.section}>
         <h2 className={s.h2}>Progress this term</h2>
         <Checkpoints p={p} week={w.n} />
@@ -437,6 +433,35 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
           ))}
         </div>
       </section>
+
+      {viewer?.role !== 'staff' ? (
+        <section className={s.section}>
+          {mine.length && viewer?.role !== 'student' ? (
+            mine.map((st) => {
+              const qs = questionsFor(w.students[st.id], w)
+              return (
+                <div key={st.id} className={s.qGroup}>
+                  <h2 className={s.h2}>Questions to ask {st.first} this week</h2>
+                  <ul className={s.qCard}>
+                    {qs.map((qq) => (
+                      <li key={qq}>{qq}</li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            })
+          ) : viewer?.role === 'student' ? null : (
+            <>
+              <h2 className={s.h2}>Questions to ask your student this week</h2>
+              <ul className={s.qCard}>
+                {w.questions.map((qq) => (
+                  <li key={qq}>{qq}</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      ) : null}
 
       {featured ? (
         <section className={s.section}>
