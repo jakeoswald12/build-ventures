@@ -557,7 +557,7 @@ function StudentCard({
 
 function Lists({ w }: { w: Week }) {
   const blocks: [string, string, string[]][] = [
-    ["✅", "Wins", w.wins],
+    ["✅", "Wins", [...w.done, ...w.wins]],
     ["⚠️", "Risks", [...w.problems, ...w.concerns]],
     ["📋", "Next", w.next],
   ];
@@ -648,7 +648,6 @@ export function Readout({
     viewer?.role === "student"
       ? mine.map((st) => w.students[st.id]).find((x) => x?.flag)
       : undefined;
-  const prev = weeks.filter((x) => x.n < w.n).at(-1);
   const out = (st: Student) => outstandingFor(p, st, w.students[st.id], w.n);
 
   return (
@@ -696,21 +695,6 @@ export function Readout({
             ? "Draft, not sent"
             : `Published ${fmtLong(w.published)}`}
         </p>
-        <p className={`${s.summary} ${w.noChange ? s.summaryNoChange : ""}`}>
-          {w.summary}
-        </p>
-        {w.noChange && prev ? (
-          <p className={s.sub} style={{ marginTop: 12 }}>
-            Nothing else has changed since{" "}
-            <Link
-              href={readoutHref(p, { w: prev.n, r: viewer?.token })}
-              scroll={false}
-            >
-              week {prev.n}
-            </Link>
-            .
-          </p>
-        ) : null}
         <Lists w={w} />
         {w.founderNote ? (
           <blockquote className={s.quote}>
