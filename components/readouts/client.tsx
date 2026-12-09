@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Moon, Sun } from 'lucide-react'
 import { track } from '@vercel/analytics'
 import s from './readouts.module.css'
 
@@ -122,5 +122,25 @@ export function WeekPicker({ current, total, options }: { current: number; total
         ))}
       </select>
     </label>
+  )
+}
+
+/** Light / dark switch. The choice is remembered in this browser. */
+export function ThemeToggle() {
+  const flip = () => {
+    const dark = document.documentElement.classList.toggle('readout-dark')
+    try {
+      localStorage.setItem('readout-theme', dark ? 'dark' : 'light')
+    } catch {}
+  }
+  return (
+    <button type="button" className={s.themeToggle} onClick={flip} aria-label="Switch between light and dark mode">
+      <span className={s.toDark}>
+        <Moon size={16} /> Dark
+      </span>
+      <span className={s.toLight}>
+        <Sun size={16} /> Light
+      </span>
+    </button>
   )
 }

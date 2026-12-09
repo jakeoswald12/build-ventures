@@ -16,6 +16,9 @@ export type Student = {
   leftWeek?: number
   leftNote?: string
   photo?: string
+  /** Home state, shown on the team card. */
+  state?: string
+  linkedin?: string
   /** Other projects this term, by project slug. */
   otherProjects?: string[]
 }
@@ -105,7 +108,7 @@ export type Week = {
   sources: Source[]
 }
 
-export type TeamMember = { name: string; role: 'Founder' | 'Advisor'; photo?: string; linkedin?: string }
+export type TeamMember = { name: string; role: 'Founder' | 'Advisor'; state?: string; photo?: string; linkedin?: string }
 
 export type Project = {
   slug: string

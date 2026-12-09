@@ -24,7 +24,7 @@ export const careApp: Project = {
   advisors: ['Jake Jadlot', 'Jake Oswald'],
   team: [
     { name: 'Tevin Lucas', role: 'Founder', photo: '/images/readouts/tevin-lucas.webp', linkedin: 'https://www.linkedin.com/in/tevin-lucas-71a08310a/' },
-    { name: 'Jake Oswald', role: 'Advisor', photo: '/images/readouts/jake-oswald.webp', linkedin: 'https://www.linkedin.com/in/jake-oswald' },
+    { name: 'Jake Oswald', role: 'Advisor', state: 'Minnesota', photo: '/images/readouts/jake-oswald.webp', linkedin: 'https://www.linkedin.com/in/jake-oswald' },
   ],
   oneLine: 'CARE is an all-in-one wellness app. Students work inside the company on marketing, sales to churches and AI features.',
   scope:
@@ -51,7 +51,7 @@ export const careApp: Project = {
     image: { phone: '/images/readouts/care-phone.webp', laptop: '/images/readouts/care-laptop.webp' },
   },
   students: [
-    { id: 'addy', name: 'Addy Jeffers', first: 'Addy', line: 'Junior, Austin Christian University', schoolId: 'acu', role: 'Team leader', joinedWeek: 1 },
+    { id: 'addy', name: 'Addy Jeffers', first: 'Addy', line: 'Junior, Austin Christian University', schoolId: 'acu', role: 'Team leader', joinedWeek: 1, state: 'Texas', linkedin: 'https://www.linkedin.com/search/results/people/?keywords=Adylyn%20Jeffers' },
     {
       id: 'connor',
       name: 'Connor Dore',
@@ -60,10 +60,12 @@ export const careApp: Project = {
       schoolId: 'jupiter-christian',
       role: 'Builder Scholar',
       joinedWeek: 1,
+      state: 'Florida',
+      linkedin: 'https://www.linkedin.com/in/connor-dore-9205b23a9/',
       otherProjects: ['launch-kids'],
     },
-    { id: 'merci', name: 'Merci Wymore', first: 'Merci', line: 'Senior, San Marcos High School', schoolId: 'san-marcos', role: 'Builder Scholar', joinedWeek: 1 },
-    { id: 'iva', name: 'Iva Garza', first: 'Iva', line: 'Senior, Midland Christian School', schoolId: 'midland-christian', role: 'Builder Scholar', joinedWeek: 1 },
+    { id: 'merci', name: 'Merci Wymore', first: 'Merci', line: 'Senior, San Marcos High School', schoolId: 'san-marcos', role: 'Builder Scholar', joinedWeek: 1, state: 'California', linkedin: 'https://www.linkedin.com/search/results/people/?keywords=Merci%20Wymore' },
+    { id: 'iva', name: 'Iva Garza', first: 'Iva', line: 'Senior, Midland Christian School', schoolId: 'midland-christian', role: 'Builder Scholar', joinedWeek: 1, state: 'Texas', linkedin: 'https://www.linkedin.com/search/results/people/?keywords=Iva%20Garza' },
     {
       id: 'mackenzie',
       name: 'Mackenzie Kendall',
@@ -72,6 +74,8 @@ export const careApp: Project = {
       schoolId: 'jupiter-christian',
       role: 'Builder Scholar',
       joinedWeek: 6,
+      state: 'Florida',
+      linkedin: 'https://www.linkedin.com/search/results/people/?keywords=Mackenzie%20Kendall',
     },
     {
       id: 'gavin',
@@ -81,6 +85,8 @@ export const careApp: Project = {
       schoolId: 'acu',
       role: 'Contributor',
       joinedWeek: 1,
+      state: 'Texas',
+      linkedin: 'https://www.linkedin.com/search/results/people/?keywords=Gavin%20Bebee',
       leftWeek: 6,
       leftNote: 'Stepped down from the team on Oct 19.',
     },

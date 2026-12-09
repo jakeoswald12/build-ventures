@@ -81,7 +81,7 @@
 .wkDraft { border-style: dashed; }
 
 /* ── Sections ────────────────────────────────────────── */
-.section { padding-top: 56px; }
+.section { padding-top: 80px; }
 .h2 {
   font-size: 1.45rem;
   font-weight: 650;
@@ -129,7 +129,7 @@
 }
 
 /* ── Progress track ──────────────────────────────────── */
-.track { position: relative; margin-top: 8px; }
+.track { position: relative; margin-top: 34px; }
 .trackBar { position: relative; height: 6px; border-radius: 6px; background: rgba(14, 14, 12, 0.1); margin: 0 12px; }
 .trackFill { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--ink); transition: width 0.8s var(--ease); }
 .stops { display: grid; margin-top: -15px; }
@@ -499,3 +499,51 @@
 .heroGrid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 36px; align-items: center; }
 @media (max-width: 760px) { .heroGrid { grid-template-columns: 1fr; gap: 24px; } }
 .hero .team { margin-top: 10px; }
+
+/* Team grid */
+.teamCard { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px 26px; }
+.teamGrid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 24px 16px; }
+@media (max-width: 760px) { .teamGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.teamPerson { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+.teamPerson .avatarWrap { margin-bottom: 8px; }
+.teamPerson b { font-weight: 650; font-size: 0.98rem; line-height: 1.25; }
+.teamPerson > span:last-child { color: var(--ink-2); font-size: 0.85rem; }
+.teamPerson .inBadge { right: -2px; bottom: -2px; width: 24px; height: 24px; font-size: 12px; }
+
+/* Light / dark */
+.themeToggle { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.themeToggle:hover { border-color: var(--ink); }
+:global(html.readout-dark) {
+  --bone: #12120f;
+  --paper: #1c1c19;
+  --ink: #ecebe5;
+  --ink-2: #a9a79f;
+  --ink-3: #77756e;
+  --line: rgba(236, 234, 227, 0.13);
+  color-scheme: dark;
+}
+:global(html.readout-dark) body { background: var(--bone); color: var(--ink); }
+:global(html.readout-dark) .logoDark { filter: brightness(0) invert(1); }
+:global(html.readout-dark) .otherLogo { filter: invert(1) hue-rotate(180deg); }
+:global(html.readout-dark) .trackBar { background: rgba(236, 234, 227, 0.12); }
+:global(html.readout-dark) .dot { border-color: rgba(236, 234, 227, 0.3); }
+:global(html.readout-dark) .stopNow .dot { background: var(--bone); }
+:global(html.readout-dark) .dPlaceholder { border-color: rgba(236, 234, 227, 0.22); }
+:global(html.readout-dark) .avatar { background: #3a3934; }
+:global(html.readout-dark) .inBadge { background: #fff; }
+:global(html.readout-dark) .laptopScreen, :global(html.readout-dark) .phone { border-color: #3a3a36; }
+:global(html.readout-dark) .laptopBase { background: linear-gradient(#5a5953, #44433e); }
+:global(html.readout-dark) .chipComplete, :global(html.readout-dark) .chipActive { background: rgba(70, 170, 100, 0.18); color: #7fd89a; }
+:global(html.readout-dark) .chipProgress { background: rgba(230, 180, 60, 0.16); color: #f0c869; }
+:global(html.readout-dark) .chipFlag { background: rgba(240, 90, 70, 0.16); color: #ff8a78; box-shadow: none; }
+:global(html.readout-dark) .noneBad { color: #ff8a78; }
+:global(html.readout-dark) .noneGood { color: #7fd89a; }
+:global(html.readout-dark) .bannerDraft { background: rgba(230, 180, 60, 0.14); border-color: rgba(230, 180, 60, 0.4); }
+:global(html.readout-dark) .bannerFlag, :global(html.readout-dark) .alert { background: rgba(240, 90, 70, 0.12); }
+:global(html.readout-dark) .btn:hover { background: #fff; }
+
+.toDark, .toLight { display: inline-flex; align-items: center; gap: 6px; }
+.toLight { display: none; }
+:global(html.readout-dark) .toDark { display: none; }
+:global(html.readout-dark) .toLight { display: inline-flex; }
+:global(html.readout-dark) .chipScoped, :global(html.readout-dark) .chipLeft { background: rgba(236, 234, 227, 0.1); }

@@ -3,16 +3,17 @@ import { ArrowUpRight } from 'lucide-react'
 import type { Deliverable, Featured, Product, Project, Recipient, Student, StudentWeek, TeamMember, Week } from '@/lib/readouts/types'
 import { FEATURED } from '@/lib/readouts/featured'
 import { canSeeDetail, fmtDay, fmtLong, progress, publishedWeeks, readoutHref } from '@/lib/readouts/registry'
-import { Beacon, LiveScreen, WeekPicker } from './client'
+import { Beacon, LiveScreen, ThemeToggle, WeekPicker } from './client'
 import s from './readouts.module.css'
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function TopBar({ right }: { right?: React.ReactNode }) {
   return (
     <div className={s.top}>
       <Link href="/" className={s.mark} aria-label="BUILD Ventures">
         BUILD
       </Link>
-      <span>{right}</span>
+      <ThemeToggle />
     </div>
   )
 }
@@ -68,6 +69,56 @@ function questionsFor(sw: StudentWeek | undefined, w: Week, outstanding: string[
   return qs
 }
 
+
+/** Founder, advisor, team leader and team members, in a grid with no lonely last row. */
+function TeamGrid({ p, roster }: { p: Project; roster: Student[] }) {
+  const people = [
+    ...p.team.map((m) => ({ key: m.name, name: m.name, role: m.role, state: m.state, photo: m.photo, linkedin: m.linkedin })),
+    ...roster
+      .filter((st) => !st.leftWeek)
+      .sort((a, b) => Number(b.role === 'Team leader') - Number(a.role === 'Team leader'))
+      .map((st) => ({
+        key: st.id,
+        name: st.name,
+        role: st.role === 'Team leader' ? 'Team leader' : 'Team member',
+        state: st.state,
+        photo: st.photo,
+        linkedin: st.linkedin,
+      })),
+  ]
+  const n = people.length
+  const cols = [5, 4, 3].reduce((best, c) => {
+    const fill = (n % c || c) / c
+    const bestFill = (n % best || best) / best
+    return fill > bestFill ? c : best
+  }, 5)
+  return (
+    <section className={s.section}>
+      <div className={s.teamCard}>
+        <h2 className={s.h2}>Team</h2>
+        <ul className={s.teamGrid} style={{ ['--cols' as string]: Math.min(cols, n) }}>
+          {people.map((m) => (
+            <li key={m.key} className={s.teamPerson}>
+              <span className={s.avatarWrap}>
+                <Avatar name={m.name} photo={m.photo} size={64} />
+                {m.linkedin ? (
+                  <a className={s.inBadge} href={m.linkedin} target="_blank" rel="noreferrer" aria-label={`${m.name} on LinkedIn`}>
+                    in
+                  </a>
+                ) : null}
+              </span>
+              <b>{m.name}</b>
+              <span>
+                {m.role}
+                {m.state ? ` · ${m.state}` : ''}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
 
 function Checkpoints({ p, week }: { p: Project; week: number }) {
   const { total } = progress(p, week)
@@ -392,8 +443,10 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
         ) : null}
       </section>
 
+      <TeamGrid p={p} roster={roster} />
+
       <section className={s.section}>
-        <h2 className={s.h2}>Progress this term</h2>
+        <h2 className={s.h2}>Progress</h2>
         <Checkpoints p={p} week={w.n} />
       </section>
 
@@ -417,7 +470,7 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
       <Deliverables p={p} week={w.n} />
 
       <section className={s.section}>
-        <h2 className={s.h2}>Students</h2>
+        <h2 className={s.h2}>Student updates</h2>
         <div className={s.students}>
           {ordered.map((st) => (
             <StudentCard
@@ -437,7 +490,7 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
           {mine.length ? (
             mine.map((st) => (
               <div key={st.id} className={s.qGroup}>
-                <h2 className={s.h2}>Questions to ask {st.first} this week</h2>
+                <h2 className={s.h2}>{mine.length > 1 ? `Questions to ask ${st.first}` : 'Questions to ask your student'}</h2>
                 <ul className={s.qCard}>
                   {questionsFor(w.students[st.id], w, out(st)).map((qq) => (
                     <li key={qq}>{qq}</li>
@@ -447,7 +500,7 @@ export function Readout({ p, w, viewer, previewLabel }: { p: Project; w: Week; v
             ))
           ) : (
             <>
-              <h2 className={s.h2}>Questions to ask your student this week</h2>
+              <h2 className={s.h2}>Questions to ask your student</h2>
               <ul className={s.qCard}>
                 {w.questions.map((qq) => (
                   <li key={qq}>{qq}</li>

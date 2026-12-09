@@ -5,6 +5,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 }
 
+const THEME = `try{if(localStorage.getItem('readout-theme')==='dark')document.documentElement.classList.add('readout-dark')}catch(e){}`
+
 export default function ReadoutsLayout({ children }: { children: React.ReactNode }) {
-  return children
+  return (
+    <>
+      <script dangerouslySetInnerHTML={{ __html: THEME }} />
+      {children}
+    </>
+  )
 }
