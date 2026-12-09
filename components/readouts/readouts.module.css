@@ -501,7 +501,7 @@
 .hero .team { margin-top: 10px; }
 
 /* Team grid */
-.teamCard { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px 26px; }
+.teamCard { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 26px 24px; }
 .teamGrid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 24px 16px; }
 @media (max-width: 760px) { .teamGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .teamPerson { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
