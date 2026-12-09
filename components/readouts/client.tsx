@@ -179,11 +179,14 @@ export function WeekPicker({
   total,
   options,
   compact,
+  dates,
 }: {
   current: number;
   total: number;
   options: { n: number; href: string; draft?: boolean }[];
   compact?: boolean;
+  /** Shown under the week in the compact header version. */
+  dates?: string;
 }) {
   const router = useRouter();
   // After a week switch, put the reader back on the section they were reading.
@@ -202,7 +205,18 @@ export function WeekPicker({
   return (
     <label className={`${s.picker} ${compact ? s.pickerCompact : ""}`}>
       <span className={s.pickerText}>
-        Week {current} of {total}
+        {dates ? (
+          <span className={s.pickerStack}>
+            <span>
+              Week {current} of {total}
+            </span>
+            <span className={s.topDates}>{dates}</span>
+          </span>
+        ) : (
+          <>
+            Week {current} of {total}
+          </>
+        )}
         <ChevronDown size={compact ? 16 : 22} strokeWidth={2.4} />
       </span>
       <select
@@ -451,8 +465,8 @@ export function ReadoutHeader({
               current={week.current}
               total={week.total}
               options={week.options}
+              dates={week.dates}
             />
-            <span className={s.topDates}>{week.dates}</span>
           </div>
         ) : null}
         <ThemeToggle />

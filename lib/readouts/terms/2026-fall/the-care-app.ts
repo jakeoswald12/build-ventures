@@ -208,6 +208,7 @@ export const careApp: Project = {
   deliverables: [
     {
       id: "marketing-dashboard",
+      progress: { 6: 60 },
       title: "Marketing dashboard",
       detail: "An internal CARE tool that drafts social media posts.",
       by: ["connor"],
@@ -217,6 +218,7 @@ export const careApp: Project = {
     },
     {
       id: "atlas",
+      progress: { 6: 50 },
       title: "Atlas",
       detail:
         "One connection that gives the team access to all of CARE’s internal tools.",
@@ -237,6 +239,7 @@ export const careApp: Project = {
     },
     {
       id: "church-research",
+      progress: { 7: 30, 8: 65 },
       title: "Church research for the founder",
       detail: "Findings and feedback from Merci’s meetings with lead pastors.",
       by: ["merci"],
@@ -245,6 +248,7 @@ export const careApp: Project = {
     },
     {
       id: "ambassadors",
+      progress: { 7: 10, 8: 20 },
       title: "Ambassador program",
       detail:
         "Recruit health and wellness creators to represent CARE on Instagram and TikTok.",
@@ -253,6 +257,7 @@ export const careApp: Project = {
     },
     {
       id: "fitness-plans",
+      progress: { 7: 10, 8: 30 },
       title: "Workouts and AI fitness plans",
       detail: "Add workouts and AI-generated fitness plans to the CARE app.",
       by: ["connor"],
@@ -260,6 +265,7 @@ export const careApp: Project = {
     },
     {
       id: "hallee",
+      progress: { 9: 25, 10: 50, 11: 75 },
       title: "HALLEE",
       detail:
         "CARE’s AI assistant. Users ask it questions about their health and the CARE app.",

@@ -388,6 +388,16 @@ const D_LABEL: Record<DStatus, string> = {
   scoped: "Scoped",
 };
 
+/** The latest percent-complete estimate on or before this week. */
+function pctFor(d: Deliverable, week: number): number | undefined {
+  if (!d.progress) return undefined;
+  const weeks = Object.keys(d.progress)
+    .map(Number)
+    .filter((n) => n <= week)
+    .sort((a, b) => b - a);
+  return weeks.length ? d.progress[weeks[0]] : undefined;
+}
+
 function Deliverables({ p, week }: { p: Project; week: number }) {
   if (!p.deliverables.length) return null;
   const order: Record<DStatus, number> = {
@@ -429,7 +439,9 @@ function Deliverables({ p, week }: { p: Project; week: number }) {
               <span
                 className={`${s.chip} ${s.dTag} ${st === "complete" ? s.chipComplete : st === "progress" ? s.chipProgress : s.chipScoped}`}
               >
-                {D_LABEL[st]}
+                {st === "progress" && pctFor(d, week) !== undefined
+                  ? `${pctFor(d, week)}% complete`
+                  : D_LABEL[st]}
               </span>
               <div className={s.dBody}>
                 <h3>{d.title}</h3>

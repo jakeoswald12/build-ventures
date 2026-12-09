@@ -66,6 +66,8 @@ export type Deliverable = {
   by?: string[];
   startedWeek?: number;
   doneWeek?: number;
+  /** Rough percent complete while in progress, by week. Estimated from Slack and repos. */
+  progress?: Record<number, number>;
   url?: string;
   cta?: string;
   note?: string;

@@ -2224,3 +2224,15 @@
   display: block;
   flex: none;
 }
+.pickerStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+}
+.pickerStack .topDates {
+  font-weight: 300;
+}
+.pickerCompact .pickerText {
+  gap: 6px;
+}
