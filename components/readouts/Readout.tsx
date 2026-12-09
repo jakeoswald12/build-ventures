@@ -286,7 +286,7 @@ function StudentCard({ st, sw, mine, detail }: { st: Student; sw: StudentWeek; m
 function Lists({ w }: { w: Week }) {
   const blocks: [string, string, string[], string?][] = [
     ['✅', 'Wins', w.wins],
-    ['⚠️', 'Concerns', [...w.problems, ...w.concerns], s.listProblem],
+    ['⚠️', 'Risks', [...w.problems, ...w.concerns]],
     ['📋', 'Next', w.next],
   ]
   const shown = blocks.filter(([, , items]) => items.length)
@@ -295,12 +295,10 @@ function Lists({ w }: { w: Week }) {
     <div className={s.lists}>
       {shown.map(([emoji, title, items, extra]) => (
         <div key={title} className={`${s.list} ${extra ?? ''}`}>
-          <h3>
-            <span className={s.emoji} aria-hidden>
-              {emoji}
-            </span>
-            {title}
-          </h3>
+          <span className={s.emoji} aria-hidden>
+            {emoji}
+          </span>
+          <h3>{title}</h3>
           <ul>
             {items.map((i) => (
               <li key={i}>{i}</li>
