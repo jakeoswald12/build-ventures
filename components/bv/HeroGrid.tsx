@@ -5,6 +5,9 @@ import { WALL, type Venture } from '@/lib/data/build'
 import styles from './hero.module.css'
 
 const SLOGAN = 'Proven founders + brilliant students = world-changing companies'
+/** The equation's sum, typed in on load; the first word is the accent. */
+const SUM = 'World-changing companies'
+const SUM_ACCENT = 'World-changing'.length
 
 /**
  * The table: an 11 × 8 grid of small cards, thick in the bottom-right corner and
@@ -123,6 +126,44 @@ function useScramble(text: string) {
 }
 
 /**
+ * On load: each letter of `text` flickers through random glyphs, then lands,
+ * roughly left to right but not in strict order, all settled within `ms`.
+ * Returns null until it starts (so the server render stays invisible, not flashed).
+ */
+function useScrambleIn(text: string, ms = 1500) {
+  const [out, setOut] = useState<string | null>(null)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const id = requestAnimationFrame(() => setOut(text))
+      return () => cancelAnimationFrame(id)
+    }
+    const n = text.length
+    // Each letter's landing time: its place in the line sets most of it, a little chance the rest.
+    const land = text.split('').map((_, i) => ms * (0.12 + 0.6 * (i / Math.max(1, n - 1)) + 0.28 * Math.random()))
+    const t0 = performance.now()
+    let raf = 0
+    let last = 0
+    const tick = (now: number) => {
+      const t = now - t0
+      if (now - last > 45) {
+        last = now
+        setOut(
+          text
+            .split('')
+            .map((ch, i) => (ch === ' ' || ch === '-' || t >= land[i] ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
+            .join(''),
+        )
+      }
+      if (t < ms) raf = requestAnimationFrame(tick)
+      else setOut(text)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [text, ms])
+  return out
+}
+
+/**
  * Above the fold: every project as a card, stacked up in the bottom-right, with
  * the studio's equation in the top-left. Point at a card and the wall clears; that
  * project's pictures click into place one at a time, in colour, and its name
@@ -135,6 +176,7 @@ export function HeroGrid() {
   const project = active === null ? null : WALL[active]
   const pics = project ? previewOf(project) : []
   const line = useScramble(project ? project.name : '')
+  const sum = useScrambleIn(SUM)
 
   useEffect(() => {
     if (timer.current) window.clearInterval(timer.current)
@@ -196,8 +238,9 @@ export function HeroGrid() {
               <i>+</i>
               <span>Brilliant students</span>
               <hr />
-              <b>
-                <em>World-changing</em> companies
+              <b style={sum === null ? { opacity: 0 } : undefined}>
+                <em>{(sum ?? SUM).slice(0, SUM_ACCENT)}</em>
+                {(sum ?? SUM).slice(SUM_ACCENT)}
               </b>
             </div>
           )}

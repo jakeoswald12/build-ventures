@@ -1,30 +1,27 @@
 import type { Metadata } from 'next'
-import { ADVISORS, BOARD, FELLOWS, FIRM_ADVISORS, STUDIO_TEAM } from '@/lib/data/build'
+import { ADVISORS, BOARD, FELLOWS, STUDIO_TEAM } from '@/lib/data/build'
 import { Page } from '@/components/bv/Page'
 import { PageHero, Section } from '@/components/bv/Section'
 import { People } from '@/components/bv/Blocks'
-import styles from '@/components/bv/bv.module.css'
 
 export const metadata: Metadata = {
-  title: 'People',
-  description: 'The people behind BUILD Ventures: the studio team, the board, Student Fellows, project advisors and firm advisors.',
+  title: 'Team',
+  description: 'The team behind BUILD Ventures: the studio team, the board, Student Fellows and volunteer project advisors.',
 }
 
 export default function TeamPage() {
   return (
     <Page>
       <PageHero
-        label="(Index) People"
-        meta={['Studio team', 'Board', 'Fellows', 'Advisors']}
-        title="People"
-        lede="Proven founders + brilliant students. And the team, board and advisors who make room for both."
+        title="Team"
+        lede="Some of the best founders, operators and investors in the country, missionally aligned and working alongside the students we serve."
       />
 
-      <Section id="team" n="01" label="Studio team" aside="Leadership" tone="ink" title={<>The <em>studio team.</em></>}>
+      <Section id="team" n="01" label="Studio team" tone="ink" title={<>The <em>studio team.</em></>}>
         <People people={STUDIO_TEAM} />
       </Section>
 
-      <Section id="board" n="02" label="Board" aside="Board of advisors" title={<>Guided by <em>{BOARD.length} strategic experts.</em></>}>
+      <Section id="board" n="02" label="Board" title={<>Guided by <em>{BOARD.length} strategic experts.</em></>}>
         <People people={BOARD} />
       </Section>
 
@@ -32,10 +29,9 @@ export default function TeamPage() {
         id="fellows"
         n="03"
         label="Student Fellows"
-        aside="The top of the ladder"
         tone="paper"
         title={<><em>Student Fellows</em> building studio companies.</>}
-        lede="Our most proven builders, working directly with experienced operators and investors on the companies the studio owns."
+        lede="Our most proven builders, working directly with experienced operators and investors on portfolio companies."
       >
         <People people={FELLOWS} six />
       </Section>
@@ -44,20 +40,13 @@ export default function TeamPage() {
         id="advisors"
         n="04"
         label="Project advisors"
-        aside="Spring 2027"
-        title={<><em>{ADVISORS.length}+</em> volunteer project advisors committed for spring 2027.</>}
-        lede="Each advisor oversees one project, allowing the studio to scale quickly. All advisors are professionally excellent, missionally aligned and deeply trusted by the team."
+        title={<>An army of <em>mentors.</em></>}
+        lede="Our volunteer project advisors oversee student projects and serve as personal mentors to our students: guiding them, equipping them and connecting them. Every one is professionally excellent, missionally aligned and well connected."
       >
         <People people={ADVISORS} six />
       </Section>
 
-      <Section id="firm-advisors" n="05" label="Firm advisors" aside={`${FIRM_ADVISORS.length} names`} tone="ink" title={<>Iron <em>sharpens iron.</em></>}>
-        <ul className={styles.names} data-reveal>
-          {FIRM_ADVISORS.map((n) => (
-            <li key={n}>{n}</li>
-          ))}
-        </ul>
-      </Section>
+      {/* Firm advisors (FIRM_ADVISORS in lib/data/build.ts) are hidden for now. */}
     </Page>
   )
 }

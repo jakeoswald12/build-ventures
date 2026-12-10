@@ -136,3 +136,66 @@ export function PartnerSchoolForm() {
     </form>
   )
 }
+
+/** The How to Win guide: whoever fills this in gets the guide (and becomes the school's contact). */
+export function GuideForm() {
+  const [sent, setSent] = useState(false)
+  return (
+    <form className={styles.form} onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+      <p className={styles.note}>Wireframe · not connected yet</p>
+      <div className={styles.row}>
+        <Field label="First name" name="g-first" />
+        <Field label="Last name" name="g-last" />
+      </div>
+      <div className={styles.row}>
+        <Field label="Email" name="g-email" type="email" />
+        <Field label="Phone" name="g-phone" type="tel" />
+      </div>
+      <div className={styles.row}>
+        <Field label="Your title" name="g-title" placeholder="Teacher, coach, principal…" />
+        <Field label="School website" name="g-website" type="url" placeholder="https://" />
+      </div>
+      <label className={styles.check}>
+        <input type="checkbox" name="g-texts" />
+        <span>Yes, text me updates</span>
+      </label>
+      <p className={styles.fine}>
+        By checking this box, you agree to receive automated text messages about the competition. Consent is not required to get the guide. Message and data rates may apply; reply STOP to opt out.
+      </p>
+      <button type="submit" className={styles.btn} style={{ justifySelf: 'start' }}>Get the guide</button>
+      {sent && <Done>This form is a wireframe and has not sent anything. It will connect to Cortex before launch.</Done>}
+    </form>
+  )
+}
+
+/** The thesis page's sign-up: who you are and how you want to help. */
+export function InvolvedForm() {
+  const [sent, setSent] = useState(false)
+  return (
+    <form className={styles.form} onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+      <p className={styles.note}>Wireframe · not connected yet</p>
+      <div className={styles.row}>
+        <Field label="First name" name="i-first" />
+        <Field label="Last name" name="i-last" />
+      </div>
+      <div className={styles.row}>
+        <Field label="Email" name="i-email" type="email" />
+        <Field label="Phone" name="i-phone" type="tel" />
+      </div>
+      <div className={styles.row}>
+        <Field label="I am a…" name="i-who" as="select">
+          <option value="" disabled>Choose one</option>
+          <option>Founder or operator</option>
+          <option>Investor</option>
+          <option>University or high school</option>
+          <option>Parent or teacher</option>
+          <option>Other</option>
+        </Field>
+        <Field label="Organization" name="i-org" />
+      </div>
+      <Field label="How would you like to help?" name="i-message" as="textarea" />
+      <button type="submit" className={styles.btn} style={{ justifySelf: 'start' }}>Get involved</button>
+      {sent && <Done>This form is a wireframe and has not sent anything. It will connect to Cortex before launch.</Done>}
+    </form>
+  )
+}

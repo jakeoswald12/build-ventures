@@ -8,7 +8,7 @@
  */
 
 export const THESIS_SUMMARY =
-  'BUILD Ventures finds young people with exceptional ability, puts them to work for proven founders and operators, and builds companies with them. This page states why the studio exists and how it operates.'
+  'BUILD Ventures finds young people with exceptional ability, puts them to work with proven founders and operators, and builds world-changing companies.'
 
 export const OVERVIEW_INTRO =
   'BUILD Ventures is a venture studio affiliated with Austin Christian University. It works with companies through student teams, and builds companies of its own.'
@@ -36,7 +36,7 @@ export const SECTIONS = [
   { id: 'opportunities', title: 'Opportunities' },
   { id: 'projects', title: 'Projects' },
   { id: 'flywheel', title: 'Flywheel' },
-  { id: 'requests', title: 'Requests' },
+  { id: 'involved', title: 'Get involved' },
 ] as const
 
 export const PHILOSOPHY = [

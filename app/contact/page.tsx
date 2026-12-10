@@ -11,7 +11,7 @@ export default function ContactPage() {
   return (
     <Page>
       <PageHero label="(Index) Contact" meta={['Founders', 'Investors', 'Schools', 'Students']} title="Say hello" lede="Founders, investors, schools, students and partners: tell us a little about you and we'll be in touch." />
-      <Section n="01" label="Partner with us" aside="Or book time">
+      <Section n="01" label="Partner with us">
         <div className={styles.split}>
           <div className={styles.splitSide} data-reveal>
             <p>Rather talk it through? Book time with Jake and Lars directly.</p>

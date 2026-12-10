@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import {
+  LINKEDIN,
   ADVISORS,
   CAMPUSES,
   ECOSYSTEM,
@@ -238,13 +239,20 @@ export function People({ people, dense, six }: { people: Person[]; dense?: boole
         const photo = photoOf(p.name)
         return (
           <li key={p.name} data-reveal style={{ '--d': i % 5 } as React.CSSProperties}>
-            <span className={styles.face}>
-              {photo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={photo} alt="" loading="lazy" />
-              ) : (
-                <span>{p.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
-              )}
+            <span className={styles.faceWrap}>
+              <span className={styles.face}>
+                {photo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={photo} alt="" loading="lazy" />
+                ) : (
+                  <span>{p.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
+                )}
+              </span>
+              {LINKEDIN[p.name] ? (
+                <a className={styles.li} href={LINKEDIN[p.name]} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on LinkedIn`}>
+                  in
+                </a>
+              ) : null}
             </span>
             <b>{p.name}</b>
             <span>{p.role}</span>
@@ -263,10 +271,6 @@ export function WaysIn() {
   return (
     <div className={styles.ways}>
       <Link href="/builder-scholars" className={`${styles.way} ${styles.wayInk} keep-dark`} data-reveal>
-        <span className={styles.wayTop}>
-          <span>(A) Nominated</span>
-          <span>Hosted by BUILD Ventures</span>
-        </span>
         <span className={styles.wayBig}>Builder Scholars</span>
         <span className={styles.wayStats}>
           <span><b>100</b>seats nationwide</span>
@@ -275,24 +279,20 @@ export function WaysIn() {
         </span>
         <span className={styles.wayText}>
           Juniors and seniors build real companies alongside proven Christian founders, for college credit through Austin Christian University. Nominate,
-          interview, select: chosen this spring for the fall cohort.
+          interview, select: chosen each term.
         </span>
         <span className={styles.wayGo}>Nominate a student →</span>
       </Link>
       <Link href="/pitch" className={`${styles.way} ${styles.waySignal} keep-dark`} data-reveal style={{ '--d': 1 } as React.CSSProperties}>
-        <span className={styles.wayTop}>
-          <span>(B) Won</span>
-          <span>Title sponsor, 2027</span>
-        </span>
         <span className={styles.wayBig}>Pitch Competition</span>
         <span className={styles.wayStats}>
-          <span><b>Top 10</b>schools win $2,500</span>
-          <span><b>Top 3</b>teams become Builder Scholars</span>
-          <span><b>#1</b>joins BUILD Ventures</span>
+          <span><b>$25K</b>in prizes to schools</span>
+          <span><b>Top 10</b>teams become Builder Scholars</span>
+          <span><b>Boulder</b>compete at the Gloo Hackathon</span>
         </span>
         <span className={styles.wayText}>
           The National High School Pitch Competition: Christian high school teams pitch a startup in a 2-minute video. Hosted by Austin Christian
-          University with ACSI and SeedTree Group.
+          University with ACSI, SeedTree Group and more.
         </span>
         <span className={styles.wayGo}>Enter the competition →</span>
       </Link>

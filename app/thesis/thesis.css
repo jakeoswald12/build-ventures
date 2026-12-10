@@ -283,12 +283,12 @@
 .fw-dash { fill: none; stroke: var(--signal); stroke-width: 3; stroke-dasharray: 14 12; stroke-linecap: round; }
 .fw-ring { animation: fw-spin 40s linear infinite; }
 @keyframes fw-spin { to { transform: rotate(360deg); } }
-.fw-node { fill: var(--g1); stroke: var(--g3); stroke-width: 2; }
-.flywheel .fw-label { fill: var(--ink); font-size: 27px; font-weight: 700; text-transform: uppercase; font-stretch: 72%; }
-.flywheel .fw-link { fill: var(--signal); font-size: 25px; font-style: italic; font-weight: 500; }
+.fw-node { fill: #0e0e0c; stroke: var(--ink); stroke-width: 2; }
+.flywheel .fw-label { fill: #ffffff; font-family: var(--display); font-size: 40px; font-weight: 700; text-transform: uppercase; }
+.flywheel .fw-link { fill: var(--signal); font-size: 21px; font-weight: 700; text-transform: uppercase; font-stretch: 72%; letter-spacing: 0.04em; }
 @media (max-width: 640px) {
-  .flywheel .fw-label { font-size: 30px; }
-  .flywheel .fw-link { font-size: 29px; }
+  .flywheel .fw-label { font-size: 44px; }
+  .flywheel .fw-link { font-size: 26px; }
 }
 
 /* ── Small screens ─────────────────────────────────────────────────────── */
@@ -315,3 +315,21 @@
   .illo-dig { transform: translateX(370px); }
   .illo-wave { opacity: 1; }
 }
+
+/* /thesis hero: the overview cells sit under the title, all in the first screen. */
+.thesisFold .overviewCols { margin-top: clamp(20px, 3svh, 40px); }
+.thesisFold .overviewCols h3 { font-size: clamp(2rem, min(3.4vw, 5svh), 3.6rem); }
+.thesisFold .overviewCols li { padding-bottom: 8px; }
+
+/* Flywheel section: the diagram on the left, the text on the right. */
+.flywheelRow { display: grid; grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.flywheelRow .thesisText { width: 100%; margin: 0; }
+.flywheelRow .flywheel { max-width: 560px; }
+@media (max-width: 900px) { .flywheelRow { grid-template-columns: 1fr; } .flywheelRow .flywheel { max-width: 420px; margin: 0 auto; } }
+
+/* Get involved: the four asks beside the form. */
+.involvedRow { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.involvedRow .requests li { grid-template-columns: 36px minmax(0, 1fr); }
+.involvedRow .requestWhat { grid-column: 2; font-size: clamp(1.4rem, 2.2vw, 2.2rem); }
+.involvedForm > form { background: color-mix(in srgb, var(--ink) 5%, transparent); outline: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); outline-offset: -1px; }
+@media (max-width: 900px) { .involvedRow { grid-template-columns: 1fr; } }

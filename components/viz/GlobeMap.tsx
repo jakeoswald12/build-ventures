@@ -28,8 +28,8 @@ const BRONZE = '#FF4F12'
 const topo = countries110 as unknown as Topology<{ countries: GeometryCollection; land: GeometryCollection }>
 const LAND = feature(topo, topo.objects.land) as GeoPermissibleObjects
 const BORDERS = mesh(topo, topo.objects.countries, (a, b) => a !== b) as GeoPermissibleObjects
-const LINE = 'color-mix(in srgb, var(--ink) 22%, transparent)'
-const FILL = 'color-mix(in srgb, var(--ink) 12%, transparent)'
+const LINE = 'color-mix(in srgb, var(--ink) 16%, transparent)'
+const FILL = 'color-mix(in srgb, var(--ink) 5%, transparent)'
 
 type Place = { name: string; lon: number; lat: number; big?: 'hq'; gold?: boolean; dx?: number; dy?: number; anchor?: 'start' | 'end' }
 const PLACES: Place[] = [

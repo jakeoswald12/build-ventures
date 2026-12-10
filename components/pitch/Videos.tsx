@@ -1,0 +1,79 @@
+'use client'
+
+import { useState } from 'react'
+import styles from './videos.module.css'
+
+type Video = { id: string; title: string; sub: string }
+
+const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+
+/**
+ * One big player with a row of thumbnails under it. The player shows the
+ * thumbnail until it is clicked (so nothing loads from YouTube until then);
+ * a thumbnail below swaps it in and starts playing.
+ */
+export function VideoGallery({ videos }: { videos: Video[] }) {
+  const [current, setCurrent] = useState(0)
+  const [playing, setPlaying] = useState(false)
+  const v = videos[current]
+  return (
+    <div className={styles.gallery}>
+      <div className={styles.player}>
+        {playing ? (
+          <iframe
+            key={v.id}
+            src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+            title={`${v.title}: ${v.sub}`}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+        ) : (
+          <button type="button" className={styles.poster} onClick={() => setPlaying(true)} aria-label={`Play ${v.title}: ${v.sub}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={thumb(v.id)} alt="" />
+            <span className={styles.play} aria-hidden="true">▶</span>
+            <span className={styles.posterCap}>
+              <b>{v.title}</b>
+              <span>{v.sub}</span>
+            </span>
+          </button>
+        )}
+      </div>
+      <ul className={styles.thumbs} aria-label="More videos">
+        {videos.map((x, i) => (
+          <li key={x.id}>
+            <button
+              type="button"
+              aria-current={i === current ? 'true' : undefined}
+              onClick={() => {
+                setCurrent(i)
+                setPlaying(true)
+              }}
+            >
+              <span className={styles.thumbImg}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={thumb(x.id)} alt="" loading="lazy" />
+              </span>
+              <b>{x.title}</b>
+              <span>{x.sub}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/** A grid of pitch videos (self-hosted files), each labelled with the venture's name. */
+export function PitchGrid({ items }: { items: { name: string; video: string }[] }) {
+  return (
+    <ul className={styles.grid}>
+      {items.map((w, i) => (
+        <li key={w.name} data-reveal style={{ '--d': i % 4 } as React.CSSProperties}>
+          <video src={`${w.video}#t=1`} controls preload="metadata" playsInline />
+          <b>{w.name}</b>
+        </li>
+      ))}
+    </ul>
+  )
+}

@@ -48,7 +48,7 @@ export const PERSONAS: Persona[] = [
       { t: 'Sales', d: 'Turn interest into customers and momentum.' },
     ],
     quote: {
-      text: 'I’ve spent years working in Big Tech in Silicon Valley with the world’s most premiere talent. The profile of these students is unique. The world has a lot of knowledge, but it needs more wisdom. They are showcasing a rigorously intellectual foundation coupled with a moral, Christian fabric, a combo the world desperately needs more of.',
+      text: 'I’ve spent years working in Big Tech in Silicon Valley with the world’s most premiere talent. The profile of these students is unique. They are showcasing a rigorously intellectual foundation coupled with a moral, Christian fabric, a combo the world desperately needs more of.',
       name: 'John Kronlokken',
       role: 'Founder & CEO, Evergreen · Ex-Corporate Strategy, Google',
       photo: '/images/readouts/people/john-kronlokken.webp',

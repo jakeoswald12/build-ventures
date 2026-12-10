@@ -9,8 +9,8 @@ import type { Person } from './build'
 
 export const ACU_PITCH = 'https://www.austinchristianuniversity.org/pitch'
 export const REGISTER_URL = `${ACU_PITCH}#register`
-export const HOW_TO_WIN_URL = `${ACU_PITCH}#howtowin`
-export const UPLOAD_URL = `${ACU_PITCH}/upload`
+export const HOW_TO_WIN_URL = '#guide'
+export const UPLOAD_URL = 'https://www.austinchristianuniversity.org/upload'
 export const GLOO_HACKATHON_URL = 'https://gloo.com/ai/hackathon'
 
 export const STATS = [
@@ -20,33 +20,15 @@ export const STATS = [
   { big: '1', t: 'Round, judged in April' },
 ]
 
-export const PRIZES = [
-  {
-    big: 'Top 10',
-    t: '$2,500 to each school',
-    d: '$25,000 split across ten schools, paid to the school. Fund the startup, the school’s entrepreneurship program, share it with the team, or (our suggestion) send the team to the Gloo Hackathon this October.',
-  },
-  {
-    big: 'Top 3',
-    t: 'Builder Scholars seats',
-    d: 'Every student on the three highest-scoring teams is invited into Builder Scholars. Only 100 juniors and seniors are selected nationwide each spring, usually after nomination and interviews. Top 3 students skip the line.',
-  },
-  {
-    big: '#1',
-    t: 'Join BUILD Ventures',
-    d: 'The winning team joins this year’s studio cohort. Our team helps them refine, build and distribute their product and introduces them to investors and mentors. Free: no fees, no equity, no IP.',
-  },
-]
-
 export const STEPS = [
-  { t: 'Register', d: 'A teacher, coach or administrator registers the school by Sun, Apr 18. Build teams of 1–8 juniors and seniors (we recommend 2–4). Enter as many teams as you like.' },
+  { t: 'Get the guide', d: 'A teacher, coach or administrator fills out a short form to get the How to Win guide. Build teams of 1–8 juniors and seniors (we recommend 2–4), and enter as many teams as you like.' },
   { t: 'Workshop', d: 'A free, live online Pitch Workshop on Tue, Apr 6 with founders and investors from our network: how to tell your idea’s story in two minutes.' },
-  { t: 'Submit', d: 'Pitch the customer, problem, solution, plan and revenue in two minutes or less. Your school representative uploads it, with the roster, between Apr 1 and Apr 18.' },
-  { t: 'Win', d: 'Ten schools win $2,500 each, students on the top three teams become Builder Scholars, and the #1 team joins BUILD Ventures.' },
+  { t: 'Submit', d: 'Pitch the customer, problem, solution, plan and revenue in two minutes or less. A teacher uploads each team’s video and roster between Apr 1 and Apr 18.' },
+  { t: 'Win', d: 'Ten schools win $2,500 each, and every student on the top ten teams is invited to become a Builder Scholar and to compete at the Gloo AI Hackathon in Boulder.' },
 ]
 
 export const TIMELINE = [
-  { milestone: 'School registration opens', date: 'Mon, Dec 7, 2026', time: '12:00pm CT' },
+  { milestone: 'How to Win guide available', date: 'Mon, Dec 7, 2026', time: '12:00pm CT' },
   { milestone: 'Video submissions open', date: 'Thu, Apr 1, 2027', time: '12:00pm CT' },
   { milestone: 'Pitch Workshop (live, online, optional)', date: 'Tue, Apr 6, 2027', time: '7:00pm CT' },
   { milestone: 'Pitch videos due', date: 'Sun, Apr 18, 2027', time: '11:59pm CT' },
@@ -61,16 +43,16 @@ export const RULES: { title: string; items: (string | { lead: string; sub: strin
       'Teams compete on behalf of a Christian high school in the United States. Christian homeschool communities and co-ops count as schools.',
       'Each team has 1–8 students, all juniors or seniors (grades 11–12). We recommend 2–4.',
       'A school can enter as many teams as it likes. Each student can be on one team only.',
-      'An adult at the school (a teacher, coach, counselor or administrator) registers the school once and is our contact for all of its teams. Award checks are paid to the school.',
+      'An adult at the school (a teacher, coach, counselor or administrator) submits the school’s videos and is our contact for all of its teams. Award checks are paid to the school.',
       'Each school can win one Top 10 award. If two teams from the same school place in the top 10, the higher-scoring team takes the spot and the next school moves up.',
     ],
   },
   {
-    title: 'Registration',
+    title: 'Submitting',
     items: [
-      'The school representative registers the school with their name, title, work email, phone, and the school’s name and website. Registration stays open until the video deadline, so a school can register and submit on the same day.',
+      'There is no separate registration. The teacher who uploads a team’s video gives their name, title, work email and phone, and the school’s name and website.',
       'Teams are named, with each student’s name and grade, when their video is uploaded. Rosters can change until then.',
-      'Each video must be submitted by the same representative, from the same work email and with the same school website used at registration, so we can match it to the school.',
+      'Submit all of a school’s videos from the same work email and school website, so we can match them to the school.',
     ],
   },
   {
@@ -90,7 +72,7 @@ export const RULES: { title: string; items: (string | { lead: string; sub: strin
           'Revenue: how it makes money, with a realistic first-year forecast.',
         ],
       },
-      'The school representative uploads the video (MP4 or MOV, up to 2 GB) before the deadline, with the team roster, the venture’s name, a one-sentence summary and any prototype link.',
+      'A teacher uploads the video (MP4 or MOV, up to 2 GB) before the deadline, with the team roster, the venture’s name, a one-sentence summary and any prototype link.',
     ],
   },
   {
@@ -148,24 +130,38 @@ export const WINNERS_2026: { name: string; award: string; d: string; video?: str
 const BS = '/images/builder-scholars/partners'
 const yt = (id: string) => `https://img.youtube.com/vi/${id}/maxresdefault.jpg`
 
-/** Competition partners: three flagships first, then the wider network. */
+/** Competition partners, in this order. */
 export const PARTNERS: { name: string; href: string; image?: string; pos?: string }[] = [
   { name: 'ACSI', href: 'https://www.acsi.org' },
   { name: 'SeedTree Group', href: 'https://www.seedtreegroup.com/', image: `${BS}/seedtree-hero.jpg`, pos: 'center 18%' },
-  { name: 'Faith Driven Entrepreneur', href: 'https://faithdrivenentrepreneurforteens.org/', image: `${BS}/faith-driven-entrepreneur-hero.jpg`, pos: 'center 30%' },
-  { name: "Solving the World's Greatest Problems", href: 'https://solvingtheworldsgreatestproblems.org/', image: `${BS}/swgp-hero.jpg`, pos: 'center 42%' },
+  { name: 'FDE', href: 'https://faithdrivenentrepreneurforteens.org/', image: `${BS}/faith-driven-entrepreneur-hero.jpg`, pos: 'center 30%' },
+  { name: 'Solving.com', href: 'https://solvingtheworldsgreatestproblems.org/', image: `${BS}/swgp-hero.jpg`, pos: 'center 42%' },
   { name: 'Gloo', href: GLOO_HACKATHON_URL, image: '/images/pitch/gloo.png' },
-  { name: "Sovereign's Capital", href: 'https://sovereignscapital.com', image: `${BS}/sovereigns-capital-2.png` },
-  { name: 'Fireroad', href: 'https://www.fireroad.io', image: '/images/build-ventures/fireroad.jpg', pos: 'center 65%' },
-  { name: 'Keystone Investing', href: 'https://keystone-investing.com', image: `${BS}/keystone-2.webp`, pos: 'center 30%' },
-  { name: 'Eagle Venture Fund', href: 'https://www.eagleventurefund.com', image: `${BS}/eagle-venture-fund.jpg`, pos: 'center 25%' },
-  { name: 'Stackhouse Ventures', href: 'https://stackhouseventures.com/', image: `${BS}/stackhouse-hero.jpg` },
-  { name: 'Praxis', href: 'https://www.praxis.co/', image: `${BS}/praxis-2.png`, pos: 'center 62%' },
-  { name: "The Lion's Den", href: 'https://www.thelionsden.us', image: `${BS}/lions-den-hero.jpg` },
-  { name: 'Convene', href: 'https://convenenow.com', image: '/images/build-ventures/convene.jpg', pos: 'center 65%' },
-  { name: 'C12', href: 'https://www.joinc12.com', image: `${BS}/c12-2.jpg`, pos: 'center 38%' },
-  { name: 'Builders + Backers', href: 'https://www.buildersandbackers.com/', image: `${BS}/builders-backers-hero.png`, pos: 'center 28%' },
-  { name: 'Missional Labs', href: 'https://missionallabs.co/', image: `${BS}/missional-labs-2.webp` },
   { name: 'Classic Learning Test', href: 'https://www.cltexam.com/', image: yt('XO8T6jqtzMM') },
   { name: 'Classical Conversations', href: 'https://classicalconversations.com/', image: yt('KPanAhy95Js') },
+  { name: 'Schools United', href: 'https://schoolsunited.org' },
+  { name: 'CESA', href: 'https://cesaschools.org' },
+  { name: 'Living and Learning', href: 'https://landli.org', image: '/images/build-ventures/places/quito.jpg' },
+]
+
+/** The Gloo AI Hackathon on video (Gloo's YouTube channel): the 2026 recap plays first. */
+export const HACKATHON_VIDEOS: { id: string; title: string; sub: string }[] = [
+  { id: 'z8n6NGE0PlM', title: 'Gloo AI Hackathon 2026', sub: 'Recap' },
+  { id: 'giAmYtkUP_I', title: 'Gloo AI Hackathon 2025', sub: 'Recap' },
+  { id: 'xCTgFmwJNcU', title: 'Fosterly', sub: '2026 Grand Prize' },
+  { id: 'B3NIwc6JyBg', title: 'Unify', sub: '2026 Best of Agents Track' },
+  { id: 'AVk9UxJUBtY', title: 'Veritas', sub: '2025 Grand Prize' },
+]
+
+/** What the How to Win guide contains (as on ACU's pitch page). */
+export const GUIDE_CONTENTS = [
+  'Example business ideas',
+  'Business idea generator',
+  'Ideal pitch video structure',
+  'Example pitch video script',
+  'Printable script worksheet',
+  'Judging criteria and rubric',
+  'All rules and deadlines',
+  'Breakdown of prizes',
+  'Video upload form',
 ]

@@ -6,8 +6,9 @@
  * work, which attracts proven operators, who identify great opportunities, which
  * attract elite students.
  *
- * Everything is lower case on purpose. Colours come from the site's CSS
- * variables, so it follows light and dark mode.
+ * Drawn in the BUILD brand: black square stations in the display face, an
+ * orange dashed ring, joining words in narrow caps. Colours come from the
+ * site's CSS variables, so it follows light and dark mode.
  */
 
 const SIZE = 760
@@ -15,6 +16,8 @@ const CX = SIZE / 2
 const CY = SIZE / 2
 const R = 250
 const NODE = 106
+/** Stations are squares (the brand has no rounded corners), sized to sit inside the old circles. */
+const SQ = NODE * 1.62
 
 const STATIONS = [
   { x: CX - R, y: CY, top: 'elite', label: 'students' },
@@ -75,11 +78,11 @@ export function Flywheel() {
       {/* Stations */}
       {STATIONS.map((s) => (
         <g key={s.label}>
-          <circle cx={s.x} cy={s.y} r={NODE} className="fw-node" />
-          <text x={s.x} y={s.y - 8} textAnchor="middle" className="fw-label">
+          <rect x={s.x - SQ / 2} y={s.y - SQ / 2} width={SQ} height={SQ} className="fw-node" />
+          <text x={s.x} y={s.y - 6} textAnchor="middle" className="fw-label">
             {s.top}
           </text>
-          <text x={s.x} y={s.y + 25} textAnchor="middle" className="fw-label">
+          <text x={s.x} y={s.y + 34} textAnchor="middle" className="fw-label">
             {s.label}
           </text>
         </g>

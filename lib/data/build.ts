@@ -26,14 +26,58 @@ export const linkedInSearch = (name: string, org: string) =>
 
 export type Person = { name: string; role: string; org?: string }
 
+/** LinkedIn profiles for the people shown on the site (anyone missing here just shows no badge). */
+export const LINKEDIN: Record<string, string> = {
+  "Ryan O'Keefe": 'https://www.linkedin.com/in/ryanpatrickokeefe/',
+  "Adam Richardson": 'https://www.linkedin.com/in/adam-richardson-jcs/',
+  "Aimee Minnich": 'https://www.linkedin.com/in/aimeeminnich/',
+  "Alex Ammons": 'https://www.linkedin.com/in/alex-ammons-54bb872b/',
+  "Anthony Ruffner": 'https://www.linkedin.com/in/anthony-ruffner-161786118/',
+  "Braden Peays": 'https://www.linkedin.com/in/braden-peays-9aa8ba323/',
+  "Connor Champion": 'https://www.linkedin.com/in/connor-champion-563756212/',
+  "Connor Dore": 'https://www.linkedin.com/in/connor-dore-9205b23a9/',
+  "Elijah Bervik": 'https://www.linkedin.com/in/elijah-bervik-cfa-66281614a/',
+  "Ethan Woo": 'https://www.linkedin.com/in/ethan-woo/',
+  "Hyzer Taylor": 'https://www.linkedin.com/in/hyzer-taylor-79587569/',
+  "Jack Swanston": 'https://www.linkedin.com/in/jack-swanston-1a1486418/',
+  "Jake Jadlot": 'https://www.linkedin.com/in/jakejadlot/',
+  "Jake Oswald": 'https://www.linkedin.com/in/jake-oswald/',
+  "Jonah Elliott": 'https://www.linkedin.com/in/jonah-elliott-87771024a/',
+  "Landen Enns": 'https://www.linkedin.com/in/landenenns/',
+  "Lars Ostervold": 'https://www.linkedin.com/in/larsostervold/',
+  "Luke Mangan": 'https://www.linkedin.com/in/luke-mangan-788a68289/',
+  "Maebry Magilkey": 'https://www.linkedin.com/in/maebrymagilke/',
+  "Mark Nelson": 'https://www.linkedin.com/in/mark-nelson-27b44227/',
+  "Marshall Cunningham": 'https://www.linkedin.com/in/marshallcunningham/',
+  "Mary Brownlee": 'https://www.linkedin.com/in/mary-brownlee-033b08208/',
+  "Max Gangestad": 'https://www.linkedin.com/in/max-gangestad/',
+  "Michael Seifert": 'https://www.linkedin.com/in/michael-seifert-b70b6017b/',
+  "Morgan Elder": 'https://www.linkedin.com/in/morgan-elder-398932349/',
+  "Nate Steele": 'https://www.linkedin.com/in/n8-steele/',
+  "Nick Daniel": 'https://www.linkedin.com/in/nick-daniel-5a0689368/',
+  "Noah Nugent": 'https://www.linkedin.com/in/noah-nugent-131119291/',
+  "Pat Gelsinger": 'https://www.linkedin.com/in/patgelsinger/',
+  "Sam LaCrosse": 'https://www.linkedin.com/in/realsamlax/',
+  "Scott Beck": 'https://www.linkedin.com/in/scott-beck-63096912/',
+  "Steve French": 'https://www.linkedin.com/in/frenchstephen/',
+  "Stevie Fahle": 'https://www.linkedin.com/in/stevie-fahle/',
+  "Tanner Dobbs": 'https://www.linkedin.com/in/tanner-dobbs-1129149a/',
+  "Taylore Hopkins": 'https://www.linkedin.com/in/taylore-hopkins-a91aa5245/',
+  "Tommy Denn": 'https://www.linkedin.com/in/tommy-denn-b91149187/',
+  "Travis Manderfield": 'https://www.linkedin.com/in/travis-manderfield-b8b799a4/',
+  "Trent Sikute": 'https://www.linkedin.com/in/trenton-sikute/',
+  "Trey Achterhoff": 'https://www.linkedin.com/in/trey-achterhoff/',
+  "Yakira Cardoso": 'https://www.linkedin.com/in/yakira-cardoso-334047381/',
+}
+
 export const BOARD: Person[] = [
-  { name: 'Ben Peays', role: 'Chief Executive Officer', org: 'Convene' },
   { name: 'Connor Champion', role: 'President', org: 'ACU' },
-  { name: 'Steve French', role: 'President & CEO', org: 'The Signatry' },
+  { name: 'Ben Peays', role: 'Chief Executive Officer', org: 'Convene' },
+  { name: 'Pat Gelsinger', role: 'Former CEO', org: 'Intel' },
+  { name: 'Michael Seifert', role: 'Founder & CEO', org: 'PublicSq.' },
   { name: 'Aimee Minnich', role: 'Co-Founder', org: 'Impact Foundation' },
   { name: 'Scott Beck', role: 'Founder & CEO', org: 'Gloo' },
-  { name: 'Michael Seifert', role: 'Founder & CEO', org: 'PublicSq.' },
-  { name: 'Pat Gelsinger', role: 'Former CEO', org: 'Intel' },
+  { name: 'Steve French', role: 'President & CEO', org: 'The Signatry' },
 ]
 
 /** The studio team (the deck's team slide, without start dates or pay). */
@@ -42,8 +86,8 @@ export const STUDIO_TEAM: Person[] = [
   { name: 'Lars Ostervold', role: 'Managing Partner' },
   { name: 'Marshall Cunningham', role: 'Head of Operations' },
   { name: 'Nate Steele', role: 'Head of Design' },
-  { name: 'Adam Richardson', role: 'Head of Partnerships', org: 'High Schools' },
-  { name: 'Taylore Hopkins', role: 'Head of Partnerships', org: 'Universities' },
+  { name: 'Adam Richardson', role: 'Head of Partnerships, High Schools' },
+  { name: 'Taylore Hopkins', role: 'Head of Partnerships, Universities' },
   { name: 'Tanner Dobbs', role: 'Head of Growth' },
   { name: 'Landen Enns', role: 'Head of Investor Relations' },
 ]
@@ -89,7 +133,7 @@ export const ADVISORS: Person[] = [
   { name: 'Nate Steele', role: 'Creative Director', org: 'Area 15 Ventures' },
   { name: 'Ethan Woo', role: 'Applied AI Lead', org: 'Servant' },
   { name: 'Jake Jadlot', role: 'Former Senior Startup Coach', org: 'IDEA Center, Notre Dame' },
-  { name: 'Mary Brownlee', role: 'Community Manager', org: "Solving the World's Greatest Problems" },
+  { name: 'Mary Brownlee', role: 'Community Manager', org: 'Solving.com' },
   { name: 'Max Gangestad', role: 'COO & Co-Founder', org: 'Gross-Wen Technologies' },
   { name: 'Nick Daniel', role: 'Founder & Director', org: 'Exodus Creative Co' },
   { name: 'Trey Achterhoff', role: 'Senior R&D Engineer', org: 'Boston Scientific' },
@@ -251,11 +295,11 @@ export const WALL_NEEDS_PHOTOS = WALL_ALL.filter((v) => !v.image).map((v) => v.n
 
 const ECOSYSTEM_ORDER = [
   "Sovereign's Capital", 'Praxis', 'Faith Driven Entrepreneur', "Solving the World's Greatest Problems", 'Fireroad', 'Wave Ventures',
-  'Mission 3A', '11 Tribes', 'Eagle Venture Fund', 'Keystone Capital', 'Waterstone Impact Fund', 'Missional Labs',
+  'Mission 3A', '11 Tribes', 'Keystone Capital', 'Waterstone Impact Fund', 'Missional Labs',
   'Stackhouse Ventures', "The Lion's Den", 'Convene', 'C12', 'Christian Economic Forum', 'Our Appologies', 'Startup Garage', 'Commissioned',
 ]
 /** Shorter names for the home page list. */
-const ECOSYSTEM_LABELS: Record<string, string> = { "Solving the World's Greatest Problems": 'Solving.com' }
+const ECOSYSTEM_LABELS: Record<string, string> = { "Solving the World's Greatest Problems": 'Solving.com', 'Faith Driven Entrepreneur': 'FDE' }
 const ECOSYSTEM_IMAGES: Record<string, string> = { Convene: '/images/build-ventures/convene.jpg', Fireroad: '/images/build-ventures/fireroad.jpg' }
 const ECOSYSTEM_CARDS = (STARTUPS_DECK.find((s) => s.slug === 'networking') as { cards: OrgCard[] } | undefined)?.cards ?? []
 export const ECOSYSTEM: Venture[] = ECOSYSTEM_ORDER.map((n) => {
@@ -306,7 +350,6 @@ export const ABROAD_NOTES = [
 /** Summers abroad, told to students and parents (home page). */
 export const HOME_ABROAD_NOTES = [
   'Spend a summer building real companies in Quito, Seville, London or Rome alongside other Christian builders. Housing, staff, programming and safety are all taken care of, so you can focus on the work and the city.',
-  'The first group of about 10 students heads to Quito in summer 2027.',
 ]
 
 /* ─── Structure (investor brief only) ───────────────────────────────────── */

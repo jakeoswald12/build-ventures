@@ -17,13 +17,13 @@ export default function PartnersPage() {
     <Story
       brief={
         <>
-          <Section id="structure" n="13" label="The structure" aside="For partners" title={<><em>A for-profit corporation</em>, separate from the nonprofit university.</>}>
+          <Section id="structure" n="13" label="The structure" title={<><em>A for-profit corporation</em>, separate from the nonprofit university.</>}>
             <Structure />
           </Section>
-          <Section id="budget" n="14" label="Budget" aside={`2027 → ${LAST_PLAN_YEAR}`} tone="paper" title={<><em>{BUDGET_TOTAL}</em> to run the studio through {LAST_PLAN_YEAR}.</>}>
+          <Section id="budget" n="14" label="Budget" tone="paper" title={<><em>{BUDGET_TOTAL}</em> to run the studio through {LAST_PLAN_YEAR}.</>}>
             <Budget />
           </Section>
-          <Section id="founders" n="15" label="Get involved" aside="Direct lines" tone="ink" title={<>Help us <em>BUILD</em> it.</>}>
+          <Section id="founders" n="15" label="Get involved" tone="ink" title={<>Help us <em>BUILD</em> it.</>}>
             <Founders />
           </Section>
         </>
