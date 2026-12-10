@@ -126,40 +126,31 @@ function useScramble(text: string) {
 }
 
 /**
- * On load: each letter of `text` flickers through random glyphs, then lands,
- * roughly left to right but not in strict order, all settled within `ms`.
- * Returns null until it starts (so the server render stays invisible, not flashed).
+ * On load: the same type-in as a project's name on hover (useScramble above):
+ * letters settle left to right over a few 28 ms frames. Returns null until it
+ * starts, so the server render stays invisible rather than flashing the words.
  */
-function useScrambleIn(text: string, ms = 1500) {
+function useScrambleIn(text: string) {
   const [out, setOut] = useState<string | null>(null)
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const id = requestAnimationFrame(() => setOut(text))
-      return () => cancelAnimationFrame(id)
-    }
-    const n = text.length
-    // Each letter's landing time: its place in the line sets most of it, a little chance the rest.
-    const land = text.split('').map((_, i) => ms * (0.12 + 0.6 * (i / Math.max(1, n - 1)) + 0.28 * Math.random()))
-    const t0 = performance.now()
-    let raf = 0
-    let last = 0
-    const tick = (now: number) => {
-      const t = now - t0
-      if (now - last > 45) {
-        last = now
-        setOut(
-          text
-            .split('')
-            .map((ch, i) => (ch === ' ' || ch === '-' || t >= land[i] ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
-            .join(''),
-        )
+    let frame = 0
+    const total = Math.min(18, 8 + text.length / 4)
+    const id = window.setInterval(() => {
+      frame += 1
+      const settled = Math.floor((frame / total) * text.length)
+      setOut(
+        text
+          .split('')
+          .map((ch, i) => (i < settled || ch === ' ' ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
+          .join(''),
+      )
+      if (frame >= total) {
+        window.clearInterval(id)
+        setOut(text)
       }
-      if (t < ms) raf = requestAnimationFrame(tick)
-      else setOut(text)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [text, ms])
+    }, 28)
+    return () => window.clearInterval(id)
+  }, [text])
   return out
 }
 
