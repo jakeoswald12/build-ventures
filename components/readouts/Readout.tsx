@@ -615,7 +615,7 @@ function Meetings({
             {m ? (
               <div className={s.mCols}>
                 <div>
-                  <h4>In attendance</h4>
+                  <h4>Present</h4>
                   {names(m.attended, "Not tracked yet")}
                 </div>
                 <div>
