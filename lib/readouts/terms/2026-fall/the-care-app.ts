@@ -95,8 +95,7 @@ export const careApp: Project = {
       role: "Team leader",
       joinedWeek: 1,
       state: "Texas",
-      linkedin:
-        "https://www.linkedin.com/search/results/people/?keywords=Adylyn%20Jeffers",
+      linkedin: "https://www.linkedin.com/in/adylyn-jeffers-817643347/",
     },
     {
       id: "connor",
@@ -121,8 +120,7 @@ export const careApp: Project = {
       role: "Builder Scholar",
       joinedWeek: 1,
       state: "California",
-      linkedin:
-        "https://www.linkedin.com/search/results/people/?keywords=Merci%20Wymore",
+      linkedin: "https://www.linkedin.com/in/merci-wymore-bb776b434/",
     },
     {
       id: "iva",
@@ -147,8 +145,7 @@ export const careApp: Project = {
       role: "Builder Scholar",
       joinedWeek: 6,
       state: "Florida",
-      linkedin:
-        "https://www.linkedin.com/search/results/people/?keywords=Mackenzie%20Kendall",
+      linkedin: "https://www.linkedin.com/in/mackenzie-kendall-a09734446/",
     },
     {
       id: "gavin",
