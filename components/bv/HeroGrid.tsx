@@ -5,26 +5,30 @@ import { useEffect, useRef, useState } from 'react'
 import { WALL, type Venture } from '@/lib/data/build'
 import styles from './hero.module.css'
 
-const SLOGAN = 'Build cool things with other people who want to build cool things.'
+const SLOGAN = 'Brilliant students + proven founders = world-changing companies.'
 
 /**
- * Where each project's card sits on the 7 × 5 grid (column, row): every cell
- * except the line's three in the middle and a scatter of open cells, so it
- * reads as a wall rather than a table. Extra cells beyond the wall's length stay empty.
+ * Where each project's card sits on the 7 × 5 grid (column, row): stacked up
+ * in the bottom-right corner like a pile, a full bottom row stepping up and in
+ * to two cards at the top. The equation takes the open top-left.
  */
-const OPEN = new Set(['3,3', '4,3', '5,3', '2,3', '6,3', '4,1', '4,2', '2,1', '5,4', '6,5', '2,5', '7,3', '1,4'])
-const CELLS: [number, number][] = Array.from({ length: 35 }, (_, k) => [(k % 7) + 1, Math.floor(k / 7) + 1] as [number, number]).filter(
-  ([c, r]) => !OPEN.has(`${c},${r}`),
-)
+const STACK: [row: number, fromCol: number][] = [
+  [5, 1],
+  [4, 2],
+  [3, 4],
+  [2, 5],
+  [1, 6],
+]
+const CELLS: [number, number][] = STACK.flatMap(([r, from]) => Array.from({ length: 8 - from }, (_, k) => [from + k, r] as [number, number]))
 
-/** Preview slots on hover: left/top/width in % of the stage, and an aspect ratio. Up to six pictures. */
+/** Preview slots on hover, kept clear of the name in the top-left: left/top/width in % of the stage, and an aspect ratio. Up to six pictures. */
 const SLOTS: { l: number; t: number; w: number; a: number }[] = [
-  { l: 15, t: 4, w: 13, a: 3 / 2 },
-  { l: 34, t: 4, w: 14, a: 3 / 4 },
-  { l: 58, t: 4, w: 24, a: 3 / 2 },
-  { l: 8, t: 33, w: 14, a: 3 / 4 },
-  { l: 34, t: 60, w: 24, a: 3 / 2 },
-  { l: 66, t: 58, w: 24, a: 3 / 2 },
+  { l: 60, t: 0, w: 16, a: 3 / 4 },
+  { l: 80, t: 4, w: 20, a: 3 / 2 },
+  { l: 4, t: 38, w: 22, a: 3 / 2 },
+  { l: 30, t: 30, w: 14, a: 3 / 4 },
+  { l: 48, t: 60, w: 24, a: 3 / 2 },
+  { l: 76, t: 56, w: 22, a: 3 / 2 },
 ]
 
 /** Website captures from the readouts are cropped from the top; photos from the middle. */
@@ -67,8 +71,8 @@ function useScramble(text: string) {
 }
 
 /**
- * Above the fold: every project as a card on a wall, black and white, with the
- * studio's line in the middle. Point at a card and the wall clears; that
+ * Above the fold: every project as a card, stacked up in the bottom-right, with
+ * the studio's equation in the top-left. Point at a card and the wall clears; that
  * project's pictures click into place one at a time, in colour, and its name
  * types in where the line was.
  */
@@ -78,7 +82,7 @@ export function HeroGrid() {
   const timer = useRef<number | null>(null)
   const project = active === null ? null : WALL[active]
   const pics = project ? previewOf(project) : []
-  const line = useScramble(project ? project.name : SLOGAN)
+  const line = useScramble(project ? project.name : '')
 
   useEffect(() => {
     if (timer.current) window.clearInterval(timer.current)
@@ -138,10 +142,23 @@ export function HeroGrid() {
               </li>
             )
           })}
-          <li className={styles.line} style={{ gridColumn: '3 / 6', gridRow: 3 }} aria-hidden="true">
-            <p>{line}</p>
-          </li>
         </ul>
+
+        <div className={styles.line} aria-hidden="true">
+          {project ? (
+            <p className={styles.lineName}>{line}</p>
+          ) : (
+            <p className={styles.eq}>
+              <span>Brilliant students</span>
+              <span>
+                <i>+</i> proven founders
+              </span>
+              <span>
+                <i>=</i> world-changing companies.
+              </span>
+            </p>
+          )}
+        </div>
 
         <div className={styles.preview} aria-hidden="true">
           {project
