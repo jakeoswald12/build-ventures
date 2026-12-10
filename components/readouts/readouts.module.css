@@ -2237,24 +2237,22 @@
   gap: 6px;
 }
 
-/* Section rail: one tick per section on the right edge; the current one grows longer, heavier and darker. */
+/* Section rail: one tick per section, tucked under the header title; the current one grows longer, heavier and darker. */
 .rail {
   position: fixed;
-  right: 18px;
-  top: 50%;
-  transform: translateY(-50%);
+  left: var(--pad);
+  top: calc(64px + 14px);
   z-index: 30;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
+  align-items: flex-start;
 }
 .railTick {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
-  width: 40px;
-  height: 14px;
+  width: 32px;
+  height: 7px;
   padding: 0;
   border: 0;
   background: none;
@@ -2262,29 +2260,17 @@
 }
 .railTick span {
   display: block;
-  width: 14px;
-  height: 1.5px;
-  border-radius: 2px;
+  width: 10px;
+  height: 1px;
+  border-radius: 1px;
   background: color-mix(in srgb, var(--ink) 30%, transparent);
-  transition:
-    width 0.45s var(--ease),
-    height 0.45s var(--ease),
-    background-color 0.45s var(--ease);
+  transition: width 0.45s var(--ease), height 0.45s var(--ease), background-color 0.45s var(--ease);
 }
-.railTick:hover span {
-  background: color-mix(in srgb, var(--ink) 50%, transparent);
-}
+.railTick:hover span { background: color-mix(in srgb, var(--ink) 55%, transparent); }
 .railOn span,
-.railOn:hover span {
-  width: 30px;
-  height: 3px;
-  background: var(--ink);
-}
-@media (max-width: 860px) {
-  .rail {
-    display: none;
-  }
-}
+.railOn:hover span { width: 22px; height: 2px; background: var(--ink); }
+@media (max-width: 860px) { .rail { display: none; } }
+
 
 /* Dark mode: the standout row's wash is a brighter lime so it reads on the dark table. */
 :global(html.readout-dark) .sRowStar .sCells {
