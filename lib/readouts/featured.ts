@@ -70,6 +70,16 @@ export const FEATURED: Record<string, Featured> = {
       "Online courses taught by athletes. Students wrote 132 instructor bios and set up tracking so every sign-up can be traced to its source. The founder has asked the team to keep working after the term.",
     people: [
       {
+        name: "Geno Morelli",
+        role: "Founder & CEO",
+        photo: "/images/readouts/people/geno-morelli.webp",
+      },
+      {
+        name: "Jason Nolf",
+        role: "Co-Founder",
+        photo: "/images/readouts/people/jason-nolf.webp",
+      },
+      {
         name: "Jake Jadlot",
         role: "Advisor",
         photo: "/images/readouts/jake-jadlot.webp",
@@ -114,6 +124,7 @@ export const FEATURED: Record<string, Featured> = {
     about:
       "A community bank for people and businesses. Students built a hub that gathers their work for the bank’s leaders, wrote a 37-page playbook for a campus ambassador program and designed mock-ups for its social stories.",
     people: [
+      { name: "Jason Porter", role: "Company Lead" },
       {
         name: "Jake Oswald",
         role: "Advisor",
@@ -138,6 +149,12 @@ export const FEATURED: Record<string, Featured> = {
     about:
       "A summit of investors, founders and business leaders in Austin. Students filmed the 2026 summit, run its Instagram, Facebook and LinkedIn, and built its new website.",
     people: [
+      {
+        name: "Bogdan Negru",
+        role: "Co-Founder",
+        photo: "/images/readouts/people/bogdan-negru.webp",
+      },
+      { name: "Zac Tinney", role: "Co-Founder" },
       {
         name: "Jake Oswald",
         role: "Advisor",
@@ -224,6 +241,11 @@ export const FEATURED: Record<string, Featured> = {
       "Hybrid and electric construction machines, built in Indiana. Students rebuilt the website around 3D models of the machines, wrote a market study and planned social media in three stages: awareness, proof and demand.",
     people: [
       {
+        name: "Andrew Johnson",
+        role: "Founder",
+        photo: "/images/readouts/people/andrew-johnson.webp",
+      },
+      {
         name: "Jake Jadlot",
         role: "Advisor",
         photo: "/images/readouts/jake-jadlot.webp",
@@ -247,6 +269,13 @@ export const FEATURED: Record<string, Featured> = {
     about:
       "An app where kids five and up build real games by describing them. Students run the brand and the ads, and their ad tests picked four clear winners. One in eight visitors now tries the app.",
     people: [
+      { name: "Nick Skytland", role: "Co-Founder" },
+      {
+        name: "Ali Llewellyn",
+        role: "Co-Founder",
+        photo: "/images/readouts/people/ali-llewellyn.webp",
+      },
+      { name: "David Lantz", role: "Co-Founder" },
       {
         name: "Lars Ostervold",
         role: "Advisor",
@@ -271,6 +300,7 @@ export const FEATURED: Record<string, Featured> = {
     about:
       "Life Time has built about 200 clubs and wants to triple how many it builds each year. Students built AI tools that find a new club’s local building codes and compare new drawings to the prototype, cutting into the 60 hours each code review takes by hand.",
     people: [
+      { name: "Steve Neylon", role: "Company Lead" },
       {
         name: "Lars Ostervold",
         role: "Advisor",
@@ -331,6 +361,11 @@ export const FEATURED: Record<string, Featured> = {
       "AI performance reviews and feedback for teams. Students ran quality checks on the product’s design, delivered a go-to-market review and researched the market to sharpen its positioning.",
     people: [
       {
+        name: "Nate Steele",
+        role: "Founder",
+        photo: "/images/readouts/people/nate-steele.webp",
+      },
+      {
         name: "Jake Oswald",
         role: "Advisor",
         photo: "/images/readouts/jake-oswald.webp",
@@ -354,6 +389,7 @@ export const FEATURED: Record<string, Featured> = {
     about:
       "A hands-free golf ball dispenser. Students ran event launches and Meta ads, researched contract manufacturing in China and built a voice-to-text lead tool that cut contact time by about 60%.",
     people: [
+      { name: "Chase Maasdorp", role: "Founder" },
       {
         name: "Jake Oswald",
         role: "Advisor",
@@ -377,6 +413,13 @@ export const FEATURED: Record<string, Featured> = {
     logo: "/images/readouts/featured/unify-logo.svg",
     about:
       "Software for churches and nonprofits that brings donors, volunteers, grants and the website into one platform. A studio joint venture, it won the $20K Agentic Track at the Gloo Hackathon.",
+    people: [
+      {
+        name: "Braden Peays",
+        role: "Founder",
+        photo: "/images/readouts/people/braden-peays.webp",
+      },
+    ],
     links: [
       { label: "View the website", url: "https://unify-production.vercel.app" },
     ],
@@ -411,6 +454,7 @@ export const FEATURED: Record<string, Featured> = {
     logo: "/images/readouts/featured/stratofied-logo.svg",
     about:
       "A marketplace for student loans that manages loan portfolios and aims to make student lending more transparent. A student team starts in spring 2027.",
+    people: [{ name: "John Backiel", role: "Founder" }],
     links: [{ label: "View the website", url: "https://stratofied.io" }],
     image: {
       phone: "/images/readouts/featured/stratofied-phone.webp",
@@ -427,6 +471,7 @@ export const FEATURED: Record<string, Featured> = {
     logo: "/images/readouts/featured/heyzoe-logo.svg",
     about:
       "Software for longevity and regenerative medicine clinics. It keeps patients, protocols and memberships in one system, helps clinics find and keep patients, and connects suppliers to verified clinics.",
+    people: [{ name: "Matt Doyle", role: "Founder" }],
     links: [{ label: "View the website", url: "https://heyzoe.com" }],
     image: {
       phone: "/images/readouts/featured/heyzoe-phone.webp",
@@ -443,6 +488,7 @@ export const FEATURED: Record<string, Featured> = {
     logo: "/images/readouts/featured/array-logo.svg",
     about:
       "Field apps for crews working on site. Array captures inspection data in one place and turns it into reports.",
+    people: [{ name: "Matt Doyle", role: "Founder" }],
     links: [{ label: "View the website", url: "https://array.so" }],
     image: {
       phone: "/images/readouts/featured/array-phone.webp",
@@ -459,6 +505,7 @@ export const FEATURED: Record<string, Featured> = {
     logo: "/images/readouts/featured/bible-memory-project-logo.png",
     about:
       "Bracelets and devotionals that help you memorize a new Bible verse each week. A student team starts in spring 2027.",
+    people: [{ name: "Rainer Erani", role: "Founder" }],
     links: [{ label: "View the website", url: "https://biblememproject.com" }],
     image: {
       phone: "/images/readouts/featured/bible-memory-project-phone.webp",
@@ -475,6 +522,7 @@ export const FEATURED: Record<string, Featured> = {
     logo: "/images/readouts/featured/square-cow-logo.png",
     about:
       "A family-owned moving company from Texas, known as “Movers with Manners.” It moves people in Texas, Colorado, Tennessee and beyond, and is growing through franchise partners.",
+    people: [{ name: "Wade Lombard", role: "Founder" }],
     links: [{ label: "View the website", url: "https://squarecowmovers.com" }],
     image: {
       phone: "/images/readouts/featured/square-cow-phone.webp",
@@ -491,6 +539,7 @@ export const FEATURED: Record<string, Featured> = {
     logo: "/images/readouts/featured/nidus-logo.svg",
     about:
       "AI-powered robots for American defense manufacturing. Nidus trains AI for the robots factories already own, starting with wire-harness preparation, and raised a $30M seed round in November 2026.",
+    people: [{ name: "Justin Sealy", role: "Founder" }],
     links: [{ label: "View the website", url: "https://nidus.tech" }],
     image: {
       phone: "/images/readouts/featured/nidus-phone.webp",
