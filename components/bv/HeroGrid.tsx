@@ -155,6 +155,31 @@ function useScrambleIn(text: string) {
 }
 
 /**
+ * Picks one random card every few seconds (never the same one twice running)
+ * while `running`; the CSS fades it into colour and back. Off for reduced motion.
+ */
+function useTwinkle(count: number, running: boolean, every = 2600) {
+  const [on, setOn] = useState<number | null>(null)
+  useEffect(() => {
+    if (!running || count < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let last = -1
+    const pick = () => {
+      let n = Math.floor(Math.random() * count)
+      if (n === last) n = (n + 1) % count
+      last = n
+      setOn(n)
+    }
+    const first = window.setTimeout(pick, 1200)
+    const id = window.setInterval(pick, every)
+    return () => {
+      window.clearTimeout(first)
+      window.clearInterval(id)
+    }
+  }, [count, running, every])
+  return running ? on : null
+}
+
+/**
  * Above the fold: every project as a card, stacked up in the bottom-right, with
  * the studio's equation in the top-left. Point at a card and the wall clears; that
  * project's pictures click into place one at a time, in colour, and its name
@@ -168,6 +193,7 @@ export function HeroGrid() {
   const pics = project ? previewOf(project) : []
   const line = useScramble(project ? project.name : '')
   const sum = useScrambleIn(SUM)
+  const twinkle = useTwinkle(TILES.length, active === null)
 
   useEffect(() => {
     if (timer.current) window.clearInterval(timer.current)
@@ -207,6 +233,7 @@ export function HeroGrid() {
                 className={styles.card}
                 style={{ gridColumn: c, gridRow: r, '--i': i } as React.CSSProperties}
                 data-on={active === t.p ? '' : undefined}
+                data-twinkle={twinkle === i ? '' : undefined}
                 onPointerEnter={enter(t.p)}
                 onPointerLeave={leave}
               >

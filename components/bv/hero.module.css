@@ -57,6 +57,12 @@
   object-fit: cover;
   display: block;
   filter: grayscale(1);
+  transition: filter 1.4s ease-in-out;
+}
+/* Twinkle: one random card at a time eases into colour, holds, then eases back
+   as the next one starts, so colour drifts across the wall. */
+.card[data-twinkle] img {
+  filter: none;
 }
 
 /* Hovering: the wall goes blank in one step (the cards stay as hover targets). */
@@ -112,7 +118,7 @@
 }
 .eq b em {
   font-style: inherit;
-  color: var(--signal);
+  color: inherit; /* trial: same as "companies" (white in dark mode) rather than orange */
 }
 .lineName {
   max-width: 11ch;
