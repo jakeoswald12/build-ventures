@@ -2326,8 +2326,10 @@
 }
 
 /* Student column: a little wider, the three content columns share the rest equally. */
-.sCells {
-  grid-template-columns: 270px repeat(var(--n, 3), minmax(0, 1fr));
+@media (min-width: 861px) {
+  .sCells {
+    grid-template-columns: 270px repeat(var(--n, 3), minmax(0, 1fr));
+  }
 }
 .sInfo {
   align-items: flex-start;
@@ -2688,5 +2690,65 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* ── Phones: each student becomes a card. Who they are on top, then each
+   column as its own labelled section, full width. ── */
+@media (max-width: 860px) {
+  .sTable {
+    gap: 14px;
+  }
+  .sTable .sCells,
+  .sTable > .sRow:last-child .sCells {
+    margin-bottom: 0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .sRowStar .sCells,
+  .sRowAway .sCells,
+  :global(html.readout-dark) .sRowStar .sCells,
+  :global(html.readout-dark) .sRowAway .sCells {
+    background: var(--paper);
+  }
+  .sInfo {
+    padding: 16px;
+    align-items: center;
+  }
+  .sRowStar .sInfo {
+    background: color-mix(in srgb, #9ed27a 22%, var(--paper));
+  }
+  .sRowAway .sInfo {
+    background: color-mix(in srgb, #fbe06b 26%, var(--paper));
+  }
+  .sCell {
+    padding: 14px 16px;
+    font-size: 0.92rem;
+  }
+  .sCell::before {
+    font-size: 0.66rem;
+    margin-bottom: 8px;
+    color: var(--ink-3);
+  }
+  .sInfo::before {
+    content: none;
+  }
+}
+
+/* ── Phones: device mockups sit inside the page with room on both sides ── */
+@media (max-width: 760px) {
+  .devices {
+    padding: 0 12% 0 6%;
+  }
+  .laptop {
+    width: 100%;
+  }
+  .laptopBase {
+    margin: 0 -5%;
+  }
+  .devicesBoth .phone {
+    width: 92px;
+    margin-left: -64px;
+    margin-right: -12%;
   }
 }
