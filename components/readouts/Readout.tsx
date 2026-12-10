@@ -1,4 +1,4 @@
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type {
   Deliverable,
   Featured,
@@ -7,13 +7,13 @@ import type {
   Recipient,
   Student,
   StudentWeek,
+  TeamMember,
   Week,
 } from "@/lib/readouts/types";
 import { FEATURED } from "@/lib/readouts/featured";
 import {
   canSeeDetail,
   fmtDay,
-  fmtLong,
   getSchool,
   publishedWeeks,
   readoutHref,
@@ -99,7 +99,7 @@ function questionsFor(
 }
 
 /** Header titles for each section after the first, in page order. */
-const SECTION_TITLES = ["Updates", "Deliverables", "Team", "Featured Projects"];
+const SECTION_TITLES = ["Updates", "Deliverables", "Other Projects"];
 
 /** One or two questions a parent or teacher could ask this student about this week. */
 function studentQuestions(
@@ -172,117 +172,48 @@ const STATE_ABBR: Record<string, string> = {
 };
 
 /** Founder, advisor, team leader and team members, in a grid with no lonely last row. */
-function TeamGrid({ p, roster }: { p: Project; roster: Student[] }) {
-  const where = (city?: string, state?: string) => {
-    const st = state ? (STATE_ABBR[state] ?? state) : "";
-    return [city, st].filter(Boolean).join(", ");
-  };
-  // "Senior, Jupiter Christian School" with the school name linking to the school's site.
-  const affiliation = (st: Student) => {
-    const school = getSchool(st.schoolId);
-    if (!school?.url || !st.line.includes(school.name)) return st.line;
-    const [before, after] = st.line.split(school.name);
-    return (
-      <>
-        {before}
-        <a href={school.url} target="_blank" rel="noreferrer">
-          {school.name}
-        </a>
-        {after}
-      </>
-    );
-  };
-  const schoolCity = (st: Student) =>
-    getSchool(st.schoolId)?.city.split(",")[0];
-  const people = [
-    ...p.team.map((m) => ({
-      key: m.name,
-      name: m.name,
-      // The founder's own row already says "Founder, CARE", so skip the bare role.
-      role: m.title === m.role ? "" : m.role,
-      affil: m.org ? (
-        <>
-          {m.title ? `${m.title}, ` : ""}
-          {m.orgUrl ? (
-            <a href={m.orgUrl} target="_blank" rel="noreferrer">
-              {m.org}
-            </a>
-          ) : (
-            m.org
-          )}
-        </>
-      ) : null,
-      place: where(m.city, m.state),
-      photo: m.photo,
-      linkedin: m.linkedin,
-    })),
-    ...roster
-      .filter((st) => !st.leftWeek)
-      .sort(
-        (a, b) =>
-          Number(b.role === "Team leader") - Number(a.role === "Team leader"),
-      )
-      .map((st) => ({
-        key: st.id,
-        name: st.name,
-        role: st.role === "Team leader" ? "Team Leader" : "Team Member",
-        affil: affiliation(st),
-        place: where(st.city ?? schoolCity(st), st.state),
-        photo: st.photo,
-        linkedin: st.linkedin,
-      })),
-  ];
-  const n = people.length;
-  // Everyone on one row.
-  const cols = n;
+/** "Orlando, FL" from a city and a full state name. */
+function placeOf(city?: string, state?: string) {
+  const st = state ? (STATE_ABBR[state] ?? state) : "";
+  return [city, st].filter(Boolean).join(", ");
+}
+
+/** A student's school, linked to its website when we have one. */
+function SchoolLink({ st }: { st: Student }) {
+  const school = getSchool(st.schoolId);
+  if (!school) return null;
+  return school.url ? (
+    <a href={school.url} target="_blank" rel="noreferrer">
+      {school.name}
+    </a>
+  ) : (
+    <>{school.name}</>
+  );
+}
+
+/** A small round photo with a LinkedIn badge, name and role: the founder and advisor in the hero. */
+function PersonChip({ m }: { m: TeamMember }) {
   return (
-    <section className={s.section}>
-      <ul
-        className={s.teamCards}
-        style={{ ["--cols" as string]: Math.min(cols, n) }}
-      >
-        {people.map((m) => (
-          <li key={m.key} className={s.tCard}>
-            <div className={s.tFrame}>
-              {m.photo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={m.photo} alt={m.name} loading="lazy" />
-              ) : (
-                <span aria-hidden>
-                  {m.name
-                    .split(" ")
-                    .map((x) => x[0])
-                    .slice(0, 2)
-                    .join("")}
-                </span>
-              )}
-              {m.linkedin ? (
-                <a
-                  className={s.tIn}
-                  href={m.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${m.name} on LinkedIn`}
-                >
-                  in
-                </a>
-              ) : null}
-            </div>
-            <div className={s.tText}>
-              <b>{m.name}</b>
-              {m.role ? <span>{m.role}</span> : null}
-              {m.affil ? <span className={s.tAffil}>{m.affil}</span> : null}
-              {m.place ? (
-                <span className={s.tPlace}>
-                  <MapPin size={13} aria-hidden />
-                  {m.place}
-                </span>
-              ) : null}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <div className={s.member}>
+      <span className={s.avatarWrap}>
+        <Avatar name={m.name} photo={m.photo} size={44} />
+        {m.linkedin ? (
+          <a
+            className={s.inBadge}
+            href={m.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${m.name} on LinkedIn`}
+          >
+            in
+          </a>
+        ) : null}
+      </span>
+      <div className={s.memberText}>
+        <b>{m.name}</b>
+        <span>{m.role}</span>
+      </div>
+    </div>
   );
 }
 
@@ -352,7 +283,13 @@ function Buttons({
   );
 }
 
-function ProductCard({ product }: { product: Product }) {
+function ProductCard({
+  product,
+  team = [],
+}: {
+  product: Product;
+  team?: TeamMember[];
+}) {
   return (
     <section className={s.hero}>
       <div className={s.heroGrid}>
@@ -370,6 +307,13 @@ function ProductCard({ product }: { product: Product }) {
           />
           <p className={s.muted}>{product.oneLine}</p>
           <Buttons links={product.links} />
+          {team.length ? (
+            <div className={s.heroPeople}>
+              {team.map((m) => (
+                <PersonChip key={m.name} m={m} />
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
     </section>
@@ -540,18 +484,14 @@ function StudentTable({
           ))}
         </div>
       </div>
-      {rows.map(({ st, sw, mine, detail, outstanding, questions }) => {
+      {rows.map(({ st, sw, mine, outstanding, questions }) => {
         const left = sw.status === "left";
-        const disengaged =
+        const away =
           !left && daysSince(sw.lastUpdate, weekEnd) > DISENGAGED_AFTER_DAYS;
-        // Disengaged says the same thing as a concern, so a row shows one or the other.
-        const flagged = sw.status === "flag" && detail && !disengaged;
-        const seen = [
-          sw.lastUpdate ? `Last seen ${sw.lastUpdate}` : null,
-          ...(sw.missed ?? []).map(
-            (m) => `Missed the ${m.replace(/ \(.*\)$/, "")}`,
-          ),
-        ].filter(Boolean);
+        const place = placeOf(
+          st.city ?? getSchool(st.schoolId)?.city.split(",")[0],
+          st.state,
+        );
         return (
           <div
             key={st.id}
@@ -560,46 +500,52 @@ function StudentTable({
               s.sRow,
               mine ? s.sRowMine : "",
               left ? s.sRowLeft : "",
-              sw.status === "standout" ? s.sRowStar : "",
-              flagged ? s.sRowFlag : "",
-              disengaged ? s.sRowAway : "",
+              away ? s.sRowAway : "",
             ].join(" ")}
           >
             <div className={s.sCells}>
               <div className={`${s.sCell} ${s.sInfo}`}>
-                <span className={s.sPhoto}>
-                  {st.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={st.photo} alt={st.name} loading="lazy" />
-                  ) : (
-                    st.name
-                      .split(" ")
-                      .map((x) => x[0])
-                      .slice(0, 2)
-                      .join("")
-                  )}
+                <span className={s.sPhotoWrap}>
+                  <span className={s.sPhoto}>
+                    {st.photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={st.photo} alt={st.name} loading="lazy" />
+                    ) : (
+                      st.name
+                        .split(" ")
+                        .map((x) => x[0])
+                        .slice(0, 2)
+                        .join("")
+                    )}
+                  </span>
+                  {st.linkedin ? (
+                    <a
+                      className={s.sIn}
+                      href={st.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${st.name} on LinkedIn`}
+                    >
+                      in
+                    </a>
+                  ) : null}
                 </span>
                 <div className={s.sInfoText}>
                   <b>{st.name}</b>
                   <span>
                     {st.role === "Team leader" ? "Team Leader" : "Team Member"}
                   </span>
-                  {!left && seen.length ? (
-                    <span className={s.sSeenSmall}>{seen.join(" · ")}</span>
-                  ) : null}
-                  {sw.status === "standout" ? (
-                    <span className={`${s.chip} ${s.chipStandout} ${s.sChip}`}>
-                      Standout
-                    </span>
-                  ) : null}
-                  {disengaged ? (
-                    <span className={`${s.chip} ${s.chipAway} ${s.sChip}`}>
-                      Disengaged
-                    </span>
-                  ) : null}
-                  {flagged ? (
-                    <span className={`${s.chip} ${s.chipFlag} ${s.sChip}`}>
-                      Concern
+                  <span className={s.sSchool}>
+                    <SchoolLink st={st} />
+                  </span>
+                  {place ? <span className={s.sPlace}>{place}</span> : null}
+                  {!left ? (
+                    <span
+                      className={`${s.chip} ${s.sChip} ${away ? s.chipAway : s.chipSeen}`}
+                    >
+                      {sw.lastUpdate
+                        ? `Last seen ${sw.lastUpdate}`
+                        : "No updates yet"}
                     </span>
                   ) : null}
                 </div>
@@ -763,7 +709,7 @@ export function Readout({
       <section className={s.snap} data-snap id="overview">
         <header className={s.head}>
           <h1 className={s.srOnly}>{p.name}</h1>
-          <ProductCard product={p.product} />
+          <ProductCard product={p.product} team={p.team} />
           {w.status === "draft" ? (
             <div className={`${s.banner} ${s.bannerDraft}`}>
               This week is a draft waiting for review. It goes out Friday
@@ -821,10 +767,6 @@ export function Readout({
 
       <section className={s.snap} data-snap id="deliverables">
         <Deliverables p={p} week={w.n} />
-      </section>
-
-      <section className={s.snap} data-snap id="team">
-        <TeamGrid p={p} roster={roster} />
       </section>
 
       <section className={s.snap} data-snap id="featured">
