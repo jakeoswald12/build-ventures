@@ -128,7 +128,12 @@ export const FEATURED: Record<string, Featured> = {
     about:
       "A community bank for people and businesses. Students built a hub for the bank’s leaders, wrote a 37-page playbook for a campus ambassador program and designed its social stories.",
     people: [
-      { name: "Jason Porter", role: "Company Lead" },
+      {
+        name: "Jason Porter",
+        role: "Company Lead",
+        photo: "/images/readouts/people/jason-porter.webp",
+        linkedin: "https://www.linkedin.com/in/jason-porter-7799a367/",
+      },
       {
         name: "Jake Oswald",
         role: "Advisor",
@@ -162,6 +167,7 @@ export const FEATURED: Record<string, Featured> = {
       {
         name: "Zac Tinney",
         role: "Co-Founder",
+        photo: "/images/readouts/people/zac-tinney.webp",
         linkedin: "https://www.linkedin.com/in/zachary-tinney-74058023b/",
       },
       {
@@ -194,8 +200,14 @@ export const FEATURED: Record<string, Featured> = {
         name: "Allie Spadaro",
         role: "Co-Founder",
         photo: "/images/readouts/people/allie-spadaro.webp",
+        linkedin: "https://www.linkedin.com/in/allie-spadaro/",
       },
-      { name: "Maria Sharperson", role: "Co-Founder" },
+      {
+        name: "Maria Sharperson",
+        role: "Co-Founder",
+        photo: "/images/readouts/people/maria-sharperson.webp",
+        linkedin: "https://www.linkedin.com/in/maria-sharperson-4a0176b3/",
+      },
       {
         name: "Jake Oswald",
         role: "Advisor",
@@ -284,12 +296,14 @@ export const FEATURED: Record<string, Featured> = {
       {
         name: "Nick Skytland",
         role: "Co-Founder",
+        photo: "/images/readouts/people/nick-skytland.webp",
         linkedin: "https://www.linkedin.com/in/skytland/",
       },
       {
         name: "Ali Llewellyn",
         role: "Co-Founder",
         photo: "/images/readouts/people/ali-llewellyn.webp",
+        linkedin: "https://www.linkedin.com/in/adllewellyn/",
       },
       { name: "David Lantz", role: "Co-Founder" },
       {
@@ -319,6 +333,7 @@ export const FEATURED: Record<string, Featured> = {
       {
         name: "Steve Neylon",
         role: "Company Lead",
+        photo: "/images/readouts/people/steve-neylon.webp",
         linkedin: "https://www.linkedin.com/in/steve-neylon-pe-67a13491/",
       },
       {
@@ -411,7 +426,12 @@ export const FEATURED: Record<string, Featured> = {
     about:
       "A hands-free golf ball dispenser. Students ran event launches and Meta ads, researched contract manufacturing in China and built a voice-to-text lead tool that cut contact time by about 60%.",
     people: [
-      { name: "Chase Maasdorp", role: "Founder" },
+      {
+        name: "Chase Maasdorp",
+        role: "Founder",
+        photo: "/images/readouts/people/chase-maasdorp.webp",
+        linkedin: "https://www.linkedin.com/in/chase-maasdorp-a84807188/",
+      },
       {
         name: "Jake Oswald",
         role: "Advisor",
@@ -440,6 +460,7 @@ export const FEATURED: Record<string, Featured> = {
         name: "Braden Peays",
         role: "Founder",
         photo: "/images/readouts/people/braden-peays.webp",
+        linkedin: "https://www.linkedin.com/in/braden-peays-9aa8ba323/",
       },
       {
         name: "Lars Ostervold",
@@ -482,7 +503,14 @@ export const FEATURED: Record<string, Featured> = {
     logo: "/images/readouts/featured/stratofied-logo.svg",
     about:
       "A marketplace for student loans that manages loan portfolios and aims to make student lending more transparent. A student team starts in spring 2027.",
-    people: [{ name: "John Backiel", role: "Co-Founder & Co-CEO" }],
+    people: [
+      {
+        name: "John Backiel",
+        role: "Co-Founder & Co-CEO",
+        photo: "/images/readouts/people/john-backiel.webp",
+        linkedin: "https://www.linkedin.com/in/john-backiel/",
+      },
+    ],
     links: [{ label: "View the website", url: "https://stratofied.io" }],
     image: {
       phone: "/images/readouts/featured/stratofied-phone.webp",
@@ -503,6 +531,7 @@ export const FEATURED: Record<string, Featured> = {
       {
         name: "Matt Doyle",
         role: "Founder",
+        photo: "/images/readouts/people/matt-doyle.webp",
         linkedin: "https://www.linkedin.com/in/matt-doyle-348ab613/",
       },
     ],
@@ -526,6 +555,7 @@ export const FEATURED: Record<string, Featured> = {
       {
         name: "Matt Doyle",
         role: "Founder",
+        photo: "/images/readouts/people/matt-doyle.webp",
         linkedin: "https://www.linkedin.com/in/matt-doyle-348ab613/",
       },
     ],
@@ -545,7 +575,14 @@ export const FEATURED: Record<string, Featured> = {
     logo: "/images/readouts/featured/bible-memory-project-logo.png",
     about:
       "Bracelets and devotionals that help you memorize a new Bible verse each week. A student team starts in spring 2027.",
-    people: [{ name: "Rainer Erani", role: "Founder" }],
+    people: [
+      {
+        name: "Rainer Erani",
+        role: "Founder",
+        photo: "/images/readouts/people/rainer-erani.webp",
+        linkedin: "https://www.linkedin.com/in/rainer-erani/",
+      },
+    ],
     links: [{ label: "View the website", url: "https://biblememproject.com" }],
     image: {
       phone: "/images/readouts/featured/bible-memory-project-phone.webp",
@@ -562,7 +599,14 @@ export const FEATURED: Record<string, Featured> = {
     logo: "/images/readouts/featured/square-cow-logo.png",
     about:
       "A family-owned moving company from Texas, known as “Movers with Manners.” It moves people in Texas, Colorado, Tennessee and beyond, and is growing through franchise partners.",
-    people: [{ name: "Wade Lombard", role: "Founder" }],
+    people: [
+      {
+        name: "Wade Lombard",
+        role: "Founder",
+        photo: "/images/readouts/people/wade-lombard.webp",
+        linkedin: "https://www.linkedin.com/in/wade-lombard-5309b142/",
+      },
+    ],
     links: [{ label: "View the website", url: "https://squarecowmovers.com" }],
     image: {
       phone: "/images/readouts/featured/square-cow-phone.webp",
@@ -583,6 +627,7 @@ export const FEATURED: Record<string, Featured> = {
       {
         name: "Justin Sealy",
         role: "Founder",
+        photo: "/images/readouts/people/justin-sealy.webp",
         linkedin: "https://www.linkedin.com/in/justin-sealy/",
       },
     ],
