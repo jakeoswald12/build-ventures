@@ -118,76 +118,20 @@ function studentQuestions(
   return [w.questions[2] ?? w.questions[0]].filter(Boolean);
 }
 
-const STATE_ABBR: Record<string, string> = {
-  Alabama: "AL",
-  Alaska: "AK",
-  Arizona: "AZ",
-  Arkansas: "AR",
-  California: "CA",
-  Colorado: "CO",
-  Connecticut: "CT",
-  Delaware: "DE",
-  Florida: "FL",
-  Georgia: "GA",
-  Hawaii: "HI",
-  Idaho: "ID",
-  Illinois: "IL",
-  Indiana: "IN",
-  Iowa: "IA",
-  Kansas: "KS",
-  Kentucky: "KY",
-  Louisiana: "LA",
-  Maine: "ME",
-  Maryland: "MD",
-  Massachusetts: "MA",
-  Michigan: "MI",
-  Minnesota: "MN",
-  Mississippi: "MS",
-  Missouri: "MO",
-  Montana: "MT",
-  Nebraska: "NE",
-  Nevada: "NV",
-  "New Hampshire": "NH",
-  "New Jersey": "NJ",
-  "New Mexico": "NM",
-  "New York": "NY",
-  "North Carolina": "NC",
-  "North Dakota": "ND",
-  Ohio: "OH",
-  Oklahoma: "OK",
-  Oregon: "OR",
-  Pennsylvania: "PA",
-  "Rhode Island": "RI",
-  "South Carolina": "SC",
-  "South Dakota": "SD",
-  Tennessee: "TN",
-  Texas: "TX",
-  Utah: "UT",
-  Vermont: "VT",
-  Virginia: "VA",
-  Washington: "WA",
-  "West Virginia": "WV",
-  Wisconsin: "WI",
-  Wyoming: "WY",
-};
-
 /** Founder, advisor, team leader and team members, in a grid with no lonely last row. */
-/** "Orlando, FL" from a city and a full state name. */
-function placeOf(city?: string, state?: string) {
-  const st = state ? (STATE_ABBR[state] ?? state) : "";
-  return [city, st].filter(Boolean).join(", ");
-}
-
 /** A student's school, linked to its website when we have one. */
 function SchoolLink({ st }: { st: Student }) {
   const school = getSchool(st.schoolId);
   if (!school) return null;
+  // "Jupiter Christian School, FL", with the state taken from the school's city.
+  const state = school.city.split(",")[1]?.trim();
+  const label = state ? `${school.name}, ${state}` : school.name;
   return school.url ? (
     <a href={school.url} target="_blank" rel="noreferrer">
-      {school.name}
+      {label}
     </a>
   ) : (
-    <>{school.name}</>
+    <>{label}</>
   );
 }
 
@@ -488,10 +432,6 @@ function StudentTable({
         const left = sw.status === "left";
         const away =
           !left && daysSince(sw.lastUpdate, weekEnd) > DISENGAGED_AFTER_DAYS;
-        const place = placeOf(
-          st.city ?? getSchool(st.schoolId)?.city.split(",")[0],
-          st.state,
-        );
         return (
           <div
             key={st.id}
@@ -538,7 +478,6 @@ function StudentTable({
                   <span className={s.sSchool}>
                     <SchoolLink st={st} />
                   </span>
-                  {place ? <span className={s.sPlace}>{place}</span> : null}
                   {!left ? (
                     <span
                       className={`${s.chip} ${s.sChip} ${away ? s.chipAway : s.chipSeen}`}
