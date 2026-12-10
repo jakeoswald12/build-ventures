@@ -43,7 +43,7 @@ export const careApp: Project = {
       name: "Jake Oswald",
       role: "Advisor",
       title: "Managing Partner",
-      org: "BUILD Ventures",
+      org: "Build Ventures",
       orgUrl: "https://www.build-ventures.com",
       city: "Minneapolis",
       state: "Minnesota",
