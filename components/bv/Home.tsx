@@ -29,7 +29,6 @@ export function Home() {
         id="students"
         n="02"
         label="Students"
-        tone="paper"
         title={<>The most elite <em>high school and college students</em> from across the country.</>}
       >
         <WaysIn />
@@ -53,7 +52,7 @@ export function Home() {
         <EcosystemIndex />
       </Section>
 
-      <Section id="schools" n="06" label="Partner schools" tone="paper" title={<>Builders at schools <em>from coast to coast.</em></>}>
+      <Section id="schools" n="06" label="Partner schools" title={<>Builders at schools <em>from coast to coast.</em></>}>
         <div data-reveal>
           <PartnerMap />
         </div>
