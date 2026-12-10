@@ -441,6 +441,7 @@ function StudentTable({
               mine ? s.sRowMine : "",
               left ? s.sRowLeft : "",
               away ? s.sRowAway : "",
+              !left && !away && sw.lastUpdate ? s.sRowStar : "",
             ].join(" ")}
           >
             <div className={s.sCells}>
@@ -480,7 +481,7 @@ function StudentTable({
                   </span>
                   {!left ? (
                     <span
-                      className={`${s.chip} ${s.sChip} ${away ? s.chipAway : s.chipSeen}`}
+                      className={`${s.chip} ${s.sChip} ${away ? s.chipAway : sw.lastUpdate ? s.chipStandout : s.chipSeen}`}
                     >
                       {sw.lastUpdate
                         ? `Last seen ${sw.lastUpdate}`

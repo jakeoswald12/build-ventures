@@ -2389,3 +2389,5 @@
   font-size: 0.85rem;
   color: var(--ink-2);
 }
+/* Last-seen pill text matches the school row. */
+.sInfoText .sChip { font-size: 0.78rem; }
