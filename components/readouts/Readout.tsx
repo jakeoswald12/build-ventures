@@ -567,7 +567,18 @@ function StudentTable({
           >
             <div className={s.sCells}>
               <div className={`${s.sCell} ${s.sInfo}`}>
-                <Avatar name={st.name} photo={st.photo} size={44} />
+                <span className={s.sPhoto}>
+                  {st.photo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={st.photo} alt={st.name} loading="lazy" />
+                  ) : (
+                    st.name
+                      .split(" ")
+                      .map((x) => x[0])
+                      .slice(0, 2)
+                      .join("")
+                  )}
+                </span>
                 <div className={s.sInfoText}>
                   <b>{st.name}</b>
                   <span>

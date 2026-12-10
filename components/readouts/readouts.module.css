@@ -2264,13 +2264,25 @@
   height: 1px;
   border-radius: 1px;
   background: color-mix(in srgb, var(--ink) 30%, transparent);
-  transition: width 0.45s var(--ease), height 0.45s var(--ease), background-color 0.45s var(--ease);
+  transition:
+    width 0.45s var(--ease),
+    height 0.45s var(--ease),
+    background-color 0.45s var(--ease);
 }
-.railTick:hover span { background: color-mix(in srgb, var(--ink) 55%, transparent); }
+.railTick:hover span {
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
 .railOn span,
-.railOn:hover span { width: 22px; height: 2px; background: var(--ink); }
-@media (max-width: 860px) { .rail { display: none; } }
-
+.railOn:hover span {
+  width: 22px;
+  height: 2px;
+  background: var(--ink);
+}
+@media (max-width: 860px) {
+  .rail {
+    display: none;
+  }
+}
 
 /* Dark mode: the standout row's wash is a brighter lime so it reads on the dark table. */
 :global(html.readout-dark) .sRowStar .sCells {
@@ -2281,6 +2293,34 @@
   );
 }
 /* Header week picker: no underline on hover; the caret grows a touch instead. */
-.pickerCompact:hover .pickerText { text-decoration: none; }
-.pickerCompact .pickerText svg { transition: transform 0.25s var(--ease); }
-.pickerCompact:hover .pickerText svg { transform: scale(1.25); }
+.pickerCompact:hover .pickerText {
+  text-decoration: none;
+}
+.pickerCompact .pickerText svg {
+  transition: transform 0.25s var(--ease);
+}
+.pickerCompact:hover .pickerText svg {
+  transform: scale(1.25);
+}
+
+/* Updates table: portrait photo frames */
+.sPhoto {
+  flex: none;
+  width: 54px;
+  height: 70px;
+  border-radius: 6px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--ink) 8%, var(--paper));
+  color: var(--ink-3);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.sPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+}
