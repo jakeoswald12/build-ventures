@@ -2,23 +2,20 @@
 
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { PORTFOLIO, type Venture } from '@/lib/data/build'
+import { WALL, type Venture } from '@/lib/data/build'
 import styles from './hero.module.css'
 
 const SLOGAN = 'Build cool things with other people who want to build cool things.'
 
 /**
- * Where each project's card sits on the 7 × 5 grid (column, row), leaving the
- * middle row open for the line and a few gaps so it reads as a wall, not a
- * table. Twenty cards, one per project, in portfolio order.
+ * Where each project's card sits on the 7 × 5 grid (column, row): every cell
+ * except the line's three in the middle and a scatter of open cells, so it
+ * reads as a wall rather than a table. Extra cells beyond the wall's length stay empty.
  */
-const CELLS: [number, number][] = [
-  [1, 1], [3, 1], [6, 1], [7, 1],
-  [1, 2], [2, 2], [5, 2], [6, 2], [7, 2],
-  [1, 3], [7, 3],
-  [1, 4], [2, 4], [3, 4], [5, 4], [6, 4],
-  [1, 5], [3, 5], [4, 5], [7, 5],
-]
+const OPEN = new Set(['3,3', '4,3', '5,3', '2,3', '6,3', '4,1', '4,2', '2,1', '5,4', '6,5', '2,5', '7,3', '1,4'])
+const CELLS: [number, number][] = Array.from({ length: 35 }, (_, k) => [(k % 7) + 1, Math.floor(k / 7) + 1] as [number, number]).filter(
+  ([c, r]) => !OPEN.has(`${c},${r}`),
+)
 
 /** Preview slots on hover: left/top/width in % of the stage, and an aspect ratio. Up to six pictures. */
 const SLOTS: { l: number; t: number; w: number; a: number }[] = [
@@ -30,16 +27,16 @@ const SLOTS: { l: number; t: number; w: number; a: number }[] = [
   { l: 66, t: 58, w: 24, a: 3 / 2 },
 ]
 
-/** The pictures a project shows on hover: its gallery, else its cover and its mark. */
+/** Website captures from the readouts are cropped from the top; photos from the middle. */
+const posOf = (src: string, pos?: string) => pos ?? (src.includes('/readouts/') ? 'center top' : undefined)
+
+/** The pictures a project shows on hover: its cover, its gallery, then its mark. */
 function previewOf(v: Venture): { src: string; logo?: boolean; pos?: string }[] {
-  if (v.gallery?.length) {
-    const g = v.gallery.map((src) => ({ src }))
-    return v.image && g.length < SLOTS.length ? [{ src: v.image, pos: v.pos }, ...g].slice(0, SLOTS.length) : g.slice(0, SLOTS.length)
-  }
   const out: { src: string; logo?: boolean; pos?: string }[] = []
-  if (v.image) out.push({ src: v.image, pos: v.pos })
+  if (v.image && !(v.gallery?.length && v.gallery.length >= SLOTS.length)) out.push({ src: v.image, pos: posOf(v.image, v.pos) })
+  for (const g of v.gallery ?? []) out.push({ src: g, pos: posOf(g) })
   if (v.logo) out.push({ src: v.logo, logo: true })
-  return out
+  return out.slice(0, SLOTS.length)
 }
 
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/+*'
@@ -79,7 +76,7 @@ export function HeroGrid() {
   const [active, setActive] = useState<number | null>(null)
   const [shown, setShown] = useState(0)
   const timer = useRef<number | null>(null)
-  const project = active === null ? null : PORTFOLIO[active]
+  const project = active === null ? null : WALL[active]
   const pics = project ? previewOf(project) : []
   const line = useScramble(project ? project.name : SLOGAN)
 
@@ -112,13 +109,13 @@ export function HeroGrid() {
     <section className={styles.hero} id="top" data-active={project ? '' : undefined}>
       <div className={styles.stage}>
         <ul className={styles.wall} aria-label="Projects">
-          {PORTFOLIO.map((v, i) => {
+          {WALL.map((v, i) => {
             const [c, r] = CELLS[i] ?? [1, 1]
             const card = (
               <>
                 {v.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={v.image} alt="" style={{ objectPosition: v.pos }} loading={i < 10 ? 'eager' : 'lazy'} />
+                  <img src={v.image} alt="" style={{ objectPosition: posOf(v.image, v.pos) }} loading={i < 10 ? 'eager' : 'lazy'} />
                 ) : null}
               </>
             )
@@ -141,7 +138,7 @@ export function HeroGrid() {
               </li>
             )
           })}
-          <li className={styles.line} style={{ gridColumn: '2 / 7', gridRow: 3 }} aria-hidden="true">
+          <li className={styles.line} style={{ gridColumn: '3 / 6', gridRow: 3 }} aria-hidden="true">
             <p>{line}</p>
           </li>
         </ul>
@@ -174,7 +171,7 @@ export function HeroGrid() {
 
       <div className={styles.bar}>
         <span>Venture studio · Kingdom economy</span>
-        <span>{project ? `${String((active ?? 0) + 1).padStart(2, '0')} / ${PORTFOLIO.length}` : `${PORTFOLIO.length} projects + dozens more`}</span>
+        <span>{project ? `${String((active ?? 0) + 1).padStart(2, '0')} / ${WALL.length}` : `${WALL.length} projects + dozens more`}</span>
         <Link href="/builder-scholars#projects">All projects →</Link>
       </div>
     </section>

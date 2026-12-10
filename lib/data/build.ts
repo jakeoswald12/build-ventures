@@ -5,6 +5,7 @@
 import { VENTURE_CARDS } from './portfolio-projects'
 import type { OrgCard } from './portfolio.types'
 import { STARTUPS_DECK } from './startups-deck'
+import { FEATURED } from '@/lib/readouts/featured'
 
 /* ─── People ────────────────────────────────────────────────────────────── */
 
@@ -217,6 +218,30 @@ const GALLERY: Record<string, string[]> = {
 export const PORTFOLIO: Venture[] = PORTFOLIO_NAMES.map((n) => {
   const c = [...VENTURE_CARDS, ...EXTRA].find((x) => x.name === n) ?? { name: n }
   return { name: n, label: LABEL[n] ?? n, href: c.href, image: c.image, pos: c.objectPosition, logo: logo(n), gallery: GALLERY[n] }
+})
+
+/** Readout slugs whose portfolio entry has a different name. */
+const PORTFOLIO_NAME: Record<string, string> = { 'lifetime-fitness': 'Lifetime Fitness', 'launch-kids': 'launch.kids' }
+const VF = (f: string) => `/images/build-ventures/work/venture-forge/${f}.jpg`
+const EXTRA_GALLERY: Record<string, string[]> = { 'venture-forge': [VF('sparks'), VF('floor'), VF('skyline')] }
+
+/**
+ * The home page wall: exactly the teams in the readouts' rotating "Other
+ * projects" card, in that order. A team uses its portfolio photo and gallery
+ * when it has them, otherwise the readouts' website and phone captures.
+ */
+export const WALL: Venture[] = Object.values(FEATURED).map((f) => {
+  const p = PORTFOLIO.find((v) => v.name === (PORTFOLIO_NAME[f.slug] ?? f.name))
+  const extra = EXTRA_GALLERY[f.slug]
+  return {
+    name: f.name,
+    label: f.name,
+    href: f.links[0]?.url ?? p?.href,
+    image: extra?.[0] ?? p?.image ?? f.image.laptop,
+    pos: p?.image ? p.pos : undefined,
+    logo: f.logo,
+    gallery: extra ? [...extra.slice(1), f.image.laptop] : p?.gallery ?? [f.image.phone],
+  }
 })
 
 const ECOSYSTEM_ORDER = [
