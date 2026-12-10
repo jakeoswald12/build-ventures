@@ -198,7 +198,8 @@ function TeamGrid({ p, roster }: { p: Project; roster: Student[] }) {
     ...p.team.map((m) => ({
       key: m.name,
       name: m.name,
-      role: m.role,
+      // The founder's own row already says "Founder, CARE", so skip the bare role.
+      role: m.title === m.role ? "" : m.role,
       affil: m.org ? (
         <>
           {m.title ? `${m.title}, ` : ""}
@@ -269,7 +270,7 @@ function TeamGrid({ p, roster }: { p: Project; roster: Student[] }) {
             </div>
             <div className={s.tText}>
               <b>{m.name}</b>
-              <span>{m.role}</span>
+              {m.role ? <span>{m.role}</span> : null}
               {m.affil ? <span className={s.tAffil}>{m.affil}</span> : null}
               {m.place ? (
                 <span className={s.tPlace}>
