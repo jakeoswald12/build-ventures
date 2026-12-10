@@ -29,6 +29,7 @@ export function HoverIndex({
   label,
   after,
   limit,
+  small,
 }: {
   items: IndexItem[]
   variant?: 'flow' | 'rows'
@@ -36,6 +37,8 @@ export function HoverIndex({
   after?: React.ReactNode
   /** Show only this many until "See more" is clicked. */
   limit?: number
+  /** Names at the size of the spotlight stage titles rather than full display size. */
+  small?: boolean
 }) {
   const [on, setOn] = useState<string | null>(null)
   const [more, setMore] = useState(false)
@@ -53,7 +56,7 @@ export function HoverIndex({
 
   return (
     <div className={styles.indexWrap} onPointerMove={move} onPointerLeave={() => setOn(null)}>
-      <ul className={variant === 'flow' ? styles.indexFlow : styles.indexRows} aria-label={label}>
+      <ul className={`${variant === 'flow' ? styles.indexFlow : styles.indexRows}${small ? ` ${styles.indexSmall}` : ''}`} aria-label={label}>
         {items.map((it, i) => {
           const inner = (
             <>
@@ -69,7 +72,8 @@ export function HoverIndex({
           return (
             <li
               key={it.key}
-              className={on === it.key ? styles.indexOn : undefined}
+              className={[on === it.key ? styles.indexOn : '', limit && more && i >= limit ? styles.indexIn : ''].join(' ').trim() || undefined}
+              style={limit && more && i >= limit ? ({ '--k': i - limit } as React.CSSProperties) : undefined}
               onPointerEnter={(e) => e.pointerType === 'mouse' && setOn(it.key)}
               data-dim={on && on !== it.key ? '' : undefined}
             >

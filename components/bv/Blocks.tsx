@@ -111,7 +111,7 @@ export function PortfolioGrid() {
 
 /** (Ecosystem) The partner organizations as a run of names that show their photo when pointed at. */
 export function EcosystemIndex() {
-  return <HoverIndex items={ventureItems(ECOSYSTEM)} label="Ecosystem partners" limit={9} />
+  return <HoverIndex items={ventureItems(ECOSYSTEM)} label="Ecosystem partners" limit={9} small />
 }
 
 /** (Ecosystem) Partner organizations' marks, drifting past in two rows. */

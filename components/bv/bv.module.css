@@ -237,6 +237,12 @@
 .indexFlow li:not(:last-child)::after { content: '/'; font-weight: 300; color: var(--faint); margin-left: 0.32em; }
 .indexFlow li:nth-last-child(2)::after { content: none; }
 .indexFlow li[data-dim] { opacity: 0.22; }
+/* Home ecosystem: names at the spotlight stage-title size. */
+.indexFlow.indexSmall { font-size: clamp(2.2rem, 4vw, 4rem); line-height: 0.92; }
+/* Names revealed by "See more" rise in one after another, quickly. */
+.indexIn { animation: indexIn 0.5s var(--ease) backwards; animation-delay: calc(var(--k, 0) * 45ms); }
+@keyframes indexIn { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .indexIn { animation: none; } }
 .indexFlow a, .indexPlain { text-decoration: none; display: inline-flex; align-items: baseline; }
 .indexFlow sup { font-family: var(--sans); font-weight: 500; font-stretch: 72%; font-size: 0.75rem; margin-right: 4px; align-self: flex-start; margin-top: 0.4em; color: var(--soft); }
 .indexOn .indexName { font-style: italic; }
