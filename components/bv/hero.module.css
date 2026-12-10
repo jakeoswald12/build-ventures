@@ -4,9 +4,9 @@
    pictures click in one by one. */
 
 .hero {
-  --gap: clamp(8px, 0.8vw, 12px);
+  --gap: clamp(6px, 0.6vw, 10px);
   /* A card is a seventh of the width, unless five rows would overflow the screen. */
-  --cw: min(calc((100vw - 2 * var(--pad) - 6 * var(--gap)) / 7), calc((100svh - 140px - 4 * var(--gap)) / 5 * 1.5));
+  --cw: min(calc((100vw - 2 * var(--pad) - 11 * var(--gap)) / 12), calc((100svh - 140px - 8 * var(--gap)) / 9 * 1.5));
   position: relative;
   min-height: max(100svh, 600px);
   background: var(--bone);
@@ -19,8 +19,8 @@
 
 .stage {
   position: relative;
-  width: calc(7 * var(--cw) + 6 * var(--gap));
-  height: calc(5 * var(--cw) / 1.5 + 4 * var(--gap));
+  width: calc(12 * var(--cw) + 11 * var(--gap));
+  height: calc(9 * var(--cw) / 1.5 + 8 * var(--gap));
 }
 
 .wall {
@@ -30,8 +30,8 @@
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: repeat(7, var(--cw));
-  grid-template-rows: repeat(5, calc(var(--cw) / 1.5));
+  grid-template-columns: repeat(12, var(--cw));
+  grid-template-rows: repeat(9, calc(var(--cw) / 1.5));
   gap: var(--gap);
 }
 
@@ -40,7 +40,7 @@
   overflow: hidden;
   background: #d8d5cc;
   animation: cardIn 0s steps(1) both;
-  animation-delay: calc(var(--i) * 45ms + 150ms);
+  animation-delay: calc(var(--i) * 22ms + 150ms);
 }
 @keyframes cardIn {
   from { visibility: hidden; }
@@ -59,6 +59,7 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  filter: grayscale(1);
 }
 
 /* Hovering: the wall goes blank in one step (the cards stay as hover targets). */
@@ -74,7 +75,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: calc(4 * var(--cw) + 3 * var(--gap));
+  width: calc(7 * var(--cw) + 6 * var(--gap));
   pointer-events: none;
   z-index: 1;
 }
@@ -86,12 +87,18 @@
   line-height: 0.9;
 }
 .eq {
-  display: grid;
+  display: inline-grid;
   font-size: clamp(2.2rem, 4.4vw, 5.2rem);
 }
 .eq i {
   font-style: normal;
   color: var(--signal);
+}
+/* The sum line: an orange rule under the two parts, like a column sum. */
+.eqSum {
+  border-top: 0.09em solid var(--signal);
+  margin-top: 0.16em;
+  padding-top: 0.14em;
 }
 .lineName {
   max-width: 11ch;
@@ -212,6 +219,9 @@
     display: none;
   }
   .preview {
+    display: none;
+  }
+  .card:nth-child(n + 19) {
     display: none;
   }
 }

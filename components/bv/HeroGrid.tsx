@@ -5,21 +5,28 @@ import { useEffect, useRef, useState } from 'react'
 import { WALL, type Venture } from '@/lib/data/build'
 import styles from './hero.module.css'
 
-const SLOGAN = 'Brilliant students + proven founders = world-changing companies.'
+const SLOGAN = 'Brilliant students + proven founders = world-changing companies'
 
 /**
- * Where each project's card sits on the 7 × 5 grid (column, row): stacked up
- * in the bottom-right corner like a pile, a full bottom row stepping up and in
- * to two cards at the top. The equation takes the open top-left.
+ * The table: a 12 × 9 grid of small cards, thick in the bottom-right corner and
+ * thinning out toward the top-left like cards spread on a table, with the
+ * equation's corner kept clear. A cell is filled when a fixed pseudo-random
+ * number falls under a chance that rises toward the bottom-right, so the
+ * layout is the same on every visit.
  */
-const STACK: [row: number, fromCol: number][] = [
-  [5, 1],
-  [4, 2],
-  [3, 4],
-  [2, 5],
-  [1, 6],
-]
-const CELLS: [number, number][] = STACK.flatMap(([r, from]) => Array.from({ length: 8 - from }, (_, k) => [from + k, r] as [number, number]))
+const COLS = 12
+const ROWS = 9
+const rand = (c: number, r: number) => {
+  const x = Math.sin(c * 12.9898 + r * 78.233) * 43758.5453
+  return x - Math.floor(x)
+}
+const CELLS: [number, number][] = []
+for (let r = 1; r <= ROWS; r++)
+  for (let c = 1; c <= COLS; c++) {
+    if (c <= 7 && r <= 4) continue
+    const d = Math.hypot((COLS - c) / (COLS - 1), (ROWS - r) / (ROWS - 1)) / Math.SQRT2
+    if (rand(c, r) < 1.4 - 1.55 * d) CELLS.push([c, r])
+  }
 
 /** Preview slots on hover, kept clear of the name in the top-left: left/top/width in % of the stage, and an aspect ratio. Up to six pictures. */
 const SLOTS: { l: number; t: number; w: number; a: number }[] = [
@@ -33,6 +40,24 @@ const SLOTS: { l: number; t: number; w: number; a: number }[] = [
 
 /** Website captures from the readouts are cropped from the top; photos from the middle. */
 const posOf = (src: string, pos?: string) => pos ?? (src.includes('/readouts/') ? 'center top' : undefined)
+
+type Tile = { p: number; src: string; pos?: string }
+
+/** Every picture the wall's projects have, dealt round-robin (covers first) so neighbours differ, one per cell. */
+const TILES: Tile[] = (() => {
+  const decks = WALL.map((v, p) => [v.image, ...(v.gallery ?? [])].filter((x): x is string => !!x).map((src, k) => ({ p, src, pos: k === 0 ? posOf(src, v.pos) : posOf(src) })))
+  const dealt: Tile[] = []
+  for (let k = 0; dealt.length < CELLS.length && decks.some((d) => d[k]); k++) for (const d of decks) if (d[k] && dealt.length < CELLS.length) dealt.push(d[k])
+  return dealt
+})()
+/** One focusable card per project, for keyboards. */
+const FIRST = new Set(WALL.map((_, p) => TILES.findIndex((t) => t.p === p)))
+
+/** Cells in a shuffled order, so the covers land all over the table rather than in the bottom rows. */
+const ORDER = CELLS.map((cell, i) => ({ cell, k: rand(cell[1] * 3.1, cell[0] * 7.7), i }))
+  .sort((a, b) => a.k - b.k)
+  .map((x) => x.cell)
+
 
 /** The pictures a project shows on hover: its cover, its gallery, then its mark. */
 function previewOf(v: Venture): { src: string; logo?: boolean; pos?: string }[] {
@@ -113,32 +138,22 @@ export function HeroGrid() {
     <section className={styles.hero} id="top" data-active={project ? '' : undefined}>
       <div className={styles.stage}>
         <ul className={styles.wall} aria-label="Projects">
-          {WALL.map((v, i) => {
-            const [c, r] = CELLS[i] ?? [1, 1]
-            const card = (
-              <>
-                {v.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={v.image} alt="" style={{ objectPosition: posOf(v.image, v.pos) }} loading={i < 10 ? 'eager' : 'lazy'} />
-                ) : null}
-              </>
-            )
+          {TILES.map((t, i) => {
+            const [c, r] = ORDER[i]
+            const v = WALL[t.p]
             return (
               <li
-                key={v.name}
+                key={t.src}
                 className={styles.card}
                 style={{ gridColumn: c, gridRow: r, '--i': i } as React.CSSProperties}
-                data-on={active === i ? '' : undefined}
-                onPointerEnter={enter(i)}
+                data-on={active === t.p ? '' : undefined}
+                onPointerEnter={enter(t.p)}
                 onPointerLeave={leave}
               >
-                {v.href ? (
-                  <a href={v.href} target="_blank" rel="noopener noreferrer" aria-label={v.name} onFocus={() => setActive(i)} onBlur={() => setActive(null)}>
-                    {card}
-                  </a>
-                ) : (
-                  <span aria-label={v.name}>{card}</span>
-                )}
+                <a href={v.href} target="_blank" rel="noopener noreferrer" aria-label={v.name} tabIndex={FIRST.has(i) ? 0 : -1} onFocus={() => setActive(t.p)} onBlur={() => setActive(null)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={t.src} alt="" style={{ objectPosition: t.pos }} loading={i < 24 ? 'eager' : 'lazy'} />
+                </a>
               </li>
             )
           })}
@@ -153,9 +168,7 @@ export function HeroGrid() {
               <span>
                 <i>+</i> proven founders
               </span>
-              <span>
-                <i>=</i> world-changing companies.
-              </span>
+              <span className={styles.eqSum}>World-changing companies</span>
             </p>
           )}
         </div>
