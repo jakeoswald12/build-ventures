@@ -2397,3 +2397,17 @@
 .dTag.chipProgress { background: #f2c230; color: #3a2c00; }
 .dTag.chipScoped { background: #d8d5cd; color: #3d3c37; }
 :global(html.readout-dark) .dTag.chipScoped { background: #3a3934; color: #d6d4cc; }
+/* Wins / Concerns / Next titles as solid tags, matching the deliverable status tags. */
+.list h3 {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.win h3 { background: #1f8a45; color: #fff; }
+.risk h3 { background: #f2c230; color: #3a2c00; }
+.next h3 { background: #d8d5cd; color: #3d3c37; }
+:global(html.readout-dark) .next h3 { background: #3a3934; color: #d6d4cc; }
