@@ -506,60 +506,69 @@ export function ReadoutHeader({
  * a section taller than the screen scrolls freely and moves on once its end is in view.
  * Done in script because CSS snapping can trap the reader at the end of a tall section.
  */
+/**
+ * Waterside-style scrolling. The browser does the snapping itself (CSS scroll-snap in the
+ * stylesheet), so momentum glides and lands softly instead of being corrected after you stop.
+ * This adds what CSS can't: section-by-section keyboard paging, and a gentle reveal as each
+ * section comes into view.
+ */
 export function SnapScroller({ header = 64 }: { header?: number }) {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let last = window.scrollY;
-    let dir = 0;
-    let timer = 0;
-    let busyUntil = 0;
-    const sections = () =>
-      [...document.querySelectorAll<HTMLElement>("[data-snap]")].map((el) => {
-        const r = el.getBoundingClientRect();
-        return {
-          top: r.top + window.scrollY,
-          bottom: r.bottom + window.scrollY,
-        };
+    const root = document.documentElement;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const secs = [...document.querySelectorAll<HTMLElement>("[data-snap]")];
+    root.classList.add("readout-js");
+    secs[0]?.setAttribute("data-in", "");
+    const io = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          if (e.isIntersecting) e.target.setAttribute("data-in", "");
+        }),
+      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
+    );
+    secs.forEach((el) => io.observe(el));
+
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (
+        t &&
+        (/input|textarea|select/i.test(t.tagName) || t.isContentEditable)
+      )
+        return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key;
+      const dir =
+        k === "ArrowDown" ||
+        k === "PageDown" ||
+        (k === " " && !e.shiftKey) ||
+        k === "j"
+          ? 1
+          : k === "ArrowUp" ||
+              k === "PageUp" ||
+              (k === " " && e.shiftKey) ||
+              k === "k"
+            ? -1
+            : 0;
+      if (!dir) return;
+      e.preventDefault();
+      const y = window.scrollY + header + 8;
+      let idx = 0;
+      secs.forEach((el, i) => {
+        if (el.getBoundingClientRect().top + window.scrollY <= y) idx = i;
       });
-    const go = (y: number) => {
-      const target = Math.round(y - header);
-      if (Math.abs(target - window.scrollY) < 2) return;
-      busyUntil = Date.now() + 900;
-      window.scrollTo({ top: target, behavior: "smooth" });
+      const n = Math.min(secs.length - 1, Math.max(0, idx + dir));
+      secs[n].scrollIntoView({
+        behavior: reduce ? "auto" : "smooth",
+        block: "start",
+      });
     };
-    const settle = () => {
-      if (Date.now() < busyUntil) return;
-      const vh = window.innerHeight - header;
-      const topLine = window.scrollY + header;
-      const bottomLine = window.scrollY + window.innerHeight;
-      const list = sections();
-      const i = list.findIndex(
-        (x) => topLine >= x.top - 1 && topLine < x.bottom - 1,
-      );
-      if (i < 0) return;
-      const cur = list[i];
-      const next = list[i + 1];
-      const fits = cur.bottom - cur.top <= vh + 2;
-      const into = topLine - cur.top;
-      if (dir > 0) {
-        if (into < 2) return;
-        if (next && (fits || next.top < bottomLine - 2)) go(next.top);
-      } else if (dir < 0) {
-        if (into < 2) return;
-        if (fits || into < vh * 0.5) go(cur.top);
-      }
-    };
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (y !== last) dir = y > last ? 1 : -1;
-      last = y;
-      window.clearTimeout(timer);
-      timer = window.setTimeout(settle, 140);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("keydown", onKey);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.clearTimeout(timer);
+      io.disconnect();
+      window.removeEventListener("keydown", onKey);
+      root.classList.remove("readout-js");
     };
   }, [header]);
   return null;
