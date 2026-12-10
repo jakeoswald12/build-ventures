@@ -233,8 +233,8 @@ function TeamGrid({ p, roster }: { p: Project; roster: Student[] }) {
       })),
   ];
   const n = people.length;
-  // Two rows, the first one no shorter than the second.
-  const cols = Math.ceil(n / 2);
+  // Everyone on one row.
+  const cols = n;
   return (
     <section className={s.section}>
       <ul
