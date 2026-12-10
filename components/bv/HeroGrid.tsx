@@ -43,7 +43,7 @@ const posOf = (src: string, pos?: string) => pos ?? (src.includes('/readouts/') 
 type Tile = { p: number; src: string; pos?: string }
 
 /** Every picture the wall's projects have, dealt round-robin (covers first) so neighbours differ, one per cell. */
-const TILES: Tile[] = (() => {
+const BASE_TILES: Tile[] = (() => {
   const decks = WALL.map((v, p) => [v.image, ...(v.gallery ?? [])].filter((x): x is string => !!x).map((src, k) => ({ p, src, pos: k === 0 ? posOf(src, v.pos) : posOf(src) })))
   const dealt: Tile[] = []
   for (let k = 0; decks.some((d) => d[k]); k++) for (const d of decks) if (d[k]) dealt.push(d[k])
@@ -59,16 +59,32 @@ const CELLS = [
   ...[...CANDIDATES]
     .filter((x) => !FORCED.some(([c, r]) => c === x.cell[0] && r === x.cell[1]))
     .sort((a, b) => b.score - a.score)
-    .slice(0, TILES.length - FORCED.length)
+    .slice(0, BASE_TILES.length - FORCED.length)
     .map((x) => x.cell),
 ]
 /** One focusable card per project, for keyboards. */
-const FIRST = new Set(WALL.map((_, p) => TILES.findIndex((t) => t.p === p)))
+const FIRST = new Set(WALL.map((_, p) => BASE_TILES.findIndex((t) => t.p === p)))
 
 /** Cells in a shuffled order, so the covers land all over the table rather than in the bottom rows. */
-const ORDER = CELLS.map((cell, i) => ({ cell, k: rand(cell[1] * 3.1, cell[0] * 7.7), i }))
+const BASE_ORDER = CELLS.map((cell, i) => ({ cell, k: rand(cell[1] * 3.1, cell[0] * 7.7), i }))
   .sort((a, b) => a.k - b.k)
   .map((x) => x.cell)
+
+/**
+ * Cards added on top of the wall above (columns A and C, second row up). The
+ * wall has one card per photograph, so these repeat the two photographs that
+ * sit farthest away, in the top right; every other card stays where it was.
+ */
+const ADDED: [number, number][] = [
+  [1, 7],
+  [3, 7],
+]
+const far = BASE_ORDER.map((cell, i) => ({ i, d: Math.hypot(cell[0] - 1, cell[1] - 7) }))
+  .sort((a, b) => b.d - a.d)
+  .slice(0, ADDED.length)
+  .map((x) => x.i)
+const ORDER = [...BASE_ORDER, ...ADDED]
+const TILES = [...BASE_TILES, ...far.map((i) => BASE_TILES[i])]
 
 
 /** The pictures a project shows on hover: its photographs, cover first. */
@@ -154,7 +170,7 @@ export function HeroGrid() {
             const v = WALL[t.p]
             return (
               <li
-                key={t.src}
+                key={`${t.src}-${i}`}
                 className={styles.card}
                 style={{ gridColumn: c, gridRow: r, '--i': i } as React.CSSProperties}
                 data-on={active === t.p ? '' : undefined}

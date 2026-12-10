@@ -67,11 +67,11 @@
   visibility: hidden;
 }
 
-/* The equation, set in Zuume alone: the two parts light, the sum bold italic,
+/* The equation, set in Zuume alone: the two parts light, the sum bold,
    the + and = hanging in their own column so the words line up. All black. */
 .line {
   position: absolute;
-  left: 9.09%;
+  left: 4.5%;
   top: 12.5%;
   width: 56%;
   padding-left: var(--gap);
@@ -91,7 +91,7 @@
   grid-template-columns: auto auto;
   justify-content: start;
   column-gap: 0.14em;
-  font-size: clamp(2.6rem, 5.6vw, 6.6rem);
+  font-size: clamp(2.2rem, 4.5vw, 5.3rem);
   font-weight: 300;
 }
 .eq i {
@@ -109,7 +109,6 @@
 .eq b {
   grid-column: 2;
   font-weight: 700;
-  font-style: italic;
 }
 .eq b em {
   font-style: inherit;

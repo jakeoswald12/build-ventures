@@ -86,7 +86,7 @@ export function HoverIndex({
         {folded ? (
           <li className={styles.indexMore}>
             <button type="button" onClick={() => setMore(true)}>
-              See {all.length - (limit ?? 0)} more
+              See more
             </button>
           </li>
         ) : null}

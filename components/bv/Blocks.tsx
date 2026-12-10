@@ -262,7 +262,7 @@ export const ADVISOR_LIST = ADVISORS
 export function WaysIn() {
   return (
     <div className={styles.ways}>
-      <Link href="/builder-scholars" className={`${styles.way} ${styles.wayInk}`} data-reveal>
+      <Link href="/builder-scholars" className={`${styles.way} ${styles.wayInk} keep-dark`} data-reveal>
         <span className={styles.wayTop}>
           <span>(A) Nominated</span>
           <span>Hosted by BUILD Ventures</span>
@@ -279,7 +279,7 @@ export function WaysIn() {
         </span>
         <span className={styles.wayGo}>Nominate a student →</span>
       </Link>
-      <Link href="/pitch" className={`${styles.way} ${styles.waySignal}`} data-reveal style={{ '--d': 1 } as React.CSSProperties}>
+      <Link href="/pitch" className={`${styles.way} ${styles.waySignal} keep-dark`} data-reveal style={{ '--d': 1 } as React.CSSProperties}>
         <span className={styles.wayTop}>
           <span>(B) Won</span>
           <span>Title sponsor, 2027</span>

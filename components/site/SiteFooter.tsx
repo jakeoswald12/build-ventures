@@ -7,7 +7,7 @@ const BOOK = "https://cortex.austinchristianu.org/book/jake/lars";
 /** Carbon footer on every page: the closing call to build, then the index. */
 export function SiteFooter() {
   return (
-    <footer className={styles.footer} id="contact">
+    <footer className={`${styles.footer} keep-dark`} id="contact">
       <div className={styles.footerCta}>
         <h2 className={styles.footBig}>
           <span className={styles.outline}>Build</span> with us.
@@ -69,15 +69,10 @@ export function SiteFooter() {
             </a>
             .
           </p>
+          <p className={styles.footCopy}>©{new Date().getFullYear()} BUILD Ventures</p>
         </div>
       </div>
 
-      <div className={styles.footBar}>
-        <span>©{new Date().getFullYear()} BUILD Ventures</span>
-        <span>Last update: Nov 2026</span>
-        <span>Georgetown, TX</span>
-        <a href="#top">Back to top ↑</a>
-      </div>
     </footer>
   );
 }

@@ -101,7 +101,7 @@ export function NetworkMap() {
       r={3.4}
       fill={kind === 'univ' ? BRONZE : NAVY}
       fillOpacity={kind === 'univ' ? 0.95 : 0.75}
-      stroke="#ECEAE3"
+      style={{ stroke: 'var(--bg, var(--bone))' }}
       strokeWidth={0.8}
       className={styles.mapDot}
       tabIndex={0}
@@ -147,8 +147,8 @@ export function NetworkMap() {
 
         <div className={styles.mapFrame}>
           <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" aria-label={`Map of BUILD partner schools in ${point.label}: ${point.highSchools} high schools and ${point.colleges} colleges.`} className={styles.mapSvg}>
-            <path d={US_PATHS.nation} fill="rgba(14, 14, 12, 0.05)" stroke="rgba(14, 14, 12, 0.16)" strokeWidth={1} strokeLinejoin="round" />
-            <path d={US_PATHS.borders} fill="none" stroke="rgba(14, 14, 12, 0.16)" strokeWidth={0.8} strokeLinejoin="round" />
+            <path d={US_PATHS.nation} style={{ fill: 'color-mix(in srgb, var(--ink) 5%, transparent)', stroke: 'color-mix(in srgb, var(--ink) 16%, transparent)' }} strokeWidth={1} strokeLinejoin="round" />
+            <path d={US_PATHS.borders} fill="none" style={{ stroke: 'color-mix(in srgb, var(--ink) 16%, transparent)' }} strokeWidth={0.8} strokeLinejoin="round" />
             {hs.map((s) => dot(s, 'hs'))}
             {univ.map((s) => dot(s, 'univ'))}
           </svg>

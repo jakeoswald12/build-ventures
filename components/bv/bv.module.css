@@ -8,7 +8,7 @@
   --bg: var(--bone);
   --soft: var(--ink-2);
   --faint: var(--ink-3);
-  --line: rgba(14, 14, 12, 0.14);
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
   background: var(--bg);
   color: var(--fg);
   padding: clamp(80px, 11vw, 160px) var(--pad);
@@ -437,7 +437,9 @@
 .cities img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1) brightness(0.55); opacity: 0; transition: opacity 0.45s; }
 .cities li > span { position: relative; transition: color 0.3s; }
 .cities li[data-on] img { opacity: 1; }
-.cities li[data-on] > span { color: var(--bone); }
+/* Over the darkened photograph: names stay light in both themes, the country turns signal. */
+.cities li[data-on] > span { color: #f5f3ee; }
+.cities li[data-on] .cityMeta { color: var(--signal); }
 .cityN { font-stretch: 72%; font-size: 0.8rem; color: var(--soft); }
 .cityName { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(2.6rem, 5.2vw, 5.4rem); line-height: 0.9; }
 .cities li[data-on] .cityName { font-style: italic; }
@@ -563,4 +565,4 @@
 .schools { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
 @media (max-width: 900px) { .schools { grid-template-columns: 1fr; } }
 /* The form wears the map's own fill and outline. */
-.schoolsForm > form { background: rgba(14, 14, 12, 0.05); outline: 1px solid rgba(14, 14, 12, 0.16); outline-offset: -1px; }
+.schoolsForm > form { background: color-mix(in srgb, var(--ink) 5%, transparent); outline: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); outline-offset: -1px; }

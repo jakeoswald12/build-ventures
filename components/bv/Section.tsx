@@ -30,7 +30,7 @@ export function Section({
   children?: React.ReactNode
 }) {
   return (
-    <section id={id} className={`${styles.section} ${styles[tone]}`}>
+    <section id={id} className={`${styles.section} ${styles[tone]}${tone === 'ink' ? ' keep-dark' : ''}`}>
       <header className={styles.secHead} data-reveal>
         {n ? <span>({n})</span> : null}
         <span>{label}</span>

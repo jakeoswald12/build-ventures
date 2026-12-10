@@ -65,3 +65,20 @@ html.readout-dark:has(main[data-home]) {
   --line: rgba(236, 234, 227, 0.13);
   color-scheme: dark;
 }
+/* Surfaces that are already dark (carbon sections, the footer, the Builder
+   Scholars card) stay exactly as they are in light mode: dark mode is about
+   being easy on the eyes, not inverting everything. They get the light-mode
+   tokens back, so their carbon background and bone text come out unchanged. */
+html.readout-dark .keep-dark {
+  --bone: #eceae3;
+  --paper: #f5f3ee;
+  --ink: #0e0e0c;
+  --ink-2: #5b5a54;
+  --ink-3: #a3a19a;
+  --line: rgba(14, 14, 12, 0.14);
+  color-scheme: dark;
+}
+html.readout-dark:has(main[data-home]) .keep-dark {
+  --bone: #ffffff;
+  --paper: #f4f4f2;
+}

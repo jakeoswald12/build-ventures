@@ -52,7 +52,7 @@ export function PartnerMap() {
       cy={s.y}
       r={kind === 'univ' ? 7 : 5.5}
       fill={kind === 'univ' ? SIGNAL : GRAY}
-      stroke="#ECEAE3"
+      style={{ stroke: 'var(--bg, var(--bone))' }}
       strokeWidth={1.2}
       className={styles.mapDot}
       tabIndex={0}
@@ -75,8 +75,8 @@ export function PartnerMap() {
           aria-label={`Map of BUILD partner schools: ${CURRENT_HIGH_SCHOOLS.length} high schools and ${CURRENT_COLLEGES.length} colleges.`}
           className={styles.mapSvg}
         >
-          <path d={US_PATHS.nation} fill="rgba(14, 14, 12, 0.05)" stroke="rgba(14, 14, 12, 0.16)" strokeWidth={1} strokeLinejoin="round" />
-          <path d={US_PATHS.borders} fill="none" stroke="rgba(14, 14, 12, 0.16)" strokeWidth={0.8} strokeLinejoin="round" />
+          <path d={US_PATHS.nation} style={{ fill: 'color-mix(in srgb, var(--ink) 5%, transparent)', stroke: 'color-mix(in srgb, var(--ink) 16%, transparent)' }} strokeWidth={1} strokeLinejoin="round" />
+          <path d={US_PATHS.borders} fill="none" style={{ stroke: 'color-mix(in srgb, var(--ink) 16%, transparent)' }} strokeWidth={0.8} strokeLinejoin="round" />
           {CURRENT_HIGH_SCHOOLS.map((s) => dot(s, 'hs'))}
           {CURRENT_COLLEGES.map((s) => dot(s, 'univ'))}
         </svg>
