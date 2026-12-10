@@ -9,9 +9,8 @@ export function SiteFooter() {
   return (
     <footer className={styles.footer} id="contact">
       <div className={styles.footerCta}>
-        <p className={styles.footLabel}>(Get involved)</p>
         <h2 className={styles.footBig}>
-          Help us <span className={styles.outline}>BUILD</span> it.
+          <span className={styles.outline}>Build</span> with us.
         </h2>
         <div className={styles.footActions}>
           <a className={styles.pill} href={BOOK}>

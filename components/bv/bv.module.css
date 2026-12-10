@@ -254,8 +254,8 @@
   left: 0;
   top: 0;
   z-index: 40;
-  width: clamp(200px, 20vw, 300px);
-  aspect-ratio: 4 / 5;
+  width: clamp(260px, 26vw, 400px);
+  aspect-ratio: 3 / 2;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.25s;

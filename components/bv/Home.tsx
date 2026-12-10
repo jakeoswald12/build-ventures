@@ -1,9 +1,10 @@
-import { HOME_ABROAD_NOTES, HOME_MODEL, HOME_MODEL_NOTE, HOME_STEPS } from '@/lib/data/build'
+import { HOME_ABROAD_NOTES } from '@/lib/data/build'
 import { PartnerMap } from '@/components/viz/PartnerMap'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { Abroad } from './Abroad'
-import { EcosystemIndex, Floors, Model, Needs, WaysIn } from './Blocks'
+import { EcosystemIndex, WaysIn } from './Blocks'
 import { HeroGrid } from './HeroGrid'
+import { Personas } from './Personas'
 import { Reveal } from './Reveal'
 import { Section } from './Section'
 import { Spotlight } from './Spotlight'
@@ -20,54 +21,42 @@ export function Home() {
       <Reveal />
       <HeroGrid />
 
-      <Section id="goal" n="01" label="The goal" aside="Kingdom economy" tone="ink" title={<>A factory of <em>opportunities.</em></>}>
-        <Needs />
+      <Section id="who" n="01" label="Who it’s for" tone="ink" title={<>A factory of <em>opportunities.</em></>}>
+        <Personas />
       </Section>
-
-      <Section id="founders" n="02" label="For founders" aside="Zero cost" title={<>Bring your idea to life <em>at zero cost.</em></>}>
-        <Model model={HOME_MODEL} note={HOME_MODEL_NOTE} />
-      </Section>
-
 
       <Section
         id="students"
-        n="03"
+        n="02"
         label="Students"
-        aside="Nominated nationwide"
-        tone="ink"
+        tone="paper"
         title={<>The most elite <em>high school and college students</em> from across the country.</>}
       >
-        <Floors steps={HOME_STEPS} street={false} />
-      </Section>
-
-      <Section id="spotlight" n="04" label="Student spotlight" aside="One true story" title={<><em>One example</em> of the magic of BUILD Ventures.</>}>
-        <Spotlight />
-      </Section>
-
-      <Section id="ways-in" n="05" label="Ways in" aside="Juniors & seniors" tone="paper" title={<>Two doors into <em>the studio.</em></>}>
         <WaysIn />
       </Section>
 
-      <Section id="schools" n="06" label="Partner schools" aside="Live" title={<>Builders at partner schools <em>from coast to coast.</em></>}>
-        <div data-reveal>
-          <PartnerMap />
-        </div>
+      <Section id="spotlight" n="03" label="Student spotlight" title={<>This could <em>be you.</em></>}>
+        <Spotlight />
+      </Section>
+
+      <Section id="abroad" n="04" label="Summers abroad" tone="paper" title={<>Build companies for <em>3 months abroad.</em></>}>
+        <Abroad notes={HOME_ABROAD_NOTES} />
       </Section>
 
       <Section
         id="ecosystem"
-        n="07"
+        n="05"
         label="Ecosystem"
-        aside="Investors, studios & allies"
-        tone="paper"
         title={<>Plug into <em>a robust network.</em></>}
         lede="Whether you’re a founder or a student, BUILD plugs you into a deep ecosystem of Christian investors, foundations, studios and entrepreneurial organizations: the friends, mentors and future partners who open doors for years."
       >
         <EcosystemIndex />
       </Section>
 
-      <Section id="abroad" n="08" label="Summers abroad" aside="Quito · Seville · London · Rome" title={<>Build companies for <em>3 months abroad</em> with other Christian builders.</>}>
-        <Abroad notes={HOME_ABROAD_NOTES} />
+      <Section id="schools" n="06" label="Partner schools" tone="paper" title={<>Builders at schools <em>from coast to coast.</em></>}>
+        <div data-reveal>
+          <PartnerMap />
+        </div>
       </Section>
 
       <div className={styles.endRule} aria-hidden="true" />

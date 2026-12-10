@@ -24,13 +24,12 @@ const SIZE = 440
 const R = SIZE / 2 - 8
 const NAVY = '#0E0E0C'
 const BRONZE = '#FF4F12'
-const CREAM = '#ECEAE3'
 
 const topo = countries110 as unknown as Topology<{ countries: GeometryCollection; land: GeometryCollection }>
 const LAND = feature(topo, topo.objects.land) as GeoPermissibleObjects
 const BORDERS = mesh(topo, topo.objects.countries, (a, b) => a !== b) as GeoPermissibleObjects
 const LINE = 'rgba(14, 14, 12, 0.16)'
-const FILL = 'rgba(14, 14, 12, 0.05)'
+const FILL = 'rgba(14, 14, 12, 0.1)'
 
 type Place = { name: string; lon: number; lat: number; big?: 'hq'; gold?: boolean; dx?: number; dy?: number; anchor?: 'start' | 'end' }
 const PLACES: Place[] = [
@@ -197,7 +196,7 @@ export function GlobeMap({ focus = null }: { focus?: string | null }) {
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
     >
-      <circle cx={SIZE / 2} cy={SIZE / 2} r={R} fill={CREAM} />
+      <circle cx={SIZE / 2} cy={SIZE / 2} r={R} style={{ fill: 'var(--bg, var(--bone))' }} />
       {mounted ? (
         <>
           <path d={path(LAND) ?? ''} fill={FILL} stroke={LINE} strokeWidth={1} strokeLinejoin="round" />
@@ -217,8 +216,8 @@ export function GlobeMap({ focus = null }: { focus?: string | null }) {
             return (
               <g key={p.name} transform={`translate(${x} ${y})`}>
                 <g className={`${styles.pin} ${focus === p.name ? styles.pinOn : ''}`}>
-                  <path d="M0 0 C -9 -14 -13 -20 -13 -27 A 13 13 0 1 1 13 -27 C 13 -20 9 -14 0 0 Z" fill={colour} stroke={CREAM} strokeWidth={1.5} />
-                  <circle cx={0} cy={-27} r={4.5} fill={CREAM} />
+                  <path d="M0 0 C -9 -14 -13 -20 -13 -27 A 13 13 0 1 1 13 -27 C 13 -20 9 -14 0 0 Z" fill={colour} style={{ stroke: "var(--bg, var(--bone))" }} strokeWidth={1.5} />
+                  <circle cx={0} cy={-27} r={4.5} style={{ fill: "var(--bg, var(--bone))" }} />
                 </g>
                 <text x={18} y={-30} fill={colour} fontFamily="var(--display)" fontSize={17} fontWeight={420}>
                   BUILD HQ
@@ -231,7 +230,7 @@ export function GlobeMap({ focus = null }: { focus?: string | null }) {
           }
           return (
             <g key={p.name} transform={`translate(${x} ${y})`}>
-              <path className={`${styles.pin} ${focus === p.name ? styles.pinOn : ''}`} d="M0 0 C -5 -8 -7 -11 -7 -15 A 7 7 0 1 1 7 -15 C 7 -11 5 -8 0 0 Z" fill={p.gold ? BRONZE : NAVY} stroke={CREAM} strokeWidth={1} />
+              <path className={`${styles.pin} ${focus === p.name ? styles.pinOn : ''}`} d="M0 0 C -5 -8 -7 -11 -7 -15 A 7 7 0 1 1 7 -15 C 7 -11 5 -8 0 0 Z" fill={p.gold ? BRONZE : NAVY} style={{ stroke: "var(--bg, var(--bone))" }} strokeWidth={1} />
               <text x={p.dx ?? 10} y={p.dy ?? -12} textAnchor={p.anchor ?? 'start'} fill={p.gold ? BRONZE : NAVY} fontFamily="var(--display)" fontSize={13}>
                 {p.name}
               </text>

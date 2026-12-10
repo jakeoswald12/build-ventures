@@ -1,0 +1,216 @@
+/* (Who it's for) The persona rows: big who, small what; click to open. */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.row {
+  border-bottom: 1px solid var(--line);
+}
+.head {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1.25fr) minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: baseline;
+  padding: clamp(16px, 2.2vw, 28px) 0;
+  position: relative;
+  transition: padding 0.4s var(--ease);
+}
+.head::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--signal);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s var(--ease);
+}
+.head > * {
+  position: relative;
+  transition: color 0.3s, opacity 0.3s;
+}
+.head:hover::before,
+.head:focus-visible::before,
+.row[data-open] .head::before {
+  transform: scaleY(1);
+}
+.head:hover > *,
+.head:focus-visible > *,
+.row[data-open] .head > * {
+  color: #0e0e0c;
+}
+.head:hover,
+.row[data-open] .head {
+  padding-left: 14px;
+  padding-right: 14px;
+}
+.n {
+  font-stretch: 72%;
+  font-size: 0.8rem;
+  color: var(--soft);
+}
+.who {
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(2rem, 4.4vw, 4.4rem);
+  line-height: 0.92;
+}
+.what {
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  color: var(--soft);
+  max-width: 40ch;
+}
+.more {
+  font-stretch: 72%;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+}
+.head:hover .more,
+.head:focus-visible .more,
+.row[data-open] .more {
+  opacity: 1;
+}
+
+/* The opened story slides down. */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease);
+}
+.row[data-open] .panel {
+  grid-template-rows: 1fr;
+}
+.inner {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px clamp(24px, 4vw, 64px);
+}
+.inner > .lead {
+  grid-column: 2;
+  padding: clamp(24px, 3vw, 40px) 0;
+}
+.inner > .side {
+  grid-column: 3;
+  padding: clamp(24px, 3vw, 40px) 0;
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+.lead h3 {
+  margin: 0 0 16px;
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  line-height: 0.95;
+}
+.lead p {
+  margin: 0 0 24px;
+  max-width: 52ch;
+  color: var(--soft);
+  line-height: 1.5;
+}
+.cta {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 18px;
+  background: var(--fg);
+  color: var(--bg);
+  text-decoration: none;
+  font-stretch: 72%;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.cta:hover {
+  background: var(--signal);
+  color: #0e0e0c;
+}
+.listLabel {
+  margin: 0 0 4px;
+  font-stretch: 72%;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.list li {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.4fr) 1fr;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+.list b {
+  font-weight: 600;
+}
+.list span {
+  color: var(--soft);
+}
+.quote {
+  margin: 0;
+}
+.quote blockquote {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+.quote figcaption {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--soft);
+}
+.quote figcaption b {
+  display: block;
+  color: var(--fg);
+  font-weight: 600;
+}
+.quote img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+@media (max-width: 760px) {
+  .head {
+    grid-template-columns: 30px 1fr;
+  }
+  .what,
+  .more {
+    grid-column: 2;
+  }
+  .more {
+    opacity: 1;
+  }
+  .inner {
+    grid-template-columns: 1fr;
+  }
+  .inner > .lead,
+  .inner > .side {
+    grid-column: 1;
+    padding: 20px 0 0;
+  }
+  .inner > .side {
+    padding-bottom: 28px;
+  }
+}
