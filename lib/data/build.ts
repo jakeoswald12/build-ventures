@@ -15,7 +15,7 @@ const HAS_PHOTO = new Set([
   'marshall-cunningham', 'mary-brownlee', 'max-gangestad', 'nate-steele', 'nick-daniel', 'riley-simpson', 'ryan-okeefe',
   'sam-lacrosse', 'steve-french', 'stevie-fahle', 'tanner-dobbs', 'taylore-hopkins', 'tommy-denn', 'travis-manderfield',
   'trent-sikute', 'trey-achterhoff', 'adam-richardson', 'renji-bijoy', 'luke-mangan', 'mark-nelson', 'john-wylie',
-  'benjamin-jacob', 'jeff-carver', 'justin-earley', 'mark-mcclain', 'aimee-minnich', 'tony-wang', 'tim-popadic', 'scott-beck',
+  'benjamin-jacob', 'jeff-carver', 'justin-earley', 'mark-mcclain', 'aimee-minnich', 'tony-wang', 'tim-popadic', 'scott-beck', 'noah-nugent', 'yakira-cardoso', 'heather-trumpfheller',
 ])
 /** A person's headshot, if we have one. */
 export const photoOf = (name: string) => (HAS_PHOTO.has(slugOf(name)) ? `/images/build-ventures/people/${slugOf(name)}.jpg` : undefined)
@@ -31,8 +31,44 @@ export const BOARD: Person[] = [
   { name: 'Steve French', role: 'President & CEO', org: 'The Signatry' },
   { name: 'Aimee Minnich', role: 'Co-Founder', org: 'Impact Foundation' },
   { name: 'Scott Beck', role: 'Founder & CEO', org: 'Gloo' },
-  { name: 'Renji Bijoy', role: 'Founder & CEO', org: 'Immersed' },
+  { name: 'Michael Seifert', role: 'Founder & CEO', org: 'PublicSq.' },
   { name: 'Mark McClain', role: 'Founder & CEO', org: 'SailPoint' },
+]
+
+/** The studio team (the deck's team slide, without start dates or pay). */
+export const STUDIO_TEAM: Person[] = [
+  { name: 'Jake Oswald', role: 'Managing Partner' },
+  { name: 'Lars Ostervold', role: 'Managing Partner' },
+  { name: 'Marshall Cunningham', role: 'Head of Operations' },
+  { name: 'Nate Steele', role: 'Head of Design' },
+  { name: 'Adam Richardson', role: 'Head of Partnerships', org: 'High Schools' },
+  { name: 'Taylore Hopkins', role: 'Head of Partnerships', org: 'Universities' },
+  { name: 'Tanner Dobbs', role: 'Head of Growth' },
+  { name: 'Landen Enns', role: 'Head of Investor Relations' },
+]
+
+/** Student Fellows. */
+export const FELLOWS: Person[] = [
+  'Yakira Cardoso', 'Noah Nugent', 'Morgan Elder', 'Braden Peays', 'Michael Peays', 'Connor Dore',
+  'Jonah Elliott', 'Maebry Magilkey', 'Merci Wymore', 'Cooper Rich', 'Jack Swanston', 'Mackenzie Kendall',
+].map((name) => ({ name, role: 'Student Fellow' }))
+
+/** Firm advisors: names only, alphabetical by last name. People shown elsewhere on the People page are left out. */
+export const FIRM_ADVISORS: string[] = [
+  'Corey Alderin', 'Chris Allen', 'Isaac Arnold', 'Kurian Babykutty', 'Tom Baldwin', 'Mike Barker', 'Marshall Bex', 'Renji Bijoy',
+  'Steele Billings', 'Shannon Bland', 'Hank Bowen', 'Trey Bowles', 'Connor Carew', 'Jake Carlson', 'Stephen Carter', 'Joel Chakra',
+  'Josh Chodniewicz', 'Brad Clark', 'Michael Clifford', 'Chris Coggin', 'John Coleman', 'Clay Davis', 'Alex Demczak', 'Grant Demeter',
+  'Michael Denton', 'Duane Donner', 'Matt Doyle', 'Scott Elequin', 'Ben Elmore', 'Patrick Farrell', 'Andrew Feng', 'Justin Forman',
+  'Luke Frazier', 'David Friedman', 'Morgan Gamble', 'Mart Green', 'Bobby Gruenewald', 'Brett Hagler', 'Matt Harrison', 'Daryl Heald',
+  'Brad Hill', 'Kay Hiramine', 'Drew Hiss', 'Rob Hoskins', 'Matt Hostetler', 'Christy Johnson', 'Matt Johnson', 'Henry Kaestner',
+  'Dane Kenney', 'John Kronlokken', 'Kyle Kutter', 'Alec Lewis', 'Ali Llewellyn', 'Brad Lomenick', 'Evan Loomis', 'Adora Lovestrand',
+  'Tevin Lucas', 'Michael Lukaszewski', 'Gabe Lyons', 'Chase Maasdorp', 'Kevin Macki', 'Jason Malec', 'John Manning', 'Paul Martin',
+  'Tommy Martin', 'Mike Meiser', 'Tim Metzner', 'Preston Morter', 'Wade Myers', 'Kyle Negrete', 'Bogdan Negru', 'Rob Neville',
+  'Steve Neylon', 'Joe Nicolette', 'William Norvell', 'Ben Nussbaum', 'Bryce Oldham', 'Melissa Peak', 'Hudson Phillips', 'Mark Phillips',
+  'James Poulter', 'Tyler Prieb', 'Jason Rachels', 'Anthony Remensnyder', 'Sean Riley', 'Dana Roefer', 'Luke Roush', 'Vance Roush',
+  'Tristan Schaeffer', 'Will Severns', 'Mike Sharrow', 'Zach Sicher', 'Nick Skytland', 'Brett Smith', 'Nick Spiller', 'Tim Tebow',
+  'Debi Tengler', 'Eric Theisen', 'Ranjy Thomas', 'Zac Tinney', 'Clay Vaughan', 'Harrison Vinnett', 'Josh Wade', 'Michael Whittle',
+  'Addison Williams', 'Drew Williams', 'Douglas Williamson', 'Brian Woods', 'Ryan Wuerch',
 ]
 
 /** People advising on the corporation's legal and charitable structure. */
@@ -94,6 +130,14 @@ export const MODEL: { own: string; pct: number; t: string; d: string }[] = [
 ]
 export const FREEMIUM = 'The “freemium” offer drives network growth and deal flow for the ventures we own.'
 
+/** The same three ways to build, told to founders and students (home page). */
+export const HOME_MODEL: typeof MODEL = [
+  { own: 'No ownership', pct: 0, t: 'Free projects for founders', d: 'Bring us your idea. A student team helps you build it at zero cost, and you keep 100% of the equity and IP.' },
+  { own: 'Partial ownership', pct: 50, t: 'Joint ventures', d: 'When an idea is ready to become a company, we can build it with you and share ownership.' },
+  { own: 'Full ownership', pct: 100, t: 'Studio companies', d: 'We spot an opportunity and build the company ourselves, with our strongest students on the team.' },
+]
+export const HOME_MODEL_NOTE = 'What’s in it for us? Students build skills, develop character and earn college credit working on real businesses.'
+
 /* ─── Students ──────────────────────────────────────────────────────────── */
 
 /** The pathway, ground floor first. */
@@ -104,6 +148,16 @@ export const STEPS: { t: string; d: string }[] = [
   { t: 'Builder Scholar', d: 'Elite high school and college students from across the country.' },
   { t: 'Team leader', d: 'On-campus ACU students only, immersed in the culture.' },
   { t: 'Fellow', d: "Recent graduates who stay on ACU's campus to build studio companies." },
+]
+
+/** The pathway on the home page: open to students anywhere, at every level. */
+export const HOME_STEPS: { t: string; d: string }[] = [
+  { t: 'Nominated', d: 'Nominations made by teachers, principals, professors and deans.' },
+  { t: 'Reviewed', d: 'Every nomination is reviewed and filtered for potential.' },
+  { t: 'Interviewed', d: 'Strong applicants complete a short async interview.' },
+  { t: 'Builder Scholar', d: 'Elite high school and college students from across the country.' },
+  { t: 'Team leader', d: 'Proven builders who lead a project team alongside its founder.' },
+  { t: 'Fellow', d: 'Recent graduates who build studio companies full time.' },
 ]
 
 /** Student spotlight: one real story, start to finish. */
@@ -202,6 +256,12 @@ export const PLACES: { key: string; city: string; country: string; note?: string
 export const ABROAD_NOTES = [
   'Living and Learning International already runs Christian study abroad in all four cities: housing, staff, programs and safety are in place. They are prepared to host a pilot with us of around 10 students in summer 2027.',
   'Christian colleges already send students with them, including Liberty, Azusa Pacific, Concordia University Irvine, George Fox, Messiah, Missouri Baptist and Seattle Pacific.',
+]
+
+/** Summers abroad, told to students and parents (home page). */
+export const HOME_ABROAD_NOTES = [
+  'Spend a summer building real companies in Quito, Seville, London or Rome alongside other Christian builders. Housing, staff, programming and safety are all taken care of, so you can focus on the work and the city.',
+  'The first group of about 10 students heads to Quito in summer 2027.',
 ]
 
 /* ─── Structure (investor brief only) ───────────────────────────────────── */

@@ -48,10 +48,6 @@ export function Spotlight() {
             )
           })}
         </div>
-        <p className={styles.spotCap}>
-          <span>Connor Dore</span>
-          <span>Jupiter Christian HS, FL → BUILD → CARE</span>
-        </p>
       </div>
       <ol className={styles.story}>
         {STORY.map((s, i) => (

@@ -33,7 +33,7 @@ export function Story({ brief }: { brief?: React.ReactNode }) {
         id="portfolio"
         n="03"
         label="Portfolio"
-        aside={<Link href="/portfolio">Full index →</Link>}
+        aside={<Link href="/builder-scholars#projects">All projects →</Link>}
         title={<><em>Already building</em> great work with great founders.</>}
       >
         <PortfolioIndex />

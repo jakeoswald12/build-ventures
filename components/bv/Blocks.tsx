@@ -35,12 +35,12 @@ export function Needs() {
 }
 
 /** (The model) Three ways to build, along a scale of how much we own. */
-export function Model() {
+export function Model({ model = MODEL, note = FREEMIUM }: { model?: typeof MODEL; note?: string } = {}) {
   return (
     <div className={styles.model}>
       <div className={styles.gauge} aria-hidden="true" data-reveal>
         <span className={styles.gaugeLine} />
-        {MODEL.map((m) => (
+        {model.map((m) => (
           <span key={m.own} className={styles.gaugeTick} style={{ left: `${m.pct}%` }}>
             <i />
             {m.pct === 0 ? '0%' : m.pct === 100 ? '100%' : 'Shared'}
@@ -49,7 +49,7 @@ export function Model() {
         <span className={styles.gaugeCaption}>Ownership →</span>
       </div>
       <ol className={styles.modelCols}>
-        {MODEL.map((m, i) => (
+        {model.map((m, i) => (
           <li key={m.t} data-reveal style={{ '--d': i } as React.CSSProperties} className={i ? styles.modelOwned : undefined}>
             <span className={styles.tag}>{m.own}</span>
             <h3>{m.t}</h3>
@@ -58,7 +58,7 @@ export function Model() {
         ))}
       </ol>
       <p className={styles.freemium} data-reveal>
-        <span aria-hidden="true">↳</span> {FREEMIUM}
+        <span aria-hidden="true">↳</span> {note}
       </p>
     </div>
   )
@@ -108,6 +108,11 @@ export function PortfolioGrid() {
   )
 }
 
+/** (Ecosystem) The partner organizations as a run of names that show their photo when pointed at. */
+export function EcosystemIndex() {
+  return <HoverIndex items={ventureItems(ECOSYSTEM)} label="Ecosystem partners" />
+}
+
 /** (Ecosystem) Partner organizations' marks, drifting past in two rows. */
 export function LogoMarquee() {
   const rows = [ECOSYSTEM.slice(0, 10), ECOSYSTEM.slice(10)]
@@ -137,24 +142,26 @@ export function LogoMarquee() {
   )
 }
 
-/** (Students) The pathway drawn as a building: nominations at street level, Fellows on the top floor. */
-export function Floors() {
-  const floors = STEPS.map((s, i) => ({ ...s, n: i + 1 })).reverse()
+/** (Students) The pathway drawn as a building: nominations on the ground floor, Fellows on the top floor. */
+export function Floors({ steps = STEPS, street = true }: { steps?: typeof STEPS; street?: boolean } = {}) {
+  const floors = steps.map((s, i) => ({ ...s, n: i + 1 })).reverse()
   return (
     <div className={styles.building}>
       <ol className={styles.floors}>
         {floors.map((f) => (
-          <li key={f.t} data-reveal style={{ '--d': STEPS.length - f.n, '--w': `${100 - (f.n - 1) * 7}%` } as React.CSSProperties}>
+          <li key={f.t} data-reveal style={{ '--d': steps.length - f.n, '--w': `${100 - (f.n - 1) * 7}%` } as React.CSSProperties}>
             <span className={styles.floorN}>L{pad(f.n)}</span>
             <h3>{f.t}</h3>
             <p>{f.d}</p>
           </li>
         ))}
       </ol>
-      <div className={styles.street} aria-hidden="true">
-        <span>Street level: nominations from schools nationwide</span>
-        <span>Top floor: formed at ACU</span>
-      </div>
+      {street ? (
+        <div className={styles.street} aria-hidden="true">
+          <span>Street level: nominations from schools nationwide</span>
+          <span>Top floor: formed at ACU</span>
+        </div>
+      ) : null}
     </div>
   )
 }
@@ -272,7 +279,7 @@ export function WaysIn() {
         </span>
         <span className={styles.wayGo}>Nominate a student →</span>
       </Link>
-      <a href="https://www.austinchristianuniversity.org/pitch" className={`${styles.way} ${styles.waySignal}`} data-reveal style={{ '--d': 1 } as React.CSSProperties}>
+      <Link href="/pitch" className={`${styles.way} ${styles.waySignal}`} data-reveal style={{ '--d': 1 } as React.CSSProperties}>
         <span className={styles.wayTop}>
           <span>(B) Won</span>
           <span>Title sponsor, 2027</span>
@@ -287,8 +294,8 @@ export function WaysIn() {
           The National High School Pitch Competition: Christian high school teams pitch a startup in a 2-minute video. Hosted by Austin Christian
           University with ACSI and SeedTree Group.
         </span>
-        <span className={styles.wayGo}>Enter the competition ↗</span>
-      </a>
+        <span className={styles.wayGo}>Enter the competition →</span>
+      </Link>
     </div>
   )
 }

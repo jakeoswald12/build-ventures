@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 import { Page } from '@/components/bv/Page'
 import { PageHero, Section } from '@/components/bv/Section'
+import Link from 'next/link'
 import { NominationForm } from '@/components/forms/Wireframe'
+import { People, PortfolioGrid } from '@/components/bv/Blocks'
+import { ADVISORS, PORTFOLIO } from '@/lib/data/build'
 import styles from '@/components/bv/bv.module.css'
 
 export const metadata: Metadata = {
@@ -83,7 +86,35 @@ export default function BuilderScholarsPage() {
         </div>
       </Section>
 
-      <Section n="03" label="A second way in" aside="Pitch Competition" tone="paper" title={<>Win <em>your seat.</em></>}>
+      <Section
+        id="projects"
+        n="03"
+        label="Projects"
+        aside={`${PORTFOLIO.length} companies + dozens more`}
+        title={<>Real companies, <em>real founders.</em></>}
+        lede="Builder Scholars join studio teams working on companies like these. Black and white until you touch them."
+      >
+        <PortfolioGrid />
+      </Section>
+
+      <Section
+        id="advisors"
+        n="04"
+        label="Project advisors"
+        aside={`${ADVISORS.length}+ volunteers`}
+        title={<>Every team is led by <em>a proven professional.</em></>}
+        lede="Each project has a volunteer project advisor: professionally excellent, missionally aligned and deeply trusted by the studio. They coach the team week to week, alongside the founder."
+      >
+        <People people={ADVISORS.slice(0, 5)} dense />
+        <div className={styles.split} style={{ marginTop: 'clamp(24px, 4vw, 48px)' }}>
+          <span />
+          <Link className={styles.bigLink} href="/team#advisors" data-reveal>
+            Meet all {ADVISORS.length} advisors <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </Section>
+
+      <Section n="05" label="A second way in" aside="Pitch Competition" tone="paper" title={<>Win <em>your seat.</em></>}>
         <div className={styles.split}>
           <p className={styles.callout} data-reveal>
             <strong>Top 3 teams in the National High School Pitch Competition</strong> skip nomination and interviews: every student on those teams is invited to be a Builder Scholar.
@@ -94,7 +125,7 @@ export default function BuilderScholarsPage() {
         </div>
       </Section>
 
-      <Section id="nominate" n="04" label="For schools" aside="Space is limited" title={<>Nominate <em>your students.</em></>}>
+      <Section id="nominate" n="06" label="For schools" aside="Space is limited" title={<>Nominate <em>your students.</em></>}>
         <div className={styles.split}>
           <p className={styles.splitSide} data-reveal>
             Nominate up to three of your best and brightest juniors or seniors. We&apos;ll reach out to each student by email and text to walk them through next steps.

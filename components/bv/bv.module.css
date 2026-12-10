@@ -525,3 +525,27 @@
   .prizes { grid-template-columns: 1fr; }
   .prizes li, .prizes li:first-child { padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--line); }
 }
+
+/* Firm advisors: a long run of names in columns */
+.names { list-style: none; margin: 0; padding: 0; columns: 4 200px; column-gap: clamp(18px, 3vw, 40px); }
+.names li { break-inside: avoid; padding: 7px 0; border-top: 1px solid var(--line); font-size: 0.95rem; color: var(--soft); }
+
+/* Pitch: the timeline and rubric tables read left to right */
+.dates th, .dates td { text-align: left; vertical-align: top; }
+.dates td { color: var(--soft); }
+.dates td:first-child { color: var(--fg); }
+.dates td:last-child, .dates th:last-child { font-weight: 500; }
+.dates small { color: var(--soft); font-size: 0.8rem; }
+
+/* Pitch: rules, one open drawer at a time */
+.rules { border-top: 1px solid var(--fg); }
+.rules details { border-bottom: 1px solid var(--line); }
+.rules summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 48px 1fr auto; align-items: baseline; gap: 18px; padding: clamp(16px, 2vw, 24px) 0; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.8rem, 2.8vw, 2.8rem); line-height: 0.92; }
+.rules summary::-webkit-details-marker { display: none; }
+.rules summary::after { content: '+'; font-size: 0.8em; color: var(--signal); }
+.rules details[open] summary::after { content: '−'; }
+.rules summary span { font-family: var(--sans); font-weight: 400; font-stretch: 72%; font-size: 0.8rem; color: var(--soft); }
+.rules details > ul, .rules details > .tableWrap { margin: 0 0 clamp(20px, 3vw, 32px) 66px; max-width: 80ch; }
+.rules ul { display: grid; gap: 10px; padding-left: 1.1em; color: var(--soft); }
+.rules ul ul { margin-top: 8px; gap: 6px; }
+@media (max-width: 760px) { .rules details > ul, .rules details > .tableWrap { margin-left: 0; } }

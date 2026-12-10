@@ -1,6 +1,6 @@
-import { Story } from '@/components/bv/Story'
+import { Home as HomeStory } from '@/components/bv/Home'
 
-/** Home: the whole BUILD story, without the investor chapters (see /partners). */
+/** Home: the BUILD story for students, schools and founders. The investor brief lives at /partners. */
 export default function Home() {
-  return <Story />
+  return <HomeStory />
 }

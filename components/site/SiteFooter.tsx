@@ -47,9 +47,7 @@ export function SiteFooter() {
               <Link href="/builder-scholars#nominate">Nominate a student</Link>
             </li>
             <li>
-              <a href="https://www.austinchristianuniversity.org/pitch">
-                Enter the Pitch Competition
-              </a>
+              <Link href="/pitch">Enter the Pitch Competition</Link>
             </li>
             <li>
               <Link href="/contact">Bring us a project</Link>

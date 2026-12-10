@@ -139,7 +139,7 @@ export function Hero() {
               Visit {current.label} ↗
             </a>
           ) : null}
-          <Link href="/portfolio">Index →</Link>
+          <Link href="/builder-scholars#projects">All projects →</Link>
         </span>
       </div>
     </section>

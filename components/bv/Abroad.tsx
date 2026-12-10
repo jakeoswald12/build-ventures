@@ -9,7 +9,7 @@ import styles from './bv.module.css'
  * Summers abroad: the four cities as a big ruled list beside a globe. Pointing
  * at a city turns the globe to it and lays its photograph under the list.
  */
-export function Abroad() {
+export function Abroad({ notes = ABROAD_NOTES }: { notes?: string[] } = {}) {
   const [focus, setFocus] = useState<string | null>(null)
   return (
     <div className={styles.abroad}>
@@ -39,7 +39,7 @@ export function Abroad() {
           ))}
         </ul>
         <div className={styles.notes}>
-          {ABROAD_NOTES.map((n) => (
+          {notes.map((n) => (
             <p key={n.slice(0, 20)} data-reveal>
               {n}
             </p>
