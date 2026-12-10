@@ -80,11 +80,11 @@ export const BOOK_URL = 'https://cortex.austinchristianu.org/book/jake/lars'
 /* ─── The idea ──────────────────────────────────────────────────────────── */
 
 export const NEEDS: { who: string; what: string }[] = [
-  { who: 'Investors', what: 'Early-stage, disruptive deal flow' },
+  { who: 'Students', what: 'A world-class portfolio and network' },
   { who: 'Founders', what: 'Cutting-edge help, products and R&D' },
   { who: 'Employers', what: 'Godly young talent with real-world experience' },
+  { who: 'Investors', what: 'Early-stage, disruptive deal flow' },
   { who: 'Acquirers', what: 'Proven businesses to buy and scale' },
-  { who: 'Students', what: 'A world-class portfolio and network' },
 ]
 
 export const MODEL: { own: string; pct: number; t: string; d: string }[] = [
