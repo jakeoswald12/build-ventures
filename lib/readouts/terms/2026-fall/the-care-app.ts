@@ -1192,6 +1192,13 @@ export const careApp: Project = {
       noChange: true,
       summary:
         "No new project work has been reported in Slack this week so far. Iva missed the Dec 8 meeting and told the team ahead of time.",
+      meetings: [
+        {
+          kind: "internal",
+          date: "2026-12-08",
+          absent: ["Iva Garza"],
+        },
+      ],
       done: [],
       wins: [],
       problems: [],

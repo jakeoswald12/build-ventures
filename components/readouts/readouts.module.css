@@ -2445,5 +2445,156 @@
   line-height: 1.55;
 }
 /* Tag palette: lime green and light yellow, always with black text. */
-.chipStandout, .sInfoText .chipStandout, .dTag.chipComplete, .win h3 { background: #a6e35a; color: #0e0e0c; }
-.chipAway, .sInfoText .chipAway, .dTag.chipProgress, .risk h3 { background: #fbe06b; color: #0e0e0c; }
+.chipStandout,
+.sInfoText .chipStandout,
+.dTag.chipComplete,
+.win h3 {
+  background: #a6e35a;
+  color: #0e0e0c;
+}
+.chipAway,
+.sInfoText .chipAway,
+.dTag.chipProgress,
+.risk h3 {
+  background: #fbe06b;
+  color: #0e0e0c;
+}
+
+/* ── Meetings: internal and external calls side by side ── */
+.meetings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+@media (max-width: 760px) {
+  .meetings {
+    grid-template-columns: 1fr;
+  }
+}
+.meeting {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.mVideo {
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.mVideo video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+.mEmpty {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: var(--ink-3);
+  font-size: 0.82rem;
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 8px;
+}
+.mTitle {
+  margin-top: 4px;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--ink);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.mTitle span {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.mSummary {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+.mCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 4px;
+}
+.mCols h4 {
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.mCols ul {
+  display: grid;
+  gap: 4px;
+}
+.mCols li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+.mCols li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+.mCols li.mNone {
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+/* Softer green for tags, and row washes that match the tag colors. */
+.chipStandout,
+.sInfoText .chipStandout,
+.dTag.chipComplete,
+.win h3 {
+  background: #9ed27a;
+  color: #0e0e0c;
+}
+.sRowStar .sCells {
+  background: linear-gradient(
+    90deg,
+    var(--paper) 45%,
+    color-mix(in srgb, #9ed27a 34%, var(--paper))
+  );
+}
+.sRowAway .sCells {
+  background: linear-gradient(
+    90deg,
+    var(--paper) 45%,
+    color-mix(in srgb, #fbe06b 38%, var(--paper))
+  );
+}
+:global(html.readout-dark) .sRowStar .sCells {
+  background: linear-gradient(
+    90deg,
+    var(--paper) 45%,
+    color-mix(in srgb, #9ed27a 22%, var(--paper))
+  );
+}
+:global(html.readout-dark) .sRowAway .sCells {
+  background: linear-gradient(
+    90deg,
+    var(--paper) 45%,
+    color-mix(in srgb, #fbe06b 18%, var(--paper))
+  );
+}

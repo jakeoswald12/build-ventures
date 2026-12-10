@@ -117,6 +117,21 @@ export type Metric = {
   series: { week: number; value: number }[];
 };
 
+/** One call. Attendance comes from the meeting tool; a name listed in neither list wasn't tracked. */
+export type Meeting = {
+  kind: "internal" | "external";
+  /** YYYY-MM-DD */
+  date: string;
+  /** e.g. "4:00 pm CT" */
+  time?: string;
+  minutes?: number;
+  video?: string;
+  poster?: string;
+  summary?: string;
+  attended?: string[];
+  absent?: string[];
+};
+
 export type Week = {
   n: number;
   start: string;
@@ -135,6 +150,8 @@ export type Week = {
   questions: string[];
   students: Record<string, StudentWeek>;
   featured?: string;
+  /** This week's calls: the internal team call and the external call with the founder. */
+  meetings?: Meeting[];
   metrics?: Metric[];
   sources: Source[];
 };

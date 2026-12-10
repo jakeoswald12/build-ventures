@@ -1,7 +1,8 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import type {
   Deliverable,
   Featured,
+  Meeting,
   Person,
   Product,
   Project,
@@ -100,7 +101,12 @@ function questionsFor(
 }
 
 /** Header titles for each section after the first, in page order. */
-const SECTION_TITLES = ["Updates", "Deliverables", "Other Projects"];
+const SECTION_TITLES = [
+  "Updates",
+  "Meetings",
+  "Deliverables",
+  "Other Projects",
+];
 
 /** One or two questions a parent or teacher could ask this student about this week. */
 function studentQuestions(
@@ -516,6 +522,114 @@ function StudentTable({
   );
 }
 
+/** "Tue, Dec 8" from YYYY-MM-DD. */
+function meetingDay(iso: string) {
+  return new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+/** This week's internal and external calls, side by side, with who came and who didn't. */
+function Meetings({
+  p,
+  w,
+  roster,
+}: {
+  p: Project;
+  w: Week;
+  roster: Student[];
+}) {
+  const advisors = p.team
+    .filter((m) => m.role === "Advisor")
+    .map((m) => m.name);
+  const founders = p.team
+    .filter((m) => m.role === "Founder")
+    .map((m) => m.name);
+  const students = roster
+    .filter(
+      (st) => st.joinedWeek <= w.n && !(st.leftWeek && st.leftWeek <= w.n),
+    )
+    .map((st) => st.name);
+  const kinds: Meeting["kind"][] = ["internal", "external"];
+  const names = (items: string[] | undefined, fallback: string) => (
+    <ul>
+      {(items?.length ? items : [fallback]).map((x) => (
+        <li key={x} className={items?.length ? "" : s.mNone}>
+          {x}
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <div className={s.meetings}>
+      {kinds.map((kind) => {
+        const m = w.meetings?.find((x) => x.kind === kind);
+        // Advisors and students are on every call; the founder only joins the external one.
+        const expected = [
+          ...(kind === "external" ? founders : []),
+          ...advisors,
+          ...students,
+        ];
+        const absent =
+          m?.absent ??
+          (m?.attended
+            ? expected.filter((n) => !m.attended!.includes(n))
+            : undefined);
+        const label = kind === "internal" ? "Internal" : "External";
+        return (
+          <article key={kind} className={s.meeting}>
+            <div className={s.mVideo}>
+              {m?.video ? (
+                <video
+                  src={m.video}
+                  poster={m.poster}
+                  controls
+                  preload="none"
+                  playsInline
+                />
+              ) : (
+                <div className={s.mEmpty}>
+                  <Play size={22} aria-hidden />
+                  <span>
+                    {m
+                      ? "Recording not connected yet"
+                      : "No call on file this week"}
+                  </span>
+                </div>
+              )}
+            </div>
+            <h3 className={s.mTitle}>
+              {label}
+              {m ? (
+                <span>
+                  {meetingDay(m.date)}
+                  {m.time ? `, ${m.time}` : ""}
+                  {m.minutes ? ` · ${m.minutes} min` : ""}
+                </span>
+              ) : null}
+            </h3>
+            {m?.summary ? <p className={s.mSummary}>{m.summary}</p> : null}
+            {m ? (
+              <div className={s.mCols}>
+                <div>
+                  <h4>In attendance</h4>
+                  {names(m.attended, "Not tracked yet")}
+                </div>
+                <div>
+                  <h4>Absent</h4>
+                  {names(absent, m.attended ? "None" : "Not tracked yet")}
+                </div>
+              </div>
+            ) : null}
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
 function Lists({ w }: { w: Week }) {
   const blocks: [string, string, string[]][] = [
     ["win", "Wins", [...w.done, ...w.wins]],
@@ -705,6 +819,12 @@ export function Readout({
             }))}
             showQuestions={viewer?.role !== "student"}
           />
+        </section>
+      </section>
+
+      <section className={s.snap} data-snap id="meetings">
+        <section className={s.section}>
+          <Meetings p={p} w={w} roster={roster} />
         </section>
       </section>
 
