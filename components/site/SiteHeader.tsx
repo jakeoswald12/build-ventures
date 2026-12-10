@@ -1,16 +1,15 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SiteMenu } from "./SiteMenu";
 import styles from "./site.module.css";
 
-/* Georgetown, Texas: local time, ticking once a second (the minute changes in place). */
+/* The reader's own local time, ticking once a second (the minute changes in place). */
 const fmt = new Intl.DateTimeFormat("en-US", {
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "America/Chicago",
 });
 const subscribe = (cb: () => void) => {
   const t = window.setInterval(cb, 1000);
@@ -22,6 +21,24 @@ const useClock = () =>
     () => fmt.format(new Date()),
     () => "",
   );
+
+/** The reader's local temperature, from /api/weather (blank until it arrives, or if it can't). */
+function useTemp() {
+  const [temp, setTemp] = useState("");
+  useEffect(() => {
+    let on = true;
+    fetch("/api/weather")
+      .then((r) => r.json())
+      .then((j: { temp: number | null; unit?: string }) => {
+        if (on && typeof j.temp === "number") setTemp(`${j.temp}°${j.unit ?? "F"}`);
+      })
+      .catch(() => {});
+    return () => {
+      on = false;
+    };
+  }, []);
+  return temp;
+}
 
 /**
  * The wordmark: BUILD in Zuume Edge Bold Italic, centred at the top of every
@@ -39,6 +56,7 @@ function Wordmark() {
 
 export function SiteHeader() {
   const time = useClock();
+  const temp = useTemp();
   const path = usePathname();
 
   // Readouts carry their own header.
@@ -49,13 +67,11 @@ export function SiteHeader() {
       <Wordmark />
       <header className={styles.bar}>
         <div className={styles.barLeft}>
-          <span>Georgetown, TX</span>
-          <span className={styles.sep}>{"//"}</span>
           <span className={styles.clock}>
             <i className={styles.dot} />
             {time || "--:--"}
           </span>
-          <span className={styles.coords}>30.63°N 97.68°W</span>
+          {temp ? <span className={styles.coords}>{temp}</span> : null}
         </div>
         <SiteMenu />
       </header>

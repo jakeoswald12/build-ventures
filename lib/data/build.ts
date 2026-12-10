@@ -210,7 +210,6 @@ const GALLERY: Record<string, string[]> = {
   'The Care App': W('the-care-app', ['screens', 'run', 'journal', 'living-room', 'phone', 'community']),
   HeavyTech: W('heavytech', ['expo', 'ctl-access', 'shop', 'powertrain', 'arlo', 'drivetrain']),
   'Athletes Ocean': W('athletes-ocean', ['finals', 'takedown', 'scramble']),
-  'launch.kids': W('launch-kids', ['maze-quest', 'class', 'laptop', 'school', 'home']),
   Unify: W('unify', ['lake', 'meadow']),
   'Waterside by Ulteum': W('waterside-by-ulteum', ['aerial', 'dock', 'kitchen', 'boat', 'courts', 'exterior']),
 }
@@ -226,23 +225,21 @@ const VF = (f: string) => `/images/build-ventures/work/venture-forge/${f}.jpg`
 const EXTRA_GALLERY: Record<string, string[]> = { 'venture-forge': [VF('sparks'), VF('floor'), VF('skyline')] }
 
 /**
- * The home page wall: exactly the teams in the readouts' rotating "Other
- * projects" card, in that order. A team uses its portfolio photo and gallery
- * when it has them, otherwise the readouts' website and phone captures.
+ * The home page wall: the teams in the readouts' rotating "Other projects"
+ * card, in that order, shown only through photographs of the product. Website
+ * and app captures are never used; a team with no photographs yet stays off
+ * the wall until it has some (see WALL_NEEDS_PHOTOS).
  */
-export const WALL: Venture[] = Object.values(FEATURED).map((f) => {
+const isPhoto = (src?: string): src is string => !!src && !src.includes('/readouts/')
+const WALL_ALL: Venture[] = Object.values(FEATURED).map((f) => {
   const p = PORTFOLIO.find((v) => v.name === (PORTFOLIO_NAME[f.slug] ?? f.name))
   const extra = EXTRA_GALLERY[f.slug]
-  return {
-    name: f.name,
-    label: f.name,
-    href: f.links[0]?.url ?? p?.href,
-    image: extra?.[0] ?? p?.image ?? f.image.laptop,
-    pos: p?.image ? p.pos : undefined,
-    logo: f.logo,
-    gallery: extra ? [...extra.slice(1), f.image.laptop] : p?.gallery ?? [f.image.phone],
-  }
+  const photos = [...(extra ?? [p?.image]), ...(extra ? [] : p?.gallery ?? [])].filter(isPhoto)
+  return { name: f.name, label: f.name, href: f.links[0]?.url ?? p?.href, image: photos[0], pos: p?.image === photos[0] ? p?.pos : undefined, gallery: photos.slice(1) }
 })
+export const WALL: Venture[] = WALL_ALL.filter((v) => v.image)
+/** Teams in the Other Projects card that still need product photographs before they can join the wall. */
+export const WALL_NEEDS_PHOTOS = WALL_ALL.filter((v) => !v.image).map((v) => v.name)
 
 const ECOSYSTEM_ORDER = [
   "Sovereign's Capital", 'Praxis', 'Faith Driven Entrepreneur', "Solving the World's Greatest Problems", 'Mission 3A', 'Fireroad',

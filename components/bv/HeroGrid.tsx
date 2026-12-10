@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { WALL, type Venture } from '@/lib/data/build'
 import styles from './hero.module.css'
@@ -10,9 +9,9 @@ const SLOGAN = 'Proven founders + brilliant students = great companies'
 /**
  * The table: a 12 × 9 grid of small cards, thick in the bottom-right corner and
  * thinning out toward the top-left like cards spread on a table, with the
- * equation's corner kept clear. A cell is filled when a fixed pseudo-random
- * number falls under a chance that rises toward the bottom-right, so the
- * layout is the same on every visit.
+ * equation's corner kept clear. Cells are filled best-first by a score that
+ * rises toward the bottom-right with a fixed pseudo-random jitter, one per
+ * photograph, so the layout is the same on every visit.
  */
 const COLS = 12
 const ROWS = 9
@@ -20,12 +19,12 @@ const rand = (c: number, r: number) => {
   const x = Math.sin(c * 12.9898 + r * 78.233) * 43758.5453
   return x - Math.floor(x)
 }
-const CELLS: [number, number][] = []
+const CANDIDATES: { cell: [number, number]; score: number }[] = []
 for (let r = 1; r <= ROWS; r++)
   for (let c = 1; c <= COLS; c++) {
     if (c <= 7 && r <= 4) continue
     const d = Math.hypot((COLS - c) / (COLS - 1), (ROWS - r) / (ROWS - 1)) / Math.SQRT2
-    if (rand(c, r) < 1.4 - 1.55 * d) CELLS.push([c, r])
+    CANDIDATES.push({ cell: [c, r], score: 1.4 - 1.55 * d - 0.55 * rand(c, r) })
   }
 
 /** Preview slots on hover, kept clear of the name in the top-left: left/top/width in % of the stage, and an aspect ratio. Up to six pictures. */
@@ -47,9 +46,10 @@ type Tile = { p: number; src: string; pos?: string }
 const TILES: Tile[] = (() => {
   const decks = WALL.map((v, p) => [v.image, ...(v.gallery ?? [])].filter((x): x is string => !!x).map((src, k) => ({ p, src, pos: k === 0 ? posOf(src, v.pos) : posOf(src) })))
   const dealt: Tile[] = []
-  for (let k = 0; dealt.length < CELLS.length && decks.some((d) => d[k]); k++) for (const d of decks) if (d[k] && dealt.length < CELLS.length) dealt.push(d[k])
-  return dealt
+  for (let k = 0; decks.some((d) => d[k]); k++) for (const d of decks) if (d[k]) dealt.push(d[k])
+  return dealt.slice(0, CANDIDATES.length)
 })()
+const CELLS = [...CANDIDATES].sort((a, b) => b.score - a.score).slice(0, TILES.length).map((x) => x.cell)
 /** One focusable card per project, for keyboards. */
 const FIRST = new Set(WALL.map((_, p) => TILES.findIndex((t) => t.p === p)))
 
@@ -59,12 +59,11 @@ const ORDER = CELLS.map((cell, i) => ({ cell, k: rand(cell[1] * 3.1, cell[0] * 7
   .map((x) => x.cell)
 
 
-/** The pictures a project shows on hover: its cover, its gallery, then its mark. */
+/** The pictures a project shows on hover: its photographs, cover first. */
 function previewOf(v: Venture): { src: string; logo?: boolean; pos?: string }[] {
   const out: { src: string; logo?: boolean; pos?: string }[] = []
   if (v.image && !(v.gallery?.length && v.gallery.length >= SLOTS.length)) out.push({ src: v.image, pos: posOf(v.image, v.pos) })
   for (const g of v.gallery ?? []) out.push({ src: g, pos: posOf(g) })
-  if (v.logo) out.push({ src: v.logo, logo: true })
   return out.slice(0, SLOTS.length)
 }
 
@@ -199,11 +198,6 @@ export function HeroGrid() {
 
       <h1 className={styles.srOnly}>{SLOGAN}</h1>
 
-      <div className={styles.bar}>
-        <span>Venture studio · Kingdom economy</span>
-        <span>{project ? `${String((active ?? 0) + 1).padStart(2, '0')} / ${WALL.length}` : `${WALL.length} projects + dozens more`}</span>
-        <Link href="/builder-scholars#projects">All projects →</Link>
-      </div>
     </section>
   )
 }
