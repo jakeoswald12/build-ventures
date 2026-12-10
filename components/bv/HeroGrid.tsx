@@ -45,50 +45,42 @@ const posOf = (src: string, pos?: string) => pos ?? (src.includes('/readouts/') 
 
 type Tile = { p: number; src: string; pos?: string }
 
-/** Every picture the wall's projects have, dealt round-robin (covers first) so neighbours differ, one per cell. */
-const BASE_TILES: Tile[] = (() => {
+/** How many cards the wall holds: the table's look (thick bottom-right, thinning to the top-left), not one per photograph. */
+const WALL_SIZE = 39
+
+/**
+ * The wall's pictures, dealt round-robin (every project's cover first, then
+ * second photos, and so on) so every project gets a card before any gets two,
+ * and neighbours differ. No picture appears twice.
+ */
+const TILES: Tile[] = (() => {
   const decks = WALL.map((v, p) => [v.image, ...(v.gallery ?? [])].filter((x): x is string => !!x).map((src, k) => ({ p, src, pos: k === 0 ? posOf(src, v.pos) : posOf(src) })))
   const dealt: Tile[] = []
   for (let k = 0; decks.some((d) => d[k]); k++) for (const d of decks) if (d[k]) dealt.push(d[k])
-  return dealt.slice(0, CANDIDATES.length)
+  return dealt.slice(0, Math.min(WALL_SIZE, CANDIDATES.length))
 })()
-/** Cells Jake asked to always hold a card (columns D and F, fourth row up). */
+/** Cells Jake asked to always hold a card: columns D and F, fourth row up; columns A and C, second row up. */
 const FORCED: [number, number][] = [
   [4, 5],
   [6, 5],
+  [1, 7],
+  [3, 7],
 ]
 const CELLS = [
   ...FORCED,
   ...[...CANDIDATES]
     .filter((x) => !FORCED.some(([c, r]) => c === x.cell[0] && r === x.cell[1]))
     .sort((a, b) => b.score - a.score)
-    .slice(0, BASE_TILES.length - FORCED.length)
+    .slice(0, TILES.length - FORCED.length)
     .map((x) => x.cell),
 ]
 /** One focusable card per project, for keyboards. */
-const FIRST = new Set(WALL.map((_, p) => BASE_TILES.findIndex((t) => t.p === p)))
+const FIRST = new Set(WALL.map((_, p) => TILES.findIndex((t) => t.p === p)))
 
 /** Cells in a shuffled order, so the covers land all over the table rather than in the bottom rows. */
-const BASE_ORDER = CELLS.map((cell, i) => ({ cell, k: rand(cell[1] * 3.1, cell[0] * 7.7), i }))
+const ORDER = CELLS.map((cell, i) => ({ cell, k: rand(cell[1] * 3.1, cell[0] * 7.7), i }))
   .sort((a, b) => a.k - b.k)
   .map((x) => x.cell)
-
-/**
- * Cards added on top of the wall above (columns A and C, second row up). The
- * wall has one card per photograph, so these repeat the two photographs that
- * sit farthest away, in the top right; every other card stays where it was.
- */
-const ADDED: [number, number][] = [
-  [1, 7],
-  [3, 7],
-]
-const far = BASE_ORDER.map((cell, i) => ({ i, d: Math.hypot(cell[0] - 1, cell[1] - 7) }))
-  .sort((a, b) => b.d - a.d)
-  .slice(0, ADDED.length)
-  .map((x) => x.i)
-const ORDER = [...BASE_ORDER, ...ADDED]
-const TILES = [...BASE_TILES, ...far.map((i) => BASE_TILES[i])]
-
 
 /** The pictures a project shows on hover: its photographs, cover first. */
 function previewOf(v: Venture): { src: string; logo?: boolean; pos?: string }[] {
@@ -155,28 +147,30 @@ function useScrambleIn(text: string) {
 }
 
 /**
- * Picks one random card every few seconds (never the same one twice running)
- * while `running`; the CSS fades it into colour and back. Off for reduced motion.
+ * Keeps `lit` random cards in colour at once. Every `every` ms the one that has
+ * been lit longest hands over to a new random card (never one already lit), so
+ * the three change one at a time on staggered cycles, not as a set. The CSS
+ * fades each card in and out. Off for reduced motion.
  */
-function useTwinkle(count: number, running: boolean, every = 2600) {
-  const [on, setOn] = useState<number | null>(null)
+function useTwinkle(count: number, running: boolean, lit = 3, every = 900) {
+  const [on, setOn] = useState<number[]>([])
   useEffect(() => {
-    if (!running || count < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let last = -1
-    const pick = () => {
+    if (!running || count <= lit || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const fresh = (taken: number[]) => {
       let n = Math.floor(Math.random() * count)
-      if (n === last) n = (n + 1) % count
-      last = n
-      setOn(n)
+      while (taken.includes(n)) n = (n + 1) % count
+      return n
     }
-    const first = window.setTimeout(pick, 1200)
-    const id = window.setInterval(pick, every)
-    return () => {
-      window.clearTimeout(first)
-      window.clearInterval(id)
-    }
-  }, [count, running, every])
-  return running ? on : null
+    // Add the first few one by one, then keep swapping out the oldest.
+    const id = window.setInterval(() => {
+      setOn((cur) => {
+        const next = cur.length >= lit ? cur.slice(1) : cur
+        return [...next, fresh(cur)]
+      })
+    }, every)
+    return () => window.clearInterval(id)
+  }, [count, running, lit, every])
+  return running ? on : []
 }
 
 /**
@@ -233,7 +227,7 @@ export function HeroGrid() {
                 className={styles.card}
                 style={{ gridColumn: c, gridRow: r, '--i': i } as React.CSSProperties}
                 data-on={active === t.p ? '' : undefined}
-                data-twinkle={twinkle === i ? '' : undefined}
+                data-twinkle={twinkle.includes(i) ? '' : undefined}
                 onPointerEnter={enter(t.p)}
                 onPointerLeave={leave}
               >

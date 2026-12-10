@@ -269,7 +269,17 @@ const VF = (f: string) => `/images/build-ventures/work/venture-forge/${f}.jpg`
 const EXTRA_GALLERY: Record<string, string[]> = { 'venture-forge': [VF('sparks'), VF('floor'), VF('skyline')] }
 /** More product photographs, added after a team's own. */
 const MORE = (f: string) => `/images/build-ventures/work/more/${f}.jpg`
+const WALLPIC = (name: string) => `/images/build-ventures/wall/${name}.jpg`
 const MORE_PHOTOS: Record<string, string[]> = {
+  // Taken from each team's own website (Dec 2026).
+  'adoption-is-an-option': [WALLPIC('adoption-is-an-option-1')],
+  velora: [WALLPIC('velora-1'), WALLPIC('velora-2'), WALLPIC('velora-3')],
+  stratofied: [WALLPIC('stratofied-1'), WALLPIC('stratofied-2')],
+  heyzoe: [WALLPIC('heyzoe-1'), WALLPIC('heyzoe-2'), WALLPIC('heyzoe-3')],
+  array: [WALLPIC('array-1'), WALLPIC('array-2')],
+  'bible-memory-project': [WALLPIC('bible-memory-project-1'), WALLPIC('bible-memory-project-2'), WALLPIC('bible-memory-project-3'), WALLPIC('bible-memory-project-4')],
+  'square-cow': [WALLPIC('square-cow-1'), WALLPIC('square-cow-2')],
+  nidus: [WALLPIC('nidus-1')],
   tourcaddy: [MORE('tourcaddy-course')],
   tektones: [MORE('tektones-box')],
   baxo: [MORE('baxo-desk')],
@@ -289,7 +299,15 @@ const WALL_ALL: Venture[] = Object.values(FEATURED).map((f) => {
   const photos = [...(extra ?? [p?.image]), ...(extra ? [] : p?.gallery ?? []), ...(MORE_PHOTOS[f.slug] ?? [])].filter(isPhoto)
   return { name: f.name, label: f.name, href: f.links[0]?.url ?? p?.href, image: photos[0], pos: p?.image === photos[0] ? p?.pos : undefined, gallery: photos.slice(1) }
 })
-export const WALL: Venture[] = WALL_ALL.filter((v) => v.image)
+/** Portfolio companies that aren't in the readouts' project list but belong on the wall too. */
+const WALL_PORTFOLIO = ['Overflow', 'The Care App', 'Waterside by Ulteum', 'PermCap', 'Turn', 'ShareYourStory']
+const WALL_FROM_PORTFOLIO: Venture[] = WALL_PORTFOLIO.map((n) => PORTFOLIO.find((v) => v.name === n))
+  .filter((v): v is Venture => !!v)
+  .map((v) => {
+    const photos = [v.image, ...(v.gallery ?? [])].filter(isPhoto)
+    return { ...v, image: photos[0], gallery: photos.slice(1) }
+  })
+export const WALL: Venture[] = [...WALL_ALL, ...WALL_FROM_PORTFOLIO].filter((v) => v.image)
 /** Teams in the Other Projects card that still need product photographs before they can join the wall. */
 export const WALL_NEEDS_PHOTOS = WALL_ALL.filter((v) => !v.image).map((v) => v.name)
 
