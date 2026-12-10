@@ -154,7 +154,7 @@ export function NetworkMap() {
           </svg>
           {active ? (
             <div
-              className={styles.mapCard}
+              className={`${styles.mapCard} keep-dark`}
               style={{ left: `${cardLeft}%`, top: `${cardTop}%` }}
               onMouseEnter={() => hideTimer.current && clearTimeout(hideTimer.current)}
               onMouseLeave={hide}

@@ -1,11 +1,12 @@
 /* BUILD — the brand.
-   Bone ground, carbon ink, one signal colour (hi-vis orange) used sparingly.
+   Two grounds only, site-wide and in both themes: white, and one black
+   (#0e0e0c, the carbon of the home page's "Who it's for" section). Carbon ink, one signal colour (hi-vis orange) used sparingly.
    Photography is black and white until you touch it.
    Zuume Edge (the wordmark's face) for the big type, Archivo (narrowed for labels) for
    everything else. Zuume comes from Adobe Fonts, Archivo from next/font (app/layout.tsx). */
 :root {
-  --bone: #eceae3;
-  --paper: #f5f3ee;
+  --bone: #ffffff;
+  --paper: #ffffff;
   --ink: #0e0e0c;
   --ink-2: #5b5a54;
   --ink-3: #a3a19a;
@@ -48,17 +49,10 @@ html[data-motion='on'] [data-reveal] {
 }
 html[data-motion='on'] [data-reveal]:not(.in) { opacity: 0; transform: translateY(36px); }
 
-/* Trial: the home page on true white rather than bone (cards and paper sections follow). */
-html:has(main[data-home]) {
-  --bone: #ffffff;
-  --paper: #f4f4f2;
-}
-
 /* Dark mode (the header switch; same class and setting as the readouts). */
-html.readout-dark,
-html.readout-dark:has(main[data-home]) {
-  --bone: #12120f;
-  --paper: #1c1c19;
+html.readout-dark {
+  --bone: #0e0e0c;
+  --paper: #0e0e0c;
   --ink: #ecebe5;
   --ink-2: #a9a79f;
   --ink-3: #77756e;
@@ -68,17 +62,14 @@ html.readout-dark:has(main[data-home]) {
 /* Surfaces that are already dark (carbon sections, the footer, the Builder
    Scholars card) stay exactly as they are in light mode: dark mode is about
    being easy on the eyes, not inverting everything. They get the light-mode
-   tokens back, so their carbon background and bone text come out unchanged. */
+   tokens back, so their black background and white text come out unchanged. */
 html.readout-dark .keep-dark {
-  --bone: #eceae3;
-  --paper: #f5f3ee;
+  --bone: #ffffff;
+  --paper: #ffffff;
   --ink: #0e0e0c;
   --ink-2: #5b5a54;
   --ink-3: #a3a19a;
   --line: rgba(14, 14, 12, 0.14);
   color-scheme: dark;
 }
-html.readout-dark:has(main[data-home]) .keep-dark {
-  --bone: #ffffff;
-  --paper: #f4f4f2;
-}
+

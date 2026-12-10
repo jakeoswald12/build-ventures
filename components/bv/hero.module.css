@@ -35,7 +35,7 @@
 .card {
   position: relative;
   overflow: hidden;
-  background: #d8d5cc;
+  background: color-mix(in srgb, var(--ink) 7%, var(--bone));
   animation: cardIn 0s steps(1) both;
   animation-delay: calc(var(--i) * 22ms + 150ms);
 }

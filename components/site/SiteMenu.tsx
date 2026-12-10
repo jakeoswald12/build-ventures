@@ -44,7 +44,7 @@ export function SiteMenu({
       {open &&
         createPortal(
           <div
-            className={styles.sheet}
+            className={`${styles.sheet} keep-dark`}
             role="dialog"
             aria-modal="true"
             aria-label="Menu"

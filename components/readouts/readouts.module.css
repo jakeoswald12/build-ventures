@@ -1591,8 +1591,8 @@
   border-color: var(--ink);
 }
 :global(html.readout-dark) {
-  --bone: #12120f;
-  --paper: #1c1c19;
+  --bone: #0e0e0c;
+  --paper: #0e0e0c;
   --ink: #ecebe5;
   --ink-2: #a9a79f;
   --ink-3: #77756e;

@@ -41,7 +41,7 @@ export default function PitchPage() {
         lede="Bring a team from your school and pitch a startup idea in a 2-minute video. Ten schools win $2,500, the top three teams become Builder Scholars, and the #1 team joins BUILD Ventures."
       />
 
-      <section className={styles.stats}>
+      <section className={`${styles.stats} keep-dark`}>
         {STATS.map((s, i) => (
           <div key={s.t} data-reveal style={d(i)}>
             <b>{s.big}</b>

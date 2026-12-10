@@ -47,7 +47,7 @@ export default function BuilderScholarsPage() {
         lede="An honorary seat in the BUILD Ventures studio for 100 of the highest-potential Christian high school juniors and seniors in the country, building real companies shoulder to shoulder with proven Christian founders."
       />
 
-      <section className={styles.stats}>
+      <section className={`${styles.stats} keep-dark`}>
         {STATS.map((s, i) => (
           <div key={s.t} data-reveal style={{ '--d': i } as React.CSSProperties}>
             <b>{s.big}</b>

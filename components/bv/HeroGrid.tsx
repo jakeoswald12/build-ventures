@@ -210,7 +210,7 @@ export function HeroGrid() {
                 return (
                   <span
                     key={`${project.name}-${p.src}`}
-                    className={`${styles.pic} ${p.logo ? styles.picLogo : ''}`}
+                    className={`${styles.pic} ${p.logo ? `${styles.picLogo} keep-dark` : ''}`}
                     data-show={i < shown ? '' : undefined}
                     style={{ left: `${s.l}%`, top: `${s.t}%`, width: `${s.w}%`, aspectRatio: s.a }}
                   >

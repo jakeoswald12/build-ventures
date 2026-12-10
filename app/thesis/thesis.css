@@ -14,7 +14,7 @@
   --bronze: var(--signal);
   --grey: var(--ink-2);
   --faint: var(--ink-3);
-  --panel: #dcd9d0;
+  --panel: color-mix(in srgb, var(--ink) 7%, var(--bone));
   --font-serif: var(--sans);
   --font-mono: var(--sans);
   --font-sans: var(--sans);
@@ -196,7 +196,7 @@
 .essayWrap { padding: clamp(56px, 7vw, 112px) var(--pad) clamp(80px, 10vw, 140px); }
 .essay {
   --soft: var(--ink-2);
-  --line: rgba(14, 14, 12, 0.14);
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
   --fg: var(--ink);
   width: min(680px, 100%);
   margin-left: max(0px, calc(33.333% + 8px));
@@ -204,7 +204,7 @@
   flex-direction: column;
   gap: 24px;
 }
-.essayP { font-size: 1.14rem; line-height: 1.75; color: #2b2a26; text-wrap: pretty; }
+.essayP { font-size: 1.14rem; line-height: 1.75; color: color-mix(in srgb, var(--ink) 84%, var(--bone)); text-wrap: pretty; }
 .essay strong, .essay b { color: var(--ink); font-weight: 600; }
 .essayH2 {
   font-family: var(--display);
@@ -243,7 +243,7 @@
 .carnegieDot i { flex: 1; height: 1px; background: var(--g3); }
 .carnegieName { margin-top: 16px; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: 1.8rem; line-height: 0.95; color: var(--ink); }
 .carnegieRole { margin-top: 6px; font-stretch: 72%; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--ink-2); }
-.carnegieText { margin-top: 8px; font-size: 0.95rem; line-height: 1.6; color: #2b2a26; }
+.carnegieText { margin-top: 8px; font-size: 0.95rem; line-height: 1.6; color: color-mix(in srgb, var(--ink) 84%, var(--bone)); }
 
 .reading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
 .reading ul { display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem; line-height: 1.5; color: var(--ink-2); }

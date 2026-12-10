@@ -82,7 +82,7 @@ export function PartnerMap() {
         </svg>
         {active ? (
           <div
-            className={styles.mapCard}
+            className={`${styles.mapCard} keep-dark`}
             style={{ left: `${(active.school.x / MAP_WIDTH) * 100}%`, top: `${(active.school.y / MAP_HEIGHT) * 100}%` }}
             onMouseEnter={() => hideTimer.current && clearTimeout(hideTimer.current)}
             onMouseLeave={hide}
