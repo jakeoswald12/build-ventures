@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { WALL, type Venture } from '@/lib/data/build'
 import styles from './hero.module.css'
 
-const SLOGAN = 'Brilliant students + proven founders = world-changing companies'
+const SLOGAN = 'Proven founders + brilliant students = great companies'
 
 /**
  * The table: a 12 × 9 grid of small cards, thick in the bottom-right corner and
@@ -164,11 +164,11 @@ export function HeroGrid() {
             <p className={styles.lineName}>{line}</p>
           ) : (
             <p className={styles.eq}>
-              <span>Brilliant students</span>
+              <span>Proven founders</span>
               <span>
-                <i>+</i> proven founders
+                <i>+</i> brilliant students
               </span>
-              <span className={styles.eqSum}>World-changing companies</span>
+              <span className={styles.eqSum}>Great companies</span>
             </p>
           )}
         </div>
