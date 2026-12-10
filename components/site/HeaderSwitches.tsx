@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import styles from "./site.module.css";
 
@@ -39,16 +39,25 @@ export function FullscreenSwitch() {
   );
 }
 
+/** Calls back whenever the page's light/dark class changes. */
+const watchTheme = (cb: () => void) => {
+  const o = new MutationObserver(cb);
+  o.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => o.disconnect();
+};
+
 /** Light / dark switch. Shared with the readouts, and remembered in this browser. */
 export function ThemeSwitch() {
-  const [dark, setDark] = useState(false);
-  useEffect(() => setDark(document.documentElement.classList.contains("readout-dark")), []);
+  const dark = useSyncExternalStore(
+    watchTheme,
+    () => document.documentElement.classList.contains("readout-dark"),
+    () => false,
+  );
   const flip = () => {
     const d = document.documentElement.classList.toggle("readout-dark");
     try {
       localStorage.setItem("readout-theme", d ? "dark" : "light");
     } catch {}
-    setDark(d);
   };
   return (
     <button
