@@ -305,7 +305,12 @@ export const FEATURED: Record<string, Featured> = {
         photo: "/images/readouts/people/ali-llewellyn.webp",
         linkedin: "https://www.linkedin.com/in/adllewellyn/",
       },
-      { name: "David Lantz", role: "Co-Founder" },
+      {
+        name: "David Lantz",
+        role: "Co-Founder",
+        photo: "/images/readouts/people/david-lantz.webp",
+        linkedin: "https://www.linkedin.com/in/dlantz/",
+      },
       {
         name: "Lars Ostervold",
         role: "Advisor",
