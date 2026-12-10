@@ -29,11 +29,10 @@ export function SiteHeader() {
   return (
     <>
       <Wordmark />
+      <FullscreenSwitch />
+      <ThemeSwitch />
       <header className={styles.bar}>
-        <div className={styles.barLeft}>
-          <FullscreenSwitch />
-          <ThemeSwitch />
-        </div>
+        <div className={styles.barLeft} />
         <SiteMenu />
       </header>
     </>

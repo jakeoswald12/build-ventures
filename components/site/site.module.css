@@ -84,21 +84,34 @@
 .coords {
   opacity: 0.6;
 }
-/* Top-left switches: full screen and light/dark */
+/* Top-left switches: full screen and light/dark. Each is its own fixed,
+   blended layer (like the wordmark) so that on hover the blend can be switched
+   off and the signal orange shows true on any ground, light or dark. */
 .switch {
+  position: fixed;
+  top: 13px;
+  z-index: 56;
   display: inline-grid;
   place-items: center;
   width: 32px;
   height: 32px;
-  margin: 0 -6px;
   padding: 0;
   border: 0;
   background: transparent;
-  color: inherit;
+  color: #fff;
+  mix-blend-mode: difference;
   cursor: pointer;
 }
-.switch:hover {
+.switchFull {
+  left: calc(var(--pad) - 6px);
+}
+.switchTheme {
+  left: calc(var(--pad) + 14px + clamp(10px, 1.6vw, 22px));
+}
+.switch:hover,
+.switch:focus-visible {
   color: var(--signal);
+  mix-blend-mode: normal;
 }
 .corners path {
   fill: none;

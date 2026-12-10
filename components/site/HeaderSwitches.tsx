@@ -22,7 +22,7 @@ export function FullscreenSwitch() {
   return (
     <button
       type="button"
-      className={styles.switch}
+      className={`${styles.switch} ${styles.switchFull}`}
       data-on={full ? "" : undefined}
       onClick={flip}
       aria-label={full ? "Leave full screen" : "Go full screen"}
@@ -62,7 +62,7 @@ export function ThemeSwitch() {
   return (
     <button
       type="button"
-      className={styles.switch}
+      className={`${styles.switch} ${styles.switchTheme}`}
       onClick={flip}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       title={dark ? "Light mode" : "Dark mode"}
