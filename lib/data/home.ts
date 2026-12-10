@@ -41,8 +41,7 @@ export const PERSONAS: Persona[] = [
     list: [
       { t: 'Research', d: 'Validate problems and uncover opportunities.' },
       { t: 'Strategy', d: 'Define direction and create winning plans.' },
-      { t: 'UX/UI', d: 'Design intuitive experiences people love.' },
-      { t: 'Software', d: 'Build scalable, reliable, high-quality products.' },
+      { t: 'Agentic AI', d: 'Build beautiful, reliable digital products.' },
       { t: 'Branding', d: 'Shape an identity people remember and trust.' },
       { t: 'Media', d: 'Produce video and visuals that capture attention.' },
       { t: 'Marketing', d: 'Tell your story and reach the right audience.' },
@@ -59,7 +58,7 @@ export const PERSONAS: Persona[] = [
   {
     who: 'Employers',
     what: 'Godly young talent with real-world experience',
-    title: 'Hire builders who have already shipped.',
+    title: 'Hire builders who ship great work.',
     body: 'Builder Scholars spend their terms on real companies, working beside proven founders and advisors. By the time they graduate they have a portfolio of real work, and the character to match.',
     listLabel: 'What you get',
     list: [
@@ -88,6 +87,12 @@ export const PERSONAS: Persona[] = [
     what: 'Proven businesses to buy and scale',
     title: 'Companies built to be owned and grown.',
     body: 'Every studio company is built by a team of proven operators and brilliant students, with real customers and real revenue as the goal. When one is ready for its next chapter, we look for owners who share the mission and can take it further.',
+    listLabel: 'The companies we build',
+    list: [
+      { t: 'Christian-led', d: 'Teams of trustworthy people with high character, every time.' },
+      { t: 'Modern and scalable', d: 'Built on the most current technology, ready for rapid growth.' },
+      { t: 'Vertical-agnostic', d: 'A wide range of industries, so whatever your thesis, there is likely a company that fits your interests and expertise.' },
+    ],
     cta: { label: 'Get in touch', href: '/contact' },
   },
 ]

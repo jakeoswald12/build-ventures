@@ -1,5 +1,6 @@
 import { HOME_ABROAD_NOTES } from '@/lib/data/build'
-import { PartnerMap } from '@/components/viz/PartnerMap'
+import { PartnerLegend, PartnerMap } from '@/components/viz/PartnerMap'
+import { PartnerSchoolForm } from '@/components/forms/Wireframe'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { Abroad } from './Abroad'
 import { EcosystemIndex, WaysIn } from './Blocks'
@@ -29,22 +30,18 @@ export function Home() {
         id="students"
         n="02"
         label="Students"
-        title={<>The most elite <em>high school and college students</em> from across the country.</>}
+        title={<>The most elite <em>high school and college students</em> in the country.</>}
       >
         <WaysIn />
       </Section>
 
-      <Section id="spotlight" n="03" label="Student spotlight" title={<>This could <em>be you.</em></>}>
+      <Section id="spotlight" n="03" label="Student spotlight" title={<>This could be <em>you.</em></>}>
         <Spotlight />
-      </Section>
-
-      <Section id="abroad" n="04" label="Summers abroad" title={<>Build companies for <em>3 months abroad.</em></>}>
-        <Abroad notes={HOME_ABROAD_NOTES} />
       </Section>
 
       <Section
         id="ecosystem"
-        n="05"
+        n="04"
         label="Ecosystem"
         title={<>Plug into <em>a robust network.</em></>}
         lede="Whether you’re a founder or a student, BUILD plugs you into a deep ecosystem of Christian investors, foundations, studios and entrepreneurial organizations: the friends, mentors and future partners who open doors for years."
@@ -52,9 +49,24 @@ export function Home() {
         <EcosystemIndex />
       </Section>
 
-      <Section id="schools" n="06" label="Partner schools" title={<>Builders at schools <em>from coast to coast.</em></>}>
-        <div data-reveal>
-          <PartnerMap />
+      <Section id="abroad" n="05" label="Summers abroad" title={<>Build companies for <em>3 months abroad.</em></>}>
+        <Abroad notes={HOME_ABROAD_NOTES} />
+      </Section>
+
+      <Section
+        id="schools"
+        n="06"
+        label="Partner schools"
+        title={<>Builders at schools <em>from coast to coast.</em></>}
+        titleSide={<PartnerLegend />}
+      >
+        <div className={styles.schools}>
+          <div data-reveal>
+            <PartnerMap />
+          </div>
+          <div data-reveal>
+            <PartnerSchoolForm />
+          </div>
         </div>
       </Section>
 

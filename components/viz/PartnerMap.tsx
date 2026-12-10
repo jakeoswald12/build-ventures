@@ -67,24 +67,7 @@ export function PartnerMap() {
   )
 
   return (
-    <div className={styles.pmap}>
-      <div className={styles.pmapSide}>
-        <ul className={styles.legend}>
-          <li>
-            <i style={{ background: SIGNAL }} aria-hidden="true" />
-            <span>Partner college</span>
-            <b>{CURRENT_COLLEGES.length}</b>
-          </li>
-          <li>
-            <i style={{ background: GRAY }} aria-hidden="true" />
-            <span>Partner high school</span>
-            <b>{CURRENT_HIGH_SCHOOLS.length}</b>
-          </li>
-        </ul>
-        <p className={styles.pmapNote}>
-          <i className={styles.live} aria-hidden="true" /> Live: updated as schools join
-        </p>
-      </div>
+    <div className={styles.pmapOnly}>
       <div className={styles.mapFrame}>
         <svg
           viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
@@ -115,6 +98,29 @@ export function PartnerMap() {
           </div>
         ) : null}
       </div>
+    </div>
+  )
+}
+
+/** The key, with today's counts: orange colleges, gray high schools. */
+export function PartnerLegend() {
+  return (
+    <div className={styles.pmapSide}>
+      <ul className={styles.legend}>
+        <li>
+          <i style={{ background: SIGNAL }} aria-hidden="true" />
+          <span>Partner college</span>
+          <b>{CURRENT_COLLEGES.length}</b>
+        </li>
+        <li>
+          <i style={{ background: GRAY }} aria-hidden="true" />
+          <span>Partner high school</span>
+          <b>{CURRENT_HIGH_SCHOOLS.length}</b>
+        </li>
+      </ul>
+      <p className={styles.pmapNote}>
+        <i className={styles.live} aria-hidden="true" /> Live: updated as schools join
+      </p>
     </div>
   )
 }

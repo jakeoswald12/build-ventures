@@ -106,3 +106,33 @@ export function ContactForm() {
     </form>
   )
 }
+
+/** A school's interest in partnering: who's asking, which school, and anything else. */
+export function PartnerSchoolForm() {
+  const [sent, setSent] = useState(false)
+  return (
+    <form className={styles.form} onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+      <p className={styles.note}>Wireframe · not connected yet</p>
+      <div className={styles.row}>
+        <Field label="First name" name="ps-first" />
+        <Field label="Last name" name="ps-last" />
+      </div>
+      <div className={styles.row}>
+        <Field label="Work email" name="ps-email" type="email" />
+        <Field label="Your title" name="ps-title" placeholder="Teacher, principal, dean…" />
+      </div>
+      <div className={styles.row}>
+        <Field label="School" name="ps-school" />
+        <Field label="School type" name="ps-type" as="select">
+          <option value="" disabled>Choose one</option>
+          <option>High school</option>
+          <option>College or university</option>
+          <option>Homeschool community or co-op</option>
+        </Field>
+      </div>
+      <Field label="Anything we should know?" name="ps-message" as="textarea" />
+      <button type="submit" className={styles.btn} style={{ justifySelf: 'start' }}>Partner with us</button>
+      {sent && <Done>This form is a wireframe and has not sent anything. It will connect to Cortex before launch.</Done>}
+    </form>
+  )
+}

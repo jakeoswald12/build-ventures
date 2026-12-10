@@ -51,6 +51,9 @@
   .pmapSide { order: 2; }
 }
 
+/* Map alone, left-aligned and sized to sit inside one screen. */
+.pmapOnly .mapFrame { width: min(100%, calc((100svh - 340px) * 975 / 610)); }
+
 /* Globe */
 .globe { width: min(100%, 460px); height: auto; display: block; cursor: grab; touch-action: none; user-select: none; margin-inline: auto; }
 .globe:active { cursor: grabbing; }

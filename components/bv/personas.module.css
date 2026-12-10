@@ -74,6 +74,9 @@
   white-space: nowrap;
   opacity: 0;
 }
+.row[data-open] .what {
+  opacity: 0;
+}
 .head:hover .more,
 .head:focus-visible .more,
 .row[data-open] .more {
@@ -92,8 +95,13 @@
 .inner {
   overflow: hidden;
   display: grid;
+  /* Same first column, gap and inset as the open row's head, so the story lines up under "For …". */
   grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1fr);
-  gap: 18px clamp(24px, 4vw, 64px);
+  column-gap: 18px;
+  padding-left: 14px;
+}
+.inner > .side {
+  padding-left: clamp(8px, 3vw, 48px) !important;
 }
 .inner > .lead {
   grid-column: 2;

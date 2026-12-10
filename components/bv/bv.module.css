@@ -42,6 +42,10 @@
   margin-bottom: clamp(40px, 6vw, 88px);
   text-wrap: balance;
 }
+.secTitleRow { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: clamp(32px, 4vw, 56px); }
+.secTitleRow .secTitle { margin-bottom: 0; }
+.secTitleSide { flex: 0 0 min(340px, 32%); }
+@media (max-width: 760px) { .secTitleRow { display: block; } .secTitleSide { margin-top: 24px; } }
 .secTitle em, .pageTitle em {
   font-style: italic;
   color: transparent;
@@ -551,3 +555,7 @@
 .rules ul { display: grid; gap: 10px; padding-left: 1.1em; color: var(--soft); }
 .rules ul ul { margin-top: 8px; gap: 6px; }
 @media (max-width: 760px) { .rules details > ul, .rules details > .tableWrap { margin-left: 0; } }
+
+/* Partner schools: map on the left, the partner form on the right. */
+.schools { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+@media (max-width: 900px) { .schools { grid-template-columns: 1fr; } }

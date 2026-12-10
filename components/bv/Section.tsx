@@ -13,6 +13,7 @@ export function Section({
   label,
   aside,
   title,
+  titleSide,
   lede,
   tone = 'bone',
   children,
@@ -22,6 +23,8 @@ export function Section({
   label: string
   aside?: React.ReactNode
   title?: React.ReactNode
+  /** Something to set on the right, level with the bottom of the title. */
+  titleSide?: React.ReactNode
   lede?: React.ReactNode
   tone?: Tone
   children?: React.ReactNode
@@ -34,7 +37,16 @@ export function Section({
         <span className={styles.secRule} aria-hidden="true" />
         {aside ? <span>{aside}</span> : null}
       </header>
-      {title ? (
+      {title && titleSide ? (
+        <div className={styles.secTitleRow}>
+          <h2 className={styles.secTitle} data-reveal>
+            {title}
+          </h2>
+          <div className={styles.secTitleSide} data-reveal>
+            {titleSide}
+          </div>
+        </div>
+      ) : title ? (
         <h2 className={styles.secTitle} data-reveal>
           {title}
         </h2>
