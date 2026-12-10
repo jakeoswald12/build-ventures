@@ -23,8 +23,24 @@ export type IndexItem = {
  * `flow`: names run on like a paragraph, separated by slashes.
  * `rows`: one entry per ruled line, with `meta` on the right.
  */
-export function HoverIndex({ items, variant = 'flow', label, after }: { items: IndexItem[]; variant?: 'flow' | 'rows'; label: string; after?: React.ReactNode }) {
+export function HoverIndex({
+  items: all,
+  variant = 'flow',
+  label,
+  after,
+  limit,
+}: {
+  items: IndexItem[]
+  variant?: 'flow' | 'rows'
+  label: string
+  after?: React.ReactNode
+  /** Show only this many until "See more" is clicked. */
+  limit?: number
+}) {
   const [on, setOn] = useState<string | null>(null)
+  const [more, setMore] = useState(false)
+  const folded = !!limit && !more && all.length > limit
+  const items = folded ? all.slice(0, limit) : all
   const float = useRef<HTMLDivElement>(null)
 
   const move = (e: React.PointerEvent) => {
@@ -67,6 +83,13 @@ export function HoverIndex({ items, variant = 'flow', label, after }: { items: I
             </li>
           )
         })}
+        {folded ? (
+          <li className={styles.indexMore}>
+            <button type="button" onClick={() => setMore(true)}>
+              See {all.length - (limit ?? 0)} more
+            </button>
+          </li>
+        ) : null}
         {after ? <li className={styles.indexAfter}>{after}</li> : null}
       </ul>
       <div ref={float} className={styles.float} aria-hidden="true" data-show={active?.image ? '' : undefined}>

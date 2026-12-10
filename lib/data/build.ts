@@ -250,15 +250,18 @@ export const WALL: Venture[] = WALL_ALL.filter((v) => v.image)
 export const WALL_NEEDS_PHOTOS = WALL_ALL.filter((v) => !v.image).map((v) => v.name)
 
 const ECOSYSTEM_ORDER = [
-  "Sovereign's Capital", 'Praxis', 'Faith Driven Entrepreneur', "Solving the World's Greatest Problems", 'Mission 3A', 'Fireroad',
-  'Wave Ventures', '11 Tribes', 'Keystone Capital', 'Eagle Venture Fund', 'Waterstone Impact Fund', 'Missional Labs',
+  "Sovereign's Capital", 'Praxis', 'Faith Driven Entrepreneur', "Solving the World's Greatest Problems", 'Fireroad', 'Wave Ventures',
+  'Mission 3A', '11 Tribes', 'Eagle Venture Fund', 'Keystone Capital', 'Waterstone Impact Fund', 'Missional Labs',
   'Stackhouse Ventures', "The Lion's Den", 'Convene', 'C12', 'Christian Economic Forum', 'Our Appologies', 'Startup Garage', 'Commissioned',
 ]
+/** Shorter names for the home page list. */
+const ECOSYSTEM_LABELS: Record<string, string> = { "Solving the World's Greatest Problems": 'Solving.com' }
 const ECOSYSTEM_IMAGES: Record<string, string> = { Convene: '/images/build-ventures/convene.jpg', Fireroad: '/images/build-ventures/fireroad.jpg' }
 const ECOSYSTEM_CARDS = (STARTUPS_DECK.find((s) => s.slug === 'networking') as { cards: OrgCard[] } | undefined)?.cards ?? []
 export const ECOSYSTEM: Venture[] = ECOSYSTEM_ORDER.map((n) => {
   const c = ECOSYSTEM_CARDS.find((x) => x.name === n) ?? { name: n }
-  return { name: n, label: n, href: c.href, image: ECOSYSTEM_IMAGES[n] ?? c.image, pos: c.objectPosition, logo: logo(n) }
+  const label = ECOSYSTEM_LABELS[n] ?? n
+  return { name: label, label, href: c.href, image: ECOSYSTEM_IMAGES[n] ?? c.image, pos: c.objectPosition, logo: logo(n) }
 })
 
 /* ─── Reach ─────────────────────────────────────────────────────────────── */

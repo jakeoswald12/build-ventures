@@ -78,7 +78,8 @@
   pointer-events: none;
   z-index: 1;
 }
-.line p {
+.line p,
+.line .eq {
   margin: 0;
   font-family: var(--display);
   text-transform: uppercase;
@@ -98,13 +99,21 @@
   font-weight: 300;
   justify-self: end;
 }
+.eq hr {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0.08em 0 0.1em;
+  border: 0;
+  border-top: 0.045em solid currentColor;
+}
 .eq b {
+  grid-column: 2;
   font-weight: 700;
   font-style: italic;
-  margin-top: 0.06em;
 }
-.eq i:nth-of-type(3) {
-  margin-top: 0.06em;
+.eq b em {
+  font-style: inherit;
+  color: var(--signal);
 }
 .lineName {
   max-width: 11ch;

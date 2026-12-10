@@ -122,7 +122,7 @@ export function PartnerSchoolForm() {
         <Field label="Your title" name="ps-title" placeholder="Teacher, principal, dean…" />
       </div>
       <div className={styles.row}>
-        <Field label="School" name="ps-school" />
+        <Field label="School website" name="ps-website" type="url" placeholder="https://" />
         <Field label="School type" name="ps-type" as="select">
           <option value="" disabled>Choose one</option>
           <option>High school</option>

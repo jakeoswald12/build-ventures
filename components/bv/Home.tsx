@@ -64,7 +64,7 @@ export function Home() {
           <div data-reveal>
             <PartnerMap />
           </div>
-          <div data-reveal>
+          <div className={styles.schoolsForm} data-reveal>
             <PartnerSchoolForm />
           </div>
         </div>

@@ -298,7 +298,7 @@
   align-items: center;
   gap: 10px;
   padding: 14px 22px;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--signal);
   color: var(--ink);
   text-decoration: none;

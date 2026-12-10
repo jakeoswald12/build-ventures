@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from 'react'
 import { WALL, type Venture } from '@/lib/data/build'
 import styles from './hero.module.css'
 
-const SLOGAN = 'Proven founders + brilliant students = great companies'
+const SLOGAN = 'Proven founders + brilliant students = world-changing companies'
 
 /**
  * The table: an 11 × 8 grid of small cards, thick in the bottom-right corner and
  * thinning out toward the top-left like cards spread on a table, with the
- * equation's block (columns 2–7, rows 2–5) kept clear. Cells are filled best-first by a score that
+ * equation's block (columns 2–7, rows 2–5) kept clear, apart from the cells in FORCED. Cells are filled best-first by a score that
  * rises toward the bottom-right with a fixed pseudo-random jitter, one per
  * photograph, so the layout is the same on every visit.
  */
@@ -49,7 +49,19 @@ const TILES: Tile[] = (() => {
   for (let k = 0; decks.some((d) => d[k]); k++) for (const d of decks) if (d[k]) dealt.push(d[k])
   return dealt.slice(0, CANDIDATES.length)
 })()
-const CELLS = [...CANDIDATES].sort((a, b) => b.score - a.score).slice(0, TILES.length).map((x) => x.cell)
+/** Cells Jake asked to always hold a card (columns D and F, fourth row up). */
+const FORCED: [number, number][] = [
+  [4, 5],
+  [6, 5],
+]
+const CELLS = [
+  ...FORCED,
+  ...[...CANDIDATES]
+    .filter((x) => !FORCED.some(([c, r]) => c === x.cell[0] && r === x.cell[1]))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, TILES.length - FORCED.length)
+    .map((x) => x.cell),
+]
 /** One focusable card per project, for keyboards. */
 const FIRST = new Set(WALL.map((_, p) => TILES.findIndex((t) => t.p === p)))
 
@@ -162,14 +174,16 @@ export function HeroGrid() {
           {project ? (
             <p className={styles.lineName}>{line}</p>
           ) : (
-            <p className={styles.eq}>
+            <div className={styles.eq}>
               <i />
               <span>Proven founders</span>
               <i>+</i>
               <span>Brilliant students</span>
-              <i>=</i>
-              <b>Great companies</b>
-            </p>
+              <hr />
+              <b>
+                <em>World-changing</em> companies
+              </b>
+            </div>
           )}
         </div>
 

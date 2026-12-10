@@ -240,6 +240,9 @@
 .indexFlow a, .indexPlain { text-decoration: none; display: inline-flex; align-items: baseline; }
 .indexFlow sup { font-family: var(--sans); font-weight: 500; font-stretch: 72%; font-size: 0.75rem; margin-right: 4px; align-self: flex-start; margin-top: 0.4em; color: var(--soft); }
 .indexOn .indexName { font-style: italic; }
+/* "See more": in line with the names, in orange outline, until it opens the rest. */
+.indexMore button { all: unset; cursor: pointer; font: inherit; text-transform: inherit; font-style: italic; color: transparent; -webkit-text-stroke: 1.5px var(--signal); }
+.indexMore button:hover, .indexMore button:focus-visible { color: var(--signal); }
 .indexThumb { display: none; }
 .more { font-weight: 300; font-style: italic; color: var(--soft); }
 .indexAfter::after { content: none !important; }
@@ -559,3 +562,5 @@
 /* Partner schools: map on the left, the partner form on the right. */
 .schools { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
 @media (max-width: 900px) { .schools { grid-template-columns: 1fr; } }
+/* The form wears the map's own fill and outline. */
+.schoolsForm > form { background: rgba(14, 14, 12, 0.05); outline: 1px solid rgba(14, 14, 12, 0.16); outline-offset: -1px; }
