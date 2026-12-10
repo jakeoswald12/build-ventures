@@ -2391,3 +2391,9 @@
 }
 /* Last-seen pill text matches the school row. */
 .sInfoText .sChip { font-size: 0.78rem; }
+/* Deliverable status tags: solid fills, no shadow, matching the Updates table pills. */
+.dTag { box-shadow: none; }
+.dTag.chipComplete { background: #1f8a45; color: #fff; }
+.dTag.chipProgress { background: #f2c230; color: #3a2c00; }
+.dTag.chipScoped { background: #d8d5cd; color: #3d3c37; }
+:global(html.readout-dark) .dTag.chipScoped { background: #3a3934; color: #d6d4cc; }
