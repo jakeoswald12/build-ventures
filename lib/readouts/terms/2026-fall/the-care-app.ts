@@ -240,7 +240,7 @@ export const careApp: Project = {
     {
       id: "church-research",
       progress: { 7: 30, 8: 65 },
-      title: "Church research for the founder",
+      title: "Church market research",
       detail: "Findings and feedback from Merci’s meetings with lead pastors.",
       by: ["merci"],
       startedWeek: 7,
