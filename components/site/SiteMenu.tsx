@@ -7,7 +7,14 @@ import { NAV } from "./nav";
 import styles from "./site.module.css";
 
 /** The site's hamburger and the full-screen menu it opens (portaled to <body> so header blending can't touch it). Used on the main site and on readouts. */
-export function SiteMenu({ className }: { className?: string }) {
+export function SiteMenu({
+  className,
+  extra,
+}: {
+  className?: string;
+  /** Optional control shown in the sheet's top row, between "Index" and "Close". */
+  extra?: React.ReactNode;
+}) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -44,6 +51,7 @@ export function SiteMenu({ className }: { className?: string }) {
           >
             <div className={styles.sheetTop}>
               <span>Index</span>
+              {extra}
               <button type="button" onClick={() => setOpen(false)}>
                 Close
               </button>

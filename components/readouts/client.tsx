@@ -268,6 +268,27 @@ export function ThemeToggle() {
   );
 }
 
+/** Light/dark switch inside the hamburger sheet; shown on phones only. */
+export function ThemeMenuItem() {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains("readout-dark"));
+  }, []);
+  const flip = () => {
+    const d = document.documentElement.classList.toggle("readout-dark");
+    try {
+      localStorage.setItem("readout-theme", d ? "dark" : "light");
+    } catch {}
+    setDark(d);
+  };
+  return (
+    <button type="button" className={s.themeMenu} onClick={flip}>
+      {dark ? <Sun size={14} /> : <Moon size={14} />}
+      {dark ? "Light mode" : "Dark mode"}
+    </button>
+  );
+}
+
 /** Reveals each section's pieces as they scroll into view, with a short stagger. */
 export function RevealObserver() {
   useEffect(() => {
@@ -493,8 +514,10 @@ export function ReadoutHeader({
               />
             </div>
           ) : null}
-          <ThemeToggle />
-          <SiteMenu className={s.topBurger} />
+          <span className={s.themeDesk}>
+            <ThemeToggle />
+          </span>
+          <SiteMenu className={s.topBurger} extra={<ThemeMenuItem />} />
         </div>
       </header>
     </>

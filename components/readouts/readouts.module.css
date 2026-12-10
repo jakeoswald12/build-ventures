@@ -2752,3 +2752,21 @@
     margin-right: -12%;
   }
 }
+
+/* Light/dark switch: in the header on desktop, inside the hamburger sheet on phones. */
+.themeDesk {
+  display: contents;
+}
+.themeMenu {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  .themeDesk {
+    display: none;
+  }
+  .themeMenu {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+  }
+}
