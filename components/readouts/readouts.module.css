@@ -2598,3 +2598,47 @@
     color-mix(in srgb, #fbe06b 18%, var(--paper))
   );
 }
+
+/* Other projects: every slide lays out the same, so only the paragraph's words change.
+   Logo box, three paragraph lines, buttons and two rows of people all hold fixed heights. */
+.carouselSlide .otherText {
+  gap: 0;
+}
+.carouselSlide .otherLogo {
+  display: block;
+  height: 52px;
+  width: 260px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  margin-bottom: 16px;
+}
+.carouselSlide .otherOne {
+  height: calc(0.9rem * 1.55 * 3);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  margin-bottom: 18px;
+}
+.carouselSlide .heroPeople {
+  margin-top: 20px;
+  height: 104px;
+  align-content: flex-start;
+  overflow: hidden;
+}
+
+/* Marks placeholder meetings so nobody mistakes them for real calls. */
+.mSample {
+  order: 3;
+  align-self: center;
+  font-style: normal;
+  font-size: 0.66rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: #d8d5cd;
+  color: #111;
+}

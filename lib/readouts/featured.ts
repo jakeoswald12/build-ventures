@@ -15,6 +15,7 @@ export const FEATURED: Record<string, Featured> = {
         name: "Debi Tengler",
         role: "Executive Director",
         photo: "/images/readouts/people/debi-tengler.webp",
+        linkedin: "https://www.linkedin.com/in/debi-tengler-8102571a5/",
       },
       {
         name: "Jake Oswald",
@@ -44,6 +45,7 @@ export const FEATURED: Record<string, Featured> = {
         name: "Jonathan Hooper",
         role: "Co-Founder",
         photo: "/images/readouts/people/jonathan-hooper.webp",
+        linkedin: "https://www.linkedin.com/in/jonathanhooperart/",
       },
       {
         name: "Lars Ostervold",
@@ -73,11 +75,13 @@ export const FEATURED: Record<string, Featured> = {
         name: "Geno Morelli",
         role: "Founder & CEO",
         photo: "/images/readouts/people/geno-morelli.webp",
+        linkedin: "https://www.linkedin.com/in/geno-morelli/",
       },
       {
         name: "Jason Nolf",
         role: "Co-Founder",
         photo: "/images/readouts/people/jason-nolf.webp",
+        linkedin: "https://www.linkedin.com/in/jason-nolf-281358104/",
       },
       {
         name: "Jake Jadlot",
@@ -101,10 +105,10 @@ export const FEATURED: Record<string, Featured> = {
       "An outdoor lifestyle brand from Austin, Texas, making apparel for the field and for everyday wear. Its student project moved to spring 2027, and a team starts in late January.",
     people: [
       {
-        name: "Jake Oswald",
+        name: "Lars Ostervold",
         role: "Advisor",
-        photo: "/images/readouts/jake-oswald.webp",
-        linkedin: "https://www.linkedin.com/in/jake-oswald/",
+        photo: "/images/readouts/people/lars-ostervold.webp",
+        linkedin: "https://www.linkedin.com/in/larsostervold/",
       },
     ],
     links: [{ label: "View the website", url: "https://www.burlebo.com" }],
@@ -122,7 +126,7 @@ export const FEATURED: Record<string, Featured> = {
     name: "Regent Bank",
     logo: "/images/readouts/featured/regent-bank-logo.png",
     about:
-      "A community bank for people and businesses. Students built a hub that gathers their work for the bank’s leaders, wrote a 37-page playbook for a campus ambassador program and designed mock-ups for its social stories.",
+      "A community bank for people and businesses. Students built a hub for the bank’s leaders, wrote a 37-page playbook for a campus ambassador program and designed its social stories.",
     people: [
       { name: "Jason Porter", role: "Company Lead" },
       {
@@ -153,8 +157,13 @@ export const FEATURED: Record<string, Featured> = {
         name: "Bogdan Negru",
         role: "Co-Founder",
         photo: "/images/readouts/people/bogdan-negru.webp",
+        linkedin: "https://www.linkedin.com/in/bogdanmnegru/",
       },
-      { name: "Zac Tinney", role: "Co-Founder" },
+      {
+        name: "Zac Tinney",
+        role: "Co-Founder",
+        linkedin: "https://www.linkedin.com/in/zachary-tinney-74058023b/",
+      },
       {
         name: "Jake Oswald",
         role: "Advisor",
@@ -215,12 +224,13 @@ export const FEATURED: Record<string, Featured> = {
         name: "William Norvell",
         role: "Founder",
         photo: "/images/readouts/people/william-norvell.webp",
+        linkedin: "https://www.linkedin.com/in/wnorvell/",
       },
       {
-        name: "Jake Jadlot",
+        name: "Jake Oswald",
         role: "Advisor",
-        photo: "/images/readouts/jake-jadlot.webp",
-        linkedin: "https://www.linkedin.com/in/jakejadlot/",
+        photo: "/images/readouts/jake-oswald.webp",
+        linkedin: "https://www.linkedin.com/in/jake-oswald/",
       },
     ],
     links: [{ label: "View the website", url: "https://tektones.com" }],
@@ -238,18 +248,20 @@ export const FEATURED: Record<string, Featured> = {
     name: "HeavyTech",
     logo: "/images/readouts/featured/heavytech-logo.png",
     about:
-      "Hybrid and electric construction machines, built in Indiana. Students rebuilt the website around 3D models of the machines, wrote a market study and planned social media in three stages: awareness, proof and demand.",
+      "Hybrid and electric construction machines, built in Indiana. Students rebuilt the website around 3D models of the machines, wrote a market study and planned its social media.",
     people: [
       {
         name: "Andrew Johnson",
         role: "Founder",
         photo: "/images/readouts/people/andrew-johnson.webp",
+        linkedin:
+          "https://www.linkedin.com/in/andrew-johnson-supply-chain-innovator/",
       },
       {
-        name: "Jake Jadlot",
+        name: "Jake Oswald",
         role: "Advisor",
-        photo: "/images/readouts/jake-jadlot.webp",
-        linkedin: "https://www.linkedin.com/in/jakejadlot/",
+        photo: "/images/readouts/jake-oswald.webp",
+        linkedin: "https://www.linkedin.com/in/jake-oswald/",
       },
     ],
     links: [{ label: "View the website", url: "https://heavytech.ai" }],
@@ -269,7 +281,11 @@ export const FEATURED: Record<string, Featured> = {
     about:
       "An app where kids five and up build real games by describing them. Students run the brand and the ads, and their ad tests picked four clear winners. One in eight visitors now tries the app.",
     people: [
-      { name: "Nick Skytland", role: "Co-Founder" },
+      {
+        name: "Nick Skytland",
+        role: "Co-Founder",
+        linkedin: "https://www.linkedin.com/in/skytland/",
+      },
       {
         name: "Ali Llewellyn",
         role: "Co-Founder",
@@ -298,9 +314,13 @@ export const FEATURED: Record<string, Featured> = {
     name: "Life Time",
     logo: "/images/readouts/featured/lifetime-fitness-logo.png",
     about:
-      "Life Time has built about 200 clubs and wants to triple how many it builds each year. Students built AI tools that find a new club’s local building codes and compare new drawings to the prototype, cutting into the 60 hours each code review takes by hand.",
+      "Life Time wants to triple how many clubs it builds each year. Students built AI tools that find a new club’s building codes and check new drawings, cutting into 60-hour code reviews.",
     people: [
-      { name: "Steve Neylon", role: "Company Lead" },
+      {
+        name: "Steve Neylon",
+        role: "Company Lead",
+        linkedin: "https://www.linkedin.com/in/steve-neylon-pe-67a13491/",
+      },
       {
         name: "Lars Ostervold",
         role: "Advisor",
@@ -335,6 +355,7 @@ export const FEATURED: Record<string, Featured> = {
         name: "John Kronlokken",
         role: "Founder & CEO",
         photo: "/images/readouts/people/john-kronlokken.webp",
+        linkedin: "https://www.linkedin.com/in/johnkronlokken/",
       },
       {
         name: "Jake Oswald",
@@ -364,6 +385,7 @@ export const FEATURED: Record<string, Featured> = {
         name: "Nate Steele",
         role: "Founder",
         photo: "/images/readouts/people/nate-steele.webp",
+        linkedin: "https://www.linkedin.com/in/n8-steele/",
       },
       {
         name: "Jake Oswald",
@@ -419,6 +441,12 @@ export const FEATURED: Record<string, Featured> = {
         role: "Founder",
         photo: "/images/readouts/people/braden-peays.webp",
       },
+      {
+        name: "Lars Ostervold",
+        role: "Advisor",
+        photo: "/images/readouts/people/lars-ostervold.webp",
+        linkedin: "https://www.linkedin.com/in/larsostervold/",
+      },
     ],
     links: [
       { label: "View the website", url: "https://unify-production.vercel.app" },
@@ -454,7 +482,7 @@ export const FEATURED: Record<string, Featured> = {
     logo: "/images/readouts/featured/stratofied-logo.svg",
     about:
       "A marketplace for student loans that manages loan portfolios and aims to make student lending more transparent. A student team starts in spring 2027.",
-    people: [{ name: "John Backiel", role: "Founder" }],
+    people: [{ name: "John Backiel", role: "Co-Founder & Co-CEO" }],
     links: [{ label: "View the website", url: "https://stratofied.io" }],
     image: {
       phone: "/images/readouts/featured/stratofied-phone.webp",
@@ -471,7 +499,13 @@ export const FEATURED: Record<string, Featured> = {
     logo: "/images/readouts/featured/heyzoe-logo.svg",
     about:
       "Software for longevity and regenerative medicine clinics. It keeps patients, protocols and memberships in one system, helps clinics find and keep patients, and connects suppliers to verified clinics.",
-    people: [{ name: "Matt Doyle", role: "Founder" }],
+    people: [
+      {
+        name: "Matt Doyle",
+        role: "Founder",
+        linkedin: "https://www.linkedin.com/in/matt-doyle-348ab613/",
+      },
+    ],
     links: [{ label: "View the website", url: "https://heyzoe.com" }],
     image: {
       phone: "/images/readouts/featured/heyzoe-phone.webp",
@@ -488,7 +522,13 @@ export const FEATURED: Record<string, Featured> = {
     logo: "/images/readouts/featured/array-logo.svg",
     about:
       "Field apps for crews working on site. Array captures inspection data in one place and turns it into reports.",
-    people: [{ name: "Matt Doyle", role: "Founder" }],
+    people: [
+      {
+        name: "Matt Doyle",
+        role: "Founder",
+        linkedin: "https://www.linkedin.com/in/matt-doyle-348ab613/",
+      },
+    ],
     links: [{ label: "View the website", url: "https://array.so" }],
     image: {
       phone: "/images/readouts/featured/array-phone.webp",
@@ -539,7 +579,13 @@ export const FEATURED: Record<string, Featured> = {
     logo: "/images/readouts/featured/nidus-logo.svg",
     about:
       "AI-powered robots for American defense manufacturing. Nidus trains AI for the robots factories already own, starting with wire-harness preparation, and raised a $30M seed round in November 2026.",
-    people: [{ name: "Justin Sealy", role: "Founder" }],
+    people: [
+      {
+        name: "Justin Sealy",
+        role: "Founder",
+        linkedin: "https://www.linkedin.com/in/justin-sealy/",
+      },
+    ],
     links: [{ label: "View the website", url: "https://nidus.tech" }],
     image: {
       phone: "/images/readouts/featured/nidus-phone.webp",

@@ -1100,6 +1100,44 @@ export const careApp: Project = {
       end: "2026-12-04",
       published: "2026-12-04",
       status: "published",
+      // SAMPLE DATA for layout review only (week 12 is the week readers land on). Nothing below is real.
+      meetings: [
+        {
+          kind: "internal",
+          sample: true,
+          date: "2026-12-01",
+          time: "4:00 PM CT",
+          minutes: 40,
+          summary:
+            "The team reviewed the ambassador outreach list, checked progress on the HALLEE beta and planned which churches to follow up with before the term ends.",
+          attended: [
+            "Jake Oswald",
+            "Addy Jeffers",
+            "Connor Dore",
+            "Merci Wymore",
+            "Iva Garza",
+          ],
+          absent: ["Mackenzie Kendall"],
+        },
+        {
+          kind: "external",
+          sample: true,
+          date: "2026-12-03",
+          time: "11:00 AM CT",
+          minutes: 30,
+          summary:
+            "Tevin walked through the latest HALLEE build with the students, gave feedback on the church research and asked for a short list of ambassadors to contact first.",
+          attended: [
+            "Tevin Lucas",
+            "Jake Oswald",
+            "Addy Jeffers",
+            "Connor Dore",
+            "Merci Wymore",
+            "Mackenzie Kendall",
+          ],
+          absent: ["Iva Garza"],
+        },
+      ],
       summary:
         "Connor released HALLEE, CARE’s AI assistant, to the whole team on Apple TestFlight.",
       done: [
@@ -1192,11 +1230,43 @@ export const careApp: Project = {
       noChange: true,
       summary:
         "No new project work has been reported in Slack this week so far. Iva missed the Dec 8 meeting and told the team ahead of time.",
+      // SAMPLE DATA so the Meetings layout can be reviewed. Only the Dec 8 date and Iva's
+      // absence are real (from Slack); times, lengths, summaries and the external call are
+      // placeholders. Remove `sample: true` and the made-up fields once real calls are synced.
       meetings: [
         {
           kind: "internal",
+          sample: true,
           date: "2026-12-08",
+          time: "4:00 PM CT",
+          minutes: 45,
+          summary:
+            "The team walked through HALLEE beta feedback, split the remaining church follow-ups between Merci and Mackenzie, and agreed on what goes in the final summary deck.",
+          attended: [
+            "Jake Oswald",
+            "Addy Jeffers",
+            "Connor Dore",
+            "Merci Wymore",
+            "Mackenzie Kendall",
+          ],
           absent: ["Iva Garza"],
+        },
+        {
+          kind: "external",
+          sample: true,
+          date: "2026-12-09",
+          time: "11:00 AM CT",
+          minutes: 30,
+          summary:
+            "Tevin reviewed the HALLEE beta with the students, asked for two changes to onboarding and set the date for the final hand-off of the ambassador and church research work.",
+          attended: [
+            "Tevin Lucas",
+            "Jake Oswald",
+            "Addy Jeffers",
+            "Connor Dore",
+            "Merci Wymore",
+          ],
+          absent: ["Iva Garza", "Mackenzie Kendall"],
         },
       ],
       done: [],

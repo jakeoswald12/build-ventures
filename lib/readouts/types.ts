@@ -120,6 +120,8 @@ export type Metric = {
 /** One call. Attendance comes from the meeting tool; a name listed in neither list wasn't tracked. */
 export type Meeting = {
   kind: "internal" | "external";
+  /** Placeholder content for layout review; shows a "Sample" tag. */
+  sample?: boolean;
   /** YYYY-MM-DD */
   date: string;
   /** e.g. "4:00 pm CT" */

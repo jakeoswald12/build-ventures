@@ -602,6 +602,7 @@ function Meetings({
             </div>
             <h3 className={s.mTitle}>
               {label}
+              {m?.sample ? <em className={s.mSample}>Sample</em> : null}
               {m ? (
                 <span>
                   {meetingDay(m.date)}
@@ -669,13 +670,12 @@ function FeaturedSlide({ f }: { f: Featured }) {
           <img className={s.otherLogo} src={f.logo} alt={f.name} />
           <p className={s.otherOne}>{f.about}</p>
           <Buttons links={f.links} />
-          {f.people?.length ? (
-            <div className={s.heroPeople}>
-              {f.people.map((m) => (
-                <PersonChip key={m.name} m={m} />
-              ))}
-            </div>
-          ) : null}
+          {/* Always rendered, even when empty, so every slide keeps the same layout. */}
+          <div className={s.heroPeople}>
+            {(f.people ?? []).map((m) => (
+              <PersonChip key={m.name} m={m} />
+            ))}
+          </div>
         </div>
       </div>
     </div>
