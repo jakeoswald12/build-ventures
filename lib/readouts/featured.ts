@@ -8,11 +8,20 @@ export const FEATURED: Record<string, Featured> = {
     slug: "adoption-is-an-option",
     name: "Adoption Is An Option",
     logo: "/images/readouts/adoption-is-logo-light.svg",
-    oneLine: "A nonprofit that promotes adoption.",
-    built: [
-      "A working demo of the ad competition site.",
-      "A promo video for the competition, filmed on Oct 31.",
-      "A plan presented to the nonprofit’s leaders on Oct 26.",
+    about:
+      "A nonprofit that promotes adoption. Students built a working demo of a TikTok ad competition for its awareness campaign, filmed a promo video for it and presented the plan to the nonprofit’s leaders in October.",
+    people: [
+      {
+        name: "Debi Tengler",
+        role: "Executive Director",
+        photo: "/images/readouts/people/debi-tengler.webp",
+      },
+      {
+        name: "Jake Oswald",
+        role: "Advisor",
+        photo: "/images/readouts/jake-oswald.webp",
+        linkedin: "https://www.linkedin.com/in/jake-oswald/",
+      },
     ],
     links: [{ label: "View the website", url: "https://www.adoption.is" }],
     image: {
@@ -28,11 +37,20 @@ export const FEATURED: Record<string, Featured> = {
     slug: "velora",
     name: "Velora",
     logo: "/images/readouts/velora-logo-light.svg",
-    oneLine: "An AI Bible app that follows along during sermons.",
-    built: [
-      "About ten short ads, filmed and edited.",
-      "Tested the app’s beta release.",
-      "An outreach list for the founder, built in November.",
+    about:
+      "An AI Bible app that follows along during sermons. Students filmed and edited about ten short ads, tested the app’s beta release and built an outreach list for the founder.",
+    people: [
+      {
+        name: "Jonathan Hooper",
+        role: "Co-Founder",
+        photo: "/images/readouts/people/jonathan-hooper.webp",
+      },
+      {
+        name: "Lars Ostervold",
+        role: "Advisor",
+        photo: "/images/readouts/people/lars-ostervold.webp",
+        linkedin: "https://www.linkedin.com/in/larsostervold/",
+      },
     ],
     links: [
       { label: "View the app", url: "https://apps.apple.com/app/id6747405780" },
@@ -48,11 +66,15 @@ export const FEATURED: Record<string, Featured> = {
     slug: "athletes-ocean",
     name: "Athletes Ocean",
     logo: "/images/readouts/athletes-ocean-logo-light.png",
-    oneLine: "Online courses taught by athletes.",
-    built: [
-      "132 instructor bios written, 97 of them final.",
-      "Tracking so sign-ups can be traced to their source.",
-      "The founder asked the team to keep working after the term.",
+    about:
+      "Online courses taught by athletes. Students wrote 132 instructor bios and set up tracking so every sign-up can be traced to its source. The founder has asked the team to keep working after the term.",
+    people: [
+      {
+        name: "Jake Jadlot",
+        role: "Advisor",
+        photo: "/images/readouts/jake-jadlot.webp",
+        linkedin: "https://www.linkedin.com/in/jakejadlot/",
+      },
     ],
     links: [{ label: "View the website", url: "https://athletesocean.com" }],
     embed: "https://app.athletesocean.com/home",
@@ -65,11 +87,15 @@ export const FEATURED: Record<string, Featured> = {
     slug: "burlebo",
     name: "Burlebo",
     logo: "/images/readouts/featured/burlebo-logo.png",
-    oneLine: "An outdoor lifestyle brand from Austin, Texas.",
-    built: [
-      "Apparel for the field and for everyday wear.",
-      "The fall project moved to spring 2027.",
-      "A student team starts in late January.",
+    about:
+      "An outdoor lifestyle brand from Austin, Texas, making apparel for the field and for everyday wear. Its student project moved to spring 2027, and a team starts in late January.",
+    people: [
+      {
+        name: "Jake Oswald",
+        role: "Advisor",
+        photo: "/images/readouts/jake-oswald.webp",
+        linkedin: "https://www.linkedin.com/in/jake-oswald/",
+      },
     ],
     links: [{ label: "View the website", url: "https://www.burlebo.com" }],
     image: {
@@ -85,11 +111,15 @@ export const FEATURED: Record<string, Featured> = {
     slug: "regent-bank",
     name: "Regent Bank",
     logo: "/images/readouts/featured/regent-bank-logo.png",
-    oneLine: "A community bank for people and businesses.",
-    built: [
-      "Built a hub that gathers the team’s work for the bank’s leaders.",
-      "Wrote a 37-page playbook for a campus ambassador program.",
-      "Designed interactive mock-ups for the bank’s social stories.",
+    about:
+      "A community bank for people and businesses. Students built a hub that gathers their work for the bank’s leaders, wrote a 37-page playbook for a campus ambassador program and designed mock-ups for its social stories.",
+    people: [
+      {
+        name: "Jake Oswald",
+        role: "Advisor",
+        photo: "/images/readouts/jake-oswald.webp",
+        linkedin: "https://www.linkedin.com/in/jake-oswald/",
+      },
     ],
     links: [{ label: "View the website", url: "https://www.regent.bank" }],
     image: {
@@ -105,11 +135,15 @@ export const FEATURED: Record<string, Featured> = {
     slug: "venture-forge",
     name: "Venture Forge",
     logo: "/images/readouts/featured/venture-forge-logo.png",
-    oneLine: "A summit of investors, founders and business leaders in Austin.",
-    built: [
-      "Filmed the 2026 summit.",
-      "Run its Instagram, Facebook and LinkedIn.",
-      "Built a new website.",
+    about:
+      "A summit of investors, founders and business leaders in Austin. Students filmed the 2026 summit, run its Instagram, Facebook and LinkedIn, and built its new website.",
+    people: [
+      {
+        name: "Jake Oswald",
+        role: "Advisor",
+        photo: "/images/readouts/jake-oswald.webp",
+        linkedin: "https://www.linkedin.com/in/jake-oswald/",
+      },
     ],
     links: [
       { label: "View the website", url: "https://www.ventureforgeaustin.org" },
@@ -127,11 +161,21 @@ export const FEATURED: Record<string, Featured> = {
     slug: "minneoats",
     name: "Minneoats",
     logo: "/images/readouts/featured/minneoats-logo.png",
-    oneLine: "Minnesota-made specialty oatmeal and granola.",
-    built: [
-      "Researched new ways for the brand to grow.",
-      "Presented findings to the founders in November.",
-      "Delivered a final presentation in December.",
+    about:
+      "Minnesota-made specialty oatmeal and granola. Students researched new ways for the brand to grow, presented their findings to the founders in November and delivered a final presentation in December.",
+    people: [
+      {
+        name: "Allie Spadaro",
+        role: "Co-Founder",
+        photo: "/images/readouts/people/allie-spadaro.webp",
+      },
+      { name: "Maria Sharperson", role: "Co-Founder" },
+      {
+        name: "Jake Oswald",
+        role: "Advisor",
+        photo: "/images/readouts/jake-oswald.webp",
+        linkedin: "https://www.linkedin.com/in/jake-oswald/",
+      },
     ],
     links: [{ label: "View the website", url: "https://www.minneoats.com" }],
     image: {
@@ -147,11 +191,20 @@ export const FEATURED: Record<string, Featured> = {
     slug: "tektones",
     name: "Tektones",
     logo: "/images/readouts/featured/tektones-logo.png",
-    oneLine: "Building sets that bring Bible stories to life.",
-    built: [
-      "Filmed and edited short videos of the sets being built.",
-      "Called a list of warm leads for direct sales.",
-      "Reached out to influencers to feature the sets.",
+    about:
+      "Building sets that bring Bible stories to life. Students filmed and edited short videos of the sets being built, called a list of warm leads and reached out to influencers to feature the sets.",
+    people: [
+      {
+        name: "William Norvell",
+        role: "Founder",
+        photo: "/images/readouts/people/william-norvell.webp",
+      },
+      {
+        name: "Jake Jadlot",
+        role: "Advisor",
+        photo: "/images/readouts/jake-jadlot.webp",
+        linkedin: "https://www.linkedin.com/in/jakejadlot/",
+      },
     ],
     links: [{ label: "View the website", url: "https://tektones.com" }],
     image: {
@@ -167,11 +220,15 @@ export const FEATURED: Record<string, Featured> = {
     slug: "heavytech",
     name: "HeavyTech",
     logo: "/images/readouts/featured/heavytech-logo.png",
-    oneLine: "Hybrid and electric construction machines, built in Indiana.",
-    built: [
-      "Rebuilt the website around 3D models of the machines.",
-      "Wrote a market study on hybrid and electric machines.",
-      "Planned social media in three stages: awareness, proof, demand.",
+    about:
+      "Hybrid and electric construction machines, built in Indiana. Students rebuilt the website around 3D models of the machines, wrote a market study and planned social media in three stages: awareness, proof and demand.",
+    people: [
+      {
+        name: "Jake Jadlot",
+        role: "Advisor",
+        photo: "/images/readouts/jake-jadlot.webp",
+        linkedin: "https://www.linkedin.com/in/jakejadlot/",
+      },
     ],
     links: [{ label: "View the website", url: "https://heavytech.ai" }],
     image: {
@@ -187,11 +244,15 @@ export const FEATURED: Record<string, Featured> = {
     slug: "launch-kids",
     name: "Launch",
     logo: "/images/readouts/featured/launch-kids-logo.png",
-    oneLine: "Kids five and up build real games by describing them.",
-    built: [
-      "Students run the brand and the ads.",
-      "Ad tests picked four clear winners.",
-      "One in eight visitors now tries the app.",
+    about:
+      "An app where kids five and up build real games by describing them. Students run the brand and the ads, and their ad tests picked four clear winners. One in eight visitors now tries the app.",
+    people: [
+      {
+        name: "Lars Ostervold",
+        role: "Advisor",
+        photo: "/images/readouts/people/lars-ostervold.webp",
+        linkedin: "https://www.linkedin.com/in/larsostervold/",
+      },
     ],
     links: [{ label: "View the website", url: "https://launch.kids" }],
     image: {
@@ -207,12 +268,21 @@ export const FEATURED: Record<string, Featured> = {
     slug: "lifetime-fitness",
     name: "Life Time",
     logo: "/images/readouts/featured/lifetime-fitness-logo.png",
-    oneLine:
-      "About 200 clubs built, with a goal to triple how many it builds each year.",
-    built: [
-      "Built an AI tool that finds the local building codes for a new club.",
-      "Built a tool that compares new drawings to the prototype.",
-      "Both cut into the 60 hours each code review takes by hand.",
+    about:
+      "Life Time has built about 200 clubs and wants to triple how many it builds each year. Students built AI tools that find a new club’s local building codes and compare new drawings to the prototype, cutting into the 60 hours each code review takes by hand.",
+    people: [
+      {
+        name: "Lars Ostervold",
+        role: "Advisor",
+        photo: "/images/readouts/people/lars-ostervold.webp",
+        linkedin: "https://www.linkedin.com/in/larsostervold/",
+      },
+      {
+        name: "Jake Oswald",
+        role: "Advisor",
+        photo: "/images/readouts/jake-oswald.webp",
+        linkedin: "https://www.linkedin.com/in/jake-oswald/",
+      },
     ],
     links: [{ label: "View the website", url: "https://www.lifetime.life" }],
     image: {
@@ -228,11 +298,20 @@ export const FEATURED: Record<string, Featured> = {
     slug: "evergreen",
     name: "Evergreen",
     logo: "/images/readouts/featured/evergreen-logo.png",
-    oneLine: "A human-first job search platform.",
-    built: [
-      "Ran customer discovery.",
-      "Researched the job search market.",
-      "Wrote a go-to-market strategy.",
+    about:
+      "A human-first job search platform. Students ran customer discovery, researched the job search market and wrote a go-to-market strategy.",
+    people: [
+      {
+        name: "John Kronlokken",
+        role: "Founder & CEO",
+        photo: "/images/readouts/people/john-kronlokken.webp",
+      },
+      {
+        name: "Jake Oswald",
+        role: "Advisor",
+        photo: "/images/readouts/jake-oswald.webp",
+        linkedin: "https://www.linkedin.com/in/jake-oswald/",
+      },
     ],
     links: [{ label: "View the website", url: "https://evergreencareer.ai" }],
     image: {
@@ -248,11 +327,15 @@ export const FEATURED: Record<string, Featured> = {
     slug: "baxo",
     name: "Baxo",
     logo: "/images/readouts/featured/baxo-logo.png",
-    oneLine: "AI performance reviews and feedback for teams.",
-    built: [
-      "Ran quality checks on the product’s design.",
-      "Delivered a go-to-market review.",
-      "Researched the market to sharpen positioning.",
+    about:
+      "AI performance reviews and feedback for teams. Students ran quality checks on the product’s design, delivered a go-to-market review and researched the market to sharpen its positioning.",
+    people: [
+      {
+        name: "Jake Oswald",
+        role: "Advisor",
+        photo: "/images/readouts/jake-oswald.webp",
+        linkedin: "https://www.linkedin.com/in/jake-oswald/",
+      },
     ],
     links: [{ label: "View the website", url: "https://baxo.ai" }],
     image: {
@@ -268,11 +351,15 @@ export const FEATURED: Record<string, Featured> = {
     slug: "tourcaddy",
     name: "TourCaddy",
     logo: "/images/readouts/featured/tourcaddy-logo.png",
-    oneLine: "A hands-free golf ball dispenser.",
-    built: [
-      "Ran event launches and Meta ads.",
-      "Researched contract manufacturing in China.",
-      "Built a voice-to-text lead tool that cut contact time by about 60%.",
+    about:
+      "A hands-free golf ball dispenser. Students ran event launches and Meta ads, researched contract manufacturing in China and built a voice-to-text lead tool that cut contact time by about 60%.",
+    people: [
+      {
+        name: "Jake Oswald",
+        role: "Advisor",
+        photo: "/images/readouts/jake-oswald.webp",
+        linkedin: "https://www.linkedin.com/in/jake-oswald/",
+      },
     ],
     links: [{ label: "View the website", url: "https://tourcaddy.co" }],
     image: {
@@ -288,12 +375,8 @@ export const FEATURED: Record<string, Featured> = {
     slug: "unify",
     name: "Unify",
     logo: "/images/readouts/featured/unify-logo.svg",
-    oneLine: "Software for churches and nonprofits.",
-    built: [
-      "One platform for donors, volunteers, grants and website.",
-      "Won the $20K Agentic Track at the Gloo Hackathon.",
-      "A studio joint venture.",
-    ],
+    about:
+      "Software for churches and nonprofits that brings donors, volunteers, grants and the website into one platform. A studio joint venture, it won the $20K Agentic Track at the Gloo Hackathon.",
     links: [
       { label: "View the website", url: "https://unify-production.vercel.app" },
     ],
@@ -310,12 +393,8 @@ export const FEATURED: Record<string, Featured> = {
     slug: "youversion",
     name: "YouVersion",
     logo: "/images/readouts/featured/youversion-logo.svg",
-    oneLine: "Free Bible apps and tools for churches.",
-    built: [
-      "Helps people read the Bible every day.",
-      "Free apps and tools for ministries.",
-      "A student team starts in spring 2027.",
-    ],
+    about:
+      "Free Bible apps and tools that help people read the Bible every day, with tools for churches and ministries. A student team starts in spring 2027.",
     links: [{ label: "View the website", url: "https://www.youversion.com" }],
     image: {
       phone: "/images/readouts/featured/youversion-phone.webp",
@@ -330,12 +409,8 @@ export const FEATURED: Record<string, Featured> = {
     slug: "stratofied",
     name: "Stratofied",
     logo: "/images/readouts/featured/stratofied-logo.svg",
-    oneLine: "A marketplace for student loans.",
-    built: [
-      "Manages student loan portfolios.",
-      "Built to make student lending more transparent.",
-      "A student team starts in spring 2027.",
-    ],
+    about:
+      "A marketplace for student loans that manages loan portfolios and aims to make student lending more transparent. A student team starts in spring 2027.",
     links: [{ label: "View the website", url: "https://stratofied.io" }],
     image: {
       phone: "/images/readouts/featured/stratofied-phone.webp",
@@ -350,12 +425,8 @@ export const FEATURED: Record<string, Featured> = {
     slug: "heyzoe",
     name: "HeyZoe",
     logo: "/images/readouts/featured/heyzoe-logo.svg",
-    oneLine: "Software for longevity and regenerative medicine clinics.",
-    built: [
-      "Patients, protocols and memberships in one system.",
-      "Helps clinics find and keep patients.",
-      "Connects suppliers to verified clinics.",
-    ],
+    about:
+      "Software for longevity and regenerative medicine clinics. It keeps patients, protocols and memberships in one system, helps clinics find and keep patients, and connects suppliers to verified clinics.",
     links: [{ label: "View the website", url: "https://heyzoe.com" }],
     image: {
       phone: "/images/readouts/featured/heyzoe-phone.webp",
@@ -370,12 +441,8 @@ export const FEATURED: Record<string, Featured> = {
     slug: "array",
     name: "Array",
     logo: "/images/readouts/featured/array-logo.svg",
-    oneLine: "Field apps for inspections and reporting.",
-    built: [
-      "Captures field data in one place.",
-      "Turns field data into reports.",
-      "Built for crews working on site.",
-    ],
+    about:
+      "Field apps for crews working on site. Array captures inspection data in one place and turns it into reports.",
     links: [{ label: "View the website", url: "https://array.so" }],
     image: {
       phone: "/images/readouts/featured/array-phone.webp",
@@ -390,12 +457,8 @@ export const FEATURED: Record<string, Featured> = {
     slug: "bible-memory-project",
     name: "Bible Memory Project",
     logo: "/images/readouts/featured/bible-memory-project-logo.png",
-    oneLine: "Bracelets that help you memorize a Bible verse each week.",
-    built: [
-      "A new verse every week.",
-      "Memory bracelets and devotionals.",
-      "A student team starts in spring 2027.",
-    ],
+    about:
+      "Bracelets and devotionals that help you memorize a new Bible verse each week. A student team starts in spring 2027.",
     links: [{ label: "View the website", url: "https://biblememproject.com" }],
     image: {
       phone: "/images/readouts/featured/bible-memory-project-phone.webp",
@@ -410,12 +473,8 @@ export const FEATURED: Record<string, Featured> = {
     slug: "square-cow",
     name: "Square Cow Movers",
     logo: "/images/readouts/featured/square-cow-logo.png",
-    oneLine: "A family-owned moving company from Texas.",
-    built: [
-      "Moves in Texas, Colorado, Tennessee and beyond.",
-      "Known as “Movers with Manners.”",
-      "Growing through franchise partners.",
-    ],
+    about:
+      "A family-owned moving company from Texas, known as “Movers with Manners.” It moves people in Texas, Colorado, Tennessee and beyond, and is growing through franchise partners.",
     links: [{ label: "View the website", url: "https://squarecowmovers.com" }],
     image: {
       phone: "/images/readouts/featured/square-cow-phone.webp",
@@ -430,12 +489,8 @@ export const FEATURED: Record<string, Featured> = {
     slug: "nidus",
     name: "Nidus",
     logo: "/images/readouts/featured/nidus-logo.svg",
-    oneLine: "AI-powered robots for American defense manufacturing.",
-    built: [
-      "Trains AI for the robots factories already own.",
-      "Starting with wire-harness preparation.",
-      "Raised a $30M seed round in November 2026.",
-    ],
+    about:
+      "AI-powered robots for American defense manufacturing. Nidus trains AI for the robots factories already own, starting with wire-harness preparation, and raised a $30M seed round in November 2026.",
     links: [{ label: "View the website", url: "https://nidus.tech" }],
     image: {
       phone: "/images/readouts/featured/nidus-phone.webp",

@@ -175,12 +175,22 @@ export type Project = {
   weeks: Week[];
 };
 
+/** Someone shown as a small profile: a founder, a company lead or an advisor. */
+export type Person = {
+  name: string;
+  role: string;
+  photo?: string;
+  linkedin?: string;
+};
+
 export type Featured = {
   slug: string;
   name: string;
   logo: string;
-  oneLine: string;
-  built: string[];
+  /** A short paragraph: what the company does and what students built. */
+  about: string;
+  /** Founder and advisor, shown under the buttons. */
+  people?: Person[];
   links: { label: string; url: string }[];
   /** Live site framed in the devices, when the site allows it. */
   embed?: string;

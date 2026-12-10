@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import type {
   Deliverable,
   Featured,
+  Person,
   Product,
   Project,
   Recipient,
@@ -136,7 +137,7 @@ function SchoolLink({ st }: { st: Student }) {
 }
 
 /** A small round photo with a LinkedIn badge, name and role: the founder and advisor in the hero. */
-function PersonChip({ m }: { m: TeamMember }) {
+function PersonChip({ m }: { m: Person }) {
   return (
     <div className={s.member}>
       <span className={s.avatarWrap}>
@@ -552,13 +553,15 @@ function FeaturedSlide({ f }: { f: Featured }) {
         <div className={s.otherText}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className={s.otherLogo} src={f.logo} alt={f.name} />
-          <p className={s.otherOne}>{f.oneLine}</p>
-          <ul>
-            {f.built.map((b) => (
-              <li key={b}>{b}</li>
-            ))}
-          </ul>
+          <p className={s.otherOne}>{f.about}</p>
           <Buttons links={f.links} />
+          {f.people?.length ? (
+            <div className={s.heroPeople}>
+              {f.people.map((m) => (
+                <PersonChip key={m.name} m={m} />
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
     </div>
