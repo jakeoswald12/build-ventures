@@ -16,7 +16,7 @@ import styles from './bv.module.css'
  */
 export function Home() {
   return (
-    <main>
+    <main data-home>
       <Reveal />
       <HeroGrid />
 

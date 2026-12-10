@@ -47,3 +47,9 @@ html[data-motion='on'] [data-reveal] {
   transition-delay: calc(var(--d, 0) * 70ms);
 }
 html[data-motion='on'] [data-reveal]:not(.in) { opacity: 0; transform: translateY(36px); }
+
+/* Trial: the home page on true white rather than bone (cards and paper sections follow). */
+html:has(main[data-home]) {
+  --bone: #ffffff;
+  --paper: #f4f4f2;
+}
