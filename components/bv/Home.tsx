@@ -39,7 +39,7 @@ export function Home() {
         <Spotlight />
       </Section>
 
-      <Section id="abroad" n="04" label="Summers abroad" tone="paper" title={<>Build companies for <em>3 months abroad.</em></>}>
+      <Section id="abroad" n="04" label="Summers abroad" title={<>Build companies for <em>3 months abroad.</em></>}>
         <Abroad notes={HOME_ABROAD_NOTES} />
       </Section>
 
