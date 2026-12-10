@@ -12,7 +12,7 @@ export function SiteMenu({
   extra,
 }: {
   className?: string;
-  /** Optional control shown in the sheet's top row, between "Index" and "Close". */
+  /** Optional control shown in the sheet's top row, to the left of "Close". */
   extra?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -50,7 +50,6 @@ export function SiteMenu({
             aria-label="Menu"
           >
             <div className={styles.sheetTop}>
-              <span>Index</span>
               {extra}
               <button type="button" onClick={() => setOpen(false)}>
                 Close
@@ -69,9 +68,6 @@ export function SiteMenu({
                 </Link>
               ))}
             </nav>
-            <p className={styles.sheetFoot}>
-              Proven founders + brilliant students = great companies.
-            </p>
           </div>,
           document.body,
         )}
