@@ -27,8 +27,8 @@
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: repeat(9, minmax(0, 1fr));
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
   gap: var(--gap);
 }
 
@@ -67,41 +67,48 @@
   visibility: hidden;
 }
 
-/* The equation, stacked in the open top-left; a project's name takes its place on hover. */
+/* The equation, set in Zuume alone: the two parts light, the sum bold italic,
+   the + and = hanging in their own column so the words line up. All black. */
 .line {
   position: absolute;
-  left: calc(var(--pad) - var(--gap));
-  top: 0;
+  left: 9.09%;
+  top: 12.5%;
   width: 56%;
+  padding-left: var(--gap);
   pointer-events: none;
   z-index: 1;
 }
 .line p {
   margin: 0;
   font-family: var(--display);
-  font-weight: 700;
   text-transform: uppercase;
-  line-height: 0.9;
+  line-height: 0.88;
+  color: var(--ink);
 }
 .eq {
-  display: inline-grid;
-  font-size: clamp(2.2rem, 4.4vw, 5.2rem);
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  column-gap: 0.14em;
+  font-size: clamp(2.6rem, 5.6vw, 6.6rem);
+  font-weight: 300;
 }
 .eq i {
   font-style: normal;
-  color: var(--signal);
+  font-weight: 300;
+  justify-self: end;
 }
-/* The sum line: an orange rule under the two parts, like a column sum. */
-.eqSum {
-  border-top: 0.07em solid var(--signal);
-  margin-top: -0.02em;
-  padding-top: 0.1em;
+.eq b {
+  font-weight: 700;
   font-style: italic;
-  color: transparent;
-  -webkit-text-stroke: 0.028em var(--signal);
+  margin-top: 0.06em;
+}
+.eq i:nth-of-type(3) {
+  margin-top: 0.06em;
 }
 .lineName {
   max-width: 11ch;
+  font-weight: 700;
   font-size: clamp(2.6rem, 5.4vw, 6rem);
 }
 
@@ -186,7 +193,7 @@
     aspect-ratio: 3 / 2;
   }
   .eq {
-    font-size: clamp(2.2rem, 10vw, 3.4rem);
+    font-size: clamp(2.2rem, 11vw, 3.6rem);
   }
   .preview {
     display: none;

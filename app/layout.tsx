@@ -6,6 +6,8 @@ import './globals.css'
 
 const sans = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-sans' })
 
+const THEME = `try{if(localStorage.getItem('readout-theme')==='dark')document.documentElement.classList.add('readout-dark')}catch(e){}`
+
 const DESCRIPTION = 'Proven founders + brilliant students = great companies. BUILD Ventures is a venture studio for the Kingdom economy.'
 
 export const metadata: Metadata = {
@@ -23,8 +25,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={sans.variable}>
+    <html lang="en" className={sans.variable} suppressHydrationWarning>
       <head>
+        {/* Light or dark, as this browser last chose, before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME }} />
         {/* Zuume Edge, the BUILD display face and wordmark (Adobe Fonts kit axv1uuz). */}
         <link rel="stylesheet" href="https://use.typekit.net/axv1uuz.css" />
       </head>

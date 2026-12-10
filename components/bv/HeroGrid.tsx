@@ -7,14 +7,14 @@ import styles from './hero.module.css'
 const SLOGAN = 'Proven founders + brilliant students = great companies'
 
 /**
- * The table: a 12 × 9 grid of small cards, thick in the bottom-right corner and
+ * The table: an 11 × 8 grid of small cards, thick in the bottom-right corner and
  * thinning out toward the top-left like cards spread on a table, with the
- * equation's corner kept clear. Cells are filled best-first by a score that
+ * equation's block (columns 2–7, rows 2–5) kept clear. Cells are filled best-first by a score that
  * rises toward the bottom-right with a fixed pseudo-random jitter, one per
  * photograph, so the layout is the same on every visit.
  */
-const COLS = 12
-const ROWS = 9
+const COLS = 11
+const ROWS = 8
 const rand = (c: number, r: number) => {
   const x = Math.sin(c * 12.9898 + r * 78.233) * 43758.5453
   return x - Math.floor(x)
@@ -22,19 +22,19 @@ const rand = (c: number, r: number) => {
 const CANDIDATES: { cell: [number, number]; score: number }[] = []
 for (let r = 1; r <= ROWS; r++)
   for (let c = 1; c <= COLS; c++) {
-    if (c <= 7 && r <= 4) continue
+    if (c >= 2 && c <= 7 && r >= 2 && r <= 5) continue
     const d = Math.hypot((COLS - c) / (COLS - 1), (ROWS - r) / (ROWS - 1)) / Math.SQRT2
-    CANDIDATES.push({ cell: [c, r], score: 1.4 - 1.55 * d - 0.55 * rand(c, r) })
+    CANDIDATES.push({ cell: [c, r], score: 1.4 - 1.2 * d - 0.6 * rand(c, r) })
   }
 
 /** Preview slots on hover, kept clear of the name in the top-left: left/top/width in % of the stage, and an aspect ratio. Up to six pictures. */
 const SLOTS: { l: number; t: number; w: number; a: number }[] = [
-  { l: 60, t: 0, w: 16, a: 3 / 4 },
-  { l: 80, t: 4, w: 20, a: 3 / 2 },
-  { l: 4, t: 38, w: 22, a: 3 / 2 },
-  { l: 30, t: 30, w: 14, a: 3 / 4 },
-  { l: 48, t: 60, w: 24, a: 3 / 2 },
-  { l: 76, t: 56, w: 22, a: 3 / 2 },
+  { l: 60, t: 2, w: 15, a: 3 / 4 },
+  { l: 79, t: 6, w: 20, a: 3 / 2 },
+  { l: 2, t: 62, w: 21, a: 3 / 2 },
+  { l: 27, t: 58, w: 14, a: 3 / 4 },
+  { l: 45, t: 64, w: 23, a: 3 / 2 },
+  { l: 73, t: 58, w: 24, a: 3 / 2 },
 ]
 
 /** Website captures from the readouts are cropped from the top; photos from the middle. */
@@ -163,11 +163,12 @@ export function HeroGrid() {
             <p className={styles.lineName}>{line}</p>
           ) : (
             <p className={styles.eq}>
+              <i />
               <span>Proven founders</span>
-              <span>
-                <i>+</i> brilliant students
-              </span>
-              <span className={styles.eqSum}>Great companies</span>
+              <i>+</i>
+              <span>Brilliant students</span>
+              <i>=</i>
+              <b>Great companies</b>
             </p>
           )}
         </div>

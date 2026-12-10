@@ -53,3 +53,15 @@ html:has(main[data-home]) {
   --bone: #ffffff;
   --paper: #f4f4f2;
 }
+
+/* Dark mode (the header switch; same class and setting as the readouts). */
+html.readout-dark,
+html.readout-dark:has(main[data-home]) {
+  --bone: #12120f;
+  --paper: #1c1c19;
+  --ink: #ecebe5;
+  --ink-2: #a9a79f;
+  --ink-3: #77756e;
+  --line: rgba(236, 234, 227, 0.13);
+  color-scheme: dark;
+}

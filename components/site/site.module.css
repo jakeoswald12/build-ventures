@@ -84,6 +84,36 @@
 .coords {
   opacity: 0.6;
 }
+/* Top-left switches: full screen and light/dark */
+.switch {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0 -6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.switch:hover {
+  color: var(--signal);
+}
+.corners path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  transition: transform 0.3s var(--ease);
+  transform-origin: 10px 10px;
+}
+/* Full screen: the brackets turn to point inward and the cross becomes a dash. */
+.switch[data-on] .corners path:not(.cross) {
+  transform: rotate(180deg) scale(0.75);
+}
+.switch[data-on] .cross {
+  d: path('M7.5 10h5');
+}
 .navLink {
   text-decoration: none;
   position: relative;
@@ -140,7 +170,7 @@
 }
 @media (max-width: 860px) {
   .barLeft .sep,
-  .barLeft > span:first-child {
+  .barLeft > :first-child {
     display: none;
   }
   .bar {

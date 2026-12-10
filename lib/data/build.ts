@@ -223,6 +223,14 @@ export const PORTFOLIO: Venture[] = PORTFOLIO_NAMES.map((n) => {
 const PORTFOLIO_NAME: Record<string, string> = { 'lifetime-fitness': 'Lifetime Fitness', 'launch-kids': 'launch.kids' }
 const VF = (f: string) => `/images/build-ventures/work/venture-forge/${f}.jpg`
 const EXTRA_GALLERY: Record<string, string[]> = { 'venture-forge': [VF('sparks'), VF('floor'), VF('skyline')] }
+/** More product photographs, added after a team's own. */
+const MORE = (f: string) => `/images/build-ventures/work/more/${f}.jpg`
+const MORE_PHOTOS: Record<string, string[]> = {
+  tourcaddy: [MORE('tourcaddy-course')],
+  tektones: [MORE('tektones-box')],
+  baxo: [MORE('baxo-desk')],
+  'regent-bank': [MORE('regent-bank-building')],
+}
 
 /**
  * The home page wall: the teams in the readouts' rotating "Other projects"
@@ -234,7 +242,7 @@ const isPhoto = (src?: string): src is string => !!src && !src.includes('/readou
 const WALL_ALL: Venture[] = Object.values(FEATURED).map((f) => {
   const p = PORTFOLIO.find((v) => v.name === (PORTFOLIO_NAME[f.slug] ?? f.name))
   const extra = EXTRA_GALLERY[f.slug]
-  const photos = [...(extra ?? [p?.image]), ...(extra ? [] : p?.gallery ?? [])].filter(isPhoto)
+  const photos = [...(extra ?? [p?.image]), ...(extra ? [] : p?.gallery ?? []), ...(MORE_PHOTOS[f.slug] ?? [])].filter(isPhoto)
   return { name: f.name, label: f.name, href: f.links[0]?.url ?? p?.href, image: photos[0], pos: p?.image === photos[0] ? p?.pos : undefined, gallery: photos.slice(1) }
 })
 export const WALL: Venture[] = WALL_ALL.filter((v) => v.image)

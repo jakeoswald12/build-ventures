@@ -1,0 +1,64 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Moon, Sun } from "lucide-react";
+import styles from "./site.module.css";
+
+/**
+ * Full-screen switch, after Nite Riot's: four corner brackets that point out
+ * (go full screen) and turn to point in (leave full screen).
+ */
+export function FullscreenSwitch() {
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    const on = () => setFull(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", on);
+    return () => document.removeEventListener("fullscreenchange", on);
+  }, []);
+  const flip = () => {
+    if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    else document.documentElement.requestFullscreen?.().catch(() => {});
+  };
+  return (
+    <button
+      type="button"
+      className={styles.switch}
+      data-on={full ? "" : undefined}
+      onClick={flip}
+      aria-label={full ? "Leave full screen" : "Go full screen"}
+      title={full ? "Leave full screen" : "Full screen"}
+    >
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" className={styles.corners}>
+        <path d="M2 7V2h5" />
+        <path d="M13 2h5v5" />
+        <path d="M18 13v5h-5" />
+        <path d="M7 18H2v-5" />
+        <path d="M10 7.5v5M7.5 10h5" className={styles.cross} />
+      </svg>
+    </button>
+  );
+}
+
+/** Light / dark switch. Shared with the readouts, and remembered in this browser. */
+export function ThemeSwitch() {
+  const [dark, setDark] = useState(false);
+  useEffect(() => setDark(document.documentElement.classList.contains("readout-dark")), []);
+  const flip = () => {
+    const d = document.documentElement.classList.toggle("readout-dark");
+    try {
+      localStorage.setItem("readout-theme", d ? "dark" : "light");
+    } catch {}
+    setDark(d);
+  };
+  return (
+    <button
+      type="button"
+      className={styles.switch}
+      onClick={flip}
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      title={dark ? "Light mode" : "Dark mode"}
+    >
+      {dark ? <Sun size={17} strokeWidth={1.6} /> : <Moon size={17} strokeWidth={1.6} />}
+    </button>
+  );
+}
