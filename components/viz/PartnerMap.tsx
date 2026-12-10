@@ -8,12 +8,21 @@ const SIGNAL = '#FF4F12'
 const GRAY = '#8C8A84'
 
 /**
- * Today's partner schools. The map data lists the partners we have now first
- * (21 high schools, ACU first among the colleges); update these counts as
- * schools sign on.
+ * Today's partner schools. The map data lists the partner high schools we have
+ * now first (21 of them); colleges are picked by name. Add schools here as
+ * they sign on.
  */
 export const CURRENT_HIGH_SCHOOLS = PARTNER_HIGH_SCHOOLS.slice(0, 21)
-export const CURRENT_COLLEGES = PARTNER_UNIVERSITIES.slice(0, 1)
+const COLLEGES: [name: string, state: string][] = [
+  ['Austin Christian University', 'TX'],
+  ['Southeastern University', 'FL'],
+  ['Indiana Wesleyan University', 'IN'],
+  ['Wheaton College', 'IL'],
+  ['Biola University', 'CA'],
+  ['Taylor University', 'IN'],
+  ['Bethel University', 'MN'],
+]
+export const CURRENT_COLLEGES = COLLEGES.map(([n, st]) => PARTNER_UNIVERSITIES.find((u) => u.name === n && u.state === st)).filter((u): u is MapSchool => !!u)
 
 type Active = { school: MapSchool; kind: 'hs' | 'univ' }
 
@@ -80,7 +89,7 @@ export function PartnerMap() {
         <svg
           viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
           role="img"
-          aria-label={`Map of BUILD partner schools: ${CURRENT_HIGH_SCHOOLS.length} high schools and ${CURRENT_COLLEGES.length} college.`}
+          aria-label={`Map of BUILD partner schools: ${CURRENT_HIGH_SCHOOLS.length} high schools and ${CURRENT_COLLEGES.length} colleges.`}
           className={styles.mapSvg}
         >
           <path d={US_PATHS.nation} fill="rgba(14, 14, 12, 0.05)" stroke="rgba(14, 14, 12, 0.16)" strokeWidth={1} strokeLinejoin="round" />

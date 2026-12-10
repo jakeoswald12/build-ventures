@@ -153,7 +153,7 @@ export const STEPS: { t: string; d: string }[] = [
 /** The pathway on the home page: open to students anywhere, at every level. */
 export const HOME_STEPS: { t: string; d: string }[] = [
   { t: 'Nominated', d: 'Nominations made by teachers, principals, professors and deans.' },
-  { t: 'Reviewed', d: 'Every nomination is reviewed and filtered for potential.' },
+  { t: 'Reviewed', d: 'Every nomination is reviewed and scored for potential.' },
   { t: 'Interviewed', d: 'Strong applicants complete a short async interview.' },
   { t: 'Builder Scholar', d: 'Elite high school and college students from across the country.' },
   { t: 'Team leader', d: 'Proven builders who lead a project team alongside its founder.' },
