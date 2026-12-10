@@ -1,0 +1,206 @@
+/* Home hero: the project wall (after Studio Freight's front page).
+   Seven columns by five rows of 3:2 cards sized to fit one screen, the line
+   in the open middle row. Hovering a card clears the wall and that project's
+   pictures click in one by one. */
+
+.hero {
+  --gap: clamp(8px, 0.8vw, 12px);
+  /* A card is a seventh of the width, unless five rows would overflow the screen. */
+  --cw: min(calc((100vw - 2 * var(--pad) - 6 * var(--gap)) / 7), calc((100svh - 140px - 4 * var(--gap)) / 5 * 1.5));
+  position: relative;
+  min-height: max(100svh, 600px);
+  background: var(--bone);
+  color: var(--ink);
+  padding: 72px var(--pad) 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage {
+  position: relative;
+  width: calc(7 * var(--cw) + 6 * var(--gap));
+  height: calc(5 * var(--cw) / 1.5 + 4 * var(--gap));
+}
+
+.wall {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, var(--cw));
+  grid-template-rows: repeat(5, calc(var(--cw) / 1.5));
+  gap: var(--gap);
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: #d8d5cc;
+  animation: cardIn 0s steps(1) both;
+  animation-delay: calc(var(--i) * 45ms + 150ms);
+}
+@keyframes cardIn {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+.card a,
+.card > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(1) contrast(1.06);
+}
+
+/* Hovering: the wall goes blank in one step (the cards stay as hover targets). */
+.hero[data-active] .card {
+  background: transparent;
+}
+.hero[data-active] .card img {
+  visibility: hidden;
+}
+
+.line {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+.line p {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 2.9vw, 3.2rem);
+  line-height: 0.92;
+  white-space: pre-wrap;
+}
+.hero[data-active] .line p {
+  font-size: clamp(2.4rem, 4.6vw, 5rem);
+  max-width: none;
+}
+
+.preview {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pic {
+  position: absolute;
+  overflow: hidden;
+  visibility: hidden;
+  background: var(--paper);
+}
+.pic[data-show] {
+  visibility: visible;
+}
+.pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.picLogo {
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+}
+.picLogo i {
+  display: block;
+  width: 62%;
+  height: 46%;
+  background: var(--bone);
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
+.bar {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-stretch: 72%;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.bar a {
+  justify-self: end;
+  text-decoration: none;
+}
+.bar a:hover {
+  color: var(--signal);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Phones and small tablets: a three-across wall under the line, no hover preview. */
+@media (max-width: 760px) {
+  .hero {
+    --cw: calc((100vw - 2 * var(--pad) - 2 * var(--gap)) / 3);
+    display: block;
+    padding-top: 96px;
+  }
+  .stage {
+    width: 100%;
+    height: auto;
+  }
+  .wall {
+    position: static;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: calc(var(--cw) / 1.5);
+  }
+  .wall > li {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+  .wall > .line {
+    grid-column: 1 / -1 !important;
+    order: -1;
+    padding: 24px 0 36px;
+    height: auto;
+  }
+  .wall {
+    grid-auto-rows: auto;
+  }
+  .card {
+    aspect-ratio: 3 / 2;
+  }
+  .line p {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+  .bar {
+    position: static;
+    margin-top: 24px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .bar > span:nth-child(2) {
+    display: none;
+  }
+  .preview {
+    display: none;
+  }
+}

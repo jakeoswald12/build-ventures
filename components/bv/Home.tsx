@@ -1,10 +1,9 @@
-import Link from 'next/link'
 import { HOME_ABROAD_NOTES, HOME_MODEL, HOME_MODEL_NOTE, HOME_STEPS } from '@/lib/data/build'
 import { PartnerMap } from '@/components/viz/PartnerMap'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { Abroad } from './Abroad'
-import { EcosystemIndex, Floors, Model, Needs, PortfolioIndex, WaysIn } from './Blocks'
-import { Hero } from './Hero'
+import { EcosystemIndex, Floors, Model, Needs, WaysIn } from './Blocks'
+import { HeroGrid } from './HeroGrid'
 import { Reveal } from './Reveal'
 import { Section } from './Section'
 import { Spotlight } from './Spotlight'
@@ -19,9 +18,9 @@ export function Home() {
   return (
     <main>
       <Reveal />
-      <Hero />
+      <HeroGrid />
 
-      <Section id="goal" n="01" label="The goal" aside="Kingdom economy" tone="ink" title={<>A <em>factory of opportunities</em> for the Kingdom economy.</>}>
+      <Section id="goal" n="01" label="The goal" aside="Kingdom economy" tone="ink" title={<>A factory of <em>opportunities.</em></>}>
         <Needs />
       </Section>
 
@@ -29,19 +28,10 @@ export function Home() {
         <Model model={HOME_MODEL} note={HOME_MODEL_NOTE} />
       </Section>
 
-      <Section
-        id="portfolio"
-        n="03"
-        label="Portfolio"
-        aside={<Link href="/builder-scholars#projects">All projects →</Link>}
-        title={<><em>Already building</em> great work with great founders.</>}
-      >
-        <PortfolioIndex />
-      </Section>
 
       <Section
         id="students"
-        n="04"
+        n="03"
         label="Students"
         aside="Nominated nationwide"
         tone="ink"
@@ -50,15 +40,15 @@ export function Home() {
         <Floors steps={HOME_STEPS} street={false} />
       </Section>
 
-      <Section id="spotlight" n="05" label="Student spotlight" aside="One true story" title={<><em>One example</em> of the magic of BUILD Ventures.</>}>
+      <Section id="spotlight" n="04" label="Student spotlight" aside="One true story" title={<><em>One example</em> of the magic of BUILD Ventures.</>}>
         <Spotlight />
       </Section>
 
-      <Section id="ways-in" n="06" label="Ways in" aside="Juniors & seniors" tone="paper" title={<>Two doors into <em>the studio.</em></>}>
+      <Section id="ways-in" n="05" label="Ways in" aside="Juniors & seniors" tone="paper" title={<>Two doors into <em>the studio.</em></>}>
         <WaysIn />
       </Section>
 
-      <Section id="schools" n="07" label="Partner schools" aside="Live" title={<>Builders at partner schools <em>from coast to coast.</em></>}>
+      <Section id="schools" n="06" label="Partner schools" aside="Live" title={<>Builders at partner schools <em>from coast to coast.</em></>}>
         <div data-reveal>
           <PartnerMap />
         </div>
@@ -66,7 +56,7 @@ export function Home() {
 
       <Section
         id="ecosystem"
-        n="08"
+        n="07"
         label="Ecosystem"
         aside="Investors, studios & allies"
         tone="paper"
@@ -76,7 +66,7 @@ export function Home() {
         <EcosystemIndex />
       </Section>
 
-      <Section id="abroad" n="09" label="Summers abroad" aside="Quito · Seville · London · Rome" title={<>Build companies for <em>3 months abroad</em> with other Christian builders.</>}>
+      <Section id="abroad" n="08" label="Summers abroad" aside="Quito · Seville · London · Rome" title={<>Build companies for <em>3 months abroad</em> with other Christian builders.</>}>
         <Abroad notes={HOME_ABROAD_NOTES} />
       </Section>
 

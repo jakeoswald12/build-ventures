@@ -231,9 +231,9 @@ export function Gatekeepers() {
 }
 
 /** A grid of people: headshots in black and white, colour on hover. */
-export function People({ people, dense }: { people: Person[]; dense?: boolean }) {
+export function People({ people, dense, six }: { people: Person[]; dense?: boolean; six?: boolean }) {
   return (
-    <ul className={`${styles.people} ${dense ? styles.peopleDense : ''}`}>
+    <ul className={`${styles.people} ${dense ? styles.peopleDense : ''} ${six ? styles.peopleSix : ''}`}>
       {people.map((p, i) => {
         const photo = photoOf(p.name)
         return (

@@ -32,7 +32,7 @@ export const BOARD: Person[] = [
   { name: 'Aimee Minnich', role: 'Co-Founder', org: 'Impact Foundation' },
   { name: 'Scott Beck', role: 'Founder & CEO', org: 'Gloo' },
   { name: 'Michael Seifert', role: 'Founder & CEO', org: 'PublicSq.' },
-  { name: 'Mark McClain', role: 'Founder & CEO', org: 'SailPoint' },
+  { name: 'Pat Gelsinger', role: 'Former CEO', org: 'Intel' },
 ]
 
 /** The studio team (the deck's team slide, without start dates or pay). */
@@ -63,7 +63,7 @@ export const FIRM_ADVISORS: string[] = [
   'Brad Hill', 'Kay Hiramine', 'Drew Hiss', 'Rob Hoskins', 'Matt Hostetler', 'Christy Johnson', 'Matt Johnson', 'Henry Kaestner',
   'Dane Kenney', 'John Kronlokken', 'Kyle Kutter', 'Alec Lewis', 'Ali Llewellyn', 'Brad Lomenick', 'Evan Loomis', 'Adora Lovestrand',
   'Tevin Lucas', 'Michael Lukaszewski', 'Gabe Lyons', 'Chase Maasdorp', 'Kevin Macki', 'Jason Malec', 'John Manning', 'Paul Martin',
-  'Tommy Martin', 'Mike Meiser', 'Tim Metzner', 'Preston Morter', 'Wade Myers', 'Kyle Negrete', 'Bogdan Negru', 'Rob Neville',
+  'Tommy Martin', 'Mark McClain', 'Mike Meiser', 'Tim Metzner', 'Preston Morter', 'Wade Myers', 'Kyle Negrete', 'Bogdan Negru', 'Rob Neville',
   'Steve Neylon', 'Joe Nicolette', 'William Norvell', 'Ben Nussbaum', 'Bryce Oldham', 'Melissa Peak', 'Hudson Phillips', 'Mark Phillips',
   'James Poulter', 'Tyler Prieb', 'Jason Rachels', 'Anthony Remensnyder', 'Sean Riley', 'Dana Roefer', 'Luke Roush', 'Vance Roush',
   'Tristan Schaeffer', 'Will Severns', 'Mike Sharrow', 'Zach Sicher', 'Nick Skytland', 'Brett Smith', 'Nick Spiller', 'Tim Tebow',
@@ -179,7 +179,7 @@ export const STORY_PHOTOS: { src: string; alt: string; pos?: string }[] = [
 
 /* ─── Portfolio ─────────────────────────────────────────────────────────── */
 
-export type Venture = { name: string; label: string; href?: string; image?: string; pos?: string; logo?: string }
+export type Venture = { name: string; label: string; href?: string; image?: string; pos?: string; logo?: string; gallery?: string[] }
 
 const LOGO: Record<string, string> = {
   YouVersion: 'youversion', 'Lifetime Fitness': 'lifetime', 'Regent Bank': 'regent-bank', Burlebo: 'burlebo', Overflow: 'overflow',
@@ -202,9 +202,21 @@ const PORTFOLIO_NAMES = [
 const EXTRA: OrgCard[] = [{ name: 'Unify', image: '/images/build-ventures/unify.jpg', objectPosition: 'center 40%' }]
 const LABEL: Record<string, string> = { 'launch.kids': 'Launch', 'Waterside by Ulteum': 'Waterside', 'The Care App': 'CARE' }
 
+/** More pictures from a project, for the home page's hover preview. */
+const W = (dir: string, files: string[]) => files.map((f) => `/images/build-ventures/work/${dir}/${f}.jpg`)
+const GALLERY: Record<string, string[]> = {
+  'Lifetime Fitness': W('lifetime-fitness', ['leap', 'court', 'coach', 'pool', 'spa', 'pilates']),
+  'The Care App': W('the-care-app', ['screens', 'run', 'journal', 'living-room', 'phone', 'community']),
+  HeavyTech: W('heavytech', ['expo', 'ctl-access', 'shop', 'powertrain', 'arlo', 'drivetrain']),
+  'Athletes Ocean': W('athletes-ocean', ['finals', 'takedown', 'scramble']),
+  'launch.kids': W('launch-kids', ['maze-quest', 'class', 'laptop', 'school', 'home']),
+  Unify: W('unify', ['lake', 'meadow']),
+  'Waterside by Ulteum': W('waterside-by-ulteum', ['aerial', 'dock', 'kitchen', 'boat', 'courts', 'exterior']),
+}
+
 export const PORTFOLIO: Venture[] = PORTFOLIO_NAMES.map((n) => {
   const c = [...VENTURE_CARDS, ...EXTRA].find((x) => x.name === n) ?? { name: n }
-  return { name: n, label: LABEL[n] ?? n, href: c.href, image: c.image, pos: c.objectPosition, logo: logo(n) }
+  return { name: n, label: LABEL[n] ?? n, href: c.href, image: c.image, pos: c.objectPosition, logo: logo(n), gallery: GALLERY[n] }
 })
 
 const ECOSYSTEM_ORDER = [

@@ -37,7 +37,7 @@ export default function TeamPage() {
         title={<><em>Student Fellows</em> building studio companies.</>}
         lede="Our most proven builders, working directly with experienced operators and investors on the companies the studio owns."
       >
-        <People people={FELLOWS} dense />
+        <People people={FELLOWS} six />
       </Section>
 
       <Section
@@ -48,7 +48,7 @@ export default function TeamPage() {
         title={<><em>{ADVISORS.length}+</em> volunteer project advisors committed for spring 2027.</>}
         lede="Each advisor oversees one project, allowing the studio to scale quickly. All advisors are professionally excellent, missionally aligned and deeply trusted by the team."
       >
-        <People people={ADVISORS} dense />
+        <People people={ADVISORS} six />
       </Section>
 
       <Section id="firm-advisors" n="05" label="Firm advisors" aside={`${FIRM_ADVISORS.length} names`} tone="ink" title={<>Iron <em>sharpens iron.</em></>}>

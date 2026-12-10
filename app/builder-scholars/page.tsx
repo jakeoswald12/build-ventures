@@ -105,7 +105,7 @@ export default function BuilderScholarsPage() {
         title={<>Every team is led by <em>a proven professional.</em></>}
         lede="Each project has a volunteer project advisor: professionally excellent, missionally aligned and deeply trusted by the studio. They coach the team week to week, alongside the founder."
       >
-        <People people={ADVISORS.slice(0, 5)} dense />
+        <People people={ADVISORS.slice(0, 6)} six />
         <div className={styles.split} style={{ marginTop: 'clamp(24px, 4vw, 48px)' }}>
           <span />
           <Link className={styles.bigLink} href="/team#advisors" data-reveal>
