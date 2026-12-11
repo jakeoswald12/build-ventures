@@ -627,7 +627,7 @@
 .guideList li::before { content: counter(guide, decimal-leading-zero); font-weight: 500; font-size: 0.72rem; color: var(--soft); min-width: 2ch; }
 @media (max-width: 520px) { .guideList { grid-template-columns: 1fr; } }
 .guideIntro { display: grid; gap: 22px; max-width: none; }
-.guideIntro > p { max-width: 36ch; }
+.guideIntro > p { max-width: 52ch; }
 .guideAsk { font-size: 0.95rem; color: var(--soft); }
 /* Small solid-orange call to action under a step (Pitch, "How it works"). */
 .stepCta { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 10px 16px; background: var(--signal); color: #0e0e0c; text-decoration: none; font-stretch: 72%; font-weight: 600; font-size: 0.82rem; text-transform: uppercase; transition: background 0.25s, color 0.25s; }
