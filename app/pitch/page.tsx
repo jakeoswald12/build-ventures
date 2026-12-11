@@ -224,7 +224,7 @@ export default function PitchPage() {
       <Section id="guide" n="09" label="How to Win guide" title={<>Get the <em>How to Win guide.</em></>}>
         <div className={styles.split}>
           <div className={`${styles.splitSide} ${styles.guideIntro}`} data-reveal>
-            <p>Everything a team needs to pitch and win, in one guide. A teacher, coach or administrator fills out the form to get it.</p>
+            <p>Submit this form to access the “How to Win” Guide. It contains everything you’ll need to win:</p>
             <ol className={styles.guideList}>
               {GUIDE_CONTENTS.map((g) => (
                 <li key={g}>{g}</li>
