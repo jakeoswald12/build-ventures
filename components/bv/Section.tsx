@@ -61,10 +61,10 @@ export function Section({
 }
 
 /** A page's opening: a giant word, a label line and a short lede. */
-export function PageHero({ title, lede, children }: { label?: string; title: React.ReactNode; lede?: React.ReactNode; meta?: string[]; children?: React.ReactNode }) {
+export function PageHero({ title, lede, children, oneLine }: { label?: string; title: React.ReactNode; lede?: React.ReactNode; meta?: string[]; children?: React.ReactNode; oneLine?: boolean }) {
   return (
     <header className={styles.pageHero} id="top">
-      <h1 className={styles.pageTitle}>{title}</h1>
+      <h1 className={oneLine ? `${styles.pageTitle} ${styles.pageTitleOne}` : styles.pageTitle}>{title}</h1>
       {lede ? <p className={styles.pageLede}>{lede}</p> : null}
       {children}
     </header>

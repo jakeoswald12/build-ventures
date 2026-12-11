@@ -44,21 +44,24 @@ const DISCIPLINES = ['Research', 'Strategy', 'Agentic AI', 'Branding', 'Media', 
 export default function BuilderScholarsPage() {
   return (
     <Page>
-      <PageHero
-        label="(Program) Builder Scholars"
-        meta={['100 students nationwide', 'Juniors & seniors', 'Hosted by BUILD Ventures']}
-        title={<>Builder <em>Scholars</em></>}
-        lede="An honorary seat in the BUILD Ventures studio for 100 of the highest-potential Christian high school juniors and seniors in the country, building real companies shoulder to shoulder with proven Christian founders."
-      />
+      <div className={styles.fold}>
+        <PageHero
+          label="(Program) Builder Scholars"
+          meta={['100 students nationwide', 'Juniors & seniors', 'Hosted by BUILD Ventures']}
+          oneLine
+          title={<>Builder <em>Scholars</em></>}
+          lede="An honorary seat in the BUILD Ventures studio for 100 of the highest-potential Christian high school juniors and seniors in the country, building real companies shoulder to shoulder with proven Christian founders."
+        />
 
-      <section className={`${styles.stats} keep-dark`}>
-        {STATS.map((s, i) => (
-          <div key={s.t} data-reveal style={{ '--d': i } as React.CSSProperties}>
-            <b>{s.big}</b>
-            <span>{s.t}</span>
-          </div>
-        ))}
-      </section>
+        <section className={`${styles.stats} keep-dark`}>
+          {STATS.map((s, i) => (
+            <div key={s.t} data-reveal style={{ '--d': i } as React.CSSProperties}>
+              <b>{s.big}</b>
+              <span>{s.t}</span>
+            </div>
+          ))}
+        </section>
+      </div>
 
       <Section n="01" label="What scholars get" title={<>Learn by <em>building.</em></>}>
         <ol className={styles.needs}>
