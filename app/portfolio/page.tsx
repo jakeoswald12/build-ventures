@@ -17,11 +17,7 @@ export default function PortfolioPage() {
   return (
     <Page>
       <PageHero
-        title={
-          <>
-            Port<em>folio</em>
-          </>
-        }
+        title="Portfolio"
         lede="Companies built in the studio by proven founders and the students who work alongside them."
       />
 

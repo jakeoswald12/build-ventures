@@ -13,7 +13,7 @@ export default function TeamPage() {
   return (
     <Page>
       <PageHero
-        title="Team"
+        title={<>Meet the <em>Team</em></>}
         lede="Some of the best founders, operators and investors in the country, missionally aligned and working alongside the students we serve."
       />
 
