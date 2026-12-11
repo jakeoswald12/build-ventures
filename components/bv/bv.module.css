@@ -240,8 +240,7 @@
 .indexFlow { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.32em; row-gap: 0.04em; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(2.6rem, 6.4vw, 7rem); line-height: 0.95; }
 .indexFlow li { display: inline-flex; align-items: baseline; transition: opacity 0.35s, color 0.3s; }
 .indexFlow li:not(:last-child)::after { content: '/'; font-weight: 300; color: var(--faint); margin-left: 0.32em; }
-/* No slash before "See more" or a trailing note; every real name keeps its slash. */
-.indexFlow li:has(+ .indexMore)::after,
+/* A slash before "See more" too, but none before a trailing note. */
 .indexFlow li:has(+ .indexAfter)::after { content: none; }
 .indexFlow li[data-dim] { opacity: 0.22; }
 /* Home ecosystem: names at the spotlight stage-title size. */

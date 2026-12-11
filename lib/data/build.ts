@@ -342,8 +342,8 @@ export const WALL_NEEDS_PHOTOS = WALL_ALL.filter((v) => !v.image).map((v) => v.n
 
 const ECOSYSTEM_ORDER = [
   "Sovereign's Capital", 'Praxis', 'Faith Driven Entrepreneur', "Solving the World's Greatest Problems", 'Fireroad', 'Wave Ventures',
-  'Mission 3A', '11 Tribes', 'Keystone Capital', 'Waterstone Impact Fund', 'Missional Labs',
-  'Stackhouse Ventures', "The Lion's Den", 'Convene', 'C12', 'Christian Economic Forum', 'Our Appologies', 'Startup Garage', 'Commissioned',
+  'Mission 3A', '11 Tribes', 'Keystone Capital', 'Waterstone Impact Fund', 'Missional Labs', 'Convene', 'C12',
+  'Stackhouse Ventures', "The Lion's Den", 'Christian Economic Forum', 'Our Appologies', 'Startup Garage', 'Commissioned',
 ]
 /** Shorter names for the home page list. */
 const ECOSYSTEM_LABELS: Record<string, string> = { "Solving the World's Greatest Problems": 'Solving.com', 'Faith Driven Entrepreneur': 'FDE' }
