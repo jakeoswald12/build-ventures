@@ -387,7 +387,7 @@
 
 /* ── Ways in ───────────────────────────────────────────────────────────── */
 .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
-.way { display: flex; flex-direction: column; gap: 22px; padding: clamp(22px, 3vw, 40px); min-height: 560px; text-decoration: none; transition: transform 0.5s var(--ease); }
+.way { display: flex; flex-direction: column; gap: 22px; padding: clamp(22px, 3vw, 40px); text-decoration: none; transition: transform 0.5s var(--ease); }
 .way:hover { transform: translateY(-6px); }
 .wayInk { background: var(--ink); color: var(--bone); --soft: #a3a19a; outline: 1px solid rgba(255, 255, 255, 0.24); outline-offset: -1px; }
 .waySignal { background: var(--signal); color: var(--ink); --soft: rgba(14, 14, 12, 0.7); }
@@ -397,7 +397,7 @@
 .wayStats span { display: flex; flex-direction: column; font-stretch: 72%; font-size: 0.78rem; text-transform: uppercase; line-height: 1.2; }
 .wayStats b { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 3vw, 3rem); line-height: 1; margin-bottom: 4px; }
 .wayText { color: var(--soft); max-width: 46ch; }
-.wayGo { margin-top: auto; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.6rem, 2.2vw, 2.2rem); }
+.wayGo { margin-top: auto; padding-top: 14px; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.6rem, 2.2vw, 2.2rem); }
 .way:hover .wayGo { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 @media (max-width: 860px) {
   .ways { grid-template-columns: 1fr; }
