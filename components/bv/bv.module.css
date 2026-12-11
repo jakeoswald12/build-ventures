@@ -617,7 +617,7 @@
 .fold { min-height: 100svh; display: flex; flex-direction: column; }
 .fold > header { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-top: clamp(96px, 11svh, 140px); padding-bottom: clamp(24px, 4svh, 48px); }
 .fold .pageTitle { font-size: clamp(4.5rem, min(21vw, 30svh), 22rem); margin-top: 0; }
-.fold .pageTitle.pageTitleOne { font-size: clamp(3rem, min(17.6vw, 30svh), 22rem); white-space: nowrap; }
+.fold .pageTitle.pageTitleOne { font-size: clamp(2.6rem, min(15vw, 26svh), 19rem); white-space: nowrap; }
 .fold .stats div { padding-block: clamp(18px, 3.4svh, 44px); }
 .fold .stats b { font-size: clamp(3.4rem, min(9vw, 13svh), 9rem); }
 
