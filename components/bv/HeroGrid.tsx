@@ -7,7 +7,6 @@ import styles from './hero.module.css'
 const SLOGAN = 'Proven founders + brilliant students = world-changing companies'
 /** The equation's sum, typed in on load; the first word is the accent. */
 const SUM = 'World-changing companies'
-const SUM_ACCENT = 'World-changing'.length
 
 /**
  * The table: an 11 × 8 grid of small cards, thick in the bottom-right corner and
@@ -247,17 +246,10 @@ export function HeroGrid() {
           {project ? (
             <p className={styles.lineName}>{line}</p>
           ) : (
-            <div className={styles.eq}>
-              <i />
-              <span>Proven founders</span>
-              <i>+</i>
-              <span>Brilliant students</span>
-              <hr />
-              <b style={sum === null ? { opacity: 0 } : undefined}>
-                <em>{(sum ?? SUM).slice(0, SUM_ACCENT)}</em>
-                {(sum ?? SUM).slice(SUM_ACCENT)}
-              </b>
-            </div>
+            <p className={styles.eq}>
+              Proven founders <i>+</i> brilliant students <i>=</i>{' '}
+              <b style={sum === null ? { opacity: 0 } : undefined}>{sum ?? SUM}</b>
+            </p>
           )}
         </div>
 
