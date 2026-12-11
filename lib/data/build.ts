@@ -260,6 +260,11 @@ const GALLERY: Record<string, string[]> = {
   'Athletes Ocean': W('athletes-ocean', ['finals', 'takedown', 'scramble']),
   Unify: W('unify', ['lake', 'meadow']),
   'Waterside by Ulteum': W('waterside-by-ulteum', ['aerial', 'dock', 'kitchen', 'boat', 'courts', 'exterior']),
+  // From each company's own site (Dec 2026), for the home page's hover preview.
+  Overflow: ['overflow-1', 'overflow-2', 'overflow-3'].map((f) => `/images/build-ventures/wall/${f}.jpg`),
+  ShareYourStory: ['shareyourstory-1', 'shareyourstory-2'].map((f) => `/images/build-ventures/wall/${f}.jpg`),
+  PermCap: ['permcap-1'].map((f) => `/images/build-ventures/wall/${f}.jpg`),
+  Turn: ['turn-1'].map((f) => `/images/build-ventures/wall/${f}.jpg`),
 }
 
 export const PORTFOLIO: Venture[] = PORTFOLIO_NAMES.map((n) => {
@@ -276,18 +281,23 @@ const MORE = (f: string) => `/images/build-ventures/work/more/${f}.jpg`
 const WALLPIC = (name: string) => `/images/build-ventures/wall/${name}.jpg`
 const MORE_PHOTOS: Record<string, string[]> = {
   // Taken from each team's own website (Dec 2026).
-  'adoption-is-an-option': [WALLPIC('adoption-is-an-option-1')],
+  'adoption-is-an-option': [WALLPIC('adoption-is-an-option-1'), WALLPIC('adoption-is-an-option-2'), WALLPIC('adoption-is-an-option-3')],
+  burlebo: [WALLPIC('burlebo-1'), WALLPIC('burlebo-2'), WALLPIC('burlebo-3')],
+  minneoats: [WALLPIC('minneoats-1'), WALLPIC('minneoats-2'), WALLPIC('minneoats-3')],
+  'launch-kids': [WALLPIC('launch-1'), WALLPIC('launch-2'), WALLPIC('launch-3')],
+  evergreen: [WALLPIC('evergreen-1'), WALLPIC('evergreen-2')],
+  youversion: [WALLPIC('youversion-1'), WALLPIC('youversion-2'), WALLPIC('youversion-3')],
   velora: [WALLPIC('velora-1'), WALLPIC('velora-2'), WALLPIC('velora-3')],
-  stratofied: [WALLPIC('stratofied-1'), WALLPIC('stratofied-2')],
+  stratofied: [WALLPIC('stratofied-1'), WALLPIC('stratofied-2'), WALLPIC('stratofied-3')],
   heyzoe: [WALLPIC('heyzoe-1'), WALLPIC('heyzoe-2'), WALLPIC('heyzoe-3')],
-  array: [WALLPIC('array-1'), WALLPIC('array-2')],
+  array: [WALLPIC('array-1'), WALLPIC('array-2'), WALLPIC('array-3'), WALLPIC('array-4')],
   'bible-memory-project': [WALLPIC('bible-memory-project-1'), WALLPIC('bible-memory-project-2'), WALLPIC('bible-memory-project-3'), WALLPIC('bible-memory-project-4')],
-  'square-cow': [WALLPIC('square-cow-1'), WALLPIC('square-cow-2')],
-  nidus: [WALLPIC('nidus-1')],
-  tourcaddy: [MORE('tourcaddy-course')],
-  tektones: [MORE('tektones-box')],
-  baxo: [MORE('baxo-desk')],
-  'regent-bank': [MORE('regent-bank-building')],
+  'square-cow': [WALLPIC('square-cow-1'), WALLPIC('square-cow-2'), WALLPIC('square-cow-3'), WALLPIC('square-cow-4')],
+  nidus: [WALLPIC('nidus-1'), WALLPIC('nidus-2'), WALLPIC('nidus-3')],
+  tourcaddy: [MORE('tourcaddy-course'), WALLPIC('tourcaddy-1'), WALLPIC('tourcaddy-2')],
+  tektones: [MORE('tektones-box'), WALLPIC('tektones-1'), WALLPIC('tektones-2')],
+  baxo: [MORE('baxo-desk'), WALLPIC('baxo-1'), WALLPIC('baxo-2')],
+  'regent-bank': [MORE('regent-bank-building'), WALLPIC('regent-bank-1'), WALLPIC('regent-bank-2')],
 }
 
 /**
