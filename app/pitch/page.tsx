@@ -76,7 +76,7 @@ export default function PitchPage() {
       </Section>
 
       <Section id="how" n="02" label="How it works" title={<>From idea <em>to Boulder.</em></>}>
-        <ol className={styles.timeline} style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
+        <ol className={`${styles.timeline} ${styles.timeline4}`}>
           {STEPS.map((s, i) => (
             <li key={s.t} data-reveal style={d(i)}>
               <span>{pad(i + 1)}</span>

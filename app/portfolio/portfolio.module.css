@@ -1,0 +1,16 @@
+/* Portfolio: copy on the left, the product on the right, one company per section. */
+.row { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+@media (max-width: 900px) { .row { grid-template-columns: 1fr; } }
+.copy { display: grid; gap: clamp(18px, 2.4vw, 28px); }
+.line { font-size: clamp(1.3rem, 2.2vw, 2rem); line-height: 1.2; font-weight: 600; max-width: 24ch; }
+.what { color: var(--soft); max-width: 52ch; font-size: clamp(1rem, 1.2vw, 1.12rem); }
+.points { border-top: 2px solid var(--fg); }
+.points div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.points dt { font-stretch: 72%; font-size: 0.8rem; text-transform: uppercase; color: var(--soft); padding-top: 3px; }
+.points dd { margin: 0; }
+@media (max-width: 520px) { .points div { grid-template-columns: 1fr; gap: 2px; } }
+/* Photography is black and white until you touch it (as on the rest of the site). */
+.shot { margin: 0; background: #0e0e0c; border: 1px solid var(--line); overflow: hidden; aspect-ratio: 16 / 10; }
+.shot img, .shot svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot img { filter: grayscale(1); transition: filter 0.6s var(--ease), transform 1.2s var(--ease); }
+.shot:hover img { filter: none; transform: scale(1.015); }

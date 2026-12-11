@@ -1,0 +1,169 @@
+/* Tailwind v4 preflight, scoped to the Builder's Quotient (.bq) so it never touches the rest of the BUILD site. Generated from node_modules/tailwindcss/preflight.css. */
+@layer base {
+:where(.bq) *, :where(.bq) ::after, :where(.bq) ::before, :where(.bq) ::backdrop, :where(.bq) ::file-selector-button {
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+  border: 0 solid; 
+}
+:where(.bq), :where(.bq) {
+  line-height: 1.5; 
+  -webkit-text-size-adjust: 100%; 
+  tab-size: 4; 
+  font-family: --theme(
+    --default-font-family,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    'Noto Sans',
+    Arial,
+    sans-serif,
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Segoe UI Symbol',
+    'Noto Color Emoji'
+  ); 
+  font-feature-settings: --theme(--default-font-feature-settings, normal); 
+  font-variation-settings: --theme(--default-font-variation-settings, normal); 
+  -webkit-tap-highlight-color: transparent; 
+}
+:where(.bq) hr {
+  height: 0; 
+  color: inherit; 
+  border-top-width: 1px; 
+}
+:where(.bq) abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+  text-decoration: underline dotted;
+}
+:where(.bq) h1, :where(.bq) h2, :where(.bq) h3, :where(.bq) h4, :where(.bq) h5, :where(.bq) h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+:where(.bq) a {
+  color: inherit;
+  -webkit-text-decoration: inherit;
+  text-decoration: inherit;
+}
+:where(.bq) b, :where(.bq) strong {
+  font-weight: bolder;
+}
+:where(.bq) code, :where(.bq) kbd, :where(.bq) samp, :where(.bq) pre {
+  font-family: --theme(
+    --default-mono-font-family,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    'Liberation Mono',
+    'Courier New',
+    monospace
+  ); 
+  font-feature-settings: --theme(--default-mono-font-feature-settings, normal); 
+  font-variation-settings: --theme(--default-mono-font-variation-settings, normal); 
+  font-size: 1em; 
+}
+:where(.bq) small {
+  font-size: 80%;
+}
+:where(.bq) sub, :where(.bq) sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+:where(.bq) sub {
+  bottom: -0.25em;
+}
+:where(.bq) sup {
+  top: -0.5em;
+}
+:where(.bq) table {
+  text-indent: 0; 
+  border-color: inherit; 
+  border-collapse: collapse; 
+}
+:where(.bq) :-moz-focusring:where(:not(iframe)) {
+  outline: auto;
+}
+:where(.bq) progress {
+  vertical-align: baseline;
+}
+:where(.bq) summary {
+  display: list-item;
+}
+:where(.bq) ol, :where(.bq) ul, :where(.bq) menu {
+  list-style: none;
+}
+:where(.bq) img, :where(.bq) svg, :where(.bq) video, :where(.bq) canvas, :where(.bq) audio, :where(.bq) iframe, :where(.bq) embed, :where(.bq) object {
+  display: block; 
+  vertical-align: middle; 
+}
+:where(.bq) img, :where(.bq) video {
+  max-width: 100%;
+  height: auto;
+}
+:where(.bq) button, :where(.bq) input, :where(.bq) select, :where(.bq) optgroup, :where(.bq) textarea, :where(.bq) ::file-selector-button {
+  font: inherit; 
+  font-feature-settings: inherit; 
+  font-variation-settings: inherit; 
+  letter-spacing: inherit; 
+  color: inherit; 
+  border-radius: 0; 
+  background-color: transparent; 
+  opacity: 1; 
+}
+:where(.bq) :where(select:is([multiple], :where(.bq) [size])) optgroup {
+  font-weight: bolder;
+}
+:where(.bq) :where(select:is([multiple], :where(.bq) [size])) optgroup option {
+  padding-inline-start: 20px;
+}
+:where(.bq) ::file-selector-button {
+  margin-inline-end: 4px;
+}
+:where(.bq) ::placeholder {
+  opacity: 1;
+}
+@supports (not (-webkit-appearance: -apple-pay-button))  or
+  (contain-intrinsic-size: 1px) {:where(.bq) ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+  }}
+:where(.bq) textarea {
+  resize: vertical;
+}
+:where(.bq) ::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+:where(.bq) ::-webkit-date-and-time-value {
+  min-height: 1lh; 
+  text-align: inherit; 
+}
+:where(.bq) ::-webkit-datetime-edit {
+  display: inline-flex;
+}
+:where(.bq) ::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+:where(.bq) ::-webkit-datetime-edit, :where(.bq) ::-webkit-datetime-edit-year-field, :where(.bq) ::-webkit-datetime-edit-month-field, :where(.bq) ::-webkit-datetime-edit-day-field, :where(.bq) ::-webkit-datetime-edit-hour-field, :where(.bq) ::-webkit-datetime-edit-minute-field, :where(.bq) ::-webkit-datetime-edit-second-field, :where(.bq) ::-webkit-datetime-edit-millisecond-field, :where(.bq) ::-webkit-datetime-edit-meridiem-field {
+  padding-block: 0;
+}
+:where(.bq) ::-webkit-calendar-picker-indicator {
+  line-height: 1;
+}
+:where(.bq) :-moz-ui-invalid {
+  box-shadow: none;
+}
+:where(.bq) button, :where(.bq) input:where([type='button'], :where(.bq) [type='reset'], :where(.bq) [type='submit']), :where(.bq) ::file-selector-button {
+  appearance: button;
+}
+:where(.bq) ::-webkit-inner-spin-button, :where(.bq) ::-webkit-outer-spin-button {
+  height: auto;
+}
+:where(.bq) [hidden]:where(:not([hidden='until-found'])) {
+  display: none !important;
+}
+}

@@ -23,14 +23,21 @@ function Wordmark() {
 export function SiteHeader() {
   const path = usePathname();
 
-  // Readouts carry their own header.
+  // Readouts carry their own header; the BQ exam, its results and its review tool run full screen.
   if (path?.startsWith("/readouts")) return null;
+  if (/^\/bq\/(assess|results|review)(\/|$)/.test(path ?? "")) return null;
+  const bq = path === "/bq" || path?.startsWith("/bq/");
 
   return (
     <>
       <Wordmark />
       <FullscreenSwitch />
       <ThemeSwitch />
+      {bq ? (
+        <Link className={styles.barCta} href="/bq/assess/overview">
+          Take the BQ
+        </Link>
+      ) : null}
       {path === '/pitch' ? (
         <a className={styles.barCta} href="#guide">
           How to win

@@ -1,0 +1,88 @@
+/* The Builder's Quotient's own strip under BUILD's top bar, and its legal row. In BUILD's type. */
+.strip {
+  padding: 74px var(--pad) 0;
+}
+.stripIn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.brand svg {
+  width: 26px;
+  height: 26px;
+}
+.links {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 28px);
+  font-stretch: 72%;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.links a {
+  text-decoration: none;
+}
+.links a:hover,
+.links a[aria-current] {
+  color: var(--signal);
+}
+@media (max-width: 640px) {
+  .hideSm {
+    display: none;
+  }
+}
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+  padding: 18px var(--pad);
+  background: #0e0e0c;
+  color: #a3a19a;
+  border-top: 1px solid rgba(236, 234, 227, 0.16);
+  font-stretch: 72%;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+.legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.legal a {
+  text-decoration: none;
+}
+.legal a:hover {
+  color: var(--signal);
+}
+.legalBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+}
+.legalBrand svg {
+  width: 18px;
+  height: 18px;
+}
+/* A page hero straight after the strip doesn't need room for the top bar again. */
+.strip + :global(header),
+.strip + * > :global(header:first-child) {
+  padding-top: clamp(40px, 6vw, 72px);
+}
