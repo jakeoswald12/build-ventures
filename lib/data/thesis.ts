@@ -34,7 +34,6 @@ export const SECTIONS = [
   { id: 'philosophy', title: 'Philosophy' },
   { id: 'model', title: 'Model' },
   { id: 'opportunities', title: 'Opportunities' },
-  { id: 'projects', title: 'Projects' },
   { id: 'flywheel', title: 'Flywheel' },
   { id: 'involved', title: 'Get involved' },
 ] as const

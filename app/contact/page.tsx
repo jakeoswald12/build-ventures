@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: 'Contact', description: 'Build with B
 export default function ContactPage() {
   return (
     <Page>
-      <PageHero label="(Index) Contact" meta={['Founders', 'Investors', 'Schools', 'Students']} title="Say hello" lede="Founders, investors, schools, students and partners: tell us a little about you and we'll be in touch." />
+      <PageHero label="(Index) Contact" meta={['Founders', 'Investors', 'Schools', 'Students']} title="Get involved" lede="Founders, investors, schools, students and partners: tell us a little about you and we'll be in touch." />
       <Section n="01" label="Partner with us">
         <div className={styles.split}>
           <div className={styles.splitSide} data-reveal>

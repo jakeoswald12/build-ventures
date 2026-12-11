@@ -12,7 +12,6 @@ import {
   OPPORTUNITIES,
   OVERVIEW,
   PHILOSOPHY,
-  PROJECTS,
   REQUESTS,
   SECTIONS,
   THESIS_SUMMARY,
@@ -82,11 +81,7 @@ export default function ThesisPage() {
           <Paragraphs items={OPPORTUNITIES} />
         </ThesisSection>
 
-        <ThesisSection id="projects">
-          <Paragraphs items={PROJECTS} />
-        </ThesisSection>
-
-        <ThesisSection id="flywheel" tone="paper">
+        <ThesisSection id="flywheel">
           <div className="flywheelRow">
             <figure data-reveal>
               <Flywheel />
