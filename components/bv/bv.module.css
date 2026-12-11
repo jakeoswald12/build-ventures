@@ -640,6 +640,8 @@
    Dark mode keeps them exactly as they were. */
 :global(html:not(.readout-dark)) .ink { --fg: var(--ink); --bg: var(--bone); --soft: var(--ink-2); --faint: var(--ink-3); --line: color-mix(in srgb, var(--ink) 14%, transparent); border-top: 1px solid var(--line); }
 :global(html:not(.readout-dark)) .stats { background: var(--bone); color: var(--ink); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+/* Right under a page hero, the hero's own bottom rule is the top line. */
+:global(html:not(.readout-dark)) header + .stats { border-top: 0; }
 :global(html:not(.readout-dark)) .stats div { border-color: var(--line); }
 :global(html:not(.readout-dark)) .stats span { color: var(--ink-2); }
 :global(html:not(.readout-dark)) .wayInk { background: var(--bone); color: var(--ink); --soft: var(--ink-2); outline-color: var(--ink); }
