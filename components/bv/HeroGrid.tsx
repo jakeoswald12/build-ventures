@@ -32,7 +32,7 @@ for (let r = 1; r <= ROWS; r++)
 
 /** A spot on the stage, in % of its width/height; pictures also carry an aspect ratio. */
 type Spot = { l: number; t: number; w: number }
-type Layout = { pics: (Spot & { a: number })[]; about: Spot; did: Spot; disc: Spot }
+type Layout = { pics: (Spot & { a: number })[]; text: Spot; disc: Spot }
 /**
  * Four arrangements of a project's pictures and words on hover, all kept clear
  * of the name in the top-left. Each project is given one (by its place in the
@@ -46,8 +46,7 @@ const LAYOUTS: Layout[] = [
       { l: 4, t: 60, w: 22, a: 3 / 2 },
       { l: 60, t: 56, w: 22, a: 3 / 2 },
     ],
-    about: { l: 29, t: 58, w: 24 },
-    did: { l: 29, t: 72, w: 24 },
+    text: { l: 29, t: 58, w: 24 },
     disc: { l: 85, t: 48, w: 13 },
   },
   {
@@ -57,9 +56,8 @@ const LAYOUTS: Layout[] = [
       { l: 22, t: 63, w: 20, a: 3 / 2 },
       { l: 77, t: 44, w: 18, a: 3 / 4 },
     ],
-    about: { l: 47, t: 50, w: 25 },
-    did: { l: 47, t: 64, w: 25 },
-    disc: { l: 47, t: 80, w: 25 },
+    text: { l: 47, t: 52, w: 25 },
+    disc: { l: 77, t: 85, w: 18 },
   },
   {
     pics: [
@@ -68,9 +66,8 @@ const LAYOUTS: Layout[] = [
       { l: 58, t: 29, w: 18, a: 1 },
       { l: 4, t: 62, w: 28, a: 3 / 2 },
     ],
-    about: { l: 36, t: 63, w: 22 },
-    did: { l: 80, t: 45, w: 17 },
-    disc: { l: 36, t: 81, w: 22 },
+    text: { l: 36, t: 63, w: 22 },
+    disc: { l: 80, t: 45, w: 17 },
   },
   {
     pics: [
@@ -79,8 +76,7 @@ const LAYOUTS: Layout[] = [
       { l: 76, t: 40, w: 21, a: 1 },
       { l: 30, t: 66, w: 24, a: 3 / 2 },
     ],
-    about: { l: 4, t: 57, w: 22 },
-    did: { l: 4, t: 71, w: 22 },
+    text: { l: 4, t: 58, w: 22 },
     disc: { l: 58, t: 76, w: 16 },
   },
 ]
@@ -196,12 +192,12 @@ function useScrambleIn(text: string) {
 }
 
 /**
- * The wall's load-in: cards appear one at a time, about 30 a second, in their
+ * The wall's load-in: cards appear one at a time, about 60 a second, in their
  * dealt order, and each waits for its own picture, so they never arrive in
  * batches as downloads finish. A card whose picture is slow is shown anyway
  * after a short wait so the run never stalls.
  */
-function useLoadIn(total: number, every = 33, patience = 700) {
+function useLoadIn(total: number, every = 16, patience = 700) {
   const ready = useRef<Set<number>>(new Set())
   const [count, setCount] = useState(0)
   useEffect(() => {
@@ -268,8 +264,8 @@ export function HeroGrid() {
   const pics = project ? previewOf(project) : []
   const layout = LAYOUTS[(active ?? 0) % LAYOUTS.length]
   const copy = project ? HERO_PROJECTS[project.name] : undefined
-  // Pictures first, then the three blocks of words, one step each.
-  const steps = pics.length + (copy ? 3 : 0)
+  // Pictures first, then the words, then the disciplines, one step each.
+  const steps = pics.length + (copy ? 2 : 0)
   const seen = useLoadIn(TILES.length)
   const line = useScramble(project ? project.name : '')
   const sum = useScrambleIn(SUM)
@@ -361,16 +357,11 @@ export function HeroGrid() {
             : null}
           {project && copy ? (
             <>
-              <p className={styles.copy} data-show={shown > pics.length ? '' : undefined} style={{ left: `${layout.about.l}%`, top: `${layout.about.t}%`, width: `${layout.about.w}%` }}>
-                <span>The company</span>
-                {copy.about}
-              </p>
-              <p className={styles.copy} data-show={shown > pics.length + 1 ? '' : undefined} style={{ left: `${layout.did.l}%`, top: `${layout.did.t}%`, width: `${layout.did.w}%` }}>
-                <span>What we did</span>
-                {copy.did}
-              </p>
-              <div className={styles.copy} data-show={shown > pics.length + 2 ? '' : undefined} style={{ left: `${layout.disc.l}%`, top: `${layout.disc.t}%`, width: `${layout.disc.w}%` }}>
-                <span>Disciplines</span>
+              <div className={styles.copy} data-show={shown > pics.length ? '' : undefined} style={{ left: `${layout.text.l}%`, top: `${layout.text.t}%`, width: `${layout.text.w}%` }}>
+                <p>{copy.about}</p>
+                <p>{copy.did}</p>
+              </div>
+              <div className={`${styles.copy} ${styles.disc}`} data-show={shown > pics.length + 1 ? '' : undefined} style={{ left: `${layout.disc.l}%`, top: `${layout.disc.t}%`, width: `${layout.disc.w}%` }}>
                 <ul>
                   {copy.disciplines.map((d) => (
                     <li key={d}>{d}</li>

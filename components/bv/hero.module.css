@@ -144,16 +144,12 @@
 .copy[data-show] {
   visibility: visible;
 }
-.copy > span {
-  display: block;
-  margin-bottom: 6px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--line);
-  font-stretch: 72%;
-  font-size: 0.72rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  color: var(--ink-2);
+/* The company, then what we did: two short paragraphs. */
+.copy p {
+  margin: 0;
+}
+.copy p + p {
+  margin-top: 0.7em;
 }
 .copy ul {
   margin: 0;
