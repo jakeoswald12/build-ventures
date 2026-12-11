@@ -61,7 +61,8 @@
 }
 /* Twinkle: one random card at a time eases into colour, holds, then eases back
    as the next one starts, so colour drifts across the wall. */
-.card[data-twinkle] img {
+.card[data-twinkle] img,
+.hero[data-colour] .card img {
   filter: none;
 }
 

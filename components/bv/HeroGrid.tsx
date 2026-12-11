@@ -179,6 +179,9 @@ function useTwinkle(count: number, running: boolean, lit = 3, every = 900) {
  * project's pictures click into place one at a time, in colour, and its name
  * types in where the line was.
  */
+/** Trial: every card in colour all the time, no twinkle. Set false to go back to grey cards that twinkle. */
+const ALL_COLOUR = true
+
 export function HeroGrid() {
   const [active, setActive] = useState<number | null>(null)
   const [shown, setShown] = useState(0)
@@ -187,7 +190,7 @@ export function HeroGrid() {
   const pics = project ? previewOf(project) : []
   const line = useScramble(project ? project.name : '')
   const sum = useScrambleIn(SUM)
-  const twinkle = useTwinkle(TILES.length, active === null)
+  const twinkle = useTwinkle(TILES.length, active === null && !ALL_COLOUR)
 
   useEffect(() => {
     if (timer.current) window.clearInterval(timer.current)
@@ -215,7 +218,7 @@ export function HeroGrid() {
   }
 
   return (
-    <section className={styles.hero} id="top" data-active={project ? '' : undefined}>
+    <section className={styles.hero} id="top" data-active={project ? '' : undefined} data-colour={ALL_COLOUR ? '' : undefined}>
       <div className={styles.stage}>
         <ul className={styles.wall} aria-label="Projects">
           {TILES.map((t, i) => {
