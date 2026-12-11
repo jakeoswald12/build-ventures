@@ -78,20 +78,9 @@ const posOf = (src: string, pos?: string) => pos ?? (src.includes('/readouts/') 
 
 type Tile = { p: number; src: string; pos?: string }
 
-/** How many cards the wall holds: the table's look (thick bottom-right, thinning to the top-left), not one per photograph. */
-const WALL_SIZE = 39
+/** How many cells the wall's shape is drawn with (thick bottom-right, thinning to the top-left). Its bottom row is then dropped and the rest shifted down one row. */
+const SHAPE_SIZE = 39
 
-/**
- * The wall's pictures, dealt round-robin (every project's cover first, then
- * second photos, and so on) so every project gets a card before any gets two,
- * and neighbours differ. No picture appears twice.
- */
-const TILES: Tile[] = (() => {
-  const decks = WALL.map((v, p) => [v.image, ...(v.gallery ?? [])].filter((x): x is string => !!x).map((src, k) => ({ p, src, pos: k === 0 ? posOf(src, v.pos) : posOf(src) })))
-  const dealt: Tile[] = []
-  for (let k = 0; decks.some((d) => d[k]); k++) for (const d of decks) if (d[k]) dealt.push(d[k])
-  return dealt.slice(0, Math.min(WALL_SIZE, CANDIDATES.length))
-})()
 /** Cells Jake asked to always hold a card: columns D and F, fourth row up; columns A and C, second row up. */
 const FORCED: [number, number][] = [
   [4, 5],
@@ -104,9 +93,23 @@ const CELLS = [
   ...[...CANDIDATES]
     .filter((x) => !FORCED.some(([c, r]) => c === x.cell[0] && r === x.cell[1]))
     .sort((a, b) => b.score - a.score)
-    .slice(0, TILES.length - FORCED.length)
+    .slice(0, SHAPE_SIZE - FORCED.length)
     .map((x) => x.cell),
 ]
+  // Drop the bottom row and move everything else down one, so the wall holds one card per project (plus one).
+  .filter(([, r]) => r < ROWS)
+  .map(([c, r]) => [c, r + 1] as [number, number])
+/**
+ * The wall's pictures, dealt round-robin (every project's cover first, then
+ * second photos, and so on) so every project gets a card before any gets two,
+ * and neighbours differ. No picture appears twice.
+ */
+const TILES: Tile[] = (() => {
+  const decks = WALL.map((v, p) => [v.image, ...(v.gallery ?? [])].filter((x): x is string => !!x).map((src, k) => ({ p, src, pos: k === 0 ? posOf(src, v.pos) : posOf(src) })))
+  const dealt: Tile[] = []
+  for (let k = 0; decks.some((d) => d[k]); k++) for (const d of decks) if (d[k]) dealt.push(d[k])
+  return dealt.slice(0, CELLS.length)
+})()
 /** One focusable card per project, for keyboards. */
 const FIRST = new Set(WALL.map((_, p) => TILES.findIndex((t) => t.p === p)))
 
