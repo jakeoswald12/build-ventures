@@ -41,47 +41,43 @@ type Layout = { pics: (Spot & { a: number })[]; text: Spot; disc: Spot }
 const LAYOUTS: Layout[] = [
   {
     pics: [
-      { l: 61, t: 4, w: 16, a: 3 / 4 },
-      { l: 80, t: 8, w: 18, a: 1 },
-      { l: 4, t: 60, w: 22, a: 3 / 2 },
-      { l: 60, t: 56, w: 22, a: 3 / 2 },
+      { l: 40, t: 5, w: 22, a: 3 / 4 },
+      { l: 66, t: 5, w: 30, a: 3 / 2 },
+      { l: 66, t: 54, w: 20, a: 3 / 2 },
     ],
-    text: { l: 29, t: 58, w: 24 },
-    disc: { l: 85, t: 48, w: 13 },
+    text: { l: 5, t: 58, w: 25 },
+    disc: { l: 40, t: 72, w: 14 },
   },
   {
     pics: [
-      { l: 64, t: 6, w: 24, a: 3 / 2 },
-      { l: 5, t: 56, w: 15, a: 3 / 4 },
-      { l: 22, t: 63, w: 20, a: 3 / 2 },
-      { l: 77, t: 44, w: 18, a: 3 / 4 },
+      { l: 4, t: 52, w: 26, a: 3 / 2 },
+      { l: 57, t: 6, w: 18, a: 1 },
+      { l: 78, t: 30, w: 18, a: 3 / 4 },
     ],
-    text: { l: 47, t: 52, w: 25 },
-    disc: { l: 77, t: 85, w: 18 },
+    text: { l: 36, t: 60, w: 25 },
+    disc: { l: 38, t: 12, w: 14 },
   },
   {
     pics: [
-      { l: 58, t: 3, w: 20, a: 3 / 2 },
-      { l: 80, t: 3, w: 17, a: 3 / 4 },
-      { l: 58, t: 29, w: 18, a: 1 },
-      { l: 4, t: 62, w: 28, a: 3 / 2 },
+      { l: 38, t: 4, w: 30, a: 3 / 2 },
+      { l: 74, t: 4, w: 22, a: 3 / 4 },
+      { l: 40, t: 54, w: 20, a: 1 },
     ],
-    text: { l: 36, t: 63, w: 22 },
-    disc: { l: 80, t: 45, w: 17 },
+    text: { l: 68, t: 74, w: 26 },
+    disc: { l: 6, t: 60, w: 14 },
   },
   {
     pics: [
-      { l: 72, t: 4, w: 25, a: 3 / 2 },
-      { l: 57, t: 36, w: 16, a: 3 / 4 },
-      { l: 76, t: 40, w: 21, a: 1 },
-      { l: 30, t: 66, w: 24, a: 3 / 2 },
+      { l: 6, t: 54, w: 24, a: 3 / 2 },
+      { l: 62, t: 5, w: 34, a: 3 / 2 },
+      { l: 72, t: 62, w: 16, a: 1 },
     ],
-    text: { l: 4, t: 58, w: 22 },
-    disc: { l: 58, t: 76, w: 16 },
+    text: { l: 36, t: 8, w: 22 },
+    disc: { l: 40, t: 66, w: 14 },
   },
 ]
 /** Every project shows three or four pictures on hover. */
-const MAX_PICS = 4
+const MAX_PICS = 3
 const MIN_PICS = 3
 
 /** Website captures from the readouts are cropped from the top; photos from the middle. */
