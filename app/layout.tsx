@@ -6,7 +6,7 @@ import './globals.css'
 
 const sans = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-sans' })
 
-const THEME = `try{if(localStorage.getItem('readout-theme')==='dark')document.documentElement.classList.add('readout-dark')}catch(e){}`
+const THEME = `var t;try{t=localStorage.getItem('readout-theme')}catch(e){}if(t!=='light')document.documentElement.classList.add('readout-dark')`
 
 const DESCRIPTION = 'Proven founders + brilliant students = great companies. BUILD Ventures is a venture studio for the Kingdom economy.'
 

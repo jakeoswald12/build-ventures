@@ -46,12 +46,12 @@ const watchTheme = (cb: () => void) => {
   return () => o.disconnect();
 };
 
-/** Light / dark switch. Shared with the readouts, and remembered in this browser. */
+/** Light / dark switch. Dark unless this browser chose light. Shared with the readouts, and remembered in this browser. */
 export function ThemeSwitch() {
   const dark = useSyncExternalStore(
     watchTheme,
     () => document.documentElement.classList.contains("readout-dark"),
-    () => false,
+    () => true,
   );
   const flip = () => {
     const d = document.documentElement.classList.toggle("readout-dark");

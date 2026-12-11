@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   },
 };
 
-const THEME = `try{if(localStorage.getItem('readout-theme')==='dark')document.documentElement.classList.add('readout-dark')}catch(e){}`;
+const THEME = `var t;try{t=localStorage.getItem('readout-theme')}catch(e){}if(t!=='light')document.documentElement.classList.add('readout-dark')`;
 
 export default function ReadoutsLayout({
   children,
