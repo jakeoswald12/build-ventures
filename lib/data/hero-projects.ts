@@ -165,4 +165,55 @@ export const HERO_PROJECTS: Record<string, HeroProject> = {
     disciplines: ['Marketing', 'Content', 'Research'],
     draft: true,
   },
+  'Noble Joe Coffee': {
+    about: 'An Austin coffee company that serves from a restored 1947 truck.',
+    did: TBD,
+    disciplines: ['Marketing', 'Branding', 'Content'],
+    draft: true,
+  },
+  Fundify: {
+    about: 'An app that invests a set amount each month into vetted startups.',
+    did: TBD,
+    disciplines: ['Marketing', 'Research', 'Content'],
+    draft: true,
+  },
+  Gloo: {
+    about: 'A technology platform for churches and ministries, with applied AI.',
+    did: 'ACU students won its AI Hackathon two years running, and Gloo partners on the pitch competition.',
+    disciplines: ['AI', 'Software Dev', 'Pitching'],
+    draft: true,
+  },
+  Importal: {
+    about: 'Software that helps companies import goods and stay compliant with customs.',
+    did: TBD,
+    disciplines: ['Research', 'Sales', 'Marketing'],
+    draft: true,
+  },
+  Poetic: {
+    about: 'AI that turns complex business processes into software that runs like code.',
+    did: TBD,
+    disciplines: ['Research', 'Strategy', 'Software Dev'],
+    draft: true,
+  },
+  vDNA: {
+    about: 'A digital identity protocol that registers a person’s face and voice, so they’re paid when AI uses their likeness.',
+    did: 'Students worked on its research, strategy and software in spring 2026.',
+    disciplines: ['Research', 'Strategy', 'Software Dev'],
+  },
+  'The Golf House': {
+    about: 'An indoor golf simulator club in Midlothian, Texas.',
+    did: TBD,
+    disciplines: ['Marketing', 'Web Design', 'Content'],
+    draft: true,
+  },
+  Crowdi: {
+    about: 'Ads made by the crowd and funded by the crowd, run on TikTok.',
+    did: 'Built in the studio; its first ad, The Girl in the Middle, ran for Adoption Is An Option.',
+    disciplines: ['Software Dev', 'Video', 'Marketing'],
+  },
+  Redline: {
+    about: 'AI QA/QC for architecture teams: it checks drawing sets and fills in code reviews.',
+    did: 'Built in the studio, and in development now.',
+    disciplines: ['AI', 'Software Dev', 'Design'],
+  },
 }

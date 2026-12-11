@@ -321,7 +321,22 @@ const WALL_FROM_PORTFOLIO: Venture[] = WALL_PORTFOLIO.map((n) => PORTFOLIO.find(
     const photos = [v.image, ...(v.gallery ?? [])].filter(isPhoto)
     return { ...v, image: photos[0], gallery: photos.slice(1) }
   })
-export const WALL: Venture[] = [...WALL_ALL, ...WALL_FROM_PORTFOLIO].filter((v) => v.image)
+/** Studio projects added to the wall directly, with photos from each company's own site (Dec 2026). */
+const WP = (n: string, k: number) => Array.from({ length: k }, (_, i) => WALLPIC(`${n}-${i + 1}`))
+const WALL_EXTRA: Venture[] = [
+  { name: 'Noble Joe Coffee', href: 'https://www.noblejoe.com', photos: WP('noble-joe', 3) },
+  { name: 'Fundify', href: 'https://www.fundify.com', photos: WP('fundify', 3) },
+  { name: 'Gloo', href: 'https://gloo.com', photos: ['/images/build-ventures/spotlight/connor-6.jpg', ...WP('gloo', 2)] },
+  { name: 'Importal', href: 'https://importal.ai', photos: WP('importal', 3) },
+  { name: 'Poetic', href: 'https://poetic.com', photos: WP('poetic', 3) },
+  { name: 'vDNA', photos: WP('vdna', 3) },
+  { name: 'The Golf House', href: 'https://www.thegolfhousetx.com', photos: WP('golf-house', 3) },
+  { name: 'Crowdi', href: '/portfolio', photos: WP('crowdi', 3) },
+  { name: 'Redline', href: '/portfolio', photos: WP('redline', 3) },
+].map(({ name, href, photos }) => ({ name, label: name, href, image: photos[0], gallery: photos.slice(1) }))
+/** Projects Jake took off the wall. */
+const WALL_HIDDEN = new Set(['PermCap', 'Turn', 'Venture Forge'])
+export const WALL: Venture[] = [...WALL_ALL, ...WALL_FROM_PORTFOLIO, ...WALL_EXTRA].filter((v) => v.image && !WALL_HIDDEN.has(v.name))
 /** Teams in the Other Projects card that still need product photographs before they can join the wall. */
 export const WALL_NEEDS_PHOTOS = WALL_ALL.filter((v) => !v.image).map((v) => v.name)
 

@@ -99,6 +99,15 @@ const CELLS = [
   // Drop the bottom row and move everything else down one, so the wall holds one card per project (plus one).
   .filter(([, r]) => r < ROWS)
   .map(([c, r]) => [c, r + 1] as [number, number])
+  // Cells added after the shift (column, row from the top): bottom row column 4; the last column in the
+  // 5th, 6th and 4th rows up; and column 9 in the 3rd row up, so every project gets one card.
+  .concat([
+    [4, 8],
+    [11, 4],
+    [11, 3],
+    [11, 5],
+    [9, 6],
+  ] as [number, number][])
 /**
  * The wall's pictures, dealt round-robin (every project's cover first, then
  * second photos, and so on) so every project gets a card before any gets two,
