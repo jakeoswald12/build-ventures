@@ -81,3 +81,6 @@
   .sdPhone .sdSub { font-size: 11px; }
   .sdPhone .sdLabel { font-size: 9px; }
 }
+
+/* Light mode: the map's pop-up card is white with an ink hairline. */
+:global(html:not(.readout-dark)) .mapCard { background: var(--bone); color: var(--ink); outline: 1px solid var(--ink); outline-offset: -1px; }

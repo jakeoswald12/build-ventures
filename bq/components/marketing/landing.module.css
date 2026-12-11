@@ -45,3 +45,10 @@
 
 .answer { margin: 0 0 clamp(20px, 3vw, 32px) 66px; max-width: 60ch; color: var(--soft); font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
 @media (max-width: 760px) { .answer { margin-left: 0; } }
+
+/* Light mode: the sample profile is a white sheet with ink hairlines. */
+:global(html:not(.readout-dark)) .sheet { background: var(--bone); color: var(--ink); border-color: var(--ink); }
+:global(html:not(.readout-dark)) .sheetHead, :global(html:not(.readout-dark)) .sheetArch, :global(html:not(.readout-dark)) .matches, :global(html:not(.readout-dark)) .traits { border-color: var(--line); }
+:global(html:not(.readout-dark)) .matches > div + div, :global(html:not(.readout-dark)) .traits li { border-color: var(--line); }
+:global(html:not(.readout-dark)) .k, :global(html:not(.readout-dark)) .archLine, :global(html:not(.readout-dark)) .matchCo, :global(html:not(.readout-dark)) .sheetFoot { color: var(--ink-2); }
+:global(html:not(.readout-dark)) .stats3 div { border-color: var(--line); }

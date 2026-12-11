@@ -448,3 +448,19 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Light mode is all light: the footer and the phone menu sit on white too. */
+:global(html:not(.readout-dark)) .footer,
+:global(html:not(.readout-dark)) .sheet { background: var(--bone); color: var(--ink); }
+:global(html:not(.readout-dark)) .footer { border-top: 1px solid var(--line); }
+:global(html:not(.readout-dark)) .footCta,
+:global(html:not(.readout-dark)) .sheetLinks a { border-color: var(--line); }
+:global(html:not(.readout-dark)) .footer .outline { -webkit-text-stroke-color: var(--ink); }
+:global(html:not(.readout-dark)) .pill:hover { background: var(--ink); color: var(--bone); }
+:global(html:not(.readout-dark)) .pillGhost { color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 40%, transparent); }
+:global(html:not(.readout-dark)) .pillGhost:hover { background: var(--ink); color: var(--bone); }
+:global(html:not(.readout-dark)) .footText a,
+:global(html:not(.readout-dark)) .sheetTop button { color: var(--ink); }
+:global(html:not(.readout-dark)) .footLabel,
+:global(html:not(.readout-dark)) .footText,
+:global(html:not(.readout-dark)) .footCopy { color: var(--ink-2); }

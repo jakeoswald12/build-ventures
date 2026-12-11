@@ -248,3 +248,7 @@ ul.copy li::before {
     display: none;
   }
 }
+
+/* Light mode: a logo card is a pale tile with the logo in ink. */
+:global(html:not(.readout-dark)) .picLogo { background: color-mix(in srgb, var(--ink) 7%, var(--bone)); }
+:global(html:not(.readout-dark)) .picLogo i { background: var(--ink); }

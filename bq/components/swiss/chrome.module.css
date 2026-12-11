@@ -86,3 +86,7 @@
 .strip + * > :global(header:first-child) {
   padding-top: clamp(40px, 6vw, 72px);
 }
+
+/* Light mode: the legal strip is white too. */
+:global(html:not(.readout-dark)) .legal { background: var(--bone); color: var(--ink-2); border-top-color: var(--line); }
+:global(html:not(.readout-dark)) .legalBrand { color: var(--ink); }
