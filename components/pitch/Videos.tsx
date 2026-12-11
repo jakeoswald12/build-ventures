@@ -3,9 +3,10 @@
 import { useState } from 'react'
 import styles from './videos.module.css'
 
-type Video = { id: string; title: string; sub: string }
+/** A YouTube video (id) or a self-hosted file (src, with a poster image). */
+type Video = { id: string; title: string; sub: string; src?: string; poster?: string }
 
-const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+const thumb = (v: Video) => v.poster ?? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`
 
 /**
  * One big player with a row of thumbnails under it. The player shows the
@@ -19,7 +20,9 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
   return (
     <div className={styles.gallery}>
       <div className={styles.player}>
-        {playing ? (
+        {playing && v.src ? (
+          <video key={v.id} src={v.src} poster={v.poster} controls autoPlay playsInline />
+        ) : playing ? (
           <iframe
             key={v.id}
             src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
@@ -30,7 +33,7 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
         ) : (
           <button type="button" className={styles.poster} onClick={() => setPlaying(true)} aria-label={`Play ${v.title}: ${v.sub}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={thumb(v.id)} alt="" />
+            <img src={thumb(v)} alt="" />
             <span className={styles.play} aria-hidden="true">▶</span>
             <span className={styles.posterCap}>
               <b>{v.title}</b>
@@ -52,7 +55,7 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
             >
               <span className={styles.thumbImg}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={thumb(x.id)} alt="" loading="lazy" />
+                <img src={thumb(x)} alt="" loading="lazy" />
               </span>
               <b>{x.title}</b>
               <span>{x.sub}</span>

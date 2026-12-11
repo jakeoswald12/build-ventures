@@ -24,7 +24,7 @@ export const STEPS = [
   { t: 'Get the guide', d: 'A teacher, coach or administrator fills out a short form to get the How to Win guide. Build teams of 1–8 juniors and seniors (we recommend 2–4), and enter as many teams as you like.' },
   { t: 'Workshop', d: 'A free, live online Pitch Workshop on Tue, Apr 6 with founders and investors from our network: how to tell your idea’s story in two minutes.' },
   { t: 'Submit', d: 'Pitch the customer, problem, solution, plan and revenue in two minutes or less. A teacher uploads each team’s video and roster between Apr 1 and Apr 18.' },
-  { t: 'Win', d: 'Ten schools win $2,500 each, and every student on the top ten teams is invited to become a Builder Scholar and to compete at the Gloo AI Hackathon in Boulder.' },
+  { t: 'Win', d: '10 schools win $2,500 each and are invited to compete at the 2027 Gloo AI Hackathon in Boulder, Colorado.' },
 ]
 
 export const TIMELINE = [
@@ -138,19 +138,20 @@ export const PARTNERS: { name: string; href: string; image?: string; pos?: strin
   { name: 'Solving.com', href: 'https://solvingtheworldsgreatestproblems.org/', image: `${BS}/swgp-hero.jpg`, pos: 'center 42%' },
   { name: 'Gloo', href: GLOO_HACKATHON_URL, image: '/images/pitch/gloo.png' },
   { name: 'Classic Learning Test', href: 'https://www.cltexam.com/', image: yt('XO8T6jqtzMM') },
+  { name: 'CESA', href: 'https://cesaschools.org' },
   { name: 'Classical Conversations', href: 'https://classicalconversations.com/', image: yt('KPanAhy95Js') },
   { name: 'Schools United', href: 'https://schoolsunited.org' },
-  { name: 'CESA', href: 'https://cesaschools.org' },
   { name: 'Living and Learning', href: 'https://landli.org', image: '/images/build-ventures/places/quito.jpg' },
 ]
 
 /** The Gloo AI Hackathon on video (Gloo's YouTube channel): the 2026 recap plays first. */
-export const HACKATHON_VIDEOS: { id: string; title: string; sub: string }[] = [
+export const HACKATHON_VIDEOS: { id: string; title: string; sub: string; src?: string; poster?: string }[] = [
   { id: 'z8n6NGE0PlM', title: 'Gloo AI Hackathon 2026', sub: 'Recap' },
   { id: 'giAmYtkUP_I', title: 'Gloo AI Hackathon 2025', sub: 'Recap' },
   { id: 'xCTgFmwJNcU', title: 'Fosterly', sub: '2026 Grand Prize' },
   { id: 'B3NIwc6JyBg', title: 'Unify', sub: '2026 Best of Agents Track' },
-  { id: 'AVk9UxJUBtY', title: 'Veritas', sub: '2025 Grand Prize' },
+  // Gloo's own winner video (gloo.com/ai/hackathon/2025-winners), self-hosted at 720p.
+  { id: 'veritas-2025', title: 'Veritas', sub: '2025 Grand Prize', src: '/videos/veritas-2025.mp4', poster: '/videos/veritas-2025.jpg' },
 ]
 
 /** What the How to Win guide contains (as on ACU's pitch page). */

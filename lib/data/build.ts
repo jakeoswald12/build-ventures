@@ -16,7 +16,7 @@ const HAS_PHOTO = new Set([
   'marshall-cunningham', 'mary-brownlee', 'max-gangestad', 'nate-steele', 'nick-daniel', 'riley-simpson', 'ryan-okeefe',
   'sam-lacrosse', 'steve-french', 'stevie-fahle', 'tanner-dobbs', 'taylore-hopkins', 'tommy-denn', 'travis-manderfield',
   'trent-sikute', 'trey-achterhoff', 'adam-richardson', 'renji-bijoy', 'luke-mangan', 'mark-nelson', 'john-wylie',
-  'benjamin-jacob', 'jeff-carver', 'justin-earley', 'mark-mcclain', 'aimee-minnich', 'tony-wang', 'tim-popadic', 'scott-beck', 'noah-nugent', 'yakira-cardoso', 'heather-trumpfheller',
+  'benjamin-jacob', 'jeff-carver', 'justin-earley', 'mark-mcclain', 'aimee-minnich', 'tony-wang', 'tim-popadic', 'scott-beck', 'noah-nugent', 'yakira-cardoso', 'heather-trumpfheller', 'hank-bowen', 'dana-roefer', 'tevin-lucas',
 ])
 /** A person's headshot, if we have one. */
 export const photoOf = (name: string) => (HAS_PHOTO.has(slugOf(name)) ? `/images/build-ventures/people/${slugOf(name)}.jpg` : undefined)
@@ -44,6 +44,10 @@ export const LINKEDIN: Record<string, string> = {
   "Jake Oswald": 'https://www.linkedin.com/in/jake-oswald/',
   "Jonah Elliott": 'https://www.linkedin.com/in/jonah-elliott-87771024a/',
   "Landen Enns": 'https://www.linkedin.com/in/landenenns/',
+  "Heather Trumpfheller": 'https://www.linkedin.com/in/heathertrumpfheller/',
+  "Dana Roefer": 'https://www.linkedin.com/in/danaroefer/',
+  "Hank Bowen": 'https://www.linkedin.com/in/hank-bowen-823490105/',
+  "Tevin Lucas": 'https://www.linkedin.com/in/tevin-lucas-71a08310a/',
   "Lars Ostervold": 'https://www.linkedin.com/in/larsostervold/',
   "Luke Mangan": 'https://www.linkedin.com/in/luke-mangan-788a68289/',
   "Maebry Magilkey": 'https://www.linkedin.com/in/maebrymagilke/',

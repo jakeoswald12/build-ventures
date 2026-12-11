@@ -31,6 +31,11 @@ export function SiteHeader() {
       <Wordmark />
       <FullscreenSwitch />
       <ThemeSwitch />
+      {path === '/pitch' ? (
+        <a className={styles.barCta} href="#guide">
+          How to win
+        </a>
+      ) : null}
       <header className={styles.bar}>
         <div className={styles.barLeft} />
         <SiteMenu />

@@ -17,6 +17,11 @@
 .bone { --bg: var(--bone); }
 .paper { --bg: var(--paper); }
 .ink { --fg: var(--bone); --bg: var(--ink); --soft: #a3a19a; --faint: #5b5a54; --line: rgba(236, 234, 227, 0.28); }
+/* Solid signal orange with black type, in both themes. Links fill black on hover instead of orange. */
+.signal { --fg: #0e0e0c; --bg: var(--signal); --soft: rgba(14, 14, 12, 0.78); --faint: rgba(14, 14, 12, 0.5); --line: rgba(14, 14, 12, 0.3); }
+.signal .bigLink::before { background: #0e0e0c; }
+.signal .bigLink:hover,
+.signal .bigLink:focus-visible { color: #ffffff; }
 
 .secHead {
   display: flex;
@@ -235,7 +240,9 @@
 .indexFlow { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.32em; row-gap: 0.04em; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(2.6rem, 6.4vw, 7rem); line-height: 0.95; }
 .indexFlow li { display: inline-flex; align-items: baseline; transition: opacity 0.35s, color 0.3s; }
 .indexFlow li:not(:last-child)::after { content: '/'; font-weight: 300; color: var(--faint); margin-left: 0.32em; }
-.indexFlow li:nth-last-child(2)::after { content: none; }
+/* No slash before "See more" or a trailing note; every real name keeps its slash. */
+.indexFlow li:has(+ .indexMore)::after,
+.indexFlow li:has(+ .indexAfter)::after { content: none; }
 .indexFlow li[data-dim] { opacity: 0.22; }
 /* Home ecosystem: names at the spotlight stage-title size. */
 .indexFlow.indexSmall { font-size: clamp(2.2rem, 4vw, 4rem); line-height: 0.92; }
@@ -538,6 +545,7 @@
 .stats div:last-child { border-right: 0; }
 .stats b { font-family: var(--display); font-weight: 700; font-size: clamp(4rem, 9vw, 9rem); line-height: 0.85; }
 .stats div:nth-child(2) b { color: var(--signal); }
+.statsSignal b { color: var(--signal); }
 .stats span { font-stretch: 72%; font-size: 0.82rem; text-transform: uppercase; color: #a3a19a; max-width: 20ch; }
 @media (max-width: 860px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -612,5 +620,15 @@
 .fold .stats div { padding-block: clamp(18px, 3.4svh, 44px); }
 .fold .stats b { font-size: clamp(3.4rem, min(9vw, 13svh), 9rem); }
 
-/* The How to Win guide's contents: a bold list. */
-.guideList { display: grid; gap: 6px; padding-left: 1.1em; font-weight: 700; }
+/* The How to Win guide's contents: numbered, ruled rows in the condensed caps
+   the rest of the site uses for small labels. */
+.guideList { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 28px); counter-reset: guide; border-top: 2px solid var(--fg); }
+.guideList li { counter-increment: guide; display: flex; align-items: baseline; gap: 12px; padding: 12px 0 11px; border-bottom: 1px solid var(--line); font-stretch: 80%; font-weight: 600; font-size: 0.95rem; text-transform: uppercase; line-height: 1.15; }
+.guideList li::before { content: counter(guide, decimal-leading-zero); font-weight: 500; font-size: 0.72rem; color: var(--soft); min-width: 2ch; }
+@media (max-width: 520px) { .guideList { grid-template-columns: 1fr; } }
+.guideIntro { display: grid; gap: 22px; max-width: none; }
+.guideIntro > p { max-width: 36ch; }
+.guideAsk { font-size: 0.95rem; color: var(--soft); }
+/* Small solid-orange call to action under a step (Pitch, "How it works"). */
+.stepCta { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 10px 16px; background: var(--signal); color: #0e0e0c; text-decoration: none; font-stretch: 72%; font-weight: 600; font-size: 0.82rem; text-transform: uppercase; transition: background 0.25s, color 0.25s; }
+.stepCta:hover, .stepCta:focus-visible { background: var(--fg); color: var(--bg); }

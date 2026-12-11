@@ -42,7 +42,7 @@ export default function PitchPage() {
           lede="Assemble a team from your school and pitch a startup idea in a 2-minute video to win a share of $25,000 in prizes and a chance to compete at the 2027 Gloo AI Hackathon."
         />
 
-        <section className={`${styles.stats} keep-dark`}>
+        <section className={`${styles.stats} ${styles.statsSignal} keep-dark`}>
           {STATS.map((s, i) => (
             <div key={s.t} data-reveal style={d(i)}>
               <b>{s.big}</b>
@@ -82,6 +82,11 @@ export default function PitchPage() {
               <span>{pad(i + 1)}</span>
               <h3>{s.t}</h3>
               <p>{s.d}</p>
+              {i === 0 ? (
+                <a className={styles.stepCta} href="#guide">
+                  How to win <span aria-hidden="true">↓</span>
+                </a>
+              ) : null}
             </li>
           ))}
         </ol>
@@ -91,12 +96,12 @@ export default function PitchPage() {
         <div className={styles.split}>
           <div className={styles.splitSide} data-reveal>
             <p>
-              Every fall, Christian builders from across the country descend on Boulder, Colorado to build AI for human flourishing. Our teams have taken first place two
+              Every fall, Christian builders from around the world descend on Boulder, Colorado to build AI for human flourishing. Our teams have taken first place two
               years in a row.
             </p>
             <p>
-              This year, BUILD Ventures and ACU are co-hosting the After Party: a standout venue, live music, great food, and the sharpest young founders in the country
-              in one room. Come for the competition, stay for the people you meet.
+              This year, BUILD Ventures and ACU are inviting the top ten pitch competition teams to compete with us at the Gloo AI Hackathon. You also won’t want to miss
+              the After Party: a standout venue, live music, great food, and the sharpest young founders from across the country under one roof.
             </p>
           </div>
           <span />
@@ -218,30 +223,31 @@ export default function PitchPage() {
 
       <Section id="guide" n="09" label="How to Win guide" title={<>Get the <em>How to Win guide.</em></>}>
         <div className={styles.split}>
-          <div className={styles.splitSide} data-reveal>
-            <p>
-              Submit this form to access the <strong>How to Win guide</strong>. It contains everything you’ll need to win:
-            </p>
-            <ul className={styles.guideList}>
+          <div className={`${styles.splitSide} ${styles.guideIntro}`} data-reveal>
+            <p>Everything a team needs to pitch and win, in one guide. A teacher, coach or administrator fills out the form to get it.</p>
+            <ol className={styles.guideList}>
               {GUIDE_CONTENTS.map((g) => (
                 <li key={g}>{g}</li>
               ))}
-            </ul>
-            <p>
-              Have questions? <Link href="/contact">Contact your competition host, Jake Oswald.</Link>
+            </ol>
+            <p className={styles.guideAsk}>
+              Questions? <Link href="/contact">Talk to Jake Oswald</Link>, your competition host.
             </p>
           </div>
           <div className={styles.schoolsForm} data-reveal>
             <GuideForm />
           </div>
         </div>
-        <div className={styles.split} style={{ marginTop: 'clamp(28px, 4vw, 48px)' }}>
+      </Section>
+
+      <Section id="upload" n="10" label="Upload" tone="signal" title={<>Ready to <em>upload?</em></>}>
+        <div className={styles.split}>
           <p className={styles.callout} data-reveal>
-            <strong>Ready to upload your pitch video?</strong>
+            Submissions open Apr 1 and close Apr 18, 2027 at 11:59pm CT. A teacher uploads each team’s video and roster.
           </p>
           <div className={styles.linkStack}>
             <a className={styles.bigLink} href={UPLOAD_URL} data-reveal>
-              Upload now <span aria-hidden="true">↗</span>
+              Upload your pitch video <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>

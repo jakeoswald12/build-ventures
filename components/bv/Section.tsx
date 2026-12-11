@@ -1,6 +1,6 @@
 import styles from './bv.module.css'
 
-type Tone = 'bone' | 'ink' | 'paper'
+type Tone = 'bone' | 'ink' | 'paper' | 'signal'
 
 /**
  * One chapter of a page: a ruled header line — (number) label, then a rule — then

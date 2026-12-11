@@ -189,6 +189,55 @@
   .bar {
     flex-direction: row-reverse;
   }
+  /* Phones: the menu button sits on the left, so the light/dark switch goes right and full screen is dropped. */
+  .switchFull {
+    display: none;
+  }
+  .switchTheme {
+    left: auto;
+    right: calc(var(--pad) - 6px);
+  }
+}
+
+/* A page's own call to action in the top bar, just left of the menu button
+   (the Pitch page's "How to win"). Its own fixed layer, outside the bar's
+   blend, so the orange stays orange on any ground. */
+.barCta {
+  position: fixed;
+  top: 12px;
+  right: calc(var(--pad) + 52px);
+  z-index: 56;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 16px;
+  background: var(--signal);
+  color: #0e0e0c;
+  font-stretch: 72%;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s;
+}
+.barCta:hover,
+.barCta:focus-visible {
+  background: #0e0e0c;
+  color: #ffffff;
+}
+:global(html.readout-dark) .barCta:hover,
+:global(html.readout-dark) .barCta:focus-visible {
+  background: #ffffff;
+  color: #0e0e0c;
+}
+@media (max-width: 860px) {
+  .barCta {
+    right: calc(var(--pad) + 40px);
+    height: 30px;
+    padding: 0 12px;
+    top: 14px;
+  }
 }
 
 /* ── Menu sheet (phones) ─────────────────────────────────────────────────── */
