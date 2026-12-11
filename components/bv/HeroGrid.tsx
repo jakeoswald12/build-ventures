@@ -324,7 +324,7 @@ export function HeroGrid() {
           })}
         </ul>
 
-        <div className={styles.line} aria-hidden="true">
+        <div className={styles.line} data-slogan={project ? undefined : ''} aria-hidden="true">
           {project ? (
             <>
               <p className={styles.lineName}>{line}</p>

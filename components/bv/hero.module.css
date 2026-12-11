@@ -82,6 +82,11 @@
   pointer-events: none;
   z-index: 1;
 }
+/* The slogan sits a little in and down from the project names, nearer the middle of the page. */
+.line[data-slogan] {
+  left: 8.5%;
+  top: 19%;
+}
 .line p {
   margin: 0;
   font-family: var(--display);
