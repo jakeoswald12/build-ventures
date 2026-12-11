@@ -32,48 +32,41 @@ for (let r = 1; r <= ROWS; r++)
 
 /** A spot on the stage, in % of its width/height; pictures also carry an aspect ratio. */
 type Spot = { l: number; t: number; w: number }
-type Layout = { pics: (Spot & { a: number })[]; text: Spot; disc: Spot }
+type Layout = { pics: (Spot & { a: number })[] }
 /**
  * Four arrangements of a project's pictures and words on hover, all kept clear
  * of the name in the top-left. Each project is given one (by its place in the
  * wall), so neighbouring projects look different.
  */
+// Photos on the right; the words always sit under the project name on the left.
 const LAYOUTS: Layout[] = [
   {
     pics: [
-      { l: 40, t: 5, w: 22, a: 3 / 4 },
-      { l: 66, t: 5, w: 30, a: 3 / 2 },
-      { l: 66, t: 54, w: 20, a: 3 / 2 },
+      { l: 37, t: 5, w: 30, a: 3 / 2 },
+      { l: 70, t: 5, w: 27, a: 3 / 4 },
+      { l: 37, t: 54, w: 30, a: 3 / 2 },
     ],
-    text: { l: 5, t: 58, w: 25 },
-    disc: { l: 40, t: 72, w: 14 },
   },
   {
     pics: [
-      { l: 4, t: 52, w: 26, a: 3 / 2 },
-      { l: 57, t: 6, w: 18, a: 1 },
-      { l: 78, t: 30, w: 18, a: 3 / 4 },
+      { l: 40, t: 8, w: 24, a: 1 },
+      { l: 67, t: 4, w: 30, a: 3 / 2 },
+      { l: 67, t: 52, w: 28, a: 3 / 2 },
     ],
-    text: { l: 36, t: 60, w: 25 },
-    disc: { l: 38, t: 12, w: 14 },
   },
   {
     pics: [
-      { l: 38, t: 4, w: 30, a: 3 / 2 },
-      { l: 74, t: 4, w: 22, a: 3 / 4 },
-      { l: 40, t: 54, w: 20, a: 1 },
+      { l: 38, t: 6, w: 20, a: 3 / 4 },
+      { l: 61, t: 6, w: 36, a: 3 / 2 },
+      { l: 61, t: 63, w: 24, a: 3 / 2 },
     ],
-    text: { l: 68, t: 74, w: 26 },
-    disc: { l: 6, t: 60, w: 14 },
   },
   {
     pics: [
-      { l: 6, t: 54, w: 24, a: 3 / 2 },
-      { l: 62, t: 5, w: 34, a: 3 / 2 },
-      { l: 72, t: 62, w: 16, a: 1 },
+      { l: 62, t: 5, w: 34, a: 1 },
+      { l: 38, t: 10, w: 20, a: 1 },
+      { l: 38, t: 58, w: 20, a: 3 / 2 },
     ],
-    text: { l: 36, t: 8, w: 22 },
-    disc: { l: 40, t: 66, w: 14 },
   },
 ]
 /** Every project shows three or four pictures on hover. */
@@ -321,7 +314,22 @@ export function HeroGrid() {
 
         <div className={styles.line} aria-hidden="true">
           {project ? (
-            <p className={styles.lineName}>{line}</p>
+            <>
+              <p className={styles.lineName}>{line}</p>
+              {copy ? (
+                <>
+                  <div className={styles.copy} data-show={shown > pics.length ? '' : undefined}>
+                    <p>{copy.about}</p>
+                    <p>{copy.did}</p>
+                  </div>
+                  <ul className={styles.copy} data-show={shown > pics.length + 1 ? '' : undefined}>
+                    {copy.disciplines.map((d) => (
+                      <li key={d}>{d}</li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+            </>
           ) : (
             <p className={styles.eq}>
               Proven founders <i>+</i> brilliant students <i>=</i>{' '}
@@ -351,21 +359,6 @@ export function HeroGrid() {
                 )
               })
             : null}
-          {project && copy ? (
-            <>
-              <div className={styles.copy} data-show={shown > pics.length ? '' : undefined} style={{ left: `${layout.text.l}%`, top: `${layout.text.t}%`, width: `${layout.text.w}%` }}>
-                <p>{copy.about}</p>
-                <p>{copy.did}</p>
-              </div>
-              <div className={`${styles.copy} ${styles.disc}`} data-show={shown > pics.length + 1 ? '' : undefined} style={{ left: `${layout.disc.l}%`, top: `${layout.disc.t}%`, width: `${layout.disc.w}%` }}>
-                <ul>
-                  {copy.disciplines.map((d) => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ul>
-              </div>
-            </>
-          ) : null}
         </div>
       </div>
 
