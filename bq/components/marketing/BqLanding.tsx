@@ -3,7 +3,6 @@ import { Page } from "@/components/bv/Page";
 import { PageHero, Section } from "@/components/bv/Section";
 import bv from "@/components/bv/bv.module.css";
 import { BqMark } from "@/bq/components/brand/BqMark";
-import { SiteNav } from "@/bq/components/swiss/SiteNav";
 import { BqLegal } from "@/bq/components/swiss/SiteFooter";
 import s from "./landing.module.css";
 
@@ -55,7 +54,6 @@ function BqLanding({ founderCount }: { founderCount: number }) {
   return (
     <>
     <Page>
-      <SiteNav />
       <div className={s.fold}>
         <PageHero
           title={
