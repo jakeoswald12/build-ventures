@@ -486,7 +486,7 @@ export function ReadoutHeader({
             <Link
               href="/"
               className={`${s.mark} ${s.hItem} ${pos(0)}`}
-              aria-label="BUILD Ventures"
+              aria-label="Build Ventures"
               tabIndex={active === 0 ? 0 : -1}
             >
               BUILD

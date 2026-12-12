@@ -113,12 +113,36 @@ const CELLS = [
  * second photos, and so on) so every project gets a card before any gets two,
  * and neighbours differ. No picture appears twice.
  */
-const TILES: Tile[] = (() => {
+const DEALT: Tile[] = (() => {
   const decks = WALL.map((v, p) => [v.image, ...(v.gallery ?? [])].filter((x): x is string => !!x).map((src, k) => ({ p, src, pos: k === 0 ? posOf(src, v.pos) : posOf(src) })))
   const dealt: Tile[] = []
   for (let k = 0; decks.some((d) => d[k]); k++) for (const d of decks) if (d[k]) dealt.push(d[k])
-  return dealt.slice(0, CELLS.length)
+  return dealt
 })()
+const TILES: Tile[] = DEALT.slice(0, CELLS.length)
+
+/**
+ * The spill (/home2): three more rows of cards below the fold in the right five
+ * columns, thinning out as they go down, plus three further left, so the wall carries on into
+ * the top-right of the next panel. Pictures continue the deal, so none repeats.
+ * Columns and rows are counted within the spill's own 11 × 3 grid.
+ */
+const SPILL_CELLS: [number, number][] = [
+  [7, 1],
+  [9, 1],
+  [10, 1],
+  [11, 1],
+  [8, 2],
+  [10, 2],
+  [11, 2],
+  [9, 3],
+  [11, 3],
+  // Added: column 5 in the first row below the fold; columns 6 and 9 in the second.
+  [5, 1],
+  [6, 2],
+  [9, 2],
+]
+const SPILL: Tile[] = DEALT.slice(CELLS.length, CELLS.length + SPILL_CELLS.length)
 /** One focusable card per project, for keyboards. */
 const FIRST = new Set(WALL.map((_, p) => TILES.findIndex((t) => t.p === p)))
 
@@ -257,7 +281,7 @@ function useTwinkle(count: number, running: boolean, lit = 3, every = 900) {
 /** Trial: every card in colour all the time, no twinkle. Set false to go back to grey cards that twinkle. */
 const ALL_COLOUR = true
 
-export function HeroGrid() {
+export function HeroGrid({ spill = false }: { spill?: boolean } = {}) {
   const [active, setActive] = useState<number | null>(null)
   const [shown, setShown] = useState(0)
   const timer = useRef<number | null>(null)
@@ -298,7 +322,7 @@ export function HeroGrid() {
   }
 
   return (
-    <section className={styles.hero} id="top" data-active={project ? '' : undefined} data-colour={ALL_COLOUR ? '' : undefined}>
+    <section className={spill ? `${styles.hero} ${styles.heroSpill}` : styles.hero} id="top" data-active={project ? '' : undefined} data-colour={ALL_COLOUR ? '' : undefined}>
       <div className={styles.stage}>
         <ul className={styles.wall} aria-label="Projects">
           {TILES.map((t, i) => {
@@ -323,6 +347,23 @@ export function HeroGrid() {
             )
           })}
         </ul>
+
+        {spill ? (
+          <ul className={styles.spill} aria-label="More projects">
+            {SPILL.map((t, i) => {
+              const [c, r] = SPILL_CELLS[i]
+              const v = WALL[t.p]
+              return (
+                <li key={t.src} className={styles.card} style={{ gridColumn: c, gridRow: r } as React.CSSProperties} data-in={seen.count >= TILES.length ? '' : undefined}>
+                  <a href={v.href} target="_blank" rel="noopener noreferrer" aria-label={v.name} tabIndex={-1}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={t.src} alt="" style={{ objectPosition: t.pos }} loading="lazy" />
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        ) : null}
 
         <div className={styles.line} data-slogan={project ? undefined : ''} aria-hidden="true">
           {project ? (

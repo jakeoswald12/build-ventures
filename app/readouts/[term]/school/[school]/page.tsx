@@ -62,7 +62,7 @@ export default async function SchoolPage({ params, searchParams }: Props) {
         <h1 className={s.title}>{school.name}</h1>
         <div className={s.meta}>
           <span>
-            <b>{rows.length} students</b> in BUILD
+            <b>{rows.length} students</b> in Build
           </span>
           <span>
             {rows[0].p.termLabel}, week {w.n}

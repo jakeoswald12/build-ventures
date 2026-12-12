@@ -84,3 +84,8 @@
 
 /* Light mode: the map's pop-up card is white with an ink hairline. */
 :global(html:not(.readout-dark)) .mapCard { background: var(--bone); color: var(--ink); outline: 1px solid var(--ink); outline-offset: -1px; }
+
+/* Full-screen panel layout (/home2): a slimmer legend beside the title. */
+:global([data-panel]) .pmapSide { gap: clamp(8px, 1.4svh, 18px); }
+:global([data-panel]) .legend li { padding-block: clamp(4px, 0.9svh, 12px); }
+:global([data-panel]) .legend b { font-size: clamp(1.4rem, 3.4svh, 1.9rem); }

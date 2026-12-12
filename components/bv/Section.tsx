@@ -15,6 +15,7 @@ export function Section({
   titleSide,
   lede,
   tone = 'bone',
+  panel,
   children,
 }: {
   id?: string
@@ -27,15 +28,27 @@ export function Section({
   titleSide?: React.ReactNode
   lede?: React.ReactNode
   tone?: Tone
+  /**
+   * Full-screen panel (the /home2 layout): no ruled header line, and the
+   * chapter is sized to one screen ('fit') or allowed to run long ('free').
+   */
+  panel?: 'fit' | 'free'
   children?: React.ReactNode
 }) {
   return (
-    <section id={id} className={`${styles.section} ${styles[tone]}${tone === 'ink' ? ' keep-dark' : ''}`}>
-      <header className={styles.secHead} data-reveal>
-        {n ? <span>({n})</span> : null}
-        <span>{label}</span>
-        <span className={styles.secRule} aria-hidden="true" />
-      </header>
+    <section
+      id={id}
+      aria-label={panel ? label : undefined}
+      data-panel={panel}
+      className={`${styles.section} ${styles[tone]}${panel ? ` ${styles.panel}` : ''}${tone === 'ink' ? ' keep-dark' : ''}`}
+    >
+      {panel ? null : (
+        <header className={styles.secHead} data-reveal>
+          {n ? <span>({n})</span> : null}
+          <span>{label}</span>
+          <span className={styles.secRule} aria-hidden="true" />
+        </header>
+      )}
       {title && titleSide ? (
         <div className={styles.secTitleRow}>
           <h2 className={styles.secTitle} data-reveal>

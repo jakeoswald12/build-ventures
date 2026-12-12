@@ -132,15 +132,15 @@ const yt = (id: string) => `https://img.youtube.com/vi/${id}/maxresdefault.jpg`
 
 /** Competition partners, in this order. */
 export const PARTNERS: { name: string; href: string; image?: string; pos?: string }[] = [
-  { name: 'ACSI', href: 'https://www.acsi.org' },
+  { name: 'ACSI', href: 'https://www.acsi.org', image: '/images/pitch/acsi.jpg', pos: 'center 40%' },
   { name: 'SeedTree Group', href: 'https://www.seedtreegroup.com/', image: `${BS}/seedtree-hero.jpg`, pos: 'center 18%' },
   { name: 'FDE', href: 'https://faithdrivenentrepreneurforteens.org/', image: `${BS}/faith-driven-entrepreneur-hero.jpg`, pos: 'center 30%' },
   { name: 'Solving.com', href: 'https://solvingtheworldsgreatestproblems.org/', image: `${BS}/swgp-hero.jpg`, pos: 'center 42%' },
   { name: 'Gloo', href: GLOO_HACKATHON_URL, image: '/images/pitch/gloo.png' },
-  { name: 'Classic Learning Test', href: 'https://www.cltexam.com/', image: yt('XO8T6jqtzMM') },
-  { name: 'CESA', href: 'https://cesaschools.org' },
+  { name: 'Classic Learning Test', href: 'https://www.cltexam.com/', image: '/images/pitch/clt.jpg', pos: 'center 30%' },
+  { name: 'CESA', href: 'https://cesaschools.org', image: '/images/pitch/cesa.jpg', pos: '45% center' },
   { name: 'Classical Conversations', href: 'https://classicalconversations.com/', image: yt('KPanAhy95Js') },
-  { name: 'Schools United', href: 'https://schoolsunited.org' },
+  { name: 'Schools United', href: 'https://schoolsunited.org', image: '/images/pitch/schools-united.jpg' },
   { name: 'Living and Learning', href: 'https://landli.org', image: '/images/build-ventures/places/quito.jpg' },
 ]
 

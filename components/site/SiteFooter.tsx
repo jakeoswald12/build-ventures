@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FooterWord } from "./FooterWord";
 import { NAV } from "./nav";
 import styles from "./site.module.css";
 
@@ -10,7 +11,7 @@ export function SiteFooter() {
     <footer className={`${styles.footer} keep-dark`} id="contact">
       <div className={styles.footerCta}>
         <h2 className={styles.footBig}>
-          <span className={styles.outline}>Build</span> with us.
+          <span className={styles.outline}><FooterWord text="Build" /></span> with us.
         </h2>
         <div className={styles.footActions}>
           <a className={styles.pill} href={BOOK}>
@@ -69,7 +70,7 @@ export function SiteFooter() {
             </a>
             .
           </p>
-          <p className={styles.footCopy}>©{new Date().getFullYear()} BUILD Ventures</p>
+          <p className={styles.footCopy}>©{new Date().getFullYear()} Build Ventures</p>
         </div>
       </div>
 

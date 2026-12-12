@@ -7,7 +7,7 @@ export const revalidate = 3600;
 /** Fallback if the count query fails: the profiled corpus as of 2026-11-02. */
 const FOUNDER_COUNT_FALLBACK = 248;
 
-export const metadata = { title: { absolute: "Builder's Quotient — BUILD" } };
+export const metadata = { title: { absolute: "Builder's Quotient — Build" } };
 
 export default async function BqPage() {
   const founderCount = (await getProfiledEntrepreneurCount()) ?? FOUNDER_COUNT_FALLBACK;

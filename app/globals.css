@@ -73,3 +73,30 @@ html.readout-dark .keep-dark {
   color-scheme: dark;
 }
 
+
+/* Full-screen panels that glide into place (/home2), as on gull.life: on a
+   big enough screen the page snaps to each panel, and a smooth scroll carries
+   it there. A panel taller than the screen (the student spotlight) can still
+   be read through, since snapping lets you scroll within an oversized panel. */
+@media (min-width: 900px) and (min-height: 640px) {
+  html:has(main[data-snap]),
+  html:has([data-v2]) { scroll-snap-type: y mandatory; }
+}
+main[data-snap] > section { scroll-snap-align: start; scroll-snap-stop: always; }
+/* The footer is a full screen too, so none of the panel above peeks in at its top. */
+main[data-snap] > footer { scroll-snap-align: end; min-height: 100svh; }
+
+/* The "2" pages (the panel trial for every page): the same snapping as /home2.
+   Panels are the page's top-level blocks (hero or fold, each section, the
+   footer); on /thesis2 the sections inside .thesis. */
+[data-v2] main > :is(section, header, div:not(.thesis)),
+[data-v2] main > .thesis > :is(section, div) { scroll-snap-align: start; scroll-snap-stop: always; }
+[data-v2] main > footer { scroll-snap-align: end; min-height: 100svh; }
+
+/* Titles don't fade or slide up: they're simply there, and their outlined
+   words type in (OutlineScramble / ScrambleIn). Everything else still reveals. */
+html[data-motion='on'] :is([class*='__secTitle'], [class*='__pageTitle'])[data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}

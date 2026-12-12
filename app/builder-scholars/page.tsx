@@ -24,7 +24,7 @@ const PERKS = [
   { t: 'College credit', d: 'Fully remote, project-based learning: 3 transferable college credits through Austin Christian University.' },
   { t: 'An elite portfolio', d: 'Real projects, real companies, real results. A portfolio that sets students apart long before college applications.' },
   { t: 'A powerful network', d: 'Direct access to founders, investors and mentors: the kind of relationships that open doors for decades.' },
-  { t: 'Zero admin burden', d: 'All schools have to do is nominate their best and brightest. BUILD Ventures runs the program end to end.' },
+  { t: 'Zero admin burden', d: 'All schools have to do is nominate their best and brightest. Build Ventures runs the program end to end.' },
 ]
 
 const STEPS = [
@@ -47,10 +47,10 @@ export default function BuilderScholarsPage() {
       <div className={styles.fold}>
         <PageHero
           label="(Program) Builder Scholars"
-          meta={['100 students nationwide', 'Juniors & seniors', 'Hosted by BUILD Ventures']}
+          meta={['100 students nationwide', 'Juniors & seniors', 'Hosted by Build Ventures']}
           oneLine
           title={<>Builder <em>Scholars</em></>}
-          lede="An honorary seat in the BUILD Ventures studio for 100 of the highest-potential Christian high school juniors and seniors in the country, building real companies shoulder to shoulder with proven Christian founders."
+          lede="An honorary seat in the Build Ventures studio for 100 of the highest-potential Christian high school juniors and seniors in the country, building real companies shoulder to shoulder with proven Christian founders."
         />
 
         <section className={`${styles.stats} keep-dark`}>

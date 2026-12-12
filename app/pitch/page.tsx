@@ -100,7 +100,7 @@ export default function PitchPage() {
               years in a row.
             </p>
             <p>
-              This year, BUILD Ventures and ACU are inviting the top ten pitch competition teams to compete with us at the Gloo AI Hackathon. You also won’t want to miss
+              This year, Build Ventures and ACU are inviting the top ten pitch competition teams to compete with us at the Gloo AI Hackathon. You also won’t want to miss
               the After Party: a standout venue, live music, great food, and the sharpest young founders from across the country under one roof.
             </p>
           </div>

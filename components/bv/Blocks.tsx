@@ -172,7 +172,7 @@ export function Campuses() {
   return (
     <HoverIndex
       variant="rows"
-      label="BUILD campuses"
+      label="Build campuses"
       items={CAMPUSES.map((c, i) => ({
         key: c.key,
         name: c.name,
@@ -232,18 +232,27 @@ export function Gatekeepers() {
 }
 
 /** A grid of people: headshots in black and white, colour on hover. */
-export function People({ people, dense, six }: { people: Person[]; dense?: boolean; six?: boolean }) {
+/** Photos with a thin border baked into the picture, zoomed in a hair so the border falls outside the frame. */
+const PHOTO_ZOOM: Record<string, number> = { 'Mary Brownlee': 1.02, 'Ben Peays': 1.02 }
+
+/**
+ * `photos` swaps in alternate headshots by name (e.g. the restyled set on
+ * /builder-scholars2); those are already framed, so they skip PHOTO_ZOOM.
+ */
+export function People({ people, dense, six, photos }: { people: Person[]; dense?: boolean; six?: boolean; photos?: Record<string, string> }) {
   return (
     <ul className={`${styles.people} ${dense ? styles.peopleDense : ''} ${six ? styles.peopleSix : ''}`}>
       {people.map((p, i) => {
-        const photo = photoOf(p.name)
+        const alt = photos?.[p.name]
+        const photo = alt ?? photoOf(p.name)
+        const zoom = alt ? undefined : PHOTO_ZOOM[p.name]
         return (
           <li key={p.name} data-reveal style={{ '--d': i % 5 } as React.CSSProperties}>
             <span className={styles.faceWrap}>
               <span className={styles.face}>
                 {photo ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={photo} alt="" loading="lazy" />
+                  <img src={photo} alt="" loading="lazy" style={zoom ? ({ '--z': zoom } as React.CSSProperties) : undefined} />
                 ) : (
                   <span>{p.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
                 )}
@@ -275,11 +284,10 @@ export function WaysIn() {
         <span className={styles.wayStats}>
           <span><b>100</b>seats nationwide</span>
           <span><b>$10K</b>per scholar</span>
-          <span><b>$1K</b>per nominee</span>
         </span>
         <span className={styles.wayText}>
-          Juniors and seniors build real companies alongside proven Christian founders, for college credit through Austin Christian University. Nominate,
-          interview, select: chosen each term.
+          Students build real companies alongside proven Christian founders for college credit through Austin Christian University. Open to high
+          school juniors through college seniors.
         </span>
         <span className={styles.wayGo}>Nominate a student →</span>
       </Link>
@@ -287,12 +295,11 @@ export function WaysIn() {
         <span className={styles.wayBig}>Pitch Competition</span>
         <span className={styles.wayStats}>
           <span><b>$25K</b>in prizes to schools</span>
-          <span><b>Top 10</b>teams become Builder Scholars</span>
-          <span><b>Boulder</b>compete at the Gloo Hackathon</span>
+          <span><b>Top 10</b>invited to Gloo Hackathon</span>
         </span>
         <span className={styles.wayText}>
-          The National High School Pitch Competition: Christian high school teams pitch a startup in a 2-minute video. Hosted by Austin Christian
-          University with ACSI, SeedTree Group and more.
+          The second annual National High School Pitch Competition. Teams of 1–8 students pitch a startup in a 2-minute video. Co-hosted by Austin
+          Christian University, ACSI, and more.
         </span>
         <span className={styles.wayGo}>Enter the competition →</span>
       </Link>

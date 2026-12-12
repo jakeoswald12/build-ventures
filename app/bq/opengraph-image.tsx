@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
-export const alt = "Builder's Quotient — a psychometric assessment from BUILD Ventures";
+export const alt = "Builder's Quotient — a psychometric assessment from Build Ventures";
 export const contentType = "image/png";
 
 const PAPER = "#ffffff";
@@ -30,7 +30,7 @@ export default async function OGImage() {
         }}
       >
         <div style={{ display: "flex", fontSize: 24, color: GREY }}>
-          <span>BUILD Ventures</span>
+          <span>Build Ventures</span>
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
           <div

@@ -34,19 +34,21 @@ export function NominationForm() {
   const [sent, setSent] = useState(false)
   return (
     <form className={styles.form} onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
-      <p className={styles.note}>Wireframe · not connected yet</p>
-      <div className={styles.row}>
-        <Field label="Your first name" name="first" />
-        <Field label="Your last name" name="last" />
-      </div>
-      <div className={styles.row}>
-        <Field label="Work email" name="email" type="email" />
-        <Field label="Phone" name="phone" type="tel" />
-      </div>
-      <div className={styles.row}>
-        <Field label="Your title" name="title" placeholder="Teacher, counselor, principal…" />
-        <Field label="School" name="school" />
-      </div>
+      <fieldset className={`${styles.fieldset} ${styles.fieldsetFirst}`}>
+        <legend className={styles.legend}>Your info</legend>
+        <div className={styles.row}>
+          <Field label="First name" name="first" />
+          <Field label="Last name" name="last" />
+        </div>
+        <div className={styles.row}>
+          <Field label="Work email" name="email" type="email" />
+          <Field label="Phone" name="phone" type="tel" />
+        </div>
+        <div className={styles.row}>
+          <Field label="Job title" name="title" />
+          <Field label="School" name="school" />
+        </div>
+      </fieldset>
       {Array.from({ length: students }, (_, i) => (
         <fieldset key={i} className={styles.fieldset}>
           <legend className={styles.legend}>Student {i + 1}</legend>
@@ -79,7 +81,6 @@ export function ContactForm() {
   const [sent, setSent] = useState(false)
   return (
     <form className={styles.form} onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
-      <p className={styles.note}>Wireframe · not connected yet</p>
       <div className={styles.row}>
         <Field label="First name" name="first" />
         <Field label="Last name" name="last" />
@@ -112,17 +113,16 @@ export function PartnerSchoolForm() {
   const [sent, setSent] = useState(false)
   return (
     <form className={styles.form} onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
-      <p className={styles.note}>Wireframe · not connected yet</p>
       <div className={styles.row}>
         <Field label="First name" name="ps-first" />
         <Field label="Last name" name="ps-last" />
       </div>
       <div className={styles.row}>
         <Field label="Work email" name="ps-email" type="email" />
-        <Field label="Your title" name="ps-title" placeholder="Teacher, principal, dean…" />
+        <Field label="Your title" name="ps-title" />
       </div>
       <div className={styles.row}>
-        <Field label="School website" name="ps-website" type="url" placeholder="https://" />
+        <Field label="School website" name="ps-website" type="url" />
         <Field label="School type" name="ps-type" as="select">
           <option value="" disabled>Choose one</option>
           <option>High school</option>
@@ -142,7 +142,6 @@ export function GuideForm() {
   const [sent, setSent] = useState(false)
   return (
     <form className={styles.form} onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
-      <p className={styles.note}>Wireframe · not connected yet</p>
       <div className={styles.row}>
         <Field label="First name" name="g-first" />
         <Field label="Last name" name="g-last" />
@@ -152,8 +151,8 @@ export function GuideForm() {
         <Field label="Phone" name="g-phone" type="tel" />
       </div>
       <div className={styles.row}>
-        <Field label="Your title" name="g-title" placeholder="Teacher, coach, principal…" />
-        <Field label="School website" name="g-website" type="url" placeholder="https://" />
+        <Field label="Your title" name="g-title" />
+        <Field label="School website" name="g-website" type="url" />
       </div>
       <label className={styles.check}>
         <input type="checkbox" name="g-texts" />
@@ -173,7 +172,6 @@ export function InvolvedForm() {
   const [sent, setSent] = useState(false)
   return (
     <form className={styles.form} onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
-      <p className={styles.note}>Wireframe · not connected yet</p>
       <div className={styles.row}>
         <Field label="First name" name="i-first" />
         <Field label="Last name" name="i-last" />

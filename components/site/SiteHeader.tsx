@@ -14,7 +14,7 @@ import styles from "./site.module.css";
  */
 function Wordmark() {
   return (
-    <Link href="/" aria-label="BUILD Ventures home" className={styles.wordmark}>
+    <Link href="/" aria-label="Build Ventures home" className={styles.wordmark}>
       BUILD
     </Link>
   );
@@ -38,7 +38,12 @@ export function SiteHeader() {
           Take the BQ
         </Link>
       ) : null}
-      {path === '/pitch' ? (
+      {path === '/builder-scholars2' ? (
+        <a className={styles.barCta} href="#nominate">
+          Nominate students
+        </a>
+      ) : null}
+      {path === '/pitch' || path === '/pitch2' ? (
         <a className={styles.barCta} href="#guide">
           How to win
         </a>

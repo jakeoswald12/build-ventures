@@ -6,7 +6,7 @@ import { People } from '@/components/bv/Blocks'
 
 export const metadata: Metadata = {
   title: 'Team',
-  description: 'The team behind BUILD Ventures: the studio team, the board, Student Fellows and volunteer project advisors.',
+  description: 'The team behind Build Ventures: the studio team, the board, Student Fellows and volunteer project advisors.',
 }
 
 export default function TeamPage() {

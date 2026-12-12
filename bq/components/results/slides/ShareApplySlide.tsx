@@ -125,7 +125,7 @@ function CardShell({
                         {cta} <span aria-hidden="true">&rarr;</span>
                     </p>
                     <p className="mt-[2cqw] text-[3.4cqw] leading-none text-paper/70">build-ventures.com/bq</p>
-                    <p className="mt-[1.4cqw] text-[3cqw] leading-none text-faint">BUILD Ventures</p>
+                    <p className="mt-[1.4cqw] text-[3cqw] leading-none text-faint">Build Ventures</p>
                 </div>
                 <BqMark className="h-[13cqw] w-[13cqw] shrink-0 text-paper" />
             </div>

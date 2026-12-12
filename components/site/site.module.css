@@ -464,3 +464,11 @@
 :global(html:not(.readout-dark)) .footLabel,
 :global(html:not(.readout-dark)) .footText,
 :global(html:not(.readout-dark)) .footCopy { color: var(--ink-2); }
+
+/* /home2 and the "2" pages: the footer's column labels (Index, Ways in, Studio) are dropped. */
+:global(main[data-snap]) .footLabel,
+:global([data-v2]) .footLabel { display: none; }
+
+/* /home2 and the "2" pages: the footer's outlined "Build" is italic, like the outlined words in the section titles. */
+:global(main[data-snap]) .outline,
+:global([data-v2]) .outline { font-style: italic; padding-right: 0.04em; }

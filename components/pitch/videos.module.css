@@ -34,3 +34,9 @@
 .grid b { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.5rem, 2vw, 2rem); line-height: 0.95; }
 @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+
+/* The stack (/pitch2): six players, one under another, with room between. */
+.stack { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(20px, 3svh, 36px); }
+.stack .posterCap b { font-size: clamp(1.6rem, 2.6vw, 2.6rem); }
+/* The stack's videos are in colour from the start. */
+.stack .poster img { filter: none; }

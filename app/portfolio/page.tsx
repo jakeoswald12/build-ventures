@@ -8,7 +8,7 @@ import s from './portfolio.module.css'
 
 export const metadata: Metadata = {
   title: 'Portfolio',
-  description: 'Startups built at BUILD Ventures: Unify, Launch.Kids, Crowdi and Redline.',
+  description: 'Startups built at Build Ventures: Unify, Launch.Kids, Crowdi and Redline.',
 }
 
 const pad = (n: number) => String(n).padStart(2, '0')

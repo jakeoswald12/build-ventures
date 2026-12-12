@@ -72,7 +72,7 @@ export function PartnerMap() {
         <svg
           viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
           role="img"
-          aria-label={`Map of BUILD partner schools: ${CURRENT_HIGH_SCHOOLS.length} high schools and ${CURRENT_COLLEGES.length} colleges.`}
+          aria-label={`Map of Build partner schools: ${CURRENT_HIGH_SCHOOLS.length} high schools and ${CURRENT_COLLEGES.length} colleges.`}
           className={styles.mapSvg}
         >
           <path d={US_PATHS.nation} style={{ fill: 'color-mix(in srgb, var(--ink) 5%, transparent)', stroke: 'color-mix(in srgb, var(--ink) 16%, transparent)' }} strokeWidth={1} strokeLinejoin="round" />

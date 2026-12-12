@@ -252,3 +252,30 @@ ul.copy li::before {
 /* Light mode: a logo card is a pale tile with the logo in ink. */
 :global(html:not(.readout-dark)) .picLogo { background: color-mix(in srgb, var(--ink) 7%, var(--bone)); }
 :global(html:not(.readout-dark)) .picLogo i { background: var(--ink); }
+
+/* The spill (/home2): three more rows of cards hang below the fold, on the same
+   grid (same columns, gap and row height), over the top-right of the next panel. */
+.heroSpill { z-index: 2; }
+.spill {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + var(--gap));
+  /* Three of the wall's eight rows, and the two gaps between them. */
+  height: calc((100% - 7 * var(--gap)) * 3 / 8 + 2 * var(--gap));
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  pointer-events: none;
+}
+.spill .card { pointer-events: auto; }
+.hero[data-active] .spill .card img { visibility: visible; }
+@media (max-width: 900px) { .spill { display: none; } }
+/* The panel after a spilling hero starts one card-gap early (the two overlap by
+   that much), so when it snaps into view there's a gap above the spilled cards
+   equal to the gap between them. Same value as --gap on .hero. */
+.heroSpill + :global(section) { margin-top: calc(-1 * clamp(6px, 0.6vw, 10px)); }

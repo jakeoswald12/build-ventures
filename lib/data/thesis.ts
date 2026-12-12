@@ -8,10 +8,10 @@
  */
 
 export const THESIS_SUMMARY =
-  'BUILD Ventures finds young people with exceptional ability, puts them to work with proven founders and operators, and builds world-changing companies.'
+  'Build Ventures finds young people with exceptional ability, puts them to work with proven founders and operators, and builds world-changing companies.'
 
 export const OVERVIEW_INTRO =
-  'BUILD Ventures is a venture studio affiliated with Austin Christian University. It works with companies through student teams, and builds companies of its own.'
+  'Build Ventures is a venture studio affiliated with Austin Christian University. It works with companies through student teams, and builds companies of its own.'
 
 /** What the studio is, in three parts. */
 export const OVERVIEW = [
@@ -40,7 +40,7 @@ export const SECTIONS = [
 
 export const PHILOSOPHY = [
   'The West produced the largest improvement in human life on record. Its principles are the rule of law, free markets, free speech, industriousness, honor, and the belief that every person bears the image of God and is meant to create. They grew out of the Christian faith, and they still work. What has weakened is the West’s confidence in them and its habit of building. It has fewer children, less faith, less trust and more debt than at any time in living memory, and too few of its young people are given real work at the age when it would shape them most.',
-  'The studio holds that this can be reversed, and that argument alone will not reverse it. The case for the West has to be shown: young people building excellent companies, in public, for reasons larger than themselves. BUILD Ventures finds young people with the makings of greatness and puts them to work alongside proven founders and operators. It prepares them for the burden of leadership and stewardship, so that they pursue glory, honor and self-sacrifice rather than wealth, accolades or comfort.',
+  'The studio holds that this can be reversed, and that argument alone will not reverse it. The case for the West has to be shown: young people building excellent companies, in public, for reasons larger than themselves. Build Ventures finds young people with the makings of greatness and puts them to work alongside proven founders and operators. It prepares them for the burden of leadership and stewardship, so that they pursue glory, honor and self-sacrifice rather than wealth, accolades or comfort.',
 ]
 
 export const MODEL = {

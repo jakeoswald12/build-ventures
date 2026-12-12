@@ -45,7 +45,7 @@ export function Home() {
         n="04"
         label="Ecosystem"
         title={<>Plug into <em><ScrambleIn text="a robust network." /></em></>}
-        lede="Whether you’re a founder or a student, BUILD plugs you into a deep ecosystem of Christian investors, foundations, studios and entrepreneurial organizations: the friends, mentors and future partners who open doors for years."
+        lede="Whether you’re a founder or a student, Build plugs you into a deep ecosystem of Christian investors, foundations, studios and entrepreneurial organizations: the friends, mentors and future partners who open doors for years."
       >
         <EcosystemIndex />
       </Section>

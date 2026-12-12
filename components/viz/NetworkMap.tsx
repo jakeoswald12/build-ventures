@@ -146,7 +146,7 @@ export function NetworkMap() {
         </dl>
 
         <div className={styles.mapFrame}>
-          <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" aria-label={`Map of BUILD partner schools in ${point.label}: ${point.highSchools} high schools and ${point.colleges} colleges.`} className={styles.mapSvg}>
+          <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" aria-label={`Map of Build partner schools in ${point.label}: ${point.highSchools} high schools and ${point.colleges} colleges.`} className={styles.mapSvg}>
             <path d={US_PATHS.nation} style={{ fill: 'color-mix(in srgb, var(--ink) 5%, transparent)', stroke: 'color-mix(in srgb, var(--ink) 16%, transparent)' }} strokeWidth={1} strokeLinejoin="round" />
             <path d={US_PATHS.borders} fill="none" style={{ stroke: 'color-mix(in srgb, var(--ink) 16%, transparent)' }} strokeWidth={0.8} strokeLinejoin="round" />
             {hs.map((s) => dot(s, 'hs'))}

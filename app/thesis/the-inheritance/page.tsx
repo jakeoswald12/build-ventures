@@ -89,7 +89,7 @@ export default function TheInheritancePage() {
         The turn began in a particular place: northwestern Europe and the countries it founded. Historians argue about
         how much credit belongs to coal, to trade, to law and to ideas. They do not argue about where it started, or
         that the rest of the world grew richer by adopting what was worked out there. This essay is about that
-        inheritance: where it came from, what is happening to it, and what BUILD Ventures intends to do about it.
+        inheritance: where it came from, what is happening to it, and what Build Ventures intends to do about it.
       </P>
 
       <H2>What the West built</H2>
@@ -363,7 +363,7 @@ export default function TheInheritancePage() {
         excellent and spent himself on his neighbors. Private comfort was not the point of it.
       </P>
       <P>
-        That is the plan. BUILD Ventures is a venture studio, which means that we build companies. We build them with
+        That is the plan. Build Ventures is a venture studio, which means that we build companies. We build them with
         the most capable young people we can find, nominated by high schools and colleges across the country, and we
         put those students to work beside founders and operators who have already built great things. The students
         learn to build by building, on real problems, to a professional standard. The best of what they work on becomes

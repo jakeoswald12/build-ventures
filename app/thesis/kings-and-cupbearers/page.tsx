@@ -186,7 +186,7 @@ export default function KingsAndCupbearersPage() {
 
       <H2>How the studio does it</H2>
       <P>
-        BUILD Ventures makes this pattern deliberate. Students start small and earn larger trust by delivering. A high
+        Build Ventures makes this pattern deliberate. Students start small and earn larger trust by delivering. A high
         school Builder Scholar becomes a contributor, then a team leader, then a Fellow. Fellows get the largest
         opportunities: working directly with proven operators and investors on the joint ventures the studio builds with
         them.

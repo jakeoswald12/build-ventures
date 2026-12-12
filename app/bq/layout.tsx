@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   title: { default: "Builder's Quotient", template: "%s — Builder's Quotient" },
   description: DESCRIPTION,
   openGraph: {
-    title: "Builder's Quotient — BUILD Ventures",
+    title: "Builder's Quotient — Build Ventures",
     description: "Discover your Builder DNA.",
-    siteName: "BUILD Ventures",
+    siteName: "Build Ventures",
     type: "website",
   },
-  twitter: { card: "summary_large_image", title: "Builder's Quotient — BUILD Ventures", description: "Discover your Builder DNA." },
+  twitter: { card: "summary_large_image", title: "Builder's Quotient — Build Ventures", description: "Discover your Builder DNA." },
 };
 
 /** Every /bq page: BQ's styles (BUILD palette, scoped Tailwind) and its analytics. */

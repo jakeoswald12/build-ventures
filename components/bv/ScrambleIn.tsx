@@ -10,7 +10,17 @@ const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/+*'
  * settle left to right over a few 28 ms frames). Invisible until it starts, and
  * plain text without JavaScript or with reduced motion.
  */
-export function ScrambleIn({ text }: { text: string }) {
+export function ScrambleIn({
+  text,
+  start = '0px 0px -12% 0px',
+  frames,
+}: {
+  text: string
+  /** How far into the screen the word must come before it types in (an IntersectionObserver rootMargin). */
+  start?: string
+  /** How many 28 ms frames the type-in takes (default: by length, 8 to 18). */
+  frames?: number
+}) {
   const ref = useRef<HTMLSpanElement>(null)
   const [out, setOut] = useState<string | null>(text)
   useEffect(() => {
@@ -23,7 +33,7 @@ export function ScrambleIn({ text }: { text: string }) {
         if (!entries.some((e) => e.isIntersecting)) return
         io.disconnect()
         let frame = 0
-        const total = Math.min(18, 8 + text.length / 4)
+        const total = frames ?? Math.min(18, 8 + text.length / 4)
         id = window.setInterval(() => {
           frame += 1
           const settled = Math.floor((frame / total) * text.length)
@@ -39,7 +49,7 @@ export function ScrambleIn({ text }: { text: string }) {
           }
         }, 28)
       },
-      { rootMargin: '0px 0px -12% 0px' },
+      { rootMargin: start },
     )
     io.observe(el)
     return () => {
@@ -47,7 +57,7 @@ export function ScrambleIn({ text }: { text: string }) {
       window.clearInterval(id)
       io.disconnect()
     }
-  }, [text])
+  }, [text, start, frames])
   return (
     <span ref={ref} aria-label={text} style={out === null ? { opacity: 0 } : undefined}>
       <span aria-hidden="true">{out ?? text}</span>

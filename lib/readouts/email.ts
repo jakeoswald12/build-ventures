@@ -6,7 +6,7 @@ import { OTHER_PROJECTS, PROJECTS, getSchool, latestWeek } from "./registry";
    can be counted per person. */
 
 export const SITE = "https://www.build-ventures.com";
-export const FROM = "BUILD Ventures <updates@build-ventures.com>";
+export const FROM = "Build Ventures <updates@build-ventures.com>";
 export const REPLY_TO = "jake@build.ventures";
 
 export type EmailLink = { label: string; href?: string; note?: string };
@@ -54,7 +54,7 @@ export function buildWeeklyEmail(
   base = SITE,
 ): Email {
   const p0 = PROJECTS[0];
-  const subject = `BUILD weekly update · ${p0.termLabel}, week ${weekN}`;
+  const subject = `Build weekly update · ${p0.termLabel}, week ${weekN}`;
   const pixel = `${base}/api/readouts/pixel?r=${r.token}&w=${weekN}`;
   const link = (term: string, slug: string) =>
     `${base}/readouts/${term}/${slug}?r=${r.token}`;
@@ -84,7 +84,7 @@ export function buildWeeklyEmail(
     return {
       to: r.email,
       subject,
-      intro: `Here is this week’s update for the ${r.students.length} ${school?.name} students in BUILD. One page shows all of them.`,
+      intro: `Here is this week’s update for the ${r.students.length} ${school?.name} students in Build. One page shows all of them.`,
       links: [
         {
           label: `${school?.name} students`,
@@ -122,7 +122,7 @@ export function buildWeeklyEmail(
     intro:
       r.role === "student"
         ? "Here is this week’s readout for your project. Your parents and teacher get the same link."
-        : "Here is this week’s update from BUILD Ventures. Each link shows what the team did this week and what your student worked on.",
+        : "Here is this week’s update from Build Ventures. Each link shows what the team did this week and what your student worked on.",
     links,
     outro: "Reply to this email with any questions.",
     pixel,
@@ -145,7 +145,7 @@ export function buildHeadsUp(
     to: r.email,
     subject:
       hours === 48
-        ? "Your BUILD card will be marked “Not contributing” on Friday"
+        ? "Your Build card will be marked “Not contributing” on Friday"
         : "Reminder: post an update before Friday at 9 am",
     intro: `${flag} If nothing changes, Friday’s readout to your parents and teacher will mark your card “Not contributing.” Post a work update in your team’s Slack channel before Friday at 9 am to clear it.`,
     links: [

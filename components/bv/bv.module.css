@@ -73,10 +73,9 @@
   line-height: 0.8;
   letter-spacing: -0.005em;
   margin: clamp(28px, 4vw, 48px) 0 clamp(24px, 3vw, 40px) -0.04em;
-  animation: titleIn 1.1s var(--ease) both;
+  /* No entrance: page titles are simply there; their outlined word types in (OutlineScramble). */
 }
 .pageTitle em { -webkit-text-stroke-width: 2.5px; }
-@keyframes titleIn { from { opacity: 0; transform: translateY(0.25em); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 -10% 0); } }
 .pageLede { max-width: 46ch; margin-left: 0; font-size: clamp(1.1rem, 1.6vw, 1.45rem); line-height: 1.4; }
 
 /* ── Home hero ─────────────────────────────────────────────────────────── */
@@ -276,6 +275,8 @@
   z-index: 40;
   width: clamp(260px, 26vw, 400px);
   aspect-ratio: 3 / 2;
+  /* Offset from the cursor (HoverIndex moves the card to the cursor itself). */
+  margin: -90px 0 0 24px;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.25s;
@@ -449,7 +450,7 @@
 .li:hover, .li:focus-visible { color: #0a66c2; }
 .people li:hover .li { color: #0a66c2; }
 .face { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; background: color-mix(in srgb, var(--ink) 7%, var(--bone)); font-family: var(--display); font-weight: 700; font-size: 2.4rem; color: var(--ink-2); }
-.face img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: filter 0.5s, transform 0.8s var(--ease); }
+.face img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: filter 0.5s, transform 0.8s var(--ease); scale: var(--z, 1); }
 .people li:hover .face img { filter: none; transform: scale(1.05); }
 @media (max-width: 900px) { .people, .peopleDense, .peopleSix { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
@@ -646,3 +647,256 @@
 :global(html:not(.readout-dark)) .stats span { color: var(--ink-2); }
 :global(html:not(.readout-dark)) .wayInk { background: var(--bone); color: var(--ink); --soft: var(--ink-2); outline-color: var(--ink); }
 :global(html:not(.readout-dark)) .cities li[data-on] > span { color: var(--ink); }
+
+/* ── Full-screen panels (/home2) ───────────────────────────────────────────
+   Each chapter is one screen: no ruled header line, the title near the top and
+   the chapter's content settled toward the bottom. Sizes key off the screen's
+   height as well as its width so everything fits on a short laptop screen. */
+.panel {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(112px, 15.5svh, 168px);
+  padding-bottom: clamp(28px, 6svh, 64px);
+}
+.panel[data-panel='fit'] > :last-child { margin-top: auto; }
+.panel .secTitle {
+  font-size: clamp(3.1rem, min(8.2vw, 11.5svh), 9.4rem);
+  max-width: 24ch;
+  margin-bottom: clamp(20px, 3.6svh, 48px);
+}
+.panel .secTitleRow { margin-bottom: clamp(20px, 3.6svh, 48px); }
+.panel .secLede { margin: calc(clamp(20px, 3.6svh, 48px) * -0.4) 0 clamp(20px, 3.6svh, 48px); }
+
+/* Students: the two ways in. */
+.panel .way { gap: clamp(10px, 1.9svh, 22px); padding: clamp(18px, 2.8svh, 40px); }
+.panel .wayBig { font-size: clamp(2.4rem, min(6.6vw, 7.8svh), 7.4rem); }
+.panel .wayText { font-size: clamp(0.88rem, min(1.1vw, 2.1svh), 1rem); line-height: 1.45; max-width: 50ch; }
+.panel .wayStats b { font-size: clamp(1.6rem, min(3vw, 4.4svh), 3rem); }
+.panel .wayGo { font-size: clamp(1.3rem, min(2.2vw, 3.2svh), 2.2rem); padding-top: 4px; }
+
+/* Ecosystem: the index of names. */
+.panel .indexFlow { font-size: clamp(2.2rem, min(6.4vw, 8.4svh), 7rem); }
+
+/* Summers abroad: a globe no taller than the space, cities set by height. */
+.panel .abroad { align-items: end; }
+.panel .globeBox { width: min(100%, 52svh); margin-inline: auto; }
+.panel .cities li { padding-block: clamp(6px, 1.4svh, 22px); }
+.panel .cityName { font-size: clamp(2rem, min(5.2vw, 7svh), 5.4rem); }
+.panel .notes { margin-top: clamp(14px, 2.4svh, 28px); font-size: clamp(0.88rem, min(1.1vw, 1.9svh), 1rem); line-height: 1.45; }
+@media (max-width: 1180px) { .panel .notes { grid-template-columns: 1fr; } }
+
+/* Partner schools: the map no taller than the form beside it. */
+.panel .schools { align-items: end; }
+@media (min-width: 901px) { .panel .schools { grid-template-columns: minmax(0, 1.32fr) minmax(300px, 1fr); } }
+.panel .schools > div:first-child { width: min(100%, 86svh); }
+
+/* Spotlight runs long on purpose (its story is a sticky scroll). */
+.panel[data-panel='free'] { min-height: auto; }
+.panel .schools .schoolsForm { align-self: end; }
+
+/* Stacked rows on /home2: every rule in a stack is the same hairline, the
+   top one included (elsewhere the top rule is heavier). */
+:global(main[data-snap]) .cities,
+:global(main[data-snap]) .story,
+:global(main[data-snap]) .indexRows,
+:global([data-v2]) .cities,
+:global([data-v2]) .story,
+:global([data-v2]) .indexRows,
+:global([data-v2]) .ledger,
+:global([data-v2]) .points,
+:global([data-v2]) .rules,
+:global([data-v2]) .guideList { border-top: 1px solid var(--line); }
+
+/* The spotlight's single still (/home2): the stack's frame and black-and-white
+   treatment, flat, in colour on hover. */
+.spotStill { width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter 0.5s; }
+.spotStill:hover { filter: none; }
+
+/* Spotlight with its title pinned (/home2): the title and photo stay exactly
+   where the panel opens them while the story scrolls by, until it ends. */
+.spotPinned .spotStage { top: clamp(112px, 15.5svh, 168px); }
+.spotPinned .spotStill { width: min(100%, 80svh); }
+/* Room after the last step so it can reach the middle of the screen and light up. */
+.spotPinned .story { padding-bottom: 30svh; }
+
+/* /home2: the hover card is square and sits up and to the right of the cursor,
+   its bottom-left corner well clear of it. */
+:global(main[data-snap]) .float,
+:global([data-v2]) .float {
+  --fw: clamp(220px, 19vw, 320px);
+  width: var(--fw);
+  aspect-ratio: 1;
+  margin: calc(-1 * var(--fw) - 36px) 0 0 56px;
+}
+
+/* ── The "2" pages (/pitch2, /team2 …): every chapter a full-screen panel ──
+   Same treatment as /home2's panels: no ruled header line or eyebrow, the
+   title set lower and sized by the screen's height, each chapter at least one
+   screen tall. A chapter with more than a screen of content simply runs long
+   (snapping lets you read through it) and the page glides on after it. */
+:global([data-v2]) .section {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(112px, 15.5svh, 168px);
+  padding-bottom: clamp(28px, 6svh, 64px);
+}
+:global([data-v2]) .secHead { display: none; }
+:global([data-v2]) .secTitle {
+  font-size: clamp(3.1rem, min(8.2vw, 11.5svh), 9.4rem);
+  max-width: 24ch;
+  margin-bottom: clamp(20px, 3.6svh, 48px);
+}
+:global([data-v2]) .secTitleRow { margin-bottom: clamp(20px, 3.6svh, 48px); }
+:global([data-v2]) .secTitleRow .secTitle { margin-bottom: 0; }
+:global([data-v2]) .secLede { margin: calc(clamp(20px, 3.6svh, 48px) * -0.4) 0 clamp(20px, 3.6svh, 48px); }
+/* A page hero on its own (no stats band) is a full screen too, its title settled at the bottom like the folds. */
+:global([data-v2]) main > .pageHero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; border-bottom: 0; }
+
+/* ── Rules and rubric, animated (/pitch2's RulesAccordion) ─────────────────
+   The same rows as .rules details/summary, as buttons and panels so they can
+   slide open and shut (grid rows 0fr → 1fr, like the home page's Factory rows). */
+.rulesAnimated .ruleItem { border-bottom: 1px solid var(--line); }
+.ruleHead {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  transition: color 0.3s, padding 0.55s var(--ease);
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: baseline;
+  gap: 18px;
+  padding: clamp(16px, 2vw, 24px) 0;
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(1.8rem, 2.8vw, 2.8rem);
+  line-height: 0.92;
+}
+.ruleHead::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--signal);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s var(--ease);
+  z-index: -1;
+}
+.ruleHead:hover::before,
+.ruleHead:focus-visible::before { transform: scaleY(1); }
+.ruleHead:hover, .ruleHead:focus-visible { color: #0e0e0c; padding-left: 14px; padding-right: 14px; }
+.ruleHead:hover span, .ruleHead:hover::after, .ruleHead:focus-visible span { color: #0e0e0c; }
+.ruleHead::after { content: '+'; font-size: 0.8em; color: var(--signal); }
+.ruleItem[data-open] .ruleHead::after { content: '−'; }
+.ruleHead span { font-family: var(--sans); font-weight: 400; font-stretch: 72%; font-size: 0.8rem; color: var(--soft); }
+.rulePanel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease); }
+.ruleItem[data-open] .rulePanel { grid-template-rows: 1fr; }
+.ruleInner { overflow: hidden; min-height: 0; }
+.ruleInner > ul, .ruleInner > .tableWrap { margin: 0 0 clamp(20px, 3vw, 32px) 66px; max-width: 80ch; }
+.ruleInner > .tableWrap + ul { margin-top: 0; }
+
+/* ── /pitch2's own layout touches ──────────────────────────────────────── */
+/* "From idea / to Boulder": more room under the title, so the timeline rests near the middle of the screen
+   (as close as it can get without touching the two-line title). */
+.centerRest { margin-top: clamp(40px, 8svh, 110px); }
+/* Key dates: a little more room between the title and the table. */
+.tableDrop { margin-top: clamp(12px, 2.4svh, 32px); }
+/* See you in Boulder: words, paragraphs and the hackathon link pinned on the left while the videos scroll by on the right. */
+.stickySplit { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.stickySide { position: sticky; top: clamp(112px, 15.5svh, 168px); display: grid; gap: 18px; }
+.stickySide .secTitle { margin-bottom: clamp(8px, 1.6svh, 24px); }
+.stickySide .linkStack { margin-top: clamp(8px, 1.6svh, 24px); }
+@media (max-width: 900px) { .stickySplit { grid-template-columns: 1fr; } .stickySide { position: static; } }
+/* Co-hosted by great partners: the names at the home page's Ecosystem size, settled at the bottom of the panel. */
+.partnersIndex { margin-top: auto; }
+.partnersIndex .indexFlow { font-size: clamp(2.2rem, min(6.4vw, 8.4svh), 7rem); }
+
+/* ── The projects wall (/builder-scholars2, ProjectWall.tsx) ───────────────
+   Small cards on the home hero's 11 × 8 grid behind the title, from under the
+   header to the bottom of the panel, plus two rows spilling into the next
+   panel. The panel sits above the next one so the spill shows over it, and the
+   next panel starts one card-gap early so a gap shows above the spilled cards. */
+.pwall { --wgap: clamp(6px, 0.6vw, 10px); position: absolute; left: var(--wgap); right: var(--wgap); top: 76px; bottom: var(--wgap); pointer-events: none; }
+.pwallGrid, .pwallSpill { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: var(--wgap); }
+.pwallGrid { position: absolute; inset: 0; grid-template-rows: repeat(8, minmax(0, 1fr)); }
+.pwallSpill { position: absolute; left: 0; right: 0; top: calc(100% + var(--wgap)); height: calc((100% - 7 * var(--wgap)) * 2 / 8 + var(--wgap)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.pwallCard { position: relative; overflow: hidden; pointer-events: auto; background: color-mix(in srgb, var(--ink) 7%, var(--bone)); visibility: hidden; }
+/* Cards blink in one at a time (ProjectWall's load-in), like the home hero's. */
+.pwallCard[data-in] { visibility: visible; }
+.pwallCard > a, .pwallCard > span { display: block; width: 100%; height: 100%; color: inherit; text-decoration: none; }
+.pwallCard img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s var(--ease); }
+.pwallCard:hover img { transform: scale(1.06); }
+.pwallName { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(0.9rem, 1.1vw, 1.2rem); line-height: 0.95; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, 0.7)); opacity: 0; transition: opacity 0.3s; }
+.pwallCard:hover .pwallName { opacity: 1; }
+.section:has(> .pwall) { position: relative; z-index: 2; }
+.section:has(> .pwall) > :not(.pwall) { position: relative; z-index: 1; }
+@media (max-width: 900px) {
+  .pwall { position: static; margin-top: 24px; }
+  .pwallCard { visibility: visible; }
+  .pwallGrid { position: static; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 28vw; }
+  .pwallGrid > li { grid-column: auto !important; grid-row: auto !important; }
+  .pwallSpill { display: none; }
+}
+
+/* ── /builder-scholars2's own layout touches ───────────────────────────── */
+/* A hairline under the hero's stats band, one pixel past the screen: hidden when
+   the hero is snapped in, hidden again once the next panel is, seen in between. */
+.foldRule { box-sizing: content-box; border-bottom: 1px solid var(--line); }
+/* Learn by building: the five rows sized to the screen and settled on the panel's
+   bottom edge, so the last row ends exactly there (its rule falls away). */
+.needsFit { margin-top: auto; }
+.needsFit li { padding-block: clamp(12px, 2.2svh, 28px); }
+.needsFit li:last-child { border-bottom: 0; }
+.section:has(> .needsFit) { padding-bottom: 0; }
+/* From nomination to the studio: the timeline lower, under the new paragraph. */
+.timelineDrop { margin-top: clamp(28px, 6svh, 80px); }
+/* Nominate your students: the title rides in the left column, top-aligned with the form. */
+.nominateSplit { align-items: start; }
+.nominateSplit .secTitle { margin-bottom: clamp(16px, 2.4svh, 32px); }
+/* Advisors (/builder-scholars2): the six cards sized by the screen's height and spread across the row,
+   with "Meet all advisors" just under them, so it all fits one screen. */
+.advisorsFit .peopleSix { grid-template-columns: repeat(6, minmax(0, clamp(140px, 19svh, 210px))); justify-content: start; }
+.advisorsCta { margin-top: clamp(12px, 2svh, 32px); }
+
+/* Rows whose + only shows on hover (or once open), like the home page's Factory rows (/builder-scholars2's benefits). */
+.rulesHoverPlus .ruleHead::after { opacity: 0; transition: opacity 0.3s; color: currentColor; font-size: 1.1em; }
+.rulesHoverPlus .ruleHead:hover::after, .rulesHoverPlus .ruleHead:focus-visible::after, .rulesHoverPlus .ruleItem[data-open] .ruleHead::after { opacity: 1; }
+.rulesHoverPlus .ruleItem[data-open] .ruleHead::after { color: var(--signal); }
+.ruleInner > p { margin: 0 0 clamp(20px, 3vw, 32px) 66px; max-width: 60ch; color: var(--soft); font-size: clamp(1rem, 1.3vw, 1.2rem); }
+/* Pitch2 / builder-scholars2 hero line: see .foldRule. */
+
+/* /builder-scholars2: a title and its paragraph as one block as wide as the
+   title's longest line, so the paragraph never runs past the title's edge. */
+.titleFit { align-self: flex-start; width: fit-content; max-width: 100%; }
+.titleFit .secLede { width: 0; min-width: 100%; }
+/* The Nominate students button under the timeline. */
+.timelineCta { margin-top: clamp(16px, 3svh, 40px); }
+/* Why Builder Scholars?: the closed rows settle on the panel's bottom edge, the last one's rule falling away. */
+.benefitsFit { margin-top: auto; }
+.benefitsFit .ruleItem:last-child { border-bottom: 0; }
+.section:has(> .benefitsFit) { padding-bottom: 0; }
+/* Short screens: less padding under each "2" page panel so everything still fits. */
+@media (max-height: 760px) { :global([data-v2]) .section { padding-bottom: 14px; } }
+/* /pitch2: body copy at the timeline's size and colour (overview and Colorado paragraphs). */
+.copySmall { font-size: 1rem; line-height: 1.5; color: var(--soft); max-width: 46ch; }
+/* /pitch2: the four steps' paragraphs a little narrower, for more air between them. */
+.timelineNarrow p { max-width: 90%; }
+/* /pitch2: judges in colour; the upload button under its paragraph. */
+.peopleColor .face img { filter: none; }
+.uploadSide { display: grid; gap: clamp(20px, 3svh, 36px); }
+/* /pitch2: a big link that is filled by default and empties on hover (the usual
+   states reversed): orange with black type on a dark panel, black with white type
+   on an orange one. */
+.bigLinkSolid { color: #0e0e0c; padding-left: 14px; padding-right: 14px; }
+.bigLinkSolid::before { transform: scaleY(1); }
+.bigLinkSolid:hover, .bigLinkSolid:focus-visible { color: var(--fg); padding-left: 0; padding-right: 0; }
+.bigLink.bigLinkSolid:hover::before, .bigLink.bigLinkSolid:focus-visible::before { transform: scaleY(0); }
+.signal .bigLinkSolid { color: #ffffff; }
+.signal .bigLinkSolid:hover, .signal .bigLinkSolid:focus-visible { color: #0e0e0c; }
+/* The small "How to win" button under a section's content, on the left. */
+.sectionCta { margin-top: clamp(16px, 3svh, 40px); }

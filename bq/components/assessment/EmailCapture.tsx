@@ -180,7 +180,6 @@ export function EmailCapture() {
               required
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="(512) 555-1234"
               aria-invalid={phoneError ? "true" : undefined}
               aria-describedby={
                 phoneError ? "phone-error" : "phone-disclosure"
@@ -223,7 +222,6 @@ export function EmailCapture() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
               aria-invalid={emailError ? "true" : undefined}
               aria-describedby={emailError ? "email-error" : undefined}
             />
@@ -255,7 +253,6 @@ export function EmailCapture() {
               autoComplete="given-name"
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
-              placeholder="Your first name&hellip;"
               aria-invalid={firstNameError ? "true" : undefined}
               aria-describedby={
                 firstNameError ? "firstName-error" : undefined

@@ -211,15 +211,15 @@ export const HOME_STEPS: { t: string; d: string }[] = [
 
 /** Student spotlight: one real story, start to finish. */
 export const STORY: { t: string; d: string }[] = [
-  { t: 'Nominated', d: 'Connor Dore is nominated at Jupiter Christian High School in FL.' },
-  { t: 'Builder Scholar', d: 'Connor joins BUILD and works on several studio projects.' },
-  { t: 'Gloo Hackathon', d: 'A standout, he joins the Unify team, which wins the Agentic Track for $20k.' },
-  { t: 'Paired with a founder', d: "Connor builds HALLEE, an agentic AI interface that revolutionizes Tevin Lucas's startup, the CARE app." },
-  { t: 'On stage', d: 'Tevin brings Connor on stage to help give the HALLEE launch keynote.' },
-  { t: 'Equity', d: 'Tevin gifts Connor 100k shares of CARE and a full-time offer for his work.' },
+  { t: 'Nominated', d: 'Connor Dore is nominated as a Builder Scholar at Jupiter Christian High School in Florida.' },
+  { t: 'Builder Scholar', d: 'Connor is selected and begins working on elite Build Ventures projects.' },
+  { t: 'Gloo Hackathon', d: "A standout, he's invited to join the Unify Hackathon team, which wins the Agentic Track for $20k." },
+  { t: 'Paired with a founder', d: "Connor builds HALLEE, an agentic AI interface that revolutionizes a venture-backed startup, CARE." },
+  { t: 'On stage', d: 'The CARE founder, Tevin Lucas, brings Connor on stage to help give a product launch keynote.' },
+  { t: 'Equity', d: 'Tevin surprises Connor with 100k shares in his startup and a full-time offer as Head of AI.' },
 ]
 export const STORY_PHOTOS: { src: string; alt: string; pos?: string }[] = [
-  { src: '/images/build-ventures/spotlight/connor-6.jpg', alt: 'The BUILD team at the Gloo AI Hackathon' },
+  { src: '/images/build-ventures/spotlight/connor-6.jpg', alt: 'The Build team at the Gloo AI Hackathon' },
   { src: '/images/build-ventures/spotlight/connor-1.jpg', alt: 'Building at the hackathon', pos: '40% 40%' },
   { src: '/images/build-ventures/spotlight/connor-2.jpg', alt: 'The team huddles before the Gloo AI Hackathon' },
   { src: '/images/build-ventures/spotlight/connor-4.jpg', alt: 'The team at work around a table' },
@@ -378,7 +378,7 @@ export const GATEKEEPERS: { name: string; href: string; reach: string; desc: str
   { name: 'Schools United', href: 'https://schoolsunited.org', reach: '200+ high schools', desc: 'The largest peer network for Christian school educators, allied with ACSI.', people: [{ name: 'Kevin Macki', org: 'Calvary Christian Academy' }] },
   { name: 'CCCU', href: 'https://www.cccu.org', reach: '180+ universities', desc: 'The Council for Christian Colleges & Universities, the hub of Christian higher ed.', people: [{ name: 'Dr. Jeff Clawson', org: 'CCCU' }] },
   { name: 'CESA', href: 'https://cesaschools.org', reach: '70+ high schools', desc: 'High-performing Christian schools that hold one another to shared standards.', people: [{ name: 'Dr. Katie Wiens', org: 'CESA' }] },
-  { name: 'SeedTree', href: 'https://seedtreegroup.com', reach: '50+ high schools', desc: 'A K-12 school entrepreneurship network already sharing BUILD with its schools.', people: [{ name: 'Stephen Carter', org: 'SeedTree' }] },
+  { name: 'SeedTree', href: 'https://seedtreegroup.com', reach: '50+ high schools', desc: 'A K-12 school entrepreneurship network already sharing Build with its schools.', people: [{ name: 'Stephen Carter', org: 'SeedTree' }] },
   { name: 'Living and Learning', href: 'https://landli.org', reach: '50+ universities', desc: 'Christian study abroad in Quito, Seville, London and Rome, and our partner for summers abroad.', people: [{ name: 'Greg Belgum', org: 'Living and Learning International' }] },
   { name: 'High School Hustle', href: 'https://highschoolhustle.org', reach: '25+ high schools', desc: 'Mentors high school students as they start and grow their own businesses each summer.', people: [{ name: 'Hunter Beale', org: 'High School Hustle' }] },
 ]
@@ -396,7 +396,7 @@ export const ABROAD_NOTES = [
 
 /** Summers abroad, told to students and parents (home page). */
 export const HOME_ABROAD_NOTES = [
-  'Spend a summer building real companies in Quito, Seville, London or Rome alongside other Christian builders. Housing, staff, programming and safety are all taken care of, so you can focus on the work and the city.',
+  'Spend a summer building real companies abroad alongside other Christian builders. Housing, staff, programming and safety are all handled so you can focus on building and exploring.',
 ]
 
 /* ─── Structure (investor brief only) ───────────────────────────────────── */

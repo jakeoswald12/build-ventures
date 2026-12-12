@@ -21,7 +21,7 @@ export const PERSONAS: Persona[] = [
   {
     who: 'Students',
     what: 'A world-class portfolio and network',
-    title: 'Less time in lectures. More time in the field.',
+    title: 'Less time in lectures.\nMore time in the field.',
     body: 'Students learn the way founders do: by getting their hands dirty. Real projects, real mentors, and the freedom to launch something of their own, for college credit.',
     listLabel: 'What students get',
     list: [
@@ -36,7 +36,7 @@ export const PERSONAS: Persona[] = [
     who: 'Founders',
     what: 'Cutting-edge help, products and R&D',
     title: 'Bring your idea to life at zero cost.',
-    body: 'What business idea would you launch if you had the time? Partner with BUILD Ventures to bring it to life at zero cost, and keep 100% of the equity and IP. What’s in it for us? Students build skills, develop character and earn college credit working on real businesses.',
+    body: 'What business idea would you launch if you had the time? Partner with Build Ventures to bring it to life at zero cost, and keep 100% of the equity and IP. What’s in it for us? Students build skills, develop character and earn college credit working on real businesses.',
     listLabel: 'Studio disciplines',
     list: [
       { t: 'Research', d: 'Validate problems and uncover opportunities.' },

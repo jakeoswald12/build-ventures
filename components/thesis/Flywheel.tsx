@@ -48,7 +48,7 @@ const LINKS = [
 
 export function Flywheel() {
   return (
-    <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label="BUILD Ventures flywheel" aria-describedby="flywheel-desc" className="flywheel">
+    <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label="Build Ventures flywheel" aria-describedby="flywheel-desc" className="flywheel">
       <desc id="flywheel-desc">
         Elite students who produce excellent work, which attracts proven operators, who identify great opportunities,
         which attract elite students.

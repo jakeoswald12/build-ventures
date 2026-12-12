@@ -50,7 +50,7 @@ export function Story({ brief }: { brief?: React.ReactNode }) {
         <Floors />
       </Section>
 
-      <Section id="spotlight" n="05" label="Student spotlight" title={<><em>One example</em> of the magic of BUILD Ventures.</>}>
+      <Section id="spotlight" n="05" label="Student spotlight" title={<><em>One example</em> of the magic of Build Ventures.</>}>
         <Spotlight />
       </Section>
 
@@ -58,7 +58,7 @@ export function Story({ brief }: { brief?: React.ReactNode }) {
         <WaysIn />
       </Section>
 
-      <Section id="chapters" n="07" label="BUILD at your school" title={<>University partners become a <em>network of satellite locations.</em></>}>
+      <Section id="chapters" n="07" label="Build at your school" title={<>University partners become a <em>network of satellite locations.</em></>}>
         <Campuses />
       </Section>
 

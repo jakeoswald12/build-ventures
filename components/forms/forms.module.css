@@ -40,3 +40,17 @@ select.input { appearance: none; background: linear-gradient(45deg, transparent 
 .check { display: flex; align-items: center; gap: 10px; font-size: 0.98rem; cursor: pointer; }
 .check input { width: 18px; height: 18px; accent-color: var(--signal); margin: 0; }
 .fine { font-size: 0.78rem; line-height: 1.5; color: var(--ink-2); margin-top: -8px; }
+
+/* Full-screen panel layout (/home2): a tighter form so it fits beside the map. */
+:global([data-panel]) .form, :global([data-v2]) .form { gap: clamp(8px, 1.3svh, 18px); padding: clamp(16px, 2.6svh, 36px); }
+:global([data-panel]) .row, :global([data-v2]) .row { gap: clamp(10px, 1.6svh, 18px); }
+:global([data-panel]) .fieldset, :global([data-v2]) .fieldset { gap: clamp(10px, 1.6svh, 18px); padding-top: clamp(8px, 1.4svh, 16px); }
+:global([data-panel]) textarea.input, :global([data-v2]) textarea.input { min-height: 0; height: clamp(34px, 6svh, 110px); }
+:global([data-panel]) .input, :global([data-v2]) .input { padding: clamp(4px, 0.8svh, 8px) 0 clamp(5px, 0.9svh, 9px); }
+:global([data-panel]) .btn, :global([data-v2]) .btn { padding-block: clamp(10px, 1.5svh, 14px); }
+
+/* The nomination form's two parts (Your info, Student 1 …): orange headings, the first without a rule above it, and more room before each student. */
+.legend { color: var(--signal); }
+.fieldsetFirst { border-top: 0; margin-top: 0; padding-top: 0; }
+.fieldset:not(.fieldsetFirst) { margin-top: clamp(12px, 2.6svh, 28px); }
+:global([data-panel]) .fieldsetFirst, :global([data-v2]) .fieldsetFirst { padding-top: 0; }

@@ -15,7 +15,7 @@ export function EssayHeader({
   dek,
   date = 'November 2026',
   back = '/thesis',
-  author = 'BUILD Ventures',
+  author = 'Build Ventures',
 }: {
   title: string
   dek: React.ReactNode
@@ -73,7 +73,7 @@ export function EssayShell({
             ) : (
               <p className="essayEnd">
                 <Link href="/thesis" className="tLink">
-                  Read the BUILD Ventures thesis <span aria-hidden="true">→</span>
+                  Read the Build Ventures thesis <span aria-hidden="true">→</span>
                 </Link>
               </p>
             )}

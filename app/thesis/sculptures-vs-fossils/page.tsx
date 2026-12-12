@@ -153,7 +153,7 @@ export default function SculpturesVsFossilsPage() {
 
       <H2>How the studio uses this</H2>
       <P>
-        BUILD Ventures does not ask students to invent businesses. It puts them on digs with paleontologists: proven
+        Build Ventures does not ask students to invent businesses. It puts them on digs with paleontologists: proven
         owners and operators who already know where the bones are. Every free project is a test hole. Sometimes the
         project turns up a fragment that tells the operator and the studio that something larger is buried nearby, and
         that is how a joint venture begins.

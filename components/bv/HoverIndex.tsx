@@ -49,7 +49,8 @@ export function HoverIndex({
   const move = (e: React.PointerEvent) => {
     const f = float.current
     if (!f || e.pointerType !== 'mouse') return
-    f.style.transform = `translate(${e.clientX + 24}px, ${e.clientY - 90}px)`
+    // The card's offset from the cursor lives in CSS (.float's margins).
+    f.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`
   }
 
   const active = items.find((i) => i.key === on)

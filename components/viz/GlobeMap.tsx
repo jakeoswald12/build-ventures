@@ -190,7 +190,7 @@ export function GlobeMap({ focus = null }: { focus?: string | null }) {
       viewBox={`0 0 ${SIZE} ${SIZE}`}
       className={styles.globe}
       role="img"
-      aria-label="Globe showing BUILD HQ in Austin, the first pilot in Quito, and Seville, London and Rome."
+      aria-label="Globe showing Build HQ in Austin, the first pilot in Quito, and Seville, London and Rome."
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
@@ -220,7 +220,7 @@ export function GlobeMap({ focus = null }: { focus?: string | null }) {
                   <circle cx={0} cy={-27} r={4.5} style={{ fill: "var(--bg, var(--bone))" }} />
                 </g>
                 <text x={18} y={-30} style={{ fill: colour }} fontFamily="var(--display)" fontSize={17} fontWeight={420}>
-                  BUILD HQ
+                  Build HQ
                 </text>
                 <text x={18} y={-14} style={{ fill: colour }} fontFamily="var(--mono)" fontSize={9} letterSpacing="0.16em">
                   ACU · AUSTIN

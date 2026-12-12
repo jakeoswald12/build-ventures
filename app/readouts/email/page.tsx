@@ -120,7 +120,7 @@ export default async function EmailPreview({ searchParams }: Props) {
                 {email.outro}
               </p>
               <p style={{ margin: "24px 0 0", color: "#a3a19a", fontSize: 12 }}>
-                BUILD Ventures · Georgetown, Texas
+                Build Ventures · Georgetown, Texas
               </p>
             </div>
           </div>

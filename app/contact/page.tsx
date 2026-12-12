@@ -5,7 +5,7 @@ import { PageHero, Section } from '@/components/bv/Section'
 import { ContactForm } from '@/components/forms/Wireframe'
 import styles from '@/components/bv/bv.module.css'
 
-export const metadata: Metadata = { title: 'Contact', description: 'Build with BUILD Ventures: founders, investors, schools and partners.' }
+export const metadata: Metadata = { title: 'Contact', description: 'Build with Build Ventures: founders, investors, schools and partners.' }
 
 export default function ContactPage() {
   return (

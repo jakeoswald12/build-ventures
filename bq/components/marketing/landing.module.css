@@ -52,3 +52,13 @@
 :global(html:not(.readout-dark)) .matches > div + div, :global(html:not(.readout-dark)) .traits li { border-color: var(--line); }
 :global(html:not(.readout-dark)) .k, :global(html:not(.readout-dark)) .archLine, :global(html:not(.readout-dark)) .matchCo, :global(html:not(.readout-dark)) .sheetFoot { color: var(--ink-2); }
 :global(html:not(.readout-dark)) .stats3 div { border-color: var(--line); }
+
+/* /bq2 (the full-screen panel trial): the opening fits one screen. The Q mark,
+   the gap above it, the hero padding and the stats band are sized by the
+   screen's height as well as its width. */
+:global([data-v2]) .fold > header { padding-top: clamp(84px, 10svh, 140px); padding-bottom: clamp(16px, 2.6svh, 48px); }
+:global([data-v2]) .heroRow { margin-top: clamp(14px, 2.4svh, 48px); }
+:global([data-v2]) .heroMark { width: clamp(72px, min(13vw, 14svh), 200px); }
+:global([data-v2]) .fold :global(h1) { font-size: clamp(2.6rem, min(15vw, 19svh), 19rem); }
+:global([data-v2]) .stats3 > div { padding-block: clamp(14px, 2.6svh, 44px); }
+:global([data-v2]) .stats3 b { font-size: clamp(3rem, min(9vw, 11svh), 9rem); }

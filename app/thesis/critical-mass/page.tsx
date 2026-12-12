@@ -58,7 +58,7 @@ export default function CriticalMassPage() {
       />
 
       <P>
-        BUILD Ventures runs on a flywheel. Elite students produce excellent work. Excellent work attracts proven
+        Build Ventures runs on a flywheel. Elite students produce excellent work. Excellent work attracts proven
         operators. Proven operators identify great opportunities. Great opportunities attract more elite students, who
         produce more excellent work. Each part feeds the next, and each turn makes the next one easier.
       </P>
@@ -159,7 +159,7 @@ export default function CriticalMassPage() {
 
       <H2>Who is in the network</H2>
       <P>
-        The BUILD Ventures network is not only students and founders. Every participant brings a network of their own.
+        The Build Ventures network is not only students and founders. Every participant brings a network of their own.
       </P>
       <P>
         A student brings a high school or a college, teachers and classmates, and parents who have their own work,

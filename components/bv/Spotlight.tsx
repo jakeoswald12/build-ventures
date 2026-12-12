@@ -10,7 +10,7 @@ import styles from './bv.module.css'
  * story — scroll a beat into the middle of the screen (or point at it) and a
  * new print slides to the top.
  */
-export function Spotlight() {
+export function Spotlight({ still = false, title }: { still?: boolean; title?: React.ReactNode } = {}) {
   const [beat, setBeat] = useState(0)
   const refs = useRef<(HTMLLIElement | null)[]>([])
 
@@ -30,8 +30,19 @@ export function Spotlight() {
   const top = beat % STORY_PHOTOS.length
 
   return (
-    <div className={styles.spot}>
+    <div className={title ? `${styles.spot} ${styles.spotPinned}` : styles.spot}>
       <div className={styles.spotStage}>
+        {/* With a title, the title rides in the pinned left column with the photo (/home2). */}
+        {title ? (
+          <h2 className={styles.secTitle} data-reveal>
+            {title}
+          </h2>
+        ) : null}
+        {still ? (
+          // One still photo in place of the shuffling stack (/home2; a video goes here next).
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={STORY_PHOTOS[0].src} alt={STORY_PHOTOS[0].alt} className={styles.spotStill} style={{ objectPosition: STORY_PHOTOS[0].pos }} />
+        ) : (
         <div className={styles.stack}>
           {STORY_PHOTOS.map((p, i) => {
             const depth = (i - top + STORY_PHOTOS.length) % STORY_PHOTOS.length
@@ -48,6 +59,7 @@ export function Spotlight() {
             )
           })}
         </div>
+        )}
       </div>
       <ol className={styles.story}>
         {STORY.map((s, i) => (

@@ -224,3 +224,32 @@
     padding-bottom: 28px;
   }
 }
+
+/* Full-screen panel layout (/home2): rows sized by the screen's height too. */
+:global([data-panel]) .head { padding-block: clamp(8px, 1.5svh, 28px); }
+:global([data-panel]) .who { font-size: clamp(1.8rem, min(4.4vw, 6.4svh), 4.4rem); }
+
+/* /home2: hairlines between the rows, top and bottom included, all one weight.
+   Drawn from the section's own text colour so they show on the carbon ground
+   in both themes. */
+:global(main[data-snap]) .rows { --row-line: color-mix(in srgb, var(--fg) 20%, transparent); border-top: 1px solid var(--row-line); }
+:global(main[data-snap]) .row { border-bottom: 1px solid var(--row-line); }
+
+/* /home2: the subtitle column sits further left, the hover cue is a bold
+   plus in the display face (a minus once open), and the open story's list
+   drops its small label. */
+:global(main[data-snap]) .head,
+:global(main[data-snap]) .inner { grid-template-columns: 60px minmax(0, 1.02fr) minmax(0, 1fr) 72px; }
+:global(main[data-snap]) .more { font-size: 0; letter-spacing: 0; line-height: 1; align-self: center; }
+:global(main[data-snap]) .more::after {
+  content: '+';
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: normal;
+  font-size: clamp(2.8rem, min(5vw, 7.4svh), 5rem);
+  line-height: 0.8;
+}
+:global(main[data-snap]) .row[data-open] .more::after { content: '\2212'; }
+:global(main[data-snap]) .listLabel { display: none; }
+/* /home2: a title can set its own line breaks (\n in the data). */
+:global(main[data-snap]) .lead h3 { white-space: pre-line; }
