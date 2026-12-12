@@ -16,7 +16,7 @@ const HAS_PHOTO = new Set([
   'marshall-cunningham', 'mary-brownlee', 'max-gangestad', 'nate-steele', 'nick-daniel', 'riley-simpson', 'ryan-okeefe',
   'sam-lacrosse', 'steve-french', 'stevie-fahle', 'tanner-dobbs', 'taylore-hopkins', 'tommy-denn', 'travis-manderfield',
   'trent-sikute', 'trey-achterhoff', 'adam-richardson', 'renji-bijoy', 'luke-mangan', 'mark-nelson', 'john-wylie',
-  'benjamin-jacob', 'jeff-carver', 'justin-earley', 'mark-mcclain', 'aimee-minnich', 'tony-wang', 'tim-popadic', 'scott-beck', 'noah-nugent', 'yakira-cardoso', 'heather-trumpfheller', 'hank-bowen', 'dana-roefer', 'tevin-lucas',
+  'benjamin-jacob', 'jeff-carver', 'justin-earley', 'mark-mcclain', 'aimee-minnich', 'tony-wang', 'tim-popadic', 'scott-beck', 'noah-nugent', 'yakira-cardoso', 'heather-trumpfheller', 'hank-bowen', 'dana-roefer', 'tevin-lucas', 'pat-gelsinger', 'michael-seifert', 'morgan-potts-gamble',
 ])
 /** A person's headshot, if we have one. */
 export const photoOf = (name: string) => (HAS_PHOTO.has(slugOf(name)) ? `/images/build-ventures/people/${slugOf(name)}.jpg` : undefined)
@@ -55,6 +55,7 @@ export const LINKEDIN: Record<string, string> = {
   "Marshall Cunningham": 'https://www.linkedin.com/in/marshallcunningham/',
   "Mary Brownlee": 'https://www.linkedin.com/in/mary-brownlee-033b08208/',
   "Max Gangestad": 'https://www.linkedin.com/in/max-gangestad/',
+  "Morgan Potts Gamble": 'https://www.linkedin.com/in/morganapotts/',
   "Michael Seifert": 'https://www.linkedin.com/in/michael-seifert-b70b6017b/',
   "Morgan Elder": 'https://www.linkedin.com/in/morgan-elder-398932349/',
   "Nate Steele": 'https://www.linkedin.com/in/n8-steele/',
@@ -92,7 +93,6 @@ export const STUDIO_TEAM: Person[] = [
   { name: 'Nate Steele', role: 'Head of Design' },
   { name: 'Adam Richardson', role: 'Head of Partnerships, High Schools' },
   { name: 'Taylore Hopkins', role: 'Head of Partnerships, Universities' },
-  { name: 'Tanner Dobbs', role: 'Head of Growth' },
   { name: 'Landen Enns', role: 'Head of Investor Relations' },
 ]
 
@@ -141,6 +141,7 @@ export const ADVISORS: Person[] = [
   { name: 'Max Gangestad', role: 'COO & Co-Founder', org: 'Gross-Wen Technologies' },
   { name: 'Nick Daniel', role: 'Founder & Director', org: 'Exodus Creative Co' },
   { name: 'Trey Achterhoff', role: 'Senior R&D Engineer', org: 'Boston Scientific' },
+  { name: 'Morgan Potts Gamble', role: 'Director', org: 'Faith Driven Entrepreneur' },
   { name: 'Anthony Ruffner', role: 'Founder & CEO', org: 'TURN' },
   { name: 'Hyzer Taylor', role: 'AI Growth Strategist', org: 'Servant' },
   { name: 'Alex Ammons', role: 'Director of Data & Analytics', org: 'Gloo' },
@@ -406,3 +407,15 @@ export const STRUCTURE_POINTS: { t: string; d: string }[] = [
   { t: 'Commercialization', d: 'Give ACU a clean way to commercialize the ideas and opportunities coming out of its network.' },
   { t: 'Protection', d: 'Holding equity and running companies in a separate entity keeps lawsuits, UBIT and threats to its tax-exempt status away from ACU.' },
 ]
+
+/**
+ * Restyled advisor headshots (muted trees, matched framing), saved beside the
+ * originals as -v2. Used on the "2" pages through People's `photos` prop; the
+ * live pages keep the originals.
+ */
+export const ADVISOR_PHOTOS_V2: Record<string, string> = Object.fromEntries(
+  ['Nate Steele', 'Ethan Woo', 'Marshall Cunningham', 'Mary Brownlee', 'Max Gangestad', 'Trey Achterhoff'].map((n) => [
+    n,
+    `/images/build-ventures/people/${n.toLowerCase().replace(/[^a-z]+/g, '-')}-v2.jpg`,
+  ]),
+)

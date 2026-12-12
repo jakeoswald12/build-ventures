@@ -860,8 +860,14 @@
 .nominateSplit .secTitle { margin-bottom: clamp(16px, 2.4svh, 32px); }
 /* Advisors (/builder-scholars2): the six cards sized by the screen's height and spread across the row,
    with "Meet all advisors" just under them, so it all fits one screen. */
-.advisorsFit .peopleSix { grid-template-columns: repeat(6, minmax(0, clamp(140px, 19svh, 210px))); justify-content: start; }
-.advisorsCta { margin-top: clamp(12px, 2svh, 32px); }
+/* Cards a touch larger, and names sized off the same svh as the cards so the
+   longest (Marshall Cunningham) stays on one line at any screen size. */
+.advisorsFit .peopleSix { grid-template-columns: repeat(6, minmax(0, clamp(150px, 21svh, 230px))); justify-content: start; }
+.advisorsFit .peopleSix b { font-size: clamp(18px, 2.55svh, 28px); white-space: nowrap; }
+.advisorsFit .peopleSix li > b ~ span { font-size: clamp(12px, 1.72svh, 16px); }
+/* Seven across (builder-scholars2): role lines scale with the card width. */
+.advisorsFit.peopleSeven li > b ~ span { font-size: clamp(11.5px, 0.94vw, 16px); }
+.advisorsCta { margin-top: clamp(20px, 3.6svh, 48px); }
 
 /* Rows whose + only shows on hover (or once open), like the home page's Factory rows (/builder-scholars2's benefits). */
 .rulesHoverPlus .ruleHead::after { opacity: 0; transition: opacity 0.3s; color: currentColor; font-size: 1.1em; }
@@ -888,6 +894,16 @@
 .timelineNarrow p { max-width: 90%; }
 /* /pitch2: judges in colour; the upload button under its paragraph. */
 .peopleColor .face img { filter: none; }
+/* /team2: seven people to a row. */
+.peopleSeven .people { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+/* Names track the card width (about 1/7 of the viewport) so the longest stay on one line. */
+.peopleSeven .people b { font-size: clamp(16px, 1.5vw, 26px); white-space: nowrap; }
+@media (max-width: 900px) { .peopleSeven .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* /team2 Graduate Builder Fellows: a tighter gap between the two rows so the
+   whole section fits one screen at full card width. */
+.fellowsFit .people { row-gap: clamp(16px, 2.6svh, 32px); }
+/* Open seats: an outlined italic question mark in the brand display face. */
+.faceTbd em { font-style: italic; font-size: clamp(3rem, 5.5vw, 7rem); line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--fg, var(--ink)); padding-right: 0.06em; }
 .uploadSide { display: grid; gap: clamp(20px, 3svh, 36px); }
 /* /pitch2: a big link that is filled by default and empties on hover (the usual
    states reversed): orange with black type on a dark panel, black with white type

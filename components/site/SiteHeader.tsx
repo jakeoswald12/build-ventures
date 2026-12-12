@@ -38,12 +38,12 @@ export function SiteHeader() {
           Take the BQ
         </Link>
       ) : null}
-      {path === '/builder-scholars2' ? (
+      {path === '/builder-scholars' ? (
         <a className={styles.barCta} href="#nominate">
           Nominate students
         </a>
       ) : null}
-      {path === '/pitch' || path === '/pitch2' ? (
+      {path === '/pitch' ? (
         <a className={styles.barCta} href="#guide">
           How to win
         </a>

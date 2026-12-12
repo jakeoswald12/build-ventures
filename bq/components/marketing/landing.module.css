@@ -62,3 +62,41 @@
 :global([data-v2]) .fold :global(h1) { font-size: clamp(2.6rem, min(15vw, 19svh), 19rem); }
 :global([data-v2]) .stats3 > div { padding-block: clamp(14px, 2.6svh, 44px); }
 :global([data-v2]) .stats3 b { font-size: clamp(3rem, min(9vw, 11svh), 9rem); }
+
+/* ── /bq2 (BqLanding2) ─────────────────────────────────────────────────────
+   No Q mark in the hero: the CTAs sit left aligned at about a third of the
+   page, the subtitle runs two lines, and lists and CTAs stack under their
+   subtitles. */
+.heroRow2 { margin-top: clamp(14px, 2.4svh, 48px); }
+.ctas { width: min(100%, clamp(360px, 40vw, 700px)); }
+/* Two intelligences: the second line runs long, so the title may use the full width. */
+:global([data-v2] #discover h2) { max-width: none; }
+.fold :global([class*="__pageLede"]) { max-width: 64ch; }
+.stack { display: grid; gap: clamp(20px, 3.6svh, 48px); justify-items: start; }
+.wideCallout { max-width: 46ch; }
+.getsNarrow { width: min(100%, clamp(520px, 52vw, 900px)); }
+
+/* The sample profile starts just under the first line of the title (the second
+   line is short), so the whole section fits one screen. */
+.results { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: clamp(28px, 5vw, 80px); align-items: start; }
+.resTitle { grid-column: 1 / -1; grid-row: 1; }
+.resLeft { grid-column: 1; grid-row: 2; }
+.sheetLifted {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin-top: calc(clamp(3.1rem, min(8.2vw, 11.5svh), 9.4rem) * 0.86 + clamp(16px, 2.6svh, 32px));
+}
+@media (max-width: 860px) {
+  .results { grid-template-columns: 1fr; }
+  .resTitle, .resLeft, .sheetLifted { grid-column: 1; grid-row: auto; }
+  .sheetLifted { margin-top: clamp(28px, 4vw, 48px); }
+}
+
+/* The lifted profile is set a touch tighter on short screens. */
+.sheetLifted .sheetArch { padding: clamp(12px, 2.2svh, 22px) 20px clamp(14px, 2.4svh, 24px); }
+.sheetLifted .archName { font-size: clamp(2.4rem, min(6vw, 8svh), 5.6rem); }
+.sheetLifted .matches > div { padding-block: clamp(10px, 1.8svh, 18px); }
+.sheetLifted .matchName { font-size: clamp(1.5rem, min(3vw, 4.2svh), 2.8rem); }
+.sheetLifted .traits { padding-block: clamp(10px, 1.8svh, 18px); }
+.sheetLifted .traits li { padding-block: clamp(3px, 0.7svh, 6px); }
+.sheetLifted .sheetHead, .sheetLifted .sheetFoot { padding-block: clamp(10px, 1.6svh, 14px); }

@@ -2,13 +2,13 @@ import Link from "next/link";
 import { Page } from "@/components/bv/Page";
 import { PageHero, Section } from "@/components/bv/Section";
 import bv from "@/components/bv/bv.module.css";
-import { BqMark } from "@/bq/components/brand/BqMark";
 import { BqLegal } from "@/bq/components/swiss/SiteFooter";
 import s from "./landing.module.css";
 
 /*
- * The Builder's Quotient page on build-ventures.com/bq. Same words as the
- * original bq.austinchristianu.org landing, set in BUILD's type and colour.
+ * The Builder's Quotient page (/bq) as full-screen panels: the landing
+ * with the CTAs and lists stacked under their subtitles, left aligned, and the
+ * sample profile lifted beside the title so each section fits one screen.
  */
 
 const ASSESS_HREF = "/bq/assess/overview";
@@ -63,11 +63,8 @@ function BqLanding({ founderCount }: { founderCount: number }) {
           }
           lede="A psychometric assessment that maps your practical intelligence, creative reasoning, and entrepreneurial topology."
         >
-          <div className={s.heroRow}>
-            <span className={s.heroMark} aria-hidden="true">
-              <BqMark />
-            </span>
-            <div className={bv.linkStack}>
+          <div className={s.heroRow2}>
+            <div className={`${bv.linkStack} ${s.ctas}`}>
               <Link className={bv.bigLink} href={ASSESS_HREF}>
                 Begin Assessment <span aria-hidden="true">→</span>
               </Link>
@@ -93,11 +90,11 @@ function BqLanding({ founderCount }: { founderCount: number }) {
       </div>
 
       <Section id="about" n="01" label="About" title={<>A new kind <em>of exam.</em></>}>
-        <div className={bv.split}>
-          <p className={bv.callout} data-reveal>
+        <div className={s.stack}>
+          <p className={`${bv.callout} ${s.wideCallout}`} data-reveal>
             Real business moments, answered on camera, designed to tell you three things:
           </p>
-          <ul className={s.gets}>
+          <ul className={`${s.gets} ${s.getsNarrow}`}>
             {GETS.map(([title, body], i) => (
               <li key={title} data-reveal style={d(i)}>
                 <b>{title}</b>
@@ -109,12 +106,12 @@ function BqLanding({ founderCount }: { founderCount: number }) {
       </Section>
 
       <Section id="data" n="02" label="The data" tone="paper" title={<>{count} founders, <em>one framework.</em></>}>
-        <div className={bv.split}>
-          <p className={bv.callout} data-reveal>
+        <div className={s.stack}>
+          <p className={`${bv.callout} ${s.wideCallout}`} data-reveal>
             We analyzed hundreds of thousands of videos to find the highest-quality entrepreneurial decision-making moments — and distilled them into a
             rigorous scoring framework.
           </p>
-          <div className={bv.linkStack}>
+          <div className={`${bv.linkStack} ${s.ctas}`}>
             <Link className={bv.bigLink} href="/bq/data" data-reveal>
               See the BQ Data <span aria-hidden="true">→</span>
             </Link>
@@ -137,7 +134,7 @@ function BqLanding({ founderCount }: { founderCount: number }) {
         </ol>
       </Section>
 
-      <Section id="discover" n="04" label="What you discover" tone="ink" title={<>Two intelligences, <em>measured from how you reason.</em></>}>
+      <Section id="discover" n="04" label="What you discover" tone="ink" title={<><em>Two intelligences,</em><br />measured from how you reason.</>}>
         <div className={s.two}>
           <div data-reveal>
             <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -160,9 +157,14 @@ function BqLanding({ founderCount }: { founderCount: number }) {
         </div>
       </Section>
 
-      <Section id="results" n="05" label="What you get back" title={<>Find out which founder <em>thinks like you.</em></>}>
-        <div className={bv.split}>
-          <div className={s.resSide}>
+      <Section id="results" n="05" label="What you get back">
+        <div className={s.results}>
+          <h2 className={`${bv.secTitle} ${s.resTitle}`}>
+            Find out which founder
+            <br />
+            <em>you think like.</em>
+          </h2>
+          <div className={`${s.resSide} ${s.resLeft}`}>
             <p className={bv.callout} data-reveal>
               Twenty minutes of your reasoning, matched against {count} real entrepreneurs. This is what comes back.
             </p>
@@ -176,7 +178,7 @@ function BqLanding({ founderCount }: { founderCount: number }) {
             </div>
           </div>
 
-          <article className={`${s.sheet} keep-dark`} aria-label="Sample Builder's Quotient profile" data-reveal>
+          <article className={`${s.sheet} ${s.sheetLifted} keep-dark`} aria-label="Sample Builder's Quotient profile" data-reveal>
             <header className={s.sheetHead}>
               <span>Builder&apos;s Quotient profile</span>
               <span className={s.sample}>Sample</span>
@@ -220,7 +222,7 @@ function BqLanding({ founderCount }: { founderCount: number }) {
         </div>
       </Section>
 
-      <Section id="ready" n="06" label="Before you start" tone="paper" title={<>Three things <em>to have ready.</em></>}>
+      <Section id="ready" n="06" label="Before you start" tone="paper" title={<><em>Three things</em> to have ready.</>}>
         <div className={s.before}>
           <div data-reveal>
             <svg viewBox="0 0 40 40" aria-hidden="true">

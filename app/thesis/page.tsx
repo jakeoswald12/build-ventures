@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Page } from '@/components/bv/Page'
+import { PanelShell } from '@/components/bv/PanelShell'
 import { PageHero, Section } from '@/components/bv/Section'
 import { EssayCard } from '@/components/thesis/Essay'
 import { Flywheel } from '@/components/thesis/Flywheel'
@@ -23,6 +24,12 @@ export const metadata: Metadata = {
   alternates: { canonical: '/thesis' },
 }
 
+/*
+ * /thesis: the thesis as full-screen panels (PanelShell). The
+ * overview cells are one framed band, and each section's text (with its essay
+ * underneath) is set beside the title, level with its top, so it fits a screen.
+ */
+
 type SectionId = (typeof SECTIONS)[number]['id']
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -39,25 +46,48 @@ function Paragraphs({ items }: { items: readonly string[] }) {
   )
 }
 
-/** One numbered thesis section, with its essay (if it has one) at the end. */
-function ThesisSection({ id, tone, children }: { id: Exclude<SectionId, 'involved'>; tone?: 'bone' | 'paper' | 'ink'; children: React.ReactNode }) {
+/**
+ * One numbered thesis section: the title on the left (with `aside` under it,
+ * e.g. the flywheel), the text on the right level with the title's top, and
+ * the essay (if it has one) under the text.
+ */
+function ThesisSection({
+  id,
+  tone,
+  aside,
+  children,
+}: {
+  id: Exclude<SectionId, 'involved'>
+  tone?: 'bone' | 'paper' | 'ink'
+  aside?: React.ReactNode
+  children: React.ReactNode
+}) {
   const i = SECTIONS.findIndex((s) => s.id === id)
   const essay = ESSAYS.find((e) => e.section === id)
   return (
-    <Section id={id} n={pad(i + 1)} label={SECTIONS[i].title} tone={tone} title={SECTIONS[i].title}>
-      {children}
-      {essay ? <EssayCard href={essay.href} title={essay.title} text={essay.text} image={essay.image} /> : null}
+    <Section id={id} n={pad(i + 1)} label={SECTIONS[i].title} tone={tone}>
+      <div className={`thesisSplit${aside ? ' thesisSplitAside' : ''}`}>
+        <div className="thesisSplitLeft">
+          <h2 className={bv.secTitle}>{SECTIONS[i].title}</h2>
+          {aside}
+        </div>
+        <div className="thesisSplitRight">
+          {children}
+          {essay ? <EssayCard href={essay.href} title={essay.title} text={essay.text} image={essay.image} /> : null}
+        </div>
+      </div>
     </Section>
   )
 }
 
 export default function ThesisPage() {
   return (
+    <PanelShell>
     <Page>
-      <div className="thesis">
+      <div className="thesis thesis2">
         <div className={`${bv.fold} thesisFold`}>
           <PageHero title="Thesis" lede={THESIS_SUMMARY}>
-            <ol className="overviewCols">
+            <ol className="overviewCols overviewFramed">
               {OVERVIEW.map((o, i) => (
                 <li key={o.title} data-reveal style={{ '--d': i } as React.CSSProperties}>
                   <span className="tLabel">{pad(i + 1)}</span>
@@ -81,13 +111,15 @@ export default function ThesisPage() {
           <Paragraphs items={OPPORTUNITIES} />
         </ThesisSection>
 
-        <ThesisSection id="flywheel">
-          <div className="flywheelRow">
-            <figure data-reveal>
+        <ThesisSection
+          id="flywheel"
+          aside={
+            <figure className="thesisFlywheel" data-reveal>
               <Flywheel />
             </figure>
-            <Paragraphs items={FLYWHEEL} />
-          </div>
+          }
+        >
+          <Paragraphs items={FLYWHEEL} />
         </ThesisSection>
 
         <Section id="involved" n={pad(SECTIONS.length)} label="Get involved" title="Get involved">
@@ -108,5 +140,6 @@ export default function ThesisPage() {
         </Section>
       </div>
     </Page>
+    </PanelShell>
   )
 }

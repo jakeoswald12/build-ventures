@@ -264,7 +264,7 @@ export function People({ people, dense, six, photos }: { people: Person[]; dense
               ) : null}
             </span>
             <b>{p.name}</b>
-            <span>{p.role}</span>
+            {p.role ? <span>{p.role}</span> : null}
             {p.org ? <span>{p.org}</span> : null}
           </li>
         )

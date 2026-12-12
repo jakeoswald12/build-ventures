@@ -11,11 +11,10 @@ import { Reveal } from './Reveal'
 import { Section } from './Section'
 import { Spotlight } from './Spotlight'
 import { SnapPager } from './SnapPager'
-import { V2Links } from './V2Links'
 import styles from './bv.module.css'
 
 /**
- * /home2: the home page as full-screen panels. Each chapter fits one screen
+ * Home: the home page as full-screen panels. Each chapter fits one screen
  * (the student spotlight is the one that runs long, for its sticky story), with
  * no ruled header lines, and the page glides from panel to panel the way
  * gull.life does: CSS scroll snapping plus keyboard paging.
@@ -25,7 +24,6 @@ export function Home2() {
     <main data-home data-snap>
       <Reveal />
       <SnapPager />
-      <V2Links />
       <HeroGrid spill />
 
       <Section id="who" n="01" label="Who it’s for" tone="ink" panel="fit" title={<>A factory of<br /><em><ScrambleIn text="opportunities." /></em></>}>
