@@ -1,5 +1,5 @@
 /**
- * Redline's card: a drawing sheet with the check's three revision clouds, drawn
+ * Redlin's card: a drawing sheet with the check's three revision clouds, drawn
  * here (after the draft site's sample sheet A-201) instead of a product photo.
  */
 const RED = '#ff4f12'
@@ -16,7 +16,7 @@ function cloud(cx: number, cy: number, rx: number, ry: number) {
   return d
 }
 
-export function RedlineSheet() {
+export function RedlinSheet() {
   const pins: [number, number, number, number, number, number, string][] = [
     [320, 316, 40, 34, 264, 262, '1'],
     [680, 199, 32, 26, 712, 146, '2'],

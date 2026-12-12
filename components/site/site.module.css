@@ -108,10 +108,70 @@
 .switchTheme {
   left: calc(var(--pad) + 14px + clamp(10px, 1.6vw, 22px));
 }
+/* Hover: the blend is switched off so the orange stays orange, and each icon
+   colours in piece by piece (all within half a second). */
 .switch:hover,
 .switch:focus-visible {
-  color: var(--signal);
+  color: var(--fg);
   mix-blend-mode: normal;
+}
+/* Full screen: the corners turn orange clockwise, each nudging outward, then
+   the cross turns orange and spins a quarter turn. */
+.switchFull .corners path { transition: transform 0.3s var(--ease), translate 0.25s var(--ease), stroke 0.15s linear; }
+.switchFull:hover .corners path,
+.switchFull:focus-visible .corners path { stroke: var(--signal); }
+.switchFull:hover .corners path:nth-child(1), .switchFull:focus-visible .corners path:nth-child(1) { translate: -1px -1px; transition-delay: 0s; }
+.switchFull:hover .corners path:nth-child(2), .switchFull:focus-visible .corners path:nth-child(2) { translate: 1px -1px; transition-delay: 0.08s; }
+.switchFull:hover .corners path:nth-child(3), .switchFull:focus-visible .corners path:nth-child(3) { translate: 1px 1px; transition-delay: 0.16s; }
+.switchFull:hover .corners path:nth-child(4), .switchFull:focus-visible .corners path:nth-child(4) { translate: -1px 1px; transition-delay: 0.24s; }
+.switchFull:hover .cross, .switchFull:focus-visible .cross { transform: rotate(90deg); transition-delay: 0.3s; }
+.switch[data-on]:hover .cross { transform: rotate(180deg); }
+/* Light/dark, sun (shown in dark mode): the centre circle's outline turns
+   orange, then the rays follow one by one clockwise from the top, like a clock
+   hand (lucide's ray order: top, bottom, top-left, bottom-right, left, right,
+   bottom-left, top-right). */
+.switchTheme svg { transition: transform 0.4s var(--ease); }
+.switchTheme svg > * { transition: stroke 0.1s linear, d 0.25s var(--ease); }
+/* Each ray also grows outward a little as it turns orange (same order and timing). */
+.switchTheme svg:global(.lucide-sun) > :nth-child(2) { d: path("M12 2L12 4"); }
+.switchTheme svg:global(.lucide-sun) > :nth-child(3) { d: path("M12 20L12 22"); }
+.switchTheme svg:global(.lucide-sun) > :nth-child(4) { d: path("M4.93 4.93L6.34 6.34"); }
+.switchTheme svg:global(.lucide-sun) > :nth-child(5) { d: path("M17.66 17.66L19.07 19.07"); }
+.switchTheme svg:global(.lucide-sun) > :nth-child(6) { d: path("M2 12L4 12"); }
+.switchTheme svg:global(.lucide-sun) > :nth-child(7) { d: path("M20 12L22 12"); }
+.switchTheme svg:global(.lucide-sun) > :nth-child(8) { d: path("M6.34 17.66L4.93 19.07"); }
+.switchTheme svg:global(.lucide-sun) > :nth-child(9) { d: path("M19.07 4.93L17.66 6.34"); }
+.switchTheme:hover svg:global(.lucide-sun) > :nth-child(2), .switchTheme:focus-visible svg:global(.lucide-sun) > :nth-child(2) { d: path("M12 0.8L12 4"); }
+.switchTheme:hover svg:global(.lucide-sun) > :nth-child(3), .switchTheme:focus-visible svg:global(.lucide-sun) > :nth-child(3) { d: path("M12 20L12 23.2"); }
+.switchTheme:hover svg:global(.lucide-sun) > :nth-child(4), .switchTheme:focus-visible svg:global(.lucide-sun) > :nth-child(4) { d: path("M4.08 4.08L6.34 6.34"); }
+.switchTheme:hover svg:global(.lucide-sun) > :nth-child(5), .switchTheme:focus-visible svg:global(.lucide-sun) > :nth-child(5) { d: path("M17.66 17.66L19.92 19.92"); }
+.switchTheme:hover svg:global(.lucide-sun) > :nth-child(6), .switchTheme:focus-visible svg:global(.lucide-sun) > :nth-child(6) { d: path("M0.8 12L4 12"); }
+.switchTheme:hover svg:global(.lucide-sun) > :nth-child(7), .switchTheme:focus-visible svg:global(.lucide-sun) > :nth-child(7) { d: path("M20 12L23.2 12"); }
+.switchTheme:hover svg:global(.lucide-sun) > :nth-child(8), .switchTheme:focus-visible svg:global(.lucide-sun) > :nth-child(8) { d: path("M6.34 17.66L4.08 19.92"); }
+.switchTheme:hover svg:global(.lucide-sun) > :nth-child(9), .switchTheme:focus-visible svg:global(.lucide-sun) > :nth-child(9) { d: path("M19.92 4.08L17.66 6.34"); }
+.switchTheme:hover svg:global(.lucide-sun) > *, .switchTheme:focus-visible svg:global(.lucide-sun) > * { stroke: var(--signal); }
+.switchTheme:hover svg:global(.lucide-sun) > :nth-child(2) { transition-delay: 0.06s; }
+.switchTheme:hover svg:global(.lucide-sun) > :nth-child(9) { transition-delay: 0.1s; }
+.switchTheme:hover svg:global(.lucide-sun) > :nth-child(7) { transition-delay: 0.14s; }
+.switchTheme:hover svg:global(.lucide-sun) > :nth-child(5) { transition-delay: 0.18s; }
+.switchTheme:hover svg:global(.lucide-sun) > :nth-child(3) { transition-delay: 0.22s; }
+.switchTheme:hover svg:global(.lucide-sun) > :nth-child(8) { transition-delay: 0.26s; }
+.switchTheme:hover svg:global(.lucide-sun) > :nth-child(6) { transition-delay: 0.3s; }
+.switchTheme:hover svg:global(.lucide-sun) > :nth-child(4) { transition-delay: 0.34s; }
+/* Moon (shown in light mode): it turns orange and its inner curve bulges
+   further, thinning it to a slimmer crescent (no rotation). */
+.moon path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  d: path("M12 3A6 6 0 0 0 21 12A9 9 0 1 1 12 3Z");
+  transition: d 0.4s var(--ease), stroke 0.15s linear;
+}
+.switchTheme:hover .moon path, .switchTheme:focus-visible .moon path {
+  stroke: var(--signal);
+  d: path("M8.92 3.54A7.6 7.6 0 0 0 20.46 15.08A9 9 0 1 1 8.92 3.54Z");
 }
 .corners path {
   fill: none;
@@ -165,16 +225,28 @@
   cursor: pointer;
   color: #fff;
 }
+/* Hover: orange fills each bar from left to right, top bar first, all within
+   about 0.4s. The header's difference blend is switched off while hovered (as on
+   the switches) so the orange stays orange. */
 .burger span {
   display: block;
   height: 1.5px;
-  background: currentColor;
+  background: linear-gradient(var(--signal), var(--signal)) left center / 0% 100% no-repeat, currentColor;
   border-radius: 2px;
-  transition: transform 0.3s var(--ease);
+  transition: background-size 0.18s var(--ease);
 }
-.burger:hover span:nth-child(2) {
-  transform: scaleX(0.7);
-  transform-origin: right;
+.burger:hover span,
+.burger:focus-visible span {
+  background-size: 100% 100%, auto;
+}
+.burger:hover span:nth-child(2),
+.burger:focus-visible span:nth-child(2) { transition-delay: 0.12s; }
+.burger:hover span:nth-child(3),
+.burger:focus-visible span:nth-child(3) { transition-delay: 0.24s; }
+.bar:has(.burger:hover),
+.bar:has(.burger:focus-visible) {
+  mix-blend-mode: normal;
+  color: var(--fg);
 }
 @media (max-width: 1100px) {
   .coords {
@@ -276,6 +348,32 @@
   color: var(--bone);
   padding: 0;
 }
+/* The menu's close control: a bold orange + turned 45° into an X; on hover it
+   turns white and rotates another quarter turn. */
+.sheetTop .sheetClose {
+  display: grid;
+  place-items: center;
+  color: var(--signal);
+  line-height: 0;
+}
+.sheetClose svg {
+  display: block;
+  transform: rotate(45deg);
+  transition: transform 0.35s var(--ease);
+}
+.sheetClose path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.4;
+}
+.sheetTop .sheetClose { transition: color 0.2s linear; }
+.sheetTop .sheetClose:hover,
+.sheetTop .sheetClose:focus-visible { color: #fff; }
+.sheetClose:hover svg,
+.sheetClose:focus-visible svg { transform: rotate(135deg); }
+:global(html:not(.readout-dark)) .sheetTop .sheetClose { color: var(--signal); }
+:global(html:not(.readout-dark)) .sheetTop .sheetClose:hover,
+:global(html:not(.readout-dark)) .sheetTop .sheetClose:focus-visible { color: var(--ink); }
 .sheetLinks {
   margin-top: auto;
   isolation: isolate;

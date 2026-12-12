@@ -76,6 +76,11 @@ export default function BuilderScholarsPage() {
 
       <Section n="01" label="Why join" title={<>Why Builder <em>Scholars?</em></>}>
         <RulesAccordion plusOnHover className={styles.benefitsFit} rules={PERKS.map((p) => ({ title: p.t, body: <p>{p.d}</p> }))} />
+        <div className={styles.benefitsCta}>
+          <a className={`${styles.bigLink} ${styles.bigLinkSolid}`} href="#nominate" data-reveal>
+            Nominate students <span aria-hidden="true">↓</span>
+          </a>
+        </div>
       </Section>
 
       <Section id="projects" n="02" label="Projects">

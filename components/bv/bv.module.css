@@ -882,10 +882,10 @@
 .titleFit .secLede { width: 0; min-width: 100%; }
 /* The Nominate students button under the timeline. */
 .timelineCta { margin-top: clamp(16px, 3svh, 40px); }
-/* Why Builder Scholars?: the closed rows settle on the panel's bottom edge, the last one's rule falling away. */
-.benefitsFit { margin-top: auto; }
-.benefitsFit .ruleItem:last-child { border-bottom: 0; }
-.section:has(> .benefitsFit) { padding-bottom: 0; }
+/* Why Builder Scholars?: the rows sit under the title, with a filled Nominate students button under them. */
+.benefitsFit { margin-top: 0; }
+.benefitsFit .ruleHead { padding-block: clamp(10px, 2svh, 24px); }
+.benefitsCta { margin-top: clamp(20px, 4svh, 48px); width: min(100%, clamp(360px, 40vw, 700px)); }
 /* Short screens: less padding under each "2" page panel so everything still fits. */
 @media (max-height: 760px) { :global([data-v2]) .section { padding-bottom: 14px; } }
 /* /pitch2: body copy at the timeline's size and colour (overview and Colorado paragraphs). */

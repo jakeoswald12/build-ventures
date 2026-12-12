@@ -333,7 +333,7 @@ const WALL_EXTRA: Venture[] = [
   { name: 'vDNA', photos: WP('vdna', 3) },
   { name: 'The Golf House', href: 'https://www.thegolfhousetx.com', photos: WP('golf-house', 3) },
   { name: 'Crowdi', href: '/portfolio', photos: WP('crowdi', 3) },
-  { name: 'Redline', href: '/portfolio', photos: WP('redline', 3) },
+  { name: 'Redlin', href: '/portfolio', photos: WP('redline', 3) },
 ].map(({ name, href, photos }) => ({ name, label: name, href, image: photos[0], gallery: photos.slice(1) }))
 /** Projects Jake took off the wall. */
 const WALL_HIDDEN = new Set(['PermCap', 'Turn', 'Venture Forge'])

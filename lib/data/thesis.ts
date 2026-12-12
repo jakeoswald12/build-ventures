@@ -68,10 +68,10 @@ export const FLYWHEEL = [
 ]
 
 export const REQUESTS = [
-  { label: 'Founders and operators', text: 'Bring a problem or an opportunity your company cannot get to.' },
-  { label: 'Investors', text: 'Send one or two portfolio companies a term.' },
-  { label: 'Universities and high schools', text: 'Send your best students to work on teams.' },
-  { label: 'Parents and teachers', text: 'Nominate students with unusual ability.' },
+  { label: 'Founders and operators', text: 'Submit an opportunity we can help you bring to life.' },
+  { label: 'Investors', text: "Submit portfolio companies you'd like help scaling." },
+  { label: 'Universities and high schools', text: 'Partner to elevate your entrepreneurial programming.' },
+  { label: 'Teachers and administrators', text: 'Nominate your best and brightest students.' },
 ]
 
 /** The essays, one per thesis section (Projects and Requests have none). */

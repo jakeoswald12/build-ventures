@@ -211,7 +211,7 @@ export const HERO_PROJECTS: Record<string, HeroProject> = {
     did: 'Built in the studio; its first ad, The Girl in the Middle, ran for Adoption Is An Option.',
     disciplines: ['Software Dev', 'Video', 'Marketing'],
   },
-  Redline: {
+  Redlin: {
     about: 'AI QA/QC for architecture teams: it checks drawing sets and fills in code reviews.',
     did: 'Built in the studio, and in development now.',
     disciplines: ['AI', 'Software Dev', 'Design'],

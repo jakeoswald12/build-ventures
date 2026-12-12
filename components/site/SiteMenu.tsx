@@ -51,8 +51,11 @@ export function SiteMenu({
           >
             <div className={styles.sheetTop}>
               {extra}
-              <button type="button" onClick={() => setOpen(false)}>
-                Close
+              <button type="button" className={styles.sheetClose} onClick={() => setOpen(false)} aria-label="Close menu">
+                {/* A bold + turned 45° into an X (site.module.css, .sheetClose). */}
+                <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+                  <path d="M12 1.5v21M1.5 12h21" />
+                </svg>
               </button>
             </div>
             <nav className={styles.sheetLinks}>

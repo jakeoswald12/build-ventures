@@ -337,28 +337,50 @@
    /builder-scholars2: hairlines above and below, joined by the dividers. */
 .thesis2 .thesisFold > header { padding-bottom: 0; border-bottom: 0; }
 .thesis2 .thesisFold .overviewCols { margin-top: clamp(16px, 2.2svh, 32px); }
+/* The band's bottom line is the hero's own rule (.foldRule), set just under the fold like the other pages. */
 .thesis2 .overviewFramed {
   margin-inline: calc(-1 * var(--pad));
   border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
 }
 .thesis2 .overviewFramed li,
 .thesis2 .overviewFramed li + li { padding: clamp(12px, 2svh, 22px) var(--pad) clamp(14px, 2.2svh, 24px); border-right: 1px solid var(--line); }
 .thesis2 .overviewFramed li:last-child { border-right: 0; }
+/* Essay cards: photos in colour from the start (hover still zooms). */
+.thesis2 .essayInlineImg img { filter: none; }
+/* Purpose, Structure, Work: orange, turning white on hover. */
+.thesis2 .overviewFramed h3 { color: var(--signal); }
+.thesis2 .overviewFramed li:hover h3 { color: var(--fg); }
 
 /* Each section: title left, text right and level with the title's top, essay under the text. */
-.thesis2 .thesisSplit { display: grid; grid-template-columns: minmax(0, 1fr) min(64vw, 1100px); column-gap: clamp(28px, 4vw, 64px); align-items: start; }
+/* One right-hand column width for every section (text, flywheel text, Get involved form), so their left edges line up. */
+.thesis2 { --thesis-right: min(57vw, 1100px); }
+.thesis2 .thesisSplit { display: grid; grid-template-columns: minmax(0, 1fr) var(--thesis-right); column-gap: clamp(28px, 4vw, 64px); align-items: start; }
 .thesis2 .thesisSplitLeft > h2 { margin-bottom: 0; }
 .thesis2 .thesisSplitRight .thesisText { width: 100%; margin: 0; max-width: none; gap: clamp(12px, 2svh, 24px); }
 .thesis2 .thesisSplitRight .thesisIntro { font-size: clamp(1.15rem, min(2.1vw, 2.9svh), 2rem); }
 .thesis2 .thesisSplitRight .thesisLead { font-size: clamp(0.95rem, min(1.3vw, 1.85svh), 1.22rem); line-height: 1.55; }
 .thesis2 .thesisSplitRight .essayInline { width: 100%; margin: clamp(18px, 3.4svh, 48px) 0 0; padding-block: clamp(10px, 1.6svh, 18px); grid-template-columns: clamp(80px, min(9vw, 12svh), 150px) minmax(0, 1fr) auto; }
 /* Flywheel: the diagram sits under the title on the left. */
-.thesis2 .thesisSplitAside { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+.thesis2 .involvedRow { grid-template-columns: minmax(0, 1fr) var(--thesis-right); }
+/* Get involved: the four asks are sized by the screen's height too, so they fit beside the form. */
+.thesis2 .involvedRow .requests li { padding-block: clamp(12px, 2.4svh, 30px); }
+/* Each ask: who it's for in the bold display face, what we're asking in the thesis body copy. */
+.thesis2 .involvedRow .requestWho { font-family: var(--display); font-weight: 700; font-stretch: normal; text-transform: uppercase; font-size: clamp(1.4rem, min(2.4vw, 3.6svh), 2.4rem); line-height: 0.92; }
+.thesis2 .involvedRow .requestWhat { font-family: var(--sans); font-weight: 400; text-transform: none; font-size: clamp(0.95rem, min(1.3vw, 1.85svh), 1.22rem); line-height: 1.55; color: var(--soft); margin-top: 4px; }
+/* On the orange hover fill, all of the row reads in black (as on the filled buttons). */
+.thesis2 .involvedRow .requests li:hover > *, .thesis2 .involvedRow .requests li:hover .requestWhat { color: #0e0e0c; }
+/* Rows sit collapsed to their titles; the line under each opens on hover (always open on touch screens). */
+.thesis2 .involvedRow .requests li { row-gap: 0; }
+.thesis2 .involvedRow .requestWhat { max-height: 0; opacity: 0; overflow: hidden; margin-top: 0; transition: max-height 0.45s var(--ease), margin-top 0.45s var(--ease), opacity 0.3s, color 0.3s; }
+.thesis2 .involvedRow .requests li:hover .requestWhat,
+.thesis2 .involvedRow .requests li:focus-within .requestWhat { max-height: 5em; opacity: 1; margin-top: 8px; }
+@media (hover: none), (max-width: 900px) {
+  .thesis2 .involvedRow .requestWhat { max-height: none; opacity: 1; margin-top: 8px; }
+}
 .thesis2 .thesisFlywheel { margin-top: clamp(16px, 3svh, 40px); }
 .thesis2 .thesisFlywheel .flywheel { max-width: min(520px, 56svh); }
 @media (max-width: 900px) {
-  .thesis2 .thesisSplit, .thesis2 .thesisSplitAside { grid-template-columns: 1fr; row-gap: clamp(20px, 4vw, 40px); }
+  .thesis2 .thesisSplit, .thesis2 .involvedRow { grid-template-columns: 1fr; row-gap: clamp(20px, 4vw, 40px); }
   .thesis2 .overviewFramed li { border-right: 0; border-bottom: 1px solid var(--line); }
   .thesis2 .overviewFramed li:last-child { border-bottom: 0; }
 }

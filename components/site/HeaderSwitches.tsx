@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Moon, Sun } from "lucide-react";
+import { Sun } from "lucide-react";
 import styles from "./site.module.css";
 
 /**
@@ -67,7 +67,15 @@ export function ThemeSwitch() {
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       title={dark ? "Light mode" : "Dark mode"}
     >
-      {dark ? <Sun size={17} strokeWidth={1.6} /> : <Moon size={17} strokeWidth={1.6} />}
+      {/* 20px with a 1.7 stroke (in the icon's 24-unit box) to match the full-screen and menu icons. */}
+      {dark ? (
+        <Sun size={20} strokeWidth={1.7} />
+      ) : (
+        // The moon is drawn here (lucide's classic crescent) so its inner curve can morph to a sliver on hover (site.module.css, .moon).
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" className={styles.moon}>
+          <path d="M12 3A6 6 0 0 0 21 12A9 9 0 1 1 12 3Z" />
+        </svg>
+      )}
     </button>
   );
 }

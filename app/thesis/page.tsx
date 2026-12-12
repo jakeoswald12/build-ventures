@@ -85,7 +85,7 @@ export default function ThesisPage() {
     <PanelShell>
     <Page>
       <div className="thesis thesis2">
-        <div className={`${bv.fold} thesisFold`}>
+        <div className={`${bv.fold} ${bv.foldRule} thesisFold`}>
           <PageHero title="Thesis" lede={THESIS_SUMMARY}>
             <ol className="overviewCols overviewFramed">
               {OVERVIEW.map((o, i) => (
