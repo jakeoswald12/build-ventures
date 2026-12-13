@@ -165,7 +165,7 @@ export default function PitchPage() {
               body: (
                 <>
                   <div className={styles.tableWrap}>
-                    <table className={`${styles.table} ${styles.dates}`}>
+                    <table className={`${styles.table} ${styles.dates} ${styles.rubric}`}>
                       <thead>
                         <tr>
                           <th scope="col">Criterion</th>
@@ -182,9 +182,9 @@ export default function PitchPage() {
                               <br />
                               <small>{m.sub}</small>
                             </td>
-                            <td>{m.s0}</td>
-                            <td>{m.s5}</td>
-                            <td>{m.s10}</td>
+                            <td data-score="0">{m.s0}</td>
+                            <td data-score="5">{m.s5}</td>
+                            <td data-score="10">{m.s10}</td>
                           </tr>
                         ))}
                       </tbody>

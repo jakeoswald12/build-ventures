@@ -40,7 +40,8 @@ export function SiteHeader() {
       ) : null}
       {path === '/builder-scholars' ? (
         <a className={styles.barCta} href="#nominate">
-          Nominate students
+          {/* On phones the label is just "Nominate", so it clears the wordmark. The button is a flex box, which would drop a plain leading space. */}
+          Nominate<span className={styles.barCtaMore}>&nbsp;students</span>
         </a>
       ) : null}
       {path === '/pitch' ? (

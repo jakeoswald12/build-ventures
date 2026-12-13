@@ -935,3 +935,57 @@
    room above and below, clearing the fixed header). */
 .contactCenter { margin-block: auto; }
 :global([data-v2]) section:has(> .contactCenter) { padding-bottom: clamp(112px, 15.5svh, 168px); }
+
+/* ── Phones ────────────────────────────────────────────────────────────────
+   The full-screen panels only snap on big screens (globals.css), so on a phone
+   a panel's one-screen minimum just leaves dead space: its content pushed to
+   the bottom, a blank screen above each page title. Here every panel is as
+   tall as its content, with an even rhythm between chapters. Desktop is
+   untouched (everything below is inside this query). */
+@media (max-width: 760px) {
+  .panel,
+  :global([data-v2]) .section {
+    min-height: 0;
+    padding-top: 80px;
+    padding-bottom: 40px;
+  }
+  .panel[data-panel='fit'] > :last-child,
+  .needsFit,
+  .contactCenter { margin-top: 0; margin-bottom: 0; }
+  :global([data-v2]) section:has(> .contactCenter) { padding-bottom: 40px; }
+  .section:has(> .needsFit) { padding-bottom: 40px; }
+  .needsFit li:last-child { border-bottom: 1px solid var(--line); }
+  .timelineDrop { margin-top: 28px; }
+
+  /* Page heroes: title and lede under the header, not a screen down. */
+  :global([data-v2]) main > .pageHero { min-height: 0; padding-top: 112px; padding-bottom: 32px; }
+  .fold { min-height: 0; }
+  .fold > header { flex: none; padding-top: 112px; padding-bottom: 32px; }
+
+  /* Spotlight: the photo scrolls with the story instead of pinning a third of the screen. */
+  .spotPinned .spotStage { position: static; padding-bottom: 0; }
+  .spotPinned .story { padding-bottom: 0; }
+  .spotPinned .spotStill { width: 100%; }
+  /* Contact cards (/partners): long email addresses break instead of pushing the page wider on narrow phones. */
+  .founders a { overflow-wrap: anywhere; }
+  /* The fanned photo stack (/partners) leaned past the right edge and let the page pan sideways. */
+  .spot { overflow-x: clip; }
+
+  /* Project tiles (/builder-scholars): six rows of three, as on the home page, not a 45-tile scroll ending in an orphan. */
+  .pwallGrid > li:nth-child(n + 19) { display: none; }
+
+  /* Key dates: each milestone a row with its date and time under it, instead of a table scrolled sideways. */
+  .table.dates { min-width: 0; }
+  .dates thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .dates tr { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .dates td { padding: 0; border: 0; font-weight: 400; }
+  .dates td:first-child { grid-column: 1 / -1; padding-bottom: 2px; }
+  .dates:not(.rubric) td:nth-child(2) { color: var(--fg); font-weight: 600; }
+  .dates td:last-child:not(:first-child) { font-weight: 400; }
+  .dates td:empty { display: none; }
+  /* Judging rubric (/pitch): each criterion, then its 0 / 5 / 10 descriptions, each with its score. */
+  .rubric tr { grid-template-columns: 28px minmax(0, 1fr); row-gap: 4px; }
+  .rubric td:first-child { padding-bottom: 6px; }
+  .rubric td[data-score] { display: contents; }
+  .rubric td[data-score]::before { content: attr(data-score); color: var(--signal); font-weight: 600; font-variant-numeric: tabular-nums; }
+}

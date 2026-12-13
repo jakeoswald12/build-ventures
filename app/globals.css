@@ -101,3 +101,9 @@ html[data-motion='on'] :is([class*='__secTitle'], [class*='__pageTitle'])[data-r
   transform: none;
   transition: none;
 }
+
+/* Phones: no snapping, so the footer is as tall as its content rather than a full screen. */
+@media (max-width: 760px) {
+  main[data-snap] > footer,
+  [data-v2] main > footer { min-height: 0; }
+}

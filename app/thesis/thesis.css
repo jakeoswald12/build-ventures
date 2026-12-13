@@ -384,3 +384,17 @@
   .thesis2 .overviewFramed li { border-right: 0; border-bottom: 1px solid var(--line); }
   .thesis2 .overviewFramed li:last-child { border-bottom: 0; }
 }
+
+/* Small screens: the generic stacked-overview rule above (padding-left: 0 !important)
+   also stripped the framed band's side padding, so Purpose, Structure and Work sat
+   flush against the screen's left edge. Give the band its inset back. */
+@media (max-width: 900px) {
+  .thesis2 .overviewFramed li { padding-left: var(--pad) !important; padding-right: var(--pad); }
+}
+/* Phones: the connections diagram (Critical Mass) fits the column instead of being
+   cut off at the right edge, with its labels enlarged to stay readable at that size. */
+@media (max-width: 640px) {
+  .illoWide620 { min-width: 0; width: 100%; }
+  .illoWide620 text.serif { font-size: 36px; }
+  .illoWide620 text.mono { font-size: 24px; }
+}

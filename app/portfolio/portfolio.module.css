@@ -19,3 +19,9 @@
 .logo { display: block; height: calc(clamp(40px, min(5.4vw, 7.4svh), 96px) * var(--logo-scale, 1)); width: auto; max-width: 100%; color: var(--fg); }
 :global(html:not(.readout-dark)) .logoImg { filter: invert(1); }
 :global(html.readout-dark) .logoOnLight, :global(html:not(.readout-dark)) .logoOnDark { display: none; }
+
+/* Phones: no screen-height centring, just an even gap between companies. */
+@media (max-width: 760px) {
+  .row { margin-block: 0; }
+  :global([data-v2] section):has(> .row) { padding-bottom: 40px; }
+}

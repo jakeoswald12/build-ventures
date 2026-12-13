@@ -303,6 +303,10 @@
   background: #ffffff;
   color: #0e0e0c;
 }
+/* Phones: "Nominate students" ran under the centred wordmark. */
+@media (max-width: 760px) {
+  .barCtaMore { display: none; }
+}
 @media (max-width: 860px) {
   .barCta {
     right: calc(var(--pad) + 40px);
@@ -624,3 +628,12 @@
 .footCta { padding-bottom: clamp(20px, 3svh, 32px); }
 .footInsta { margin-top: clamp(16px, 2.6svh, 28px); }
 .footCols { padding: clamp(16px, 2.6svh, 28px) 0 0; }
+
+/* Phones: the menu's longest items (Pitch Competition, Builder's Quotient) ran to the screen's edge. */
+@media (max-width: 760px) {
+  .sheetLinks a { font-size: clamp(2.4rem, 13.2vw, 5.5rem); }
+}
+/* Narrow phones (360px): a little more room between a page's button and the centred wordmark. */
+@media (max-width: 400px) {
+  .barCta { right: calc(var(--pad) + 34px); padding: 0 10px; }
+}

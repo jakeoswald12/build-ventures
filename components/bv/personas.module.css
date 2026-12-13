@@ -253,3 +253,26 @@
 :global(main[data-snap]) .listLabel { display: none; }
 /* /home2: a title can set its own line breaks (\n in the data). */
 :global(main[data-snap]) .lead h3 { white-space: pre-line; }
+
+/* Phones (home page rows): the desktop columns override the 760px layout above,
+   which left "For students" and its line squeezed into a narrow middle column
+   and the opened story one word wide. Number, then who and what stacked, with
+   the + on the right; the opened story runs the full width. */
+@media (max-width: 760px) {
+  :global(main[data-snap]) .head {
+    grid-template-columns: 30px minmax(0, 1fr) 36px;
+    column-gap: 10px;
+    row-gap: 8px;
+  }
+  :global(main[data-snap]) .n { grid-column: 1; grid-row: 1; }
+  :global(main[data-snap]) .who { grid-column: 2; grid-row: 1; }
+  :global(main[data-snap]) .what { grid-column: 2; grid-row: 2; }
+  :global(main[data-snap]) .more { grid-column: 3; grid-row: 1 / span 2; justify-self: end; }
+  :global(main[data-snap]) .more::after { font-size: 2.4rem; }
+  :global(main[data-snap]) .row[data-open] .what { display: none; }
+  :global(main[data-snap]) .inner { grid-template-columns: minmax(0, 1fr); }
+  :global(main[data-snap]) .inner > .lead,
+  :global(main[data-snap]) .inner > .side { grid-column: 1; margin-left: 0; }
+  :global(main[data-snap]) .lead h3 { font-size: clamp(2rem, 9vw, 2.6rem); }
+  .list li { grid-template-columns: minmax(96px, 0.4fr) minmax(0, 1fr); }
+}

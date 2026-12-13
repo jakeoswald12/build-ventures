@@ -219,7 +219,8 @@ ul.copy li::before {
   }
   .wall {
     position: static;
-    grid-template-columns: repeat(3, 1fr);
+    /* minmax(0, …): a plain 1fr track grows to a photo's natural width, which can blow the wall (and the page) out sideways. */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: none;
   }
   .wall > li {
@@ -239,7 +240,9 @@ ul.copy li::before {
     aspect-ratio: 3 / 2;
   }
   .eq {
-    font-size: clamp(2.2rem, 11vw, 3.6rem);
+    /* 11vw ran "Brilliant" and "World-changing" off the right edge. */
+    font-size: clamp(1.9rem, 9.2vw, 3.6rem);
+    padding-right: var(--pad);
   }
   .preview {
     display: none;
