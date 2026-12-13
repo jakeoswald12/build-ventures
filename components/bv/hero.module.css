@@ -282,3 +282,26 @@ ul.copy li::before {
    that much), so when it snaps into view there's a gap above the spilled cards
    equal to the gap between them. Same value as --gap on .hero. */
 .heroSpill + :global(section) { margin-top: calc(-1 * clamp(6px, 0.6vw, 10px)); }
+
+/* Phones: the wall as a pixel array like the desktop one, seven small square cards
+   across on a 7 x 7 grid (cells from PHONE_PATTERN in HeroGrid.tsx), and not
+   clickable: there is no hover preview to lead into on a touch screen. */
+@media (max-width: 760px) {
+  .wall {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    gap: 4px;
+  }
+  .wall > li {
+    grid-column: var(--pc) !important;
+    grid-row: var(--pr) !important;
+  }
+  .card {
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
+  .card:nth-child(n + 19) { display: block; }
+  .card a { pointer-events: none; }
+}
+@media (max-width: 760px) { .eq b { -webkit-text-stroke-width: 1px; } }

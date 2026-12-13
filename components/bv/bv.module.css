@@ -989,3 +989,9 @@
   .rubric td[data-score] { display: contents; }
   .rubric td[data-score]::before { content: attr(data-score); color: var(--signal); font-weight: 600; font-variant-numeric: tabular-nums; }
 }
+
+/* Phones: outlined title words at a hairline. The desktop strokes (1.5px, 2.5px on page
+   titles) are drawn at a fixed width, so on smaller type they read heavy. */
+@media (max-width: 760px) {
+  .secTitle em, .pageTitle em, .indexMore button, .faceTbd em { -webkit-text-stroke-width: 1px; }
+}

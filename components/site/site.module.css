@@ -637,3 +637,5 @@
 @media (max-width: 400px) {
   .barCta { right: calc(var(--pad) + 34px); padding: 0 10px; }
 }
+/* Phones: the footer's outlined "Build" at the same hairline as the titles. */
+@media (max-width: 760px) { .outline { -webkit-text-stroke-width: 1px; } }

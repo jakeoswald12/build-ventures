@@ -151,6 +151,17 @@ const ORDER = CELLS.map((cell, i) => ({ cell, k: rand(cell[1] * 3.1, cell[0] * 7
   .sort((a, b) => a.k - b.k)
   .map((x) => x.cell)
 
+/**
+ * Phones: the same wall as a small pixel array, seven square cards across, thinning
+ * out toward the top left the way the desktop wall does. One "#" per card, in rows
+ * top to bottom; there are as many as there are tiles.
+ */
+const PHONE_PATTERN = ['.....#.', '...#.##', '.#.####', '..#####', '#.#####', '#######', '#######']
+const PHONE_CELLS = PHONE_PATTERN.flatMap((row, r) => [...row].flatMap((ch, c) => (ch === '#' ? [[c + 1, r + 1] as const] : [])))
+  .map((cell) => ({ cell, k: rand(cell[1] * 5.3, cell[0] * 2.9) }))
+  .sort((a, b) => a.k - b.k)
+  .map((x) => x.cell)
+
 /** The pictures a project shows on hover: its photographs, cover first, three or four of them (its logo makes up a third if it has only two). */
 function previewOf(v: Venture): { src: string; logo?: boolean; pos?: string }[] {
   const out: { src: string; logo?: boolean; pos?: string }[] = []
@@ -332,7 +343,7 @@ export function HeroGrid({ spill = false }: { spill?: boolean } = {}) {
               <li
                 key={`${t.src}-${i}`}
                 className={styles.card}
-                style={{ gridColumn: c, gridRow: r, '--i': i } as React.CSSProperties}
+                style={{ gridColumn: c, gridRow: r, '--i': i, '--pc': PHONE_CELLS[i]?.[0], '--pr': PHONE_CELLS[i]?.[1] } as React.CSSProperties}
                 data-on={active === t.p ? '' : undefined}
                 data-twinkle={twinkle.includes(i) ? '' : undefined}
                 data-in={i < seen.count ? '' : undefined}
