@@ -1,25 +1,32 @@
 import type { Metadata } from 'next'
-import { BOOK_URL } from '@/lib/data/build'
 import { Page } from '@/components/bv/Page'
-import { PageHero, Section } from '@/components/bv/Section'
+import { Section } from '@/components/bv/Section'
 import { ContactForm } from '@/components/forms/Wireframe'
 import styles from '@/components/bv/bv.module.css'
 
 export const metadata: Metadata = { title: 'Contact', description: 'Build with Build Ventures: founders, investors, schools and partners.' }
 
+/**
+ * /contact: no hero; the form is the first screen. Title and lede on the left,
+ * the form on the right in the same tinted, outlined panel as the home page's
+ * partner-school form.
+ */
 export default function ContactPage() {
   return (
     <Page>
-      <PageHero label="(Index) Contact" meta={['Founders', 'Investors', 'Schools', 'Students']} title="Get involved" lede="Founders, investors, schools, students and partners: tell us a little about you and we'll be in touch." />
-      <Section n="01" label="Partner with us">
-        <div className={styles.split}>
-          <div className={styles.splitSide} data-reveal>
-            <p>Rather talk it through? Book time with Jake and Lars directly.</p>
-            <a className={styles.bigLink} href={BOOK_URL}>
-              Book a meeting <span aria-hidden="true">↗</span>
-            </a>
+      <Section id="get-involved" n="01" label="Get involved">
+        <div className={`${styles.split} ${styles.nominateSplit} ${styles.contactCenter}`}>
+          <div>
+            <h1 className={styles.secTitle} data-reveal>
+              Get <em>involved.</em>
+            </h1>
+            <p className={styles.splitSide} data-reveal>
+              Have any fun ideas for ways we could potentially collaborate? Fill out this form and we&apos;ll get back to you as soon as possible.
+            </p>
           </div>
-          <ContactForm />
+          <div className={styles.schoolsForm} data-reveal>
+            <ContactForm />
+          </div>
         </div>
       </Section>
     </Page>

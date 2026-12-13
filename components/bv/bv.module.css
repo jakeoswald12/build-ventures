@@ -930,3 +930,8 @@
 /* Big links: the fill also covers the 2px underline, so whenever a link shows its
    orange (or black) fill the underline disappears, and it returns as the fill drains. */
 .bigLink::before { bottom: -2px; }
+
+/* /contact: title, lede and form centred vertically in the first screen (equal
+   room above and below, clearing the fixed header). */
+.contactCenter { margin-block: auto; }
+:global([data-v2]) section:has(> .contactCenter) { padding-bottom: clamp(112px, 15.5svh, 168px); }
