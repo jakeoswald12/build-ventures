@@ -3,7 +3,7 @@ import { Page } from '@/components/bv/Page'
 import { PageHero, Section } from '@/components/bv/Section'
 import { People } from '@/components/bv/Blocks'
 import { HoverIndex } from '@/components/bv/HoverIndex'
-import { GuideForm } from '@/components/forms/Wireframe'
+import { GuideForm, UploadForm } from '@/components/forms/Wireframe'
 import { PitchGrid, VideoStack } from '@/components/pitch/Videos'
 import { RulesAccordion } from '@/components/pitch/Rules'
 import styles from '@/components/bv/bv.module.css'
@@ -259,11 +259,11 @@ export default function PitchPage() {
         </div>
       </Section>
 
-      <Section id="guide" n="09" label="How to Win guide" title={<>Get the <em>How to Win guide.</em></>}>
+      <Section id="guide" n="09" label="How to Win guide" tone="signal" title={<>Get the <em>How to Win</em> guide.</>}>
         <div className={styles.split}>
           <div className={`${styles.splitSide} ${styles.guideIntro}`} data-reveal>
             <p>Submit this form to access the “How to Win” Guide. It contains everything you’ll need to win:</p>
-            <ol className={styles.guideList}>
+            <ol className={`${styles.guideList} ${styles.guideListOne}`}>
               {GUIDE_CONTENTS.map((g) => (
                 <li key={g}>{g}</li>
               ))}
@@ -275,19 +275,16 @@ export default function PitchPage() {
         </div>
       </Section>
 
-      <Section id="upload" n="10" label="Upload" tone="signal" title={<>Ready to <em>upload?</em></>}>
+      <Section id="upload" n="10" label="Upload" title={<>Ready to <em>upload?</em></>}>
         <div className={styles.split}>
           <div className={styles.uploadSide}>
             <p className={styles.callout} data-reveal>
               Submissions open April 1st and close April 18th, 2027 at 11:59pm CT. A teacher uploads each team’s video and roster.
             </p>
-            <div className={styles.linkStack}>
-              <a className={`${styles.bigLink} ${styles.bigLinkSolid}`} href={UPLOAD_URL} data-reveal>
-                Upload your pitch video <span aria-hidden="true">↗</span>
-              </a>
-            </div>
           </div>
-          <span />
+          <div className={styles.schoolsForm} data-reveal>
+            <UploadForm />
+          </div>
         </div>
       </Section>
     </Page>

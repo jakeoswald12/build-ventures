@@ -916,3 +916,17 @@
 .signal .bigLinkSolid:hover, .signal .bigLinkSolid:focus-visible { color: #0e0e0c; }
 /* The small "How to win" button under a section's content, on the left. */
 .sectionCta { margin-top: clamp(16px, 3svh, 40px); }
+
+/* Forms on an orange section: a charcoal panel in both themes, with light type,
+   light rules and the usual orange headings and submit. */
+.signal form { --ink: #ecebe5; --ink-2: #a9a79f; --line: rgba(236, 234, 227, 0.16); --bone: #1a1a18; color: #ecebe5; }
+.signal .schoolsForm > form { background: #1a1a18; outline: 0; }
+.signal form button[type='submit'] { color: #0e0e0c; }
+.signal form button[type='submit']:hover, .signal form button[type='submit']:focus-visible { background: #ecebe5; color: #0e0e0c; }
+
+/* /pitch How to Win guide: the contents stacked in one column. */
+.guideList.guideListOne { grid-template-columns: 1fr; max-width: 52ch; }
+
+/* Big links: the fill also covers the 2px underline, so whenever a link shows its
+   orange (or black) fill the underline disappears, and it returns as the fill drains. */
+.bigLink::before { bottom: -2px; }
