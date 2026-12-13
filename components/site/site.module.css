@@ -639,3 +639,15 @@
 }
 /* Phones: the footer's outlined "Build" at the same hairline as the titles. */
 @media (max-width: 760px) { .outline { -webkit-text-stroke-width: 1px; } }
+/* Phones: the menu button on the right and the light/dark switch on the left. */
+@media (max-width: 860px) {
+  .bar { flex-direction: row; }
+  .switchTheme { left: calc(var(--pad) - 6px); right: auto; }
+}
+/* …and a page's button sits just left of the menu button, a clear gap between them. */
+@media (max-width: 860px) {
+  .barCta { right: calc(var(--pad) + 46px); }
+}
+@media (max-width: 400px) {
+  .barCta { right: calc(var(--pad) + 44px); padding: 0 8px; font-size: 0.74rem; }
+}
