@@ -17,8 +17,12 @@ export async function GET() {
   try {
     const url = `https://graph.facebook.com/v21.0/${IG_USER_ID}/media?fields=id,media_type,media_url,thumbnail_url,permalink,caption&limit=12&access_token=${encodeURIComponent(token)}`
     const r = await fetch(url, { next: { revalidate: 3600 } })
-    if (!r.ok) return Response.json({ posts: [] })
+    if (!r.ok) {
+      console.warn('[instagram] feed request failed', r.status, (await r.text()).slice(0, 300))
+      return Response.json({ posts: [] })
+    }
     const j = (await r.json()) as { data?: Media[] }
+    console.info('[instagram] feed ok,', (j.data ?? []).length, 'posts')
     const posts = (j.data ?? [])
       .map((p) => ({
         id: p.id,
