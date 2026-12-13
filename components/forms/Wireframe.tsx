@@ -167,6 +167,44 @@ export function GuideForm() {
   )
 }
 
+/** The pitch page's submission: the teacher, the team, and the video file itself. */
+export function UploadForm() {
+  const [sent, setSent] = useState(false)
+  const [file, setFile] = useState<string | null>(null)
+  return (
+    <form className={styles.form} onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+      <div className={styles.row}>
+        <Field label="Teacher first name" name="u-first" />
+        <Field label="Teacher last name" name="u-last" />
+      </div>
+      <div className={styles.row}>
+        <Field label="Email" name="u-email" type="email" />
+        <Field label="School" name="u-school" />
+      </div>
+      <div className={styles.row}>
+        <Field label="Startup name" name="u-startup" />
+        <Field label="Team members" name="u-team" placeholder="Names, comma separated" />
+      </div>
+      <label className={styles.drop} data-filled={file ? '' : undefined}>
+        <input
+          type="file"
+          name="u-video"
+          accept="video/*"
+          className={styles.dropInput}
+          onChange={(e) => setFile(e.target.files?.[0]?.name ?? null)}
+        />
+        <span className={styles.dropIcon} aria-hidden="true">↑</span>
+        <span>
+          <b>{file ?? 'Choose your pitch video'}</b>
+          <small>{file ? 'Click to choose a different file' : 'MP4 or MOV, 2 minutes max. Drop it here or click to browse.'}</small>
+        </span>
+      </label>
+      <button type="submit" className={styles.btn} style={{ justifySelf: 'start' }}>Submit your pitch</button>
+      {sent && <Done>This form is a wireframe and has not uploaded anything. It will connect before submissions open.</Done>}
+    </form>
+  )
+}
+
 /** The thesis page's sign-up: who you are and how you want to help. */
 export function InvolvedForm() {
   const [sent, setSent] = useState(false)

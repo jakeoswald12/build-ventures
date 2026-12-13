@@ -54,3 +54,12 @@ select.input { appearance: none; background: linear-gradient(45deg, transparent 
 .fieldsetFirst { border-top: 0; margin-top: 0; padding-top: 0; }
 .fieldset:not(.fieldsetFirst) { margin-top: clamp(12px, 2.6svh, 28px); }
 :global([data-panel]) .fieldsetFirst, :global([data-v2]) .fieldsetFirst { padding-top: 0; }
+
+/* The upload form's video picker: a dashed drop zone that holds the native file input. */
+.drop { position: relative; display: flex; align-items: center; gap: 16px; padding: clamp(14px, 2.4svh, 24px) 18px; border: 1.5px dashed var(--ink); cursor: pointer; transition: background 0.2s, border-style 0.2s; }
+.drop:hover, .drop:focus-within { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.drop[data-filled] { border-style: solid; }
+.dropInput { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.dropIcon { display: grid; place-items: center; flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--bone); font-weight: 700; font-size: 1.1rem; }
+.drop b { display: block; font-stretch: 80%; font-weight: 600; text-transform: uppercase; font-size: 0.95rem; word-break: break-all; }
+.drop small { display: block; font-size: 0.8rem; color: var(--ink-2); margin-top: 2px; }

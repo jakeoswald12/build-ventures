@@ -147,7 +147,7 @@ export default function BuilderScholarsPage() {
         </div>
       </Section>
 
-      <Section id="nominate" n="05" label="For schools">
+      <Section id="nominate" n="05" label="For schools" tone="signal">
         <div className={`${styles.split} ${styles.nominateSplit}`}>
           <div>
             <h2 className={styles.secTitle} data-reveal>
