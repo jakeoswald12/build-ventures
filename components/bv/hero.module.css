@@ -305,3 +305,15 @@ ul.copy li::before {
   .card a { pointer-events: none; }
 }
 @media (max-width: 760px) { .eq b { -webkit-text-stroke-width: 1px; } }
+/* Phones: the hero fills the first screen with the title and wall settled at its
+   bottom, so the last row of cards sits on the bottom edge of the screen (svh: the
+   screen with the browser's toolbars showing). */
+@media (max-width: 760px) {
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 4px;
+  }
+}
