@@ -1,12 +1,12 @@
 # The Instagram machine. Renders post options and sends them to the desk
 # (build-ventures.com/desk-9b4q). Free: public repo, standard runners.
 #  - hourly: makes any re-cuts requested on the desk
-#  - 11:17 UTC (5:17 am Central): makes tomorrow's nine options
+#  - 11:23 UTC (5:23 am Central): makes tomorrow's nine options
 name: Social posts
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       day:
