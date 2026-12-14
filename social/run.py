@@ -24,11 +24,16 @@ def main():
             sh(PY, str(ROOT / "publish.py"), "upload", r["day"], "--recut", r["id"])
         except subprocess.CalledProcessError as e:
             print("re-cut failed:", r, e)
-    if os.environ.get("DAILY") == "1":
+    if os.environ.get("DAY"):  # a specific day, asked for by hand
+        days = [os.environ["DAY"]]
+    elif os.environ.get("DAILY") == "1":
         today = dt.datetime.now(ZoneInfo("America/Chicago")).date()
-        for k in range(1, int(os.environ.get("DAYS_AHEAD", "1")) + 1):
-            day = (today + dt.timedelta(days=k)).isoformat()
-            if day in state.get("days", []) and not os.environ.get("FORCE"):
+        days = [(today + dt.timedelta(days=k)).isoformat() for k in range(1, int(os.environ.get("DAYS_AHEAD", "1")) + 1)]
+    else:
+        days = []
+    if days:
+        for day in days:
+            if day in state.get("days", []) and not (os.environ.get("FORCE") or os.environ.get("DAY")):
                 print("already have", day); continue
             sh(PY, str(ROOT / "generate.py"), day, "--history", str(ROOT / "history.json"))
             sh(PY, str(ROOT / "publish.py"), "upload", day)

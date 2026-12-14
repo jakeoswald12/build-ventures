@@ -58,11 +58,8 @@ jobs:
         run: |
           HOUR=$(date -u +%H)
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            if [ -n "${{ inputs.day }}" ]; then
-              python social/generate.py "${{ inputs.day }}" && python social/publish.py upload "${{ inputs.day }}"
-              exit 0
-            fi
-            export DAILY=1; [ "${{ inputs.force }}" = "true" ] && export FORCE=1
+            if [ -n "${{ inputs.day }}" ]; then export DAY="${{ inputs.day }}"; else export DAILY=1; fi
+            [ "${{ inputs.force }}" = "true" ] && export FORCE=1
           elif [ "$HOUR" = "11" ]; then
             export DAILY=1
           fi
