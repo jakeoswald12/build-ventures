@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { deskAuthed, deskLogin, deskPasswordSet } from "@/lib/social/auth";
-import { Batch, Decision, listDays, mediaPath, readJson, signedUrls } from "@/lib/social/store";
+import { Batch, Decision, listDays, mediaPath, readJson, signedUrls, storageReady } from "@/lib/social/store";
 import { Desk, type DeskPost } from "./Desk";
 import s from "./desk.module.css";
 
@@ -39,6 +39,14 @@ export default async function DeskPage({ searchParams }: { searchParams: Promise
     );
   }
 
+  if (!storageReady()) {
+    return (
+      <main className={s.page}>
+        <h1 className={s.h1}>Desk</h1>
+        <p className={s.muted}>Storage isn&rsquo;t connected yet. This deployment has no NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY, so the generator can&rsquo;t upload posts and there&rsquo;s nothing to show.</p>
+      </main>
+    );
+  }
   const days = await listDays();
   const today = chicagoToday();
   const upcoming = days.filter((d) => d > today).sort();
