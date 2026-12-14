@@ -19,6 +19,7 @@ FEATURES = {f["id"]: f for f in json.load(open(DATA / "features.json"))["feature
 EVENTS = json.load(open(DATA / "calendar.json"))["events"]
 SONGS = json.load(open(DATA / "songs.json"))
 STILLS = {s["id"]: s for s in json.load(open(DATA / "stills.json"))}
+HAVE = {sid for sid in STILLS if (CACHE / "stills" / f"{sid}.jpg").exists()}
 CLIPS = R.LIB
 TAGS = "#buildventures #itstimetobuild #builders"
 
@@ -46,7 +47,8 @@ def rotate(items, key, history, rng, k):
 
 def pick_still(tag, rng, avoid):
     want = TAGMAP.get(tag, [tag])
-    pool = [s for s in STILLS.values() if set(want) & set(s["tags"]) and s["id"] not in avoid]
+    pool = [s for s in STILLS.values() if s["id"] in HAVE and set(want) & set(s["tags"]) and s["id"] not in avoid]
+    if not pool: pool = [s for s in STILLS.values() if s["id"] in HAVE and s["id"] not in avoid]
     pool.sort(key=lambda s: ("hero" not in s["tags"], rng.random()))
     s = pool[0] if rng.random() < 0.6 else rng.choice(pool)
     avoid.add(s["id"]); return s
@@ -113,8 +115,9 @@ def build(day, history, outdir, only=None, seed=None):
             quotes.append({"id": "ev-" + e["id"], "s1": a, "s2": b, "closer": "It's time to\n*build.*", "img1": "frontier", "img2": "space",
                            "caption": f"{a} {b}".replace("*", "").replace("\n", " "), "event": e["name"], "tags": e.get("tags", "")})
     quotes = quotes[:1] + rotate([q for q in LINES["quotes"]], "quote", history, rng, 3 - len(quotes[:1]))
-    feats = [FEATURES[e["feature"]] | {"event": e["name"]} for e in evs if e.get("feature")][:2]
-    feats += rotate([f for f in FEATURES.values() if f["id"] not in {x["id"] for x in feats}], "feature", history, rng, 3 - len(feats))
+    ok = lambda f: f["cover"] in HAVE and all(pg["img"] in HAVE for pg in f["pages"])
+    feats = [FEATURES[e["feature"]] | {"event": e["name"]} for e in evs if e.get("feature") and ok(FEATURES[e["feature"]])][:2]
+    feats += rotate([f for f in FEATURES.values() if ok(f) and f["id"] not in {x["id"] for x in feats}], "feature", history, rng, 3 - len(feats))
 
     with Renderer() as r:
         # ---- reels ----

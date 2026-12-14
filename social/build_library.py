@@ -31,14 +31,15 @@ def fetch(url, out, tries=4):
     for i in range(tries):
         try:
             req = urllib.request.Request(q, headers=UA)
-            with urllib.request.urlopen(req, timeout=300) as r, open(str(out) + ".part", "wb") as f:
+            with urllib.request.urlopen(req, timeout=60) as r, open(str(out) + ".part", "wb") as f:
                 while chunk := r.read(1 << 20):
                     f.write(chunk)
             os.replace(str(out) + ".part", out)
             return out
         except Exception as e:
             print(f"  retry {i+1} {url}: {e}", file=sys.stderr); time.sleep(5 * (i + 1))
-    raise RuntimeError(f"could not download {url}")
+    print(f"  SKIP (could not download) {url}", file=sys.stderr)
+    return None
 
 def src_path(url):
     return CACHE / "src" / (urllib.parse.unquote(url.rsplit("/", 1)[-1]).replace(" ", "_").replace("~", "_"))
@@ -48,6 +49,8 @@ def extract_clip(c):
     if out.exists():
         return
     out.parent.mkdir(parents=True, exist_ok=True)
+    if not src_path(c["url"]).exists():
+        return
     vf = []
     if c.get("crop") == "edge":
         vf.append("crop=iw*0.86:ih*0.86:iw*0.02:ih*0.02")  # trims a corner logo bug
@@ -69,8 +72,10 @@ def film_still(s, clips):
     if s.get("url_4k"):
         vf = ["-vf", "scale=1600:-2"]
     try:
-        subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", src, "-frames:v", "1", *vf, "-q:v", "2", "-y", str(out)], check=True, timeout=180)
-    except Exception:  # 4K remote seek failed: fall back to the local 640px source
+        subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", src, "-frames:v", "1", *vf, "-q:v", "2", "-y", str(out)], check=True, timeout=45)
+    except Exception:
+        if not src_path(c["url"]).exists():
+            return  # 4K remote seek failed: fall back to the local 640px source
         subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", str(src_path(c["url"])), "-frames:v", "1", "-q:v", "2", "-y", str(out)], check=True)
 
 def main():
@@ -82,14 +87,20 @@ def main():
     print(f"sources: {len(urls)}")
     with ThreadPoolExecutor(4) as ex:
         list(ex.map(lambda u: fetch(u, src_path(u)), urls))
+    def safe_clip(c):
+        try: extract_clip(c)
+        except Exception as e: print(f"  SKIP clip {c['id']}: {e}", file=sys.stderr)
     with ThreadPoolExecutor(2) as ex:
-        list(ex.map(extract_clip, clips))
+        list(ex.map(safe_clip, clips))
     print(f"clips: {len(clips)}")
     def still(s):
-        if "clip" in s:
-            film_still(s, byid)
-        else:
-            fetch(s["url"], CACHE / "stills" / f"{s['id']}.jpg"); time.sleep(0.5)
+        try:
+            if "clip" in s:
+                film_still(s, byid)
+            else:
+                fetch(s["url"], CACHE / "stills" / f"{s['id']}.jpg"); time.sleep(0.5)
+        except Exception as e:
+            print(f"  SKIP still {s['id']}: {e}", file=sys.stderr)
     with ThreadPoolExecutor(3) as ex:
         list(ex.map(still, stills))
     print(f"stills: {len(stills)}")

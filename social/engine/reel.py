@@ -19,6 +19,7 @@ LIB = json.load(open(DATA / "clips.json"))
 for _c in LIB:
     _c["file"] = str(CACHE / "clips" / f"{_c['id']}.mp4"); _c["dur"] = round(_c["end"] - _c["start"], 2)
 BYID = {c["id"]: c for c in LIB}
+LIB = [c for c in LIB if os.path.exists(c["file"])]  # skip anything the library couldn't fetch
 BW_THEMES = {"industry", "craft", "construction", "fight"}
 
 TITLE_CSS = """
