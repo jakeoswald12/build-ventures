@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { deskAuthed, deskLogin } from "@/lib/social/auth";
+import { deskAuthed, deskLogin, deskPasswordSet } from "@/lib/social/auth";
 import { Batch, Decision, listDays, mediaPath, readJson, signedUrls } from "@/lib/social/store";
 import { Desk, type DeskPost } from "./Desk";
 import s from "./desk.module.css";
@@ -30,7 +30,9 @@ export default async function DeskPage({ searchParams }: { searchParams: Promise
         <form action={login} className={s.login}>
           <h1 className={s.h1}>Desk</h1>
           <input className={s.input} type="password" name="password" placeholder="Password" autoFocus />
-          {sp.wrong && <p className={s.muted}>That&rsquo;s not it.</p>}
+          {sp.wrong && (deskPasswordSet()
+            ? <p className={s.muted}>That&rsquo;s not it.</p>
+            : <p className={s.muted}>No desk password is set on this deployment (DESK_PASSWORD in Vercel, Production).</p>)}
           <button className={s.btn}>Enter</button>
         </form>
       </main>

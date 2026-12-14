@@ -17,9 +17,11 @@ export async function deskAuthed(): Promise<boolean> {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
+export const deskPasswordSet = () => Boolean(deskPassword());
+
 export async function deskLogin(password: string): Promise<boolean> {
-  const pw = deskPassword();
-  if (!pw || password !== pw) return false;
+  const pw = deskPassword()?.trim();
+  if (!pw || password.trim() !== pw) return false;
   (await cookies()).set(COOKIE, token(pw), {
     httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 60,
   });
