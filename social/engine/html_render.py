@@ -1,32 +1,112 @@
-"""Render HTML snippets to PNG with headless Chrome (real typography: kerning, italics, OpenType)."""
-import base64, pathlib
-from playwright.sync_api import sync_playwright
-import os
+"""Renders brand HTML to images and to animation frames with headless Chrome.
+
+The brand face, Zuume Edge, comes from Build Ventures' own Adobe Fonts kit (axv1uuz), the
+same kit build-ventures.com loads. The kit only serves its own domain, so every page here is
+served at https://www.build-ventures.com/__social-render through a request intercept: the
+browser asks the kit for fonts on behalf of build-ventures.com, as the live site does.
+Archivo (labels and body copy, OFL) is embedded from the local font cache.
+"""
+import base64, os, pathlib, re, html as H
+
 CACHE = pathlib.Path(os.environ.get("SOCIAL_CACHE", pathlib.Path(__file__).resolve().parent.parent / ".cache"))
 FONTS = CACHE / "fonts"
-HERE = pathlib.Path(__file__).parent
-def _ff(name, file, style="normal", weight="100 900"):
-    b64 = base64.b64encode((FONTS/file).read_bytes()).decode()
-    return f"@font-face{{font-family:'{name}';src:url(data:font/ttf;base64,{b64}) format('truetype');font-style:{style};font-weight:{weight}}}"
-FONT_CSS = "".join([
-    _ff("Anton","Anton-Regular.ttf"), _ff("Fraktur","UnifrakturMaguntia-Book.ttf"),
-    _ff("Instrument","InstrumentSerif-Regular.ttf"), _ff("Instrument","InstrumentSerif-Italic.ttf","italic"),
-    _ff("Fraunces","Fraunces.ttf"), _ff("Inter","Inter.ttf"), _ff("Oswald","Oswald.ttf"),
-])
+RENDER_URL = "https://www.build-ventures.com/__social-render"
+KIT = "https://use.typekit.net/axv1uuz.css"
+
+# ---- the brand (app/globals.css) ----
+INK = "#0e0e0c"       # carbon: the one black
+WHITE = "#ffffff"     # the one white
+SIGNAL = "#ff4f12"    # hi-vis orange, used sparingly
+INK2 = "#5b5a54"
+INK3 = "#a3a19a"
+
+def _archivo():
+    f = FONTS / "Archivo.ttf"
+    if not f.exists():
+        return ""
+    b64 = base64.b64encode(f.read_bytes()).decode()
+    return f"@font-face{{font-family:'Archivo';src:url(data:font/ttf;base64,{b64}) format('truetype');font-weight:100 900;font-stretch:62% 125%}}"
+
+BASE_CSS = _archivo() + f"""
+:root{{--ink:{INK};--white:{WHITE};--signal:{SIGNAL};--ink2:{INK2};--ink3:{INK3}}}
+*{{box-sizing:border-box;margin:0;padding:0}}
+html,body{{overflow:hidden;-webkit-font-smoothing:antialiased}}
+.z{{font-family:'zuume-edge','Arial Narrow',sans-serif;font-weight:700;text-transform:uppercase;line-height:.86;letter-spacing:.002em}}
+.z em{{font-style:italic;color:transparent;-webkit-text-stroke:var(--stroke,3px) var(--fg,var(--ink));padding-right:.04em}}
+.z .sig{{color:var(--signal)}}
+.wm{{font-family:'zuume-edge',sans-serif;font-weight:700;font-style:italic;text-transform:uppercase;letter-spacing:.01em;line-height:1}}
+.lab{{font-family:'Archivo',Helvetica,sans-serif;font-stretch:72%;font-weight:500;text-transform:uppercase;letter-spacing:.02em}}
+.body{{font-family:'Archivo',Helvetica,sans-serif;font-weight:400;line-height:1.38}}
+.cur{{display:inline-block;width:.42em;height:.74em;background:var(--signal);margin-left:.08em;vertical-align:baseline;transform:translateY(.02em)}}
+.bw{{filter:grayscale(1) contrast(1.15) brightness(.97)}}
+"""
+
+def rich(text):
+    """Brand markup: *word* -> outlined italic (the site's <em>), + and = -> signal orange, \\n -> line break."""
+    t = H.escape(text)
+    parts = t.split("*")
+    t = "".join(f"<em>{p}</em>" if i % 2 else p for i, p in enumerate(parts))
+    t = re.sub(r"(^|\s)([+=])(?=\s)", r"\1<span class='sig'>\2</span>", t)
+    return t.replace("\n", "<br>")
+
 def img_uri(path):
-    p = pathlib.Path(path); ext = p.suffix.lstrip(".").replace("jpg","jpeg")
+    p = pathlib.Path(path); ext = p.suffix.lstrip(".").lower().replace("jpg", "jpeg")
     return f"data:image/{ext};base64," + base64.b64encode(p.read_bytes()).decode()
-WORDMARK_WHITE = str(HERE/"wordmark-white.png"); WORDMARK_BLACK = str(HERE/"wordmark.png")
+
+# The site's type-in: random glyphs settle into an outlined word left to right (OutlineScramble.tsx).
+# Deterministic per frame, so a re-render is identical.
+SCRAMBLE_JS = r"""
+window.__GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/+*';
+window.__rand=function(seed){let x=Math.sin(seed*9301+49297)*233280;return x-Math.floor(x)};
+window.__scramble=function(el,progress,seed){
+  if(!el.__orig){el.__orig=el.textContent}
+  const o=el.__orig, settled=Math.floor(Math.max(0,Math.min(1,progress))*o.length);
+  let s='';for(let i=0;i<o.length;i++){const c=o[i];
+    s+=(i<settled||c===' ')?c:window.__GLYPHS[Math.floor(window.__rand(seed*131+i*7)*window.__GLYPHS.length)]}
+  el.textContent=s;
+};
+"""
+
 class Renderer:
     def __enter__(self):
+        from playwright.sync_api import sync_playwright
         self.p = sync_playwright().start()
-        self.b = self.p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        exe = os.environ.get("CHROME_PATH", "/usr/bin/google-chrome")
+        self.b = self.p.chromium.launch(executable_path=exe if os.path.exists(exe) else None)
+        self.ctx = self.b.new_context(device_scale_factor=1)
         return self
-    def __exit__(self, *a): self.b.close(); self.p.stop()
-    def render(self, body, out, w, h, css="", transparent=True):
-        pg = self.b.new_page(viewport={"width": w, "height": h})
-        html = f"<!doctype html><html><head><style>{FONT_CSS}html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden;{'background:transparent' if transparent else 'background:#000'}}}{css}</style></head><body>{body}</body></html>"
-        pg.set_content(html); pg.evaluate("document.fonts.ready")
-        kw = {'quality': 92, 'type': 'jpeg'} if str(out).endswith('.jpg') else {'omit_background': transparent}
-        pg.screenshot(path=out, full_page=False, **kw)
+    def __exit__(self, *a):
+        self.ctx.close(); self.b.close(); self.p.stop()
+
+    def _page(self, body, w, h, css, bg):
+        pg = self.ctx.new_page(); pg.set_viewport_size({"width": w, "height": h})
+        doc = (f"<!doctype html><html><head><meta charset='utf-8'><link rel='stylesheet' href='{KIT}'>"
+               f"<style>{BASE_CSS}html,body{{width:{w}px;height:{h}px;background:{bg}}}{css}</style>"
+               f"<script>{SCRAMBLE_JS}</script></head><body>{body}</body></html>")
+        pg.route(RENDER_URL, lambda route: route.fulfill(status=200, content_type="text/html; charset=utf-8", body=doc))
+        pg.goto(RENDER_URL, wait_until="networkidle")
+        pg.evaluate("document.fonts.ready")
+        if not pg.evaluate("document.fonts.check(\"700 40px zuume-edge\")"):
+            pg.wait_for_timeout(1500)
+            if not pg.evaluate("document.fonts.check(\"700 40px zuume-edge\")"):
+                raise RuntimeError("Zuume Edge did not load from the Adobe Fonts kit")
+        return pg
+
+    def render(self, body, out, w, h, css="", bg=WHITE):
+        """One still. .jpg -> JPEG (q93), .png -> PNG (transparent if bg='transparent')."""
+        pg = self._page(body, w, h, css, bg)
+        if str(out).endswith(".jpg"):
+            pg.screenshot(path=str(out), type="jpeg", quality=93)
+        else:
+            pg.screenshot(path=str(out), omit_background=(bg == "transparent"))
         pg.close(); return out
+
+    def frames(self, body, out_dir, w, h, n, css="", bg="transparent"):
+        """An animation: the page defines window.__frame(i); one PNG per frame into out_dir/%05d.png."""
+        pathlib.Path(out_dir).mkdir(parents=True, exist_ok=True)
+        pg = self._page(body, w, h, css, bg)
+        for i in range(n):
+            pg.evaluate(f"window.__frame({i})")
+            pg.screenshot(path=f"{out_dir}/{i:05d}.png", omit_background=(bg == "transparent"))
+        pg.close()
+        return f"{out_dir}/%05d.png"

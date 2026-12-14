@@ -1,38 +1,276 @@
 {
-  "_note": "Copy bank. *word* renders as the italic serif accent. Reel hooks: a = opening title, b = payoff title, end = end-card line.",
-  "reel_hooks": [
-    {"id": "calling", "a": "CALLING ALL", "b": "THE BUILDERS.", "end": "IT'S TIME TO BUILD.", "caption": "Calling all the builders. The ranchers, the welders, the engineers, the ones who'd rather make something than complain about it.\n\nIt's time to build."},
-    {"id": "fear", "a": "EITHER FEAR THE FUTURE…", "b": "OR *build it.*", "end": "THE FUTURE IS BUILT, NOT PREDICTED.", "caption": "Either fear the future… or build it.\n\nWe know which side we're on."},
-    {"id": "waiting", "a": "WHAT ARE YOU", "b": "WAITING *for?*", "end": "IT'S TIME TO BUILD.", "caption": "Nobody's coming to build it for you.\n\nWhat are you waiting for?"},
-    {"id": "loser", "a": "GET IN, LOSER.", "b": "WE'RE CHANGING *the world.*", "end": "IT'S TIME TO BUILD.", "caption": "Get in, loser. We're changing the world."},
-    {"id": "nobody", "a": "NOBODY'S COMING", "b": "TO BUILD IT *for you.*", "end": "SO BUILD IT.", "caption": "Nobody's coming to build it for you.\n\nSo build it."},
-    {"id": "sliderules", "a": "THEY BUILT THIS", "b": "WITH *slide rules.*", "end": "WHAT'S YOUR EXCUSE?", "caption": "They went to the Moon with slide rules and grit.\n\nWhat's your excuse?"},
-    {"id": "lesstalk", "a": "LESS TALK.", "b": "MORE *build.*", "end": "IT'S TIME TO BUILD.", "caption": "Less talk. More build."},
-    {"id": "frontier", "a": "THE FRONTIER", "b": "NEVER *closed.*", "end": "GO FIND YOURS.", "caption": "The frontier never closed. It just moved.\n\nGo find yours."},
-    {"id": "fast", "a": "WE USED TO", "b": "BUILD *fast.*", "end": "WE STILL CAN.", "caption": "We used to build fast.\n\nWe still can."},
-    {"id": "hard", "a": "HARD THINGS", "b": "ARE THE *point.*", "end": "IT'S TIME TO BUILD.", "caption": "We don't do it because it's easy. Hard things are the point."},
-    {"id": "misfits", "a": "CALLING ALL", "b": "THE *misfits.*", "end": "THE BUILDERS. THE DREAMERS. YOU.", "caption": "Calling all the misfits, the tinkerers, the ones who can't sit still.\n\nYou're who we're looking for."},
-    {"id": "dontwatch", "a": "DON'T WATCH", "b": "THE FUTURE. *Build it.*", "end": "IT'S TIME TO BUILD.", "caption": "Don't watch the future happen.\n\nBuild it."},
-    {"id": "riseup", "a": "LET US RISE UP", "b": "AND *build.*", "end": "NEHEMIAH 2:18", "caption": "\"Let us rise up and build.\" (Nehemiah 2:18)"},
-    {"id": "shipit", "a": "STOP PLANNING.", "b": "START *shipping.*", "end": "IT'S TIME TO BUILD.", "caption": "Stop planning. Start shipping."},
-    {"id": "americabuilt", "a": "THIS COUNTRY", "b": "WAS *built.*", "end": "KEEP BUILDING.", "caption": "This country wasn't handed to anybody. It was built.\n\nKeep building."}
-  ],
-  "quotes": [
-    {"id": "fear", "s1": "Either fear the future,\nor *build it.*", "s2": "Somebody is going\nto build it.\nWhy not *you?*", "closer": "It's time to\n*build.*", "img1": "launch", "img2": "hardtech", "caption": "Either fear the future, or build it."},
-    {"id": "calling", "s1": "Calling all\n*the builders.*", "s2": "The welders. The coders.\nThe ranchers.\nThe *risk-takers.*", "closer": "What are you\n*waiting for?*", "img1": "frontier", "img2": "craft", "paper": true, "caption": "The ranchers. The welders. The coders. The risk-takers.\n\nCalling all the builders."},
-    {"id": "waiting", "s1": "What are you\n*waiting for?*", "s2": "Permission\nisn't *coming.*", "closer": "It's time to\n*build.*", "img1": "space", "img2": "industry", "style": "black", "caption": "Permission isn't coming. What are you waiting for?"},
-    {"id": "loser", "s1": "Get in, loser.\nWe're changing\n*the world.*", "s2": "Bring a wrench.", "closer": "It's time to\n*build.*", "img1": "frontier", "img2": "craft", "caption": "Get in, loser. We're changing the world. (Bring a wrench.)"},
-    {"id": "psalm127", "s1": "Except the LORD\nbuild the house,\nthey labour in vain\nthat build it.", "sub": "Psalm 127:1", "s2": "So build *with Him.*", "closer": "Faith. Grit.\n*Build.*", "img1": "construction", "img2": "craft", "style": "black", "caption": "\"Except the LORD build the house, they labour in vain that build it.\" (Psalm 127:1, KJV)"},
-    {"id": "james", "s1": "Faith without works\nis *dead.*", "sub": "James 2:26", "s2": "So get to *work.*", "closer": "It's time to\n*build.*", "img1": "craft", "img2": "industry", "caption": "\"Faith without works is dead.\" (James 2:26, KJV)\n\nSo get to work."},
-    {"id": "nehemiah", "s1": "Let us rise up\nand *build.*", "sub": "Nehemiah 2:18", "s2": "So they strengthened\ntheir hands for\nthis *good work.*", "closer": "Rise up.\n*Build.*", "img1": "construction", "img2": "frontier", "style": "black", "caption": "\"Let us rise up and build.\" So they strengthened their hands for this good work. (Nehemiah 2:18, KJV)"},
-    {"id": "frontier", "s1": "The frontier\nnever *closed.*", "s2": "It just moved.", "closer": "Go find\n*yours.*", "img1": "frontier", "img2": "space", "caption": "The frontier never closed. It just moved."},
-    {"id": "sliderules", "s1": "They went to the Moon\nwith *slide rules.*", "s2": "You have a supercomputer\nin your *pocket.*", "closer": "What's your\n*excuse?*", "img1": "apollo", "img2": "craft", "caption": "They went to the Moon with slide rules. You have a supercomputer in your pocket."},
-    {"id": "fast", "s1": "We used to\nbuild *fast.*", "s2": "Empire State Building:\n410 days.", "closer": "We still\n*can.*", "img1": "construction", "img2": "construction", "caption": "We used to build fast. The Empire State Building went up in about 410 days.\n\nWe still can."},
-    {"id": "lesstalk", "s1": "Less talk.\nMore *build.*", "s2": "Nobody remembers\nthe *critics.*", "closer": "It's time to\n*build.*", "img1": "industry", "img2": "fight", "style": "anton", "caption": "Less talk. More build."},
-    {"id": "dontwatch", "s1": "Don't watch\nthe future.", "s2": "*Build it.*", "closer": "Calling all\n*the builders.*", "img1": "space", "img2": "launch", "caption": "Don't watch the future. Build it."},
-    {"id": "americabuilt", "s1": "This country\nwasn't handed to anyone.", "s2": "It was *built.*", "closer": "Keep\n*building.*", "img1": "frontier", "img2": "construction", "caption": "This country wasn't handed to anyone. It was built."},
-    {"id": "getup", "s1": "Get knocked down.\nGet *up.*", "s2": "Then build\nsomething *better.*", "closer": "It's time to\n*build.*", "img1": "fight", "img2": "craft", "style": "anton", "caption": "Get knocked down. Get up. Then build something better."},
-    {"id": "hands", "s1": "Master\n*hands.*", "s2": "The world still runs\non people who can\nmake *things.*", "closer": "Learn to\n*build.*", "img1": "craft", "img2": "craft", "caption": "The world still runs on people who can make things."},
-    {"id": "noone", "s1": "Nobody's coming\nto build it\n*for you.*", "s2": "Good.", "closer": "It's time to\n*build.*", "img1": "frontier", "img2": "industry", "style": "black", "caption": "Nobody's coming to build it for you. Good."}
-  ]
+ "_note": "Copy bank. *word* renders as the brand's outlined italic accent (as on build-ventures.com); + and = render in signal orange. Reel hooks: a = opening title, b = payoff title, end = end-card line. formulas = the site's 'X + Y = Z' title pattern, used on the photo walls.",
+ "reel_hooks": [
+  {
+   "id": "calling",
+   "a": "CALLING ALL",
+   "b": "THE BUILDERS.",
+   "end": "IT'S TIME TO BUILD.",
+   "caption": "Calling all the builders. The ranchers, the welders, the engineers, the ones who'd rather make something than complain about it.\n\nIt's time to build."
+  },
+  {
+   "id": "fear",
+   "a": "EITHER FEAR THE FUTURE…",
+   "b": "OR *build it.*",
+   "end": "THE FUTURE IS BUILT, NOT PREDICTED.",
+   "caption": "Either fear the future… or build it.\n\nWe know which side we're on."
+  },
+  {
+   "id": "waiting",
+   "a": "WHAT ARE YOU",
+   "b": "WAITING *for?*",
+   "end": "IT'S TIME TO BUILD.",
+   "caption": "Nobody's coming to build it for you.\n\nWhat are you waiting for?"
+  },
+  {
+   "id": "loser",
+   "a": "GET IN, LOSER.",
+   "b": "WE'RE CHANGING *the world.*",
+   "end": "IT'S TIME TO BUILD.",
+   "caption": "Get in, loser. We're changing the world."
+  },
+  {
+   "id": "nobody",
+   "a": "NOBODY'S COMING",
+   "b": "TO BUILD IT *for you.*",
+   "end": "SO BUILD IT.",
+   "caption": "Nobody's coming to build it for you.\n\nSo build it."
+  },
+  {
+   "id": "sliderules",
+   "a": "THEY BUILT THIS",
+   "b": "WITH *slide rules.*",
+   "end": "WHAT'S YOUR EXCUSE?",
+   "caption": "They went to the Moon with slide rules and grit.\n\nWhat's your excuse?"
+  },
+  {
+   "id": "lesstalk",
+   "a": "LESS TALK.",
+   "b": "MORE *build.*",
+   "end": "IT'S TIME TO BUILD.",
+   "caption": "Less talk. More build."
+  },
+  {
+   "id": "frontier",
+   "a": "THE FRONTIER",
+   "b": "NEVER *closed.*",
+   "end": "GO FIND YOURS.",
+   "caption": "The frontier never closed. It just moved.\n\nGo find yours."
+  },
+  {
+   "id": "fast",
+   "a": "WE USED TO",
+   "b": "BUILD *fast.*",
+   "end": "WE STILL CAN.",
+   "caption": "We used to build fast.\n\nWe still can."
+  },
+  {
+   "id": "hard",
+   "a": "HARD THINGS",
+   "b": "ARE THE *point.*",
+   "end": "IT'S TIME TO BUILD.",
+   "caption": "We don't do it because it's easy. Hard things are the point."
+  },
+  {
+   "id": "misfits",
+   "a": "CALLING ALL",
+   "b": "THE *misfits.*",
+   "end": "THE BUILDERS. THE DREAMERS. YOU.",
+   "caption": "Calling all the misfits, the tinkerers, the ones who can't sit still.\n\nYou're who we're looking for."
+  },
+  {
+   "id": "dontwatch",
+   "a": "DON'T WATCH",
+   "b": "THE FUTURE. *Build it.*",
+   "end": "IT'S TIME TO BUILD.",
+   "caption": "Don't watch the future happen.\n\nBuild it."
+  },
+  {
+   "id": "riseup",
+   "a": "LET US RISE UP",
+   "b": "AND *build.*",
+   "end": "RISE UP AND BUILD.",
+   "caption": "\"Let us rise up and build.\" (Nehemiah 2:18)"
+  },
+  {
+   "id": "shipit",
+   "a": "STOP PLANNING.",
+   "b": "START *shipping.*",
+   "end": "IT'S TIME TO BUILD.",
+   "caption": "Stop planning. Start shipping."
+  },
+  {
+   "id": "americabuilt",
+   "a": "THIS COUNTRY",
+   "b": "WAS *built.*",
+   "end": "KEEP BUILDING.",
+   "caption": "This country wasn't handed to anybody. It was built.\n\nKeep building."
+  }
+ ],
+ "quotes": [
+  {
+   "id": "fear",
+   "s1": "Either fear the future,\nor *build it.*",
+   "s2": "Somebody is going\nto build it.\nWhy not *you?*",
+   "closer": "It's time to\n*build.*",
+   "img1": "launch",
+   "img2": "hardtech",
+   "caption": "Either fear the future, or build it."
+  },
+  {
+   "id": "calling",
+   "s1": "Calling all\n*the builders.*",
+   "s2": "The welders. The coders.\nThe ranchers.\nThe *risk-takers.*",
+   "closer": "What are you\n*waiting for?*",
+   "img1": "frontier",
+   "img2": "craft",
+   "paper": true,
+   "caption": "The ranchers. The welders. The coders. The risk-takers.\n\nCalling all the builders."
+  },
+  {
+   "id": "waiting",
+   "s1": "What are you\n*waiting for?*",
+   "s2": "Permission\nisn't *coming.*",
+   "closer": "It's time to\n*build.*",
+   "img1": "space",
+   "img2": "industry",
+   "style": "black",
+   "caption": "Permission isn't coming. What are you waiting for?"
+  },
+  {
+   "id": "loser",
+   "s1": "Get in, loser.\nWe're changing\n*the world.*",
+   "s2": "Bring a wrench.",
+   "closer": "It's time to\n*build.*",
+   "img1": "frontier",
+   "img2": "craft",
+   "caption": "Get in, loser. We're changing the world. (Bring a wrench.)"
+  },
+  {
+   "id": "psalm127",
+   "s1": "Except the LORD\nbuild the house,\nthey labour in vain\nthat build it.",
+   "sub": "Psalm 127:1",
+   "s2": "So build *with Him.*",
+   "closer": "Faith. Grit.\n*Build.*",
+   "img1": "construction",
+   "img2": "craft",
+   "style": "black",
+   "caption": "\"Except the LORD build the house, they labour in vain that build it.\" (Psalm 127:1, KJV)"
+  },
+  {
+   "id": "james",
+   "s1": "Faith without works\nis *dead.*",
+   "sub": "James 2:26",
+   "s2": "So get to *work.*",
+   "closer": "It's time to\n*build.*",
+   "img1": "craft",
+   "img2": "industry",
+   "caption": "\"Faith without works is dead.\" (James 2:26, KJV)\n\nSo get to work."
+  },
+  {
+   "id": "nehemiah",
+   "s1": "Let us rise up\nand *build.*",
+   "sub": "Nehemiah 2:18",
+   "s2": "So they strengthened\ntheir hands for\nthis *good work.*",
+   "closer": "Rise up.\n*Build.*",
+   "img1": "construction",
+   "img2": "frontier",
+   "style": "black",
+   "caption": "\"Let us rise up and build.\" So they strengthened their hands for this good work. (Nehemiah 2:18, KJV)"
+  },
+  {
+   "id": "frontier",
+   "s1": "The frontier\nnever *closed.*",
+   "s2": "It just moved.",
+   "closer": "Go find\n*yours.*",
+   "img1": "frontier",
+   "img2": "space",
+   "caption": "The frontier never closed. It just moved."
+  },
+  {
+   "id": "sliderules",
+   "s1": "They went to the Moon\nwith *slide rules.*",
+   "s2": "You have a supercomputer\nin your *pocket.*",
+   "closer": "What's your\n*excuse?*",
+   "img1": "apollo",
+   "img2": "craft",
+   "caption": "They went to the Moon with slide rules. You have a supercomputer in your pocket."
+  },
+  {
+   "id": "fast",
+   "s1": "We used to\nbuild *fast.*",
+   "s2": "Empire State Building:\n410 days.",
+   "closer": "We still\n*can.*",
+   "img1": "construction",
+   "img2": "construction",
+   "caption": "We used to build fast. The Empire State Building went up in about 410 days.\n\nWe still can."
+  },
+  {
+   "id": "lesstalk",
+   "s1": "Less talk.\nMore *build.*",
+   "s2": "Nobody remembers\nthe *critics.*",
+   "closer": "It's time to\n*build.*",
+   "img1": "industry",
+   "img2": "fight",
+   "style": "anton",
+   "caption": "Less talk. More build."
+  },
+  {
+   "id": "dontwatch",
+   "s1": "Don't watch\nthe future.",
+   "s2": "*Build it.*",
+   "closer": "Calling all\n*the builders.*",
+   "img1": "space",
+   "img2": "launch",
+   "caption": "Don't watch the future. Build it."
+  },
+  {
+   "id": "americabuilt",
+   "s1": "This country\nwasn't handed to anyone.",
+   "s2": "It was *built.*",
+   "closer": "Keep\n*building.*",
+   "img1": "frontier",
+   "img2": "construction",
+   "caption": "This country wasn't handed to anyone. It was built."
+  },
+  {
+   "id": "getup",
+   "s1": "Get knocked down.\nGet *up.*",
+   "s2": "Then build\nsomething *better.*",
+   "closer": "It's time to\n*build.*",
+   "img1": "fight",
+   "img2": "craft",
+   "style": "anton",
+   "caption": "Get knocked down. Get up. Then build something better."
+  },
+  {
+   "id": "hands",
+   "s1": "Master\n*hands.*",
+   "s2": "The world still runs\non people who can\nmake *things.*",
+   "closer": "Learn to\n*build.*",
+   "img1": "craft",
+   "img2": "craft",
+   "caption": "The world still runs on people who can make things."
+  },
+  {
+   "id": "noone",
+   "s1": "Nobody's coming\nto build it\n*for you.*",
+   "s2": "Good.",
+   "closer": "It's time to\n*build.*",
+   "img1": "frontier",
+   "img2": "industry",
+   "style": "black",
+   "caption": "Nobody's coming to build it for you. Good."
+  }
+ ],
+ "formulas": [
+  "WELDERS + CODERS = *BUILDERS*",
+  "FAITH + GRIT = *BUILD*",
+  "RANCHERS + ROCKETEERS = *BUILDERS*",
+  "IDEAS + REPS = *COMPANIES*",
+  "PROVEN FOUNDERS + BRILLIANT STUDENTS = *WORLD-CHANGING COMPANIES*",
+  "STEEL + SWEAT = *SKYLINES*",
+  "STUDENTS + FOUNDERS = *BUILDERS*",
+  "HANDS + HEART = *CRAFT*"
+ ]
 }

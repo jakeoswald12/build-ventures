@@ -15,5 +15,9 @@ become a post kit (share to Instagram, copy caption, add the named song in the a
   `/api/social/ingest`, authenticated with GitHub OIDC (no stored secrets).
 - `.github/workflows/social.yml` — hourly re-cuts; tomorrow's batch at 5:17 am Central.
 
+Brand: everything is rendered in the build-ventures.com brand (engine/html_render.py): Zuume Edge
+from the site's Adobe Fonts kit, Archivo labels, white/carbon grounds, hi-vis orange #ff4f12 used
+sparingly, outlined italic accent words that scramble in, a blinking orange cursor, B&W photography.
+
 Rules: every fact in `features.json` is checked before it goes in; footage stays public
 domain or licensed; reels are silent (the song is added in Instagram).

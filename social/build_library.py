@@ -20,6 +20,7 @@ FONTS = {  # Google Fonts (OFL)
     "Fraunces.ttf": "ofl/fraunces/Fraunces%5BSOFT,WONK,opsz,wght%5D.ttf",
     "Inter.ttf": "ofl/inter/Inter%5Bopsz,wght%5D.ttf",
     "Oswald.ttf": "ofl/oswald/Oswald%5Bwght%5D.ttf",
+    "Archivo.ttf": "ofl/archivo/Archivo%5Bwdth,wght%5D.ttf",  # the site's label/body face
 }
 
 def fetch(url, out, tries=4):

@@ -61,6 +61,12 @@ PALETTES = [
     ["frontier", "frontier", "craft", "space"],
 ]
 
+def emph_end(line):
+    """End-card line: outline the last word, the way the site titles end (IT'S TIME TO *BUILD.*)."""
+    if "*" in line: return line
+    words = line.split(" ")
+    return " ".join(words[:-1] + ["*" + words[-1] + "*"]) if len(words) > 1 else line
+
 def reel_script(hook, song, rng):
     bpm = song["bpm"]; unit = 2 if bpm > 138 else 1   # fast songs: cut on every other beat
     pal = rng.choice(PALETTES); used = set()
@@ -68,20 +74,19 @@ def reel_script(hook, song, rng):
         pool = [c for c in CLIPS if (theme is None or c["theme"] == theme) and c["id"] not in used and (c["hero"] or not hero)]
         if not pool: pool = [c for c in CLIPS if c["id"] not in used]
         c = rng.choice(pool); used.add(c["id"]); return c["id"]
-    segs = []
-    if rng.random() < 0.5:
-        segs.append({"clip": None, "beats": 2 * unit, "text": hook["a"], "size": 190})
-    else:
-        segs.append({"clip": clip(rng.choice(pal), hero=True), "beats": 4 * unit, "text": hook["a"], "size": 180})
+    ground = lambda: rng.choice(["white", "white", "ink"])
+    segs = [{"clip": None, "beats": 2 * unit, "ground": rng.choice(["white", "ink"]), "text": hook["a"], "size": 200}]
     for _ in range(3):
-        segs.append({"clip": clip(rng.choice(pal)), "beats": 2 * unit})
+        segs.append({"clip": clip(rng.choice(pal)), "beats": 2 * unit, "ground": ground()})
     segs.append({"clip": "flash"})
-    for _ in range(rng.choice([5, 6, 7])):
-        segs.append({"clip": clip(rng.choice(pal)), "beats": 1 * unit})
+    tiles = [still_path(x) for x in rng.sample(sorted(HAVE), min(10, len(HAVE)))]
+    segs.append({"clip": "wall", "beats": 4 * unit, "ground": "white", "tiles": tiles, "text": rng.choice(LINES["formulas"]), "size": 150})
+    for _ in range(rng.choice([4, 5, 6])):
+        segs.append({"clip": clip(rng.choice(pal)), "beats": 1 * unit, "ground": ground()})
     segs.append({"clip": "flash"})
     payoff_theme = "space" if "space" in pal and rng.random() < 0.5 else rng.choice(pal)
-    segs.append({"clip": clip(payoff_theme, hero=True), "beats": 4 * unit, "text": hook["b"], "size": 200, "pos": "low"})
-    return {"bpm": bpm, "segments": segs, "endcard": {"line": hook["end"], "beats": 4 * unit}}
+    segs.append({"clip": clip(payoff_theme, hero=True), "beats": 4 * unit, "mode": "bleed", "text": hook["b"], "size": 210, "pos": "center"})
+    return {"bpm": bpm, "segments": segs, "endcard": {"line": emph_end(hook["end"]), "beats": 4 * unit}}
 
 # ---------------- main ----------------
 def build(day, history, outdir, only=None, seed=None):
@@ -131,22 +136,24 @@ def build(day, history, outdir, only=None, seed=None):
             p["cue"] = song["cue"] + f" Cuts land on a ~{song['bpm']} BPM grid."
             _, dur = R.render(s, str(out / pid / "reel.mp4"), r)
             p["media"] = ["reel.mp4"]; p["duration"] = round(dur, 1); p["script"] = s
-            p["credits"] = sorted({R.BYID[sg["clip"]]["credit"] for sg in s["segments"] if sg.get("clip") not in (None, "flash")})
+            p["credits"] = sorted({R.BYID[sg["clip"]]["credit"] for sg in s["segments"] if sg.get("clip") in R.BYID})
 
         # ---- quotes ----
         for i, (q, song) in enumerate(zip(quotes, car_songs[:3]), 1):
             pid = f"quote-{i}"
             if only and only != pid: continue
-            p = new(pid, "quote", q["s1"].replace("*", "").replace("\n", " "), q["caption"] + "\n\n" + (q.get("tags", "") + " " + TAGS).strip(),
+            p = new(pid, "quote", sentence(q["s1"]), q["caption"] + "\n\n" + (q.get("tags", "") + " " + TAGS).strip(),
                     song, "Event post." if q.get("event") else f"Quote '{q['id']}'.", event=q.get("event"), source="quote:" + q["id"])
             avoid = set(); d = out / pid
             st1 = pick_still(q["img1"], rng, avoid); st2 = pick_still(q["img2"], rng, avoid)
-            style = q.get("style", "serif"); n1 = q["s1"].count("\n") + 1
-            C.quote_slide(r, str(d / "1.jpg"), still_path(st1["id"]), q["s1"], style=style, place="top", look=st1["look"], pos=st1["pos"],
-                          size=(96 if n1 >= 4 else 112) if style == "serif" else (110 if n1 >= 4 else 140), sub=q.get("sub"))
-            C.quote_slide(r, str(d / "2.jpg"), still_path(st2["id"]), q["s2"], place="bottom", look=st2["look"], pos=st2["pos"],
-                          size=96 if q["s2"].count("\n") >= 2 else 116)
-            C.closer_slide(r, str(d / "3.jpg"), q["closer"], paper=q.get("paper", rng.random() < 0.3))
+            tiles = [still_path(pick_still(t, rng, avoid)["id"]) for t in (q["img1"], q["img2"], "space", "craft", "frontier")]
+            if rng.random() < 0.5:   # type slide first, photo second, or the other way round
+                C.quote_type(r, str(d / "1.jpg"), q["s1"], 1, 3, tiles=tiles, sub=q.get("sub"), dark=rng.random() < 0.3)
+                C.quote_photo(r, str(d / "2.jpg"), still_path(st2["id"]), q["s2"], 2, 3, pos=st2["pos"])
+            else:
+                C.quote_photo(r, str(d / "1.jpg"), still_path(st1["id"]), q["s1"], 1, 3, pos=st1["pos"])
+                C.quote_type(r, str(d / "2.jpg"), q["s2"], 2, 3, tiles=tiles[:4], sub=q.get("sub"), dark=rng.random() < 0.3)
+            C.closer(r, str(d / "3.jpg"), q["closer"], 3, 3)
             p["media"] = ["1.jpg", "2.jpg", "3.jpg"]; p["credits"] = sorted({st1["credit"], st2["credit"]})
 
         # ---- features ----
@@ -156,13 +163,12 @@ def build(day, history, outdir, only=None, seed=None):
             p = new(pid, "feature", f["title"].replace("*", ""), f["caption"] + "\n\n" + (f.get("tags", "") + " " + TAGS).strip(), song,
                     "Event feature." if f.get("event") else f"Builder feature '{f['id']}'.", event=f.get("event"), source="feature:" + f["id"])
             d = out / pid; cov = STILLS[f["cover"]]; n = len(f["pages"]) + 2
-            C.feature_cover(r, str(d / "1.jpg"), still_path(cov["id"]), f["title"], look=cov["look"], pos=cov["pos"], size=f.get("cover_size", 130))
+            C.feature_cover(r, str(d / "1.jpg"), still_path(cov["id"]), emph_end(f["title"]), n, pos=cov["pos"], size=f.get("cover_size", 130))
             creds = {cov["credit"]}
             for j, pg in enumerate(f["pages"], 2):
                 st = STILLS[pg["img"]]; creds.add(st["credit"])
-                C.feature_page(r, str(d / f"{j}.jpg"), still_path(st["id"]), pg["text"], "Builders", j, n, look=st["look"], pos=st["pos"],
-                               caption=pg.get("caption", st["caption"]))
-            C.feature_closer(r, str(d / f"{n}.jpg"), f["closer"])
+                C.feature_page(r, str(d / f"{j}.jpg"), still_path(st["id"]), pg["text"], j, n, pos=st["pos"], caption=pg.get("caption", st["caption"]))
+            C.feature_closer(r, str(d / f"{n}.jpg"), f["closer"], n)
             p["media"] = [f"{j}.jpg" for j in range(1, n + 1)]; p["credits"] = sorted(creds)
 
     batch = {"day": day.isoformat(), "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),

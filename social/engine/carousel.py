@@ -1,94 +1,91 @@
-"""Carousel renderer: Frontierism-style quote posts and Arena-style builder features.
-Each post is 1080x1350 slides (Instagram 4:5). Images are graded in the browser:
-CSS filters + an SVG film-grain layer, so every photo lands in the same look.
+"""Carousels in the Build Ventures brand (build-ventures.com), 1080x1350 (Instagram 4:5).
+
+The rules, straight from the site:
+- Two grounds only, white and carbon (#0e0e0c), plus hi-vis orange (#ff4f12) used sparingly:
+  the + and = of a formula, the closer card, the type-in cursor.
+- Big type is Zuume Edge Bold, all caps, tight; the accent word is italic and outlined.
+- Labels are Archivo, narrowed and uppercase. The BUILD wordmark is Zuume Bold Italic.
+- Photography is black and white.
 """
 import html as H
-from html_render import Renderer, img_uri, WORDMARK_WHITE
+from html_render import rich, img_uri, INK, WHITE, SIGNAL
 
 W, HGT = 1080, 1350
-YELLOW = "#F2DE5C"
-INK = "#0b0b0b"
-PAPER = "#EFEAE0"
 
-GRAIN = """<svg style='position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;opacity:.38;pointer-events:none'>
-<filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter>
-<rect width='100%' height='100%' filter='url(#g)'/></svg>"""
-
-LOOKS = {  # CSS filter per look
-    "bw": "grayscale(1) contrast(1.18) brightness(.92)",
-    "warm": "sepia(.28) saturate(.85) contrast(1.08) brightness(.95)",
-    "film": "saturate(.9) contrast(1.06) brightness(.97)",
-}
-
-CSS = f"""
-*{{box-sizing:border-box}}
-.s{{position:absolute;inset:0;overflow:hidden;background:{INK}}}
-.ph{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
-.shade{{position:absolute;inset:0}}
-.serif{{font-family:Instrument;color:#fff;line-height:1.02;letter-spacing:-.01em}}
-.serif i{{font-style:italic}}
-.black{{font-family:Fraktur;color:#fff;line-height:1.02}}
-.anton{{font-family:Anton;color:#fff;text-transform:uppercase;line-height:.95}}
-.fr{{font-family:Fraunces;font-weight:800;font-variation-settings:'SOFT' 50,'WONK' 0,'opsz' 144;line-height:.98;letter-spacing:-.015em}}
-.body{{font-family:Fraunces;font-weight:380;font-variation-settings:'opsz' 18;color:#ECE7DD;font-size:40px;line-height:1.34}}
-.kick{{font-family:Inter;font-weight:600;font-size:24px;letter-spacing:.22em;text-transform:uppercase;color:#fff}}
-.wm{{position:absolute;left:50%;transform:translateX(-50%)}}
-.center{{position:absolute;left:70px;right:70px;text-align:center}}
+CSS = """
+.s{position:absolute;inset:0;overflow:hidden}
+.top{position:absolute;top:52px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:center;font-size:24px}
+.top .wm{font-size:58px;position:absolute;left:50%;transform:translateX(-50%);top:-14px}
+.bot{position:absolute;bottom:50px;left:60px;right:60px;display:flex;justify-content:space-between;font-size:22px}
+.rule{height:2px;background:currentColor;opacity:.9}
+.ph{position:absolute;object-fit:cover}
+.tiles{position:absolute;display:grid;gap:12px}
+.tiles div{background-size:cover;background-position:center}
 """
 
-def _rich(t):
-    """*word* -> italic (serif accent)."""
-    t = H.escape(t); p = t.split("*")
-    return "".join(f"<i>{x}</i>" if i % 2 else x for i, x in enumerate(p)).replace("\n", "<br>")
+def _chrome(n, total, fg, label="Build Ventures", url="build-ventures.com", bottom=True):
+    top = f"<div class='top lab' style='color:{fg}'><span>{label}</span><span class='wm'>BUILD</span><span>{n:02d} / {total:02d}</span></div>"
+    bot = f"<div class='bot lab' style='color:{fg};opacity:.75'><span>{url}</span><span>It's time to build</span></div>" if bottom else ""
+    return top + bot
 
-def _photo(img, look="film", pos="center"):
-    return f"<img class='ph' src='{img_uri(img)}' style='filter:{LOOKS[look]};object-position:{pos}'>"
+def _photo(src, pos="center", style=""):
+    return f"<img class='ph bw' src='{img_uri(src)}' style='object-position:{pos};{style}'>"
 
-# ---------- Frontierism-style quote post ----------
-def quote_slide(r, out, img, text, style="serif", look="warm", place="top", size=None, pos="center", mark=True, sub=None):
-    size = size or {"serif": 112, "black": 104, "anton": 120}[style]
-    y = {"top": "top:120px", "middle": "top:50%;transform:translateY(-50%)", "bottom": "bottom:190px"}[place]
-    grad = {"top": "linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)",
-            "middle": "radial-gradient(ellipse at center,rgba(0,0,0,.45),rgba(0,0,0,.1) 70%)",
-            "bottom": "linear-gradient(0deg,rgba(0,0,0,.65),rgba(0,0,0,0) 55%)"}[place]
-    subh = f"<div class='kick' style='margin-top:34px;opacity:.85;font-size:22px'>{H.escape(sub)}</div>" if sub else ""
-    wm = f"<img class='wm' src='{img_uri(WORDMARK_WHITE)}' style='bottom:70px;width:220px;opacity:.92'>" if mark else ""
-    body = f"""<div class='s'>{_photo(img, look, pos)}<div class='shade' style='background:{grad}'></div>{GRAIN}
-      <div class='center {style}' style='{y};font-size:{size}px'>{_rich(text)}{subh}</div>{wm}</div>"""
-    return r.render(body, out, W, HGT, CSS, transparent=False)
+# ---------------- quote posts ----------------
+def quote_type(r, out, text, n, total, tiles=(), sub=None, size=None, dark=False):
+    """Type slide: the headline on a white (or carbon) ground, like a site section title, with a
+    scattered wall of B&W photo tiles below it (the home page's hero wall)."""
+    fg, bg = (WHITE, INK) if dark else (INK, WHITE)
+    lines = text.count("\n") + 1
+    size = size or ((230 if len(text) < 18 else 178) if lines == 1 else 178 if lines == 2 else 150 if lines == 3 else 124)
+    cells = ""
+    if tiles:
+        # 4 columns x 2 rows, some cells left empty, like the hero grid
+        spots = [(1, 1), (3, 1), (4, 1), (2, 2), (4, 2), (1, 2)][:len(tiles)]
+        cells = "".join(f"<div style='grid-column:{c};grid-row:{rr};background-image:url({img_uri(t)});filter:grayscale(1) contrast(1.1)'></div>"
+                        for (c, rr), t in zip(spots, tiles))
+        cells = f"<div class='tiles' style='left:60px;right:60px;bottom:110px;height:330px;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)'>{cells}</div>"
+    subh = f"<div class='lab' style='font-size:26px;margin-top:34px;color:{SIGNAL}'>{H.escape(sub)}</div>" if sub else ""
+    body = (f"<div class='s' style='background:{bg};color:{fg};--fg:{fg}'>{_chrome(n, total, fg)}"
+            f"<div style='position:absolute;left:60px;right:60px;top:190px'>"
+            f"<div class='z' style='font-size:{size}px'>{rich(text)}<span class='cur'></span></div>{subh}</div>{cells}</div>")
+    return r.render(body, out, W, HGT, CSS, bg=bg)
 
-def closer_slide(r, out, line="It's time to *build.*", paper=False, url="build-ventures.com"):
-    bg, fg = (PAPER, INK) if paper else (INK, "#fff")
-    wmf = "filter:invert(1)" if paper else ""
-    body = f"""<div class='s' style='background:{bg}'>{GRAIN}
-      <div class='center serif' style='top:50%;transform:translateY(-62%);font-size:124px;color:{fg}'>{_rich(line)}</div>
-      <img class='wm' src='{img_uri(WORDMARK_WHITE)}' style='bottom:150px;width:430px;{wmf}'>
-      <div class='center kick' style='bottom:96px;color:{fg};opacity:.6;font-size:22px'>{url}</div></div>"""
-    return r.render(body, out, W, HGT, CSS, transparent=False)
+def quote_photo(r, out, photo, text, n, total, pos="center", size=None):
+    """Photo slide: a full-bleed B&W photograph, the headline in white across the bottom."""
+    lines = text.count("\n") + 1
+    size = size or (150 if lines <= 2 else 126 if lines == 3 else 108)
+    body = (f"<div class='s' style='background:{INK};color:{WHITE};--fg:{WHITE};--stroke:3px'>{_photo(photo, pos, 'inset:0;width:100%;height:100%')}"
+            f"<div style='position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,12,.55),rgba(14,14,12,0) 30%,rgba(14,14,12,0) 45%,rgba(14,14,12,.82))'></div>"
+            f"{_chrome(n, total, WHITE)}<div class='z' style='position:absolute;left:60px;right:60px;bottom:120px;font-size:{size}px'>{rich(text)}<span class='cur'></span></div></div>")
+    return r.render(body, out, W, HGT, CSS, bg=INK)
 
-# ---------- Arena-style builder feature ----------
-def feature_cover(r, out, img, title, kicker="Builders", look="bw", pos="center", size=132):
-    body = f"""<div class='s'>{_photo(img, look, pos)}
-      <div class='shade' style='background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.2) 40%,rgba(0,0,0,.55))'></div>{GRAIN}
-      <div class='kick' style='position:absolute;top:60px;left:64px;font-size:22px'>{H.escape(kicker)}</div>
-      <div class='kick' style='position:absolute;top:60px;right:64px;font-size:22px'>The Build Dispatch</div>
-      <div class='center fr' style='top:50%;transform:translateY(-50%);font-size:{size}px;color:{YELLOW}'>{_rich(title)}</div>
-      <img class='wm' src='{img_uri(WORDMARK_WHITE)}' style='bottom:68px;width:240px'></div>"""
-    return r.render(body, out, W, HGT, CSS, transparent=False)
+def closer(r, out, text, n, total, url="build-ventures.com"):
+    """The closer: the orange card (the site's Pitch Competition card), carbon type."""
+    body = (f"<div class='s' style='background:{SIGNAL};color:{INK};--fg:{INK};--stroke:3px'>{_chrome(n, total, INK, bottom=False)}"
+            f"<div style='position:absolute;left:60px;right:60px;top:300px'><div class='z' style='font-size:170px'>{rich(text)}</div></div>"
+            f"<div style='position:absolute;left:60px;right:60px;bottom:120px'><div class='rule' style='margin-bottom:26px'></div>"
+            f"<div style='display:flex;justify-content:space-between;align-items:flex-end'><span class='wm' style='font-size:120px'>BUILD</span>"
+            f"<span class='z' style='font-size:52px'>{url} →</span></div></div></div>")
+    return r.render(body, out, W, HGT, CSS, bg=SIGNAL)
 
-def feature_page(r, out, img, text, kicker, n, total, look="bw", pos="center", caption=None):
-    cap = f"<div class='kick' style='font-size:17px;letter-spacing:.14em;opacity:.55;margin-top:14px;text-transform:none;font-weight:500'>{H.escape(caption)}</div>" if caption else ""
-    body = f"""<div class='s'>{GRAIN}
-      <div class='kick' style='position:absolute;top:56px;left:64px;font-size:20px;opacity:.8'>{H.escape(kicker)}</div>
-      <div class='kick' style='position:absolute;top:56px;right:64px;font-size:20px;opacity:.8'>{n:02d} / {total:02d}</div>
-      <div style='position:absolute;top:118px;left:64px;right:64px;height:640px;overflow:hidden'>{_photo(img, look, pos)}{GRAIN}</div>
-      <div style='position:absolute;top:772px;left:64px;right:64px'>{cap}</div>
-      <div class='body' style='position:absolute;top:838px;left:64px;right:64px'>{_rich(text)}</div></div>"""
-    return r.render(body, out, W, HGT, CSS, transparent=False)
+# ---------------- builder features ----------------
+def feature_cover(r, out, photo, title, total, kicker="Builders", pos="center", size=150):
+    body = (f"<div class='s' style='background:{INK};color:{WHITE};--fg:{WHITE};--stroke:3px'>{_chrome(1, total, WHITE, label=kicker)}"
+            f"{_photo(photo, pos, 'left:60px;right:60px;top:130px;width:960px;height:640px')}"
+            f"<div class='lab' style='position:absolute;left:60px;top:800px;background:{SIGNAL};color:{INK};font-size:24px;padding:6px 12px 5px'>The Build Dispatch</div>"
+            f"<div class='z' style='position:absolute;left:60px;right:60px;top:862px;font-size:{size}px'>{rich(title)}</div></div>")
+    return r.render(body, out, W, HGT, CSS, bg=INK)
 
-def feature_closer(r, out, lesson, cta="Build with us — build-ventures.com"):
-    body = f"""<div class='s'>{GRAIN}
-      <div class='center fr' style='top:50%;transform:translateY(-60%);font-size:96px;color:{YELLOW}'>{_rich(lesson)}</div>
-      <img class='wm' src='{img_uri(WORDMARK_WHITE)}' style='bottom:150px;width:400px'>
-      <div class='center kick' style='bottom:96px;opacity:.6;font-size:21px'>{H.escape(cta)}</div></div>"""
-    return r.render(body, out, W, HGT, CSS, transparent=False)
+def feature_page(r, out, photo, text, n, total, kicker="Builders", caption=None, pos="center"):
+    cap = f"<div class='lab' style='font-size:20px;color:#5b5a54;margin-top:14px;text-transform:none;letter-spacing:.01em'>{H.escape(caption)}</div>" if caption else ""
+    body = (f"<div class='s' style='background:{WHITE};color:{INK}'>{_chrome(n, total, INK, label=kicker)}"
+            f"{_photo(photo, pos, 'left:60px;top:130px;width:960px;height:610px;outline:2px solid #0e0e0c;outline-offset:-1px')}"
+            f"<div style='position:absolute;left:60px;right:60px;top:752px'>{cap}</div>"
+            f"<div style='position:absolute;left:60px;right:60px;top:830px;display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:start'>"
+            f"<div class='z' style='font-size:150px;line-height:.8'>{n:02d}</div>"
+            f"<div class='body' style='font-size:40px'>{H.escape(text)}</div></div></div>")
+    return r.render(body, out, W, HGT, CSS, bg=WHITE)
+
+def feature_closer(r, out, lesson, total, cta="build-ventures.com"):
+    return closer(r, out, lesson, total, total, url=cta)
