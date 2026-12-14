@@ -1,8 +1,8 @@
 # Social: the Instagram machine
 
 Makes nine post options a day for @build__ventures (3 hype reels, 3 quote carousels,
-3 builder features) and sends them to the desk at **/desk-9b4q** (unlisted, password =
-`REVIEW_PASSWORD`). Jake approves, rejects or asks for a re-cut there; approved posts
+3 builder features) and sends them to the desk at **/desk-9b4q** (unlisted, password = `DESK_PASSWORD`;
+). Jake approves, rejects or asks for a re-cut there; approved posts
 become a post kit (share to Instagram, copy caption, add the named song in the app).
 
 - `data/` — the copy bank (`lines.json`), verified builder features (`features.json`),

@@ -3,12 +3,13 @@ import { cookies } from "next/headers";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
-/** The desk is behind REVIEW_PASSWORD (the same password as the BQ review pages). */
+/** The desk is behind DESK_PASSWORD (falls back to REVIEW_PASSWORD if that is unset). */
 const COOKIE = "desk_auth";
+const deskPassword = () => (process.env.DESK_PASSWORD ?? "").trim() || process.env.REVIEW_PASSWORD;
 const token = (pw: string) => createHmac("sha256", pw).update("build-social-desk").digest("hex");
 
 export async function deskAuthed(): Promise<boolean> {
-  const pw = process.env.REVIEW_PASSWORD;
+  const pw = deskPassword();
   if (!pw) return false;
   const c = (await cookies()).get(COOKIE)?.value;
   if (!c) return false;
@@ -17,7 +18,7 @@ export async function deskAuthed(): Promise<boolean> {
 }
 
 export async function deskLogin(password: string): Promise<boolean> {
-  const pw = process.env.REVIEW_PASSWORD;
+  const pw = deskPassword();
   if (!pw || password !== pw) return false;
   (await cookies()).set(COOKIE, token(pw), {
     httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 60,
