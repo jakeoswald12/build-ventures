@@ -1,0 +1,84 @@
+{
+  "_note": "Builder features. Every fact here was checked before it was added; keep it that way: no unverified numbers or quotes. Slides: cover, 3 pages, closer. 'img' is a still id from stills.json.",
+  "features": [
+    {"id": "wright", "title": "The Bicycle Mechanics Who Taught the World to Fly", "cover": "wright-firstflight", "cover_size": 124, "events": ["wright-day"],
+     "pages": [
+       {"img": "wright-camp", "text": "Orville and Wilbur Wright ran a bicycle shop in Dayton, Ohio. No college degrees. No government grant. Just a shop, a problem, and each other."},
+       {"img": "wright-glider", "text": "When the published data on wing lift proved wrong, they didn't wait for someone else to fix it. In 1901 they built their own wind tunnel and tested about 200 wing shapes."},
+       {"img": "wright-firstflight", "text": "December 17, 1903. Orville flew 120 feet in 12 seconds. By the fourth flight that morning, Wilbur covered 852 feet in 59 seconds."}],
+     "closer": "Every industry starts in *somebody's shop.*",
+     "caption": "Two brothers. A bicycle shop in Dayton. No college degrees, no government grant.\n\nWhen the published data on wing lift turned out to be wrong, they built their own wind tunnel and tested their own wings. On December 17, 1903, they flew.\n\nEvery industry starts in somebody's shop.", "tags": "#WrightBrothers #KittyHawk"},
+
+    {"id": "saturnv", "title": "363 Feet of *American Will*", "cover": "saturnv-tower", "cover_size": 140, "events": ["apollo11"],
+     "pages": [
+       {"img": "film-space-0712", "text": "The Saturn V's first stage was built at NASA's Michoud Assembly Facility in New Orleans. Five F-1 engines. 7.5 million pounds of thrust at liftoff."},
+       {"img": "saturnv-launch-b", "text": "Stacked, it stood 363 feet tall. That's taller than the Statue of Liberty, pedestal and all."},
+       {"img": "apollo11-surface", "text": "May 1961: President Kennedy set the goal. July 20, 1969: Americans walked on the Moon. Eight years, start to finish."}],
+     "closer": "Big things get built by people who *refuse to wait.*",
+     "caption": "The Saturn V: 363 feet tall, 7.5 million pounds of thrust at liftoff. Eight years after Kennedy set the goal, Americans walked on the Moon.\n\nBig things get built by people who refuse to wait.", "tags": "#SaturnV #Apollo"},
+
+    {"id": "empire", "title": "Built in *410 Days*", "cover": "film-construction-0585", "cover_size": 170, "events": [],
+     "pages": [
+       {"img": "film-construction-0584", "text": "Construction began March 17, 1930. The Empire State Building opened May 1, 1931. 102 stories in about thirteen months.", "caption": "Fabricating steel columns for the Empire State Building, c. 1930. Prelinger Archives."},
+       {"img": "film-construction-0591", "text": "At the peak of construction, the steel frame went up about four and a half stories a week.", "caption": "Riveting a column section. From 'Making a Skyscraper.' Prelinger Archives."},
+       {"img": "film-industry-0012", "text": "It stood as the tallest building in the world for nearly forty years."}],
+     "closer": "Speed is *a choice.*",
+     "caption": "Construction began March 17, 1930. The Empire State Building opened May 1, 1931. 102 stories, about 13 months. At its peak, the steel frame rose about four and a half stories a week.\n\nSpeed is a choice.", "tags": "#EmpireStateBuilding"},
+
+    {"id": "longcount", "title": "The Long Count", "cover": "film-fight-0349", "cover_size": 170, "events": ["longcount"],
+     "pages": [
+       {"img": "film-fight-0384", "text": "September 22, 1927. Soldier Field, Chicago. More than 100,000 people came to watch Gene Tunney defend his heavyweight title against Jack Dempsey."},
+       {"img": "film-fight-0386", "text": "In the seventh round, Dempsey put Tunney on the canvas. The count didn't start until Dempsey went to a neutral corner. Tunney was down for roughly fourteen seconds."},
+       {"img": "film-fight-0369", "text": "Then he got up. Tunney finished the fight and won by unanimous decision."}],
+     "closer": "Everybody gets knocked down. *Get up.*",
+     "caption": "Soldier Field, 1927. Gene Tunney hit the canvas in the seventh round, and got up. He won by unanimous decision.\n\nEverybody gets knocked down. Builders get up.", "tags": "#TheLongCount #Boxing"},
+
+    {"id": "masterhands", "title": "Master *Hands*", "cover": "film-craft-0470", "cover_size": 180, "events": ["labor-day"],
+     "pages": [
+       {"img": "film-craft-0452", "text": "In 1936, Chevrolet filmed the workers in its Flint, Michigan plants: foundrymen, machinists, toolmakers. The film was called Master Hands."},
+       {"img": "film-craft-0501", "text": "No narrator explaining every step. Just fire, steel, sparks and the people who knew exactly what to do with them."},
+       {"img": "film-craft-0426", "text": "Today it's preserved in the Library of Congress's National Film Registry. The work was worth remembering."}],
+     "closer": "The world still runs on people who can *make things.*",
+     "caption": "Master Hands (1936): Chevrolet's film of the men who poured, forged and machined American cars by hand.\n\nThe world still runs on people who can make things.", "tags": "#MasterHands #Craftsmanship"},
+
+    {"id": "demo2", "title": "Nine Years Without a Ride", "cover": "film-space-0703", "cover_size": 140, "events": ["demo2"],
+     "pages": [
+       {"img": "shuttle-pad", "text": "July 2011: the Space Shuttle flew its last mission. For nearly nine years, no astronaut launched to orbit from American soil."},
+       {"img": "film-space-0690", "text": "May 30, 2020: Bob Behnken and Doug Hurley launched on a SpaceX Falcon 9 from Kennedy Space Center. It was the first time a private company launched people to orbit."},
+       {"img": "film-space-0703", "text": "Today crews fly from Florida again, on a rocket built by a company that was a startup not long before."}],
+     "closer": "Somebody decided it was *their problem.*",
+     "caption": "For nearly nine years after the Shuttle retired, no astronaut launched to orbit from American soil. On May 30, 2020, that changed, on a rocket built by a company that was a startup not long before.\n\nSomebody decided it was their problem.", "tags": "#SpaceX #CrewDragon"},
+
+    {"id": "rs25", "title": "The Engine That *Came Back*", "cover": "rs25-9345", "cover_size": 140, "events": [],
+     "pages": [
+       {"img": "shuttle-pad", "text": "The RS-25 was built to power the Space Shuttle. Shuttle main engines flew on all 135 missions, from 1981 to 2011."},
+       {"img": "rs25-8423", "text": "When the Shuttle retired, the engines didn't. Four RS-25s now sit at the base of NASA's Space Launch System, the rocket for Artemis."},
+       {"img": "rs25-9305", "text": "January 16, 2021: all four fired together at Stennis Space Center in Mississippi during the SLS core stage test campaign."}],
+     "closer": "Great engineering gets *a second life.*",
+     "caption": "Built for the Space Shuttle. Flew all 135 missions. Now powering the Artemis rocket.\n\nGreat engineering gets a second life.", "tags": "#Artemis #RS25"},
+
+    {"id": "gemini", "title": "The Moon Was Built *in Practice*", "cover": "gemini4-launch", "cover_size": 130, "events": ["gemini-rendezvous"],
+     "pages": [
+       {"img": "gemini-launch", "text": "Before Apollo, there was Gemini: ten crewed flights in 1965 and 1966, each one a rehearsal for something nobody had done."},
+       {"img": "gemini4-launch", "text": "June 3, 1965: Ed White stepped outside Gemini 4 for the first American spacewalk. December 15, 1965: Gemini 6A and Gemini 7 met in orbit, the first space rendezvous."},
+       {"img": "gemini-crew", "text": "March 16, 1966: Neil Armstrong and David Scott docked Gemini 8 to another spacecraft for the first time. Three years later, Armstrong walked on the Moon."}],
+     "closer": "Every giant leap is built on *a thousand reps.*",
+     "caption": "Before the giant leap came the reps: Gemini flew ten crewed missions in 1965 and 1966 to practice spacewalks, rendezvous and docking.\n\nEvery giant leap is built on a thousand reps.", "tags": "#ProjectGemini #NASA"},
+
+    {"id": "apollo8", "title": "In the *Beginning*", "cover": "earthrise", "cover_size": 150, "events": ["christmas-eve"],
+     "pages": [
+       {"img": "saturnv-launch-a", "text": "December 21, 1968: Frank Borman, Jim Lovell and Bill Anders launched on Apollo 8, the first crew ever to leave Earth orbit."},
+       {"img": "earthrise", "text": "On Christmas Eve they circled the Moon, and Anders photographed the Earth rising over the lunar horizon."},
+       {"img": "apollo11-lm", "text": "That night, from lunar orbit, the crew read the opening verses of Genesis to the people of Earth: \"In the beginning God created the heaven and the earth.\""}],
+     "closer": "Build something worth *looking back on.*",
+     "caption": "Christmas Eve, 1968. Apollo 8 orbited the Moon, photographed Earthrise, and read Genesis to the whole world: \"In the beginning God created the heaven and the earth.\"\n\nMerry Christmas from Build Ventures.", "tags": "#Apollo8 #Earthrise #ChristmasEve"},
+
+    {"id": "cattletrail", "title": "Wide Open *Country*", "cover": "film-frontier-0325", "cover_size": 150, "events": [],
+     "pages": [
+       {"img": "film-frontier-0302", "text": "After the Civil War, Texas had cattle and the North had buyers. Between them: hundreds of miles of open country and no easy way across."},
+       {"img": "film-frontier-0222", "text": "So cowboys drove the herds north on trails like the Chisholm, to the railheads in Kansas. Over two decades, millions of head made the trip."},
+       {"img": "film-frontier-0329", "text": "No roads. No maps worth trusting. Just a job, a horse and the grit to finish it."}],
+     "closer": "The frontier never closed. *It moved.*",
+     "caption": "After the Civil War, cowboys drove millions of head of cattle north on trails like the Chisholm to the Kansas railheads.\n\nNo roads, no easy way. Just a job and the grit to finish it.", "tags": "#Cowboys #ChisholmTrail"}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "_note": "From Jake's Spotify playlist 'Build Ventures'. bpm is approximate; reels are cut to this grid. Carousels can use any track.",
+  "reel": [
+    {"title": "T.N.T.", "artist": "AC/DC", "bpm": 126, "cue": "Start on the first guitar hit."},
+    {"title": "Back In Black", "artist": "AC/DC", "bpm": 94, "cue": "Start on the opening riff."},
+    {"title": "Shoot to Thrill", "artist": "AC/DC", "bpm": 141, "cue": "Start where the full band comes in."},
+    {"title": "Baba O'Riley", "artist": "The Who", "bpm": 117, "cue": "Start where the drums kick in."},
+    {"title": "Won't Get Fooled Again", "artist": "The Who", "bpm": 136, "cue": "Start at the drum entry after the synth intro."},
+    {"title": "Spirit In The Sky", "artist": "Norman Greenbaum", "bpm": 129, "cue": "Start on the fuzz-guitar intro."},
+    {"title": "Get Back", "artist": "The Beatles, Billy Preston", "bpm": 123, "cue": "Start at the top."},
+    {"title": "La Grange", "artist": "ZZ Top", "bpm": 162, "cue": "Start where the boogie riff kicks in."},
+    {"title": "Back In the Saddle", "artist": "Aerosmith", "bpm": 120, "cue": "Start on the intro riff."},
+    {"title": "Highway Tune", "artist": "Greta Van Fleet", "bpm": 126, "cue": "Start on the opening riff."},
+    {"title": "It's a Long Way to the Top (If You Wanna Rock 'N' Roll)", "artist": "AC/DC", "bpm": 129, "cue": "Start where the bagpipes come in."},
+    {"title": "Live Wire", "artist": "AC/DC", "bpm": 116, "cue": "Start where the drums come in."}
+  ],
+  "carousel": [
+    {"title": "Free Bird", "artist": "Lynyrd Skynyrd", "cue": "Use the guitar-solo section."},
+    {"title": "Ramble On", "artist": "Led Zeppelin", "cue": "Start at the top."},
+    {"title": "Rock and Roll", "artist": "Led Zeppelin", "cue": "Start at the top."},
+    {"title": "For Those About to Rock (We Salute You)", "artist": "AC/DC", "cue": "Use the cannon section."},
+    {"title": "I've Been Everywhere", "artist": "Johnny Cash", "cue": "Start at the top."},
+    {"title": "Ain't No Grave", "artist": "Cageless Birds, Molly Skaggs", "cue": "Start at the chorus."},
+    {"title": "Mountains", "artist": "Moontricks", "cue": "Start at the top."},
+    {"title": "Hot Blood", "artist": "KALEO", "cue": "Start at the chorus."},
+    {"title": "Roundabout", "artist": "Yes", "cue": "Start where the bass riff comes in."},
+    {"title": "World Turning", "artist": "Fleetwood Mac", "cue": "Start at the top."},
+    {"title": "Baba O'Riley", "artist": "The Who", "cue": "Start where the drums kick in."},
+    {"title": "Spirit In The Sky", "artist": "Norman Greenbaum", "cue": "Start on the fuzz-guitar intro."},
+    {"title": "Back In the Saddle", "artist": "Aerosmith", "cue": "Start on the intro riff."},
+    {"title": "La Grange", "artist": "ZZ Top", "cue": "Start where the boogie riff kicks in."},
+    {"title": "My Way, Soon", "artist": "Greta Van Fleet", "cue": "Start at the chorus."}
+  ]
+}
