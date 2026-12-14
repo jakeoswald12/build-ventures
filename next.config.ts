@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
     const noindex = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }]
     return [
       { source: '/readouts/:path*', headers: noindex },
+      // The Instagram desk is private.
+      { source: '/desk-9b4q', headers: noindex },
       // A BQ results link belongs to one person.
       { source: '/bq/results/:path*', headers: noindex },
     ]

@@ -1,0 +1,61 @@
+# The Instagram machine. Renders post options and sends them to the desk
+# (build-ventures.com/desk-9b4q). Free: public repo, standard runners.
+#  - hourly: makes any re-cuts requested on the desk
+#  - 11:17 UTC (5:17 am Central): makes tomorrow's nine options
+name: Social posts
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Make options for this day (YYYY-MM-DD). Empty = tomorrow."
+        required: false
+      force:
+        description: "Remake even if the day already exists"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write   # GitHub OIDC token: how the desk knows the upload is ours
+
+concurrency:
+  group: social
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q playwright==1.49.1
+      - uses: actions/cache@v4
+        with:
+          path: social/.cache
+          key: social-lib-${{ hashFiles('social/data/clips.json', 'social/data/stills.json', 'social/build_library.py') }}
+      - name: Library
+        env:
+          SOCIAL_DROP_SOURCES: "1"
+        run: python social/build_library.py
+      - name: Daily batch and re-cuts
+        run: |
+          HOUR=$(date -u +%H)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ -n "${{ inputs.day }}" ]; then
+              python social/generate.py "${{ inputs.day }}" && python social/publish.py upload "${{ inputs.day }}"
+              exit 0
+            fi
+            export DAILY=1; [ "${{ inputs.force }}" = "true" ] && export FORCE=1
+          elif [ "$HOUR" = "11" ]; then
+            export DAILY=1
+          fi
+          python social/run.py

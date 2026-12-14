@@ -1,0 +1,37 @@
+"""What the scheduled workflow runs.
+
+Every run: make any re-cuts Jake asked for on the desk.
+Once a day (DAILY=1): make the nine options for tomorrow (America/Chicago), if not made yet.
+"""
+import datetime as dt, json, os, pathlib, subprocess, sys
+from zoneinfo import ZoneInfo
+
+ROOT = pathlib.Path(__file__).resolve().parent
+PY = sys.executable
+
+def sh(*a):
+    print("+", " ".join(a), flush=True); subprocess.run(a, check=True)
+
+def main():
+    state = json.loads(subprocess.check_output([PY, str(ROOT / "publish.py"), "state"]))
+    (ROOT / "history.json").write_text(json.dumps(state["history"]))
+    for day, b in state.get("batches", {}).items():
+        (ROOT / "out" / day).mkdir(parents=True, exist_ok=True)
+        (ROOT / "out" / day / "batch.json").write_text(json.dumps(b))
+    for r in state["recuts"]:
+        try:
+            sh(PY, str(ROOT / "generate.py"), r["day"], "--history", str(ROOT / "history.json"), "--only", r["id"])
+            sh(PY, str(ROOT / "publish.py"), "upload", r["day"], "--recut", r["id"])
+        except subprocess.CalledProcessError as e:
+            print("re-cut failed:", r, e)
+    if os.environ.get("DAILY") == "1":
+        today = dt.datetime.now(ZoneInfo("America/Chicago")).date()
+        for k in range(1, int(os.environ.get("DAYS_AHEAD", "1")) + 1):
+            day = (today + dt.timedelta(days=k)).isoformat()
+            if day in state.get("days", []) and not os.environ.get("FORCE"):
+                print("already have", day); continue
+            sh(PY, str(ROOT / "generate.py"), day, "--history", str(ROOT / "history.json"))
+            sh(PY, str(ROOT / "publish.py"), "upload", day)
+
+if __name__ == "__main__":
+    main()

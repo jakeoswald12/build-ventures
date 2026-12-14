@@ -24,7 +24,7 @@ export function SiteHeader() {
   const path = usePathname();
 
   // Readouts carry their own header; the BQ exam, its results and its review tool run full screen.
-  if (path?.startsWith("/readouts")) return null;
+  if (path?.startsWith("/readouts") || path?.startsWith("/desk-")) return null;
   if (/^\/bq\/(assess|results|review)(\/|$)/.test(path ?? "")) return null;
   const bq = path === "/bq" || path?.startsWith("/bq/");
 
