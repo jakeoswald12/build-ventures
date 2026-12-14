@@ -84,8 +84,12 @@ def main():
         fetch("https://raw.githubusercontent.com/google/fonts/main/" + path, CACHE / "fonts" / name)
     clips = json.load(open(DATA / "clips.json")); byid = {c["id"]: c for c in clips}
     stills = json.load(open(DATA / "stills.json"))
-    urls = sorted({c["url"] for c in clips})
-    print(f"sources: {len(urls)}")
+    # Only download a source film if something still has to be cut from it: once the clips
+    # and stills are cached, a run never touches the archives at all.
+    need = {c["url"] for c in clips if not (CACHE / "clips" / f"{c['id']}.mp4").exists()}
+    need |= {byid[s["clip"]]["url"] for s in stills if "clip" in s and not (CACHE / "stills" / f"{s['id']}.jpg").exists()}
+    urls = sorted(need)
+    print(f"sources to download: {len(urls)}")
     with ThreadPoolExecutor(4) as ex:
         list(ex.map(lambda u: fetch(u, src_path(u)), urls))
     def safe_clip(c):
