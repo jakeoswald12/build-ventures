@@ -77,7 +77,7 @@ OV_CSS = """
 .hb{position:absolute;left:60px;right:60px;bottom:64px;display:flex;justify-content:space-between;font-size:30px}
 .dot{width:16px;height:16px;background:#ff4f12;display:inline-block}
 .title{position:absolute;left:70px;right:144px;display:none;--stroke:4px}
-.title::before{content:"";position:absolute;inset:-90px -144px -90px -70px;background:linear-gradient(transparent,rgba(14,14,12,.83) 22% 78%,transparent);z-index:-1}
+.title[data-fitted]::before{content:"";position:absolute;inset:-90px -144px -90px -70px;background:linear-gradient(transparent,rgba(14,14,12,.83) 22% 78%,transparent);z-index:-1}
 .title{isolation:isolate}
 #hud .hl,#hud .hr,#hud .hb{display:none}
 #wm{top:210px;font-size:68px}
