@@ -76,16 +76,17 @@ def quote(r, path, q, dark):
     closer(r, path, 3, label, q["closer"], dark, "BUILD Ventures")
 
 
-def feature(r, path, f, stills):
+def feature(r, path, f, stills, alternate=False):
     label = "Builder files"
     cover = figure(stills[f["cover"]]) if f.get("cover") else "<div class='rule'></div>"
-    slide(r, path, 1, 5, label, cover + display(f["title"], "title", 380 if f.get("cover") else 760), True)
+    title = display(f["title"], "title", 380 if f.get("cover") else 760)
+    slide(r, path, 1, 5, label, title + cover if alternate else cover + title, not alternate)
     for j, page in enumerate(f["pages"], 2):
         if page.get("img"):
             image = figure(stills[page["img"]])
             copy = prose(page["text"], 390)
-            content = copy + image if j == 3 else image + copy
+            content = copy + image if (j == 3) != alternate else image + copy
         else:
             content = display(page["focus"], height=418) + "<div class='rule'></div>" + prose(page["text"], 540)
-        slide(r, path, j, 5, label, content, j == 3)
-    closer(r, path, 5, label, f["closer"], True, f["label"])
+        slide(r, path, j, 5, label, content, (j == 3) != alternate)
+    closer(r, path, 5, label, f["closer"], not alternate, f["label"])

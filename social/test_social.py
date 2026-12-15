@@ -92,6 +92,24 @@ class Social(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Insufficient complete reel"):
             list(g.plan(day, {}, random.Random(0)))
 
+    def test_event_recuts_keep_date_and_format_across_cache_changes(self):
+        for day, initial, recut in ((24, True, True), (24, True, False), (24, False, True),
+                                    (25, True, True), (15, True, True)):
+            date = dt.date(2026, 12, day)
+            g.HAVE = set(g.STILLS) if initial else set()
+            before = g.build(date, {}, self.root)["posts"]
+            g.HAVE = set(g.STILLS) if recut else set()
+            for i, post in enumerate(before):
+                if not post["event"]:
+                    continue
+                after = g.build(date, {}, self.root, post["id"], "again")["posts"]
+                for key in ("event", "source", "format", "media"):
+                    self.assertEqual(after[i][key], post[key])
+                self.assertEqual(after[i]["version"], 2)
+                self.assertNotEqual(after[i]["song"], post["song"])
+                self.assertEqual(after[:i] + after[i+1:], before[:i] + before[i+1:])
+                before = after
+
 
 if __name__ == "__main__":
     unittest.main()

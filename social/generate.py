@@ -69,23 +69,29 @@ def plan(day, history, rng, old=None, only=None):
         images.update(photos(item))
         shots.update(item.get("shots", []))
 
+    events = events_on(day)
     if old:
+        target = next(p for p in old["posts"] if p["id"] == only)
+        events = [e for e in events if e["name"] == target.get("event") and target["format"] != "reel"]
         for post in old["posts"]:
             source = post.get("source")
             blocked.add(source)
             tracks.add(post["song"]["title"])
             if post["id"] != only and source in SOURCES:
                 reserve(SOURCES[source])
-    else:
-        for event in events_on(day):
-            item = FEATURES.get(event.get("feature"))
-            if item and photos(item) <= HAVE:
-                key = "feature"
-            else:
-                key, item = "quote", calendar_card(event, item) | {"id": "ev-" + event["id"]}
-            chosen[key].append(item | {"event": event["name"]})
-            blocked.add(f"{key}:{item['id']}")
-            reserve(item)
+    for event in events:
+        item = FEATURES.get(event.get("feature"))
+        use_feature = only.startswith("feature-") if only else item and photos(item) <= HAVE
+        if use_feature:
+            key = "feature"
+            if not photos(item) <= HAVE:
+                pages = [dict(text=p["text"], focus=p.get("focus", item["label"])) for p in item["pages"]]
+                item = item | {"cover": None, "pages": pages}
+        else:
+            key, item = "quote", calendar_card(event, item) | {"id": "ev-" + event["id"]}
+        chosen[key].append(item | {"event": event["name"]})
+        blocked.add(f"{key}:{item['id']}")
+        reserve(item)
 
     for key, bank in BANKS.items():
         fmt = "reel" if key == "hook" else key
@@ -159,7 +165,7 @@ def build(day, history, outdir, only=None, seed=None):
                 why = f"{item['by']}, {item['work']}. Source: {item['source']}"
                 media = ["1.jpg", "2.jpg", "3.jpg"]
             else:
-                C.feature(r, d, item, STILLS)
+                C.feature(r, d, item, STILLS, alternate=version % 2 == 0)
                 title, caption = item["title"], item["caption"]
                 credits = {STILLS[sid]["credit"] for sid in photos(item)}
                 why = "Sources: " + " · ".join(item["sources"])
