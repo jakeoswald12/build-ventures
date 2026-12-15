@@ -1,276 +1,812 @@
 {
- "_note": "Copy bank. *word* renders as the brand's outlined italic accent (as on build-ventures.com); + and = render in signal orange. Reel hooks: a = opening title, b = payoff title, end = end-card line. formulas = the site's 'X + Y = Z' title pattern, used on the photo walls.",
- "reel_hooks": [
-  {
-   "id": "calling",
-   "a": "CALLING ALL",
-   "b": "THE BUILDERS.",
-   "end": "IT'S TIME TO BUILD.",
-   "caption": "Calling all the builders. The ranchers, the welders, the engineers, the ones who'd rather make something than complain about it.\n\nIt's time to build."
-  },
-  {
-   "id": "fear",
-   "a": "EITHER FEAR THE FUTURE…",
-   "b": "OR *build it.*",
-   "end": "THE FUTURE IS BUILT, NOT PREDICTED.",
-   "caption": "Either fear the future… or build it.\n\nWe know which side we're on."
-  },
-  {
-   "id": "waiting",
-   "a": "WHAT ARE YOU",
-   "b": "WAITING *for?*",
-   "end": "IT'S TIME TO BUILD.",
-   "caption": "Nobody's coming to build it for you.\n\nWhat are you waiting for?"
-  },
-  {
-   "id": "loser",
-   "a": "GET IN, LOSER.",
-   "b": "WE'RE CHANGING *the world.*",
-   "end": "IT'S TIME TO BUILD.",
-   "caption": "Get in, loser. We're changing the world."
-  },
-  {
-   "id": "nobody",
-   "a": "NOBODY'S COMING",
-   "b": "TO BUILD IT *for you.*",
-   "end": "SO BUILD IT.",
-   "caption": "Nobody's coming to build it for you.\n\nSo build it."
-  },
-  {
-   "id": "sliderules",
-   "a": "THEY BUILT THIS",
-   "b": "WITH *slide rules.*",
-   "end": "WHAT'S YOUR EXCUSE?",
-   "caption": "They went to the Moon with slide rules and grit.\n\nWhat's your excuse?"
-  },
-  {
-   "id": "lesstalk",
-   "a": "LESS TALK.",
-   "b": "MORE *build.*",
-   "end": "IT'S TIME TO BUILD.",
-   "caption": "Less talk. More build."
-  },
-  {
-   "id": "frontier",
-   "a": "THE FRONTIER",
-   "b": "NEVER *closed.*",
-   "end": "GO FIND YOURS.",
-   "caption": "The frontier never closed. It just moved.\n\nGo find yours."
-  },
-  {
-   "id": "fast",
-   "a": "WE USED TO",
-   "b": "BUILD *fast.*",
-   "end": "WE STILL CAN.",
-   "caption": "We used to build fast.\n\nWe still can."
-  },
-  {
-   "id": "hard",
-   "a": "HARD THINGS",
-   "b": "ARE THE *point.*",
-   "end": "IT'S TIME TO BUILD.",
-   "caption": "We don't do it because it's easy. Hard things are the point."
-  },
-  {
-   "id": "misfits",
-   "a": "CALLING ALL",
-   "b": "THE *misfits.*",
-   "end": "THE BUILDERS. THE DREAMERS. YOU.",
-   "caption": "Calling all the misfits, the tinkerers, the ones who can't sit still.\n\nYou're who we're looking for."
-  },
-  {
-   "id": "dontwatch",
-   "a": "DON'T WATCH",
-   "b": "THE FUTURE. *Build it.*",
-   "end": "IT'S TIME TO BUILD.",
-   "caption": "Don't watch the future happen.\n\nBuild it."
-  },
-  {
-   "id": "riseup",
-   "a": "LET US RISE UP",
-   "b": "AND *build.*",
-   "end": "RISE UP AND BUILD.",
-   "caption": "\"Let us rise up and build.\" (Nehemiah 2:18)"
-  },
-  {
-   "id": "shipit",
-   "a": "STOP PLANNING.",
-   "b": "START *shipping.*",
-   "end": "IT'S TIME TO BUILD.",
-   "caption": "Stop planning. Start shipping."
-  },
-  {
-   "id": "americabuilt",
-   "a": "THIS COUNTRY",
-   "b": "WAS *built.*",
-   "end": "KEEP BUILDING.",
-   "caption": "This country wasn't handed to anybody. It was built.\n\nKeep building."
-  }
- ],
- "quotes": [
-  {
-   "id": "fear",
-   "s1": "Either fear the future,\nor *build it.*",
-   "s2": "Somebody is going\nto build it.\nWhy not *you?*",
-   "closer": "It's time to\n*build.*",
-   "img1": "launch",
-   "img2": "hardtech",
-   "caption": "Either fear the future, or build it."
-  },
-  {
-   "id": "calling",
-   "s1": "Calling all\n*the builders.*",
-   "s2": "The welders. The coders.\nThe ranchers.\nThe *risk-takers.*",
-   "closer": "What are you\n*waiting for?*",
-   "img1": "frontier",
-   "img2": "craft",
-   "paper": true,
-   "caption": "The ranchers. The welders. The coders. The risk-takers.\n\nCalling all the builders."
-  },
-  {
-   "id": "waiting",
-   "s1": "What are you\n*waiting for?*",
-   "s2": "Permission\nisn't *coming.*",
-   "closer": "It's time to\n*build.*",
-   "img1": "space",
-   "img2": "industry",
-   "style": "black",
-   "caption": "Permission isn't coming. What are you waiting for?"
-  },
-  {
-   "id": "loser",
-   "s1": "Get in, loser.\nWe're changing\n*the world.*",
-   "s2": "Bring a wrench.",
-   "closer": "It's time to\n*build.*",
-   "img1": "frontier",
-   "img2": "craft",
-   "caption": "Get in, loser. We're changing the world. (Bring a wrench.)"
-  },
-  {
-   "id": "psalm127",
-   "s1": "Except the LORD\nbuild the house,\nthey labour in vain\nthat build it.",
-   "sub": "Psalm 127:1",
-   "s2": "So build *with Him.*",
-   "closer": "Faith. Grit.\n*Build.*",
-   "img1": "construction",
-   "img2": "craft",
-   "style": "black",
-   "caption": "\"Except the LORD build the house, they labour in vain that build it.\" (Psalm 127:1, KJV)"
-  },
-  {
-   "id": "james",
-   "s1": "Faith without works\nis *dead.*",
-   "sub": "James 2:26",
-   "s2": "So get to *work.*",
-   "closer": "It's time to\n*build.*",
-   "img1": "craft",
-   "img2": "industry",
-   "caption": "\"Faith without works is dead.\" (James 2:26, KJV)\n\nSo get to work."
-  },
-  {
-   "id": "nehemiah",
-   "s1": "Let us rise up\nand *build.*",
-   "sub": "Nehemiah 2:18",
-   "s2": "So they strengthened\ntheir hands for\nthis *good work.*",
-   "closer": "Rise up.\n*Build.*",
-   "img1": "construction",
-   "img2": "frontier",
-   "style": "black",
-   "caption": "\"Let us rise up and build.\" So they strengthened their hands for this good work. (Nehemiah 2:18, KJV)"
-  },
-  {
-   "id": "frontier",
-   "s1": "The frontier\nnever *closed.*",
-   "s2": "It just moved.",
-   "closer": "Go find\n*yours.*",
-   "img1": "frontier",
-   "img2": "space",
-   "caption": "The frontier never closed. It just moved."
-  },
-  {
-   "id": "sliderules",
-   "s1": "They went to the Moon\nwith *slide rules.*",
-   "s2": "You have a supercomputer\nin your *pocket.*",
-   "closer": "What's your\n*excuse?*",
-   "img1": "apollo",
-   "img2": "craft",
-   "caption": "They went to the Moon with slide rules. You have a supercomputer in your pocket."
-  },
-  {
-   "id": "fast",
-   "s1": "We used to\nbuild *fast.*",
-   "s2": "Empire State Building:\n410 days.",
-   "closer": "We still\n*can.*",
-   "img1": "construction",
-   "img2": "construction",
-   "caption": "We used to build fast. The Empire State Building went up in about 410 days.\n\nWe still can."
-  },
-  {
-   "id": "lesstalk",
-   "s1": "Less talk.\nMore *build.*",
-   "s2": "Nobody remembers\nthe *critics.*",
-   "closer": "It's time to\n*build.*",
-   "img1": "industry",
-   "img2": "fight",
-   "style": "anton",
-   "caption": "Less talk. More build."
-  },
-  {
-   "id": "dontwatch",
-   "s1": "Don't watch\nthe future.",
-   "s2": "*Build it.*",
-   "closer": "Calling all\n*the builders.*",
-   "img1": "space",
-   "img2": "launch",
-   "caption": "Don't watch the future. Build it."
-  },
-  {
-   "id": "americabuilt",
-   "s1": "This country\nwasn't handed to anyone.",
-   "s2": "It was *built.*",
-   "closer": "Keep\n*building.*",
-   "img1": "frontier",
-   "img2": "construction",
-   "caption": "This country wasn't handed to anyone. It was built."
-  },
-  {
-   "id": "getup",
-   "s1": "Get knocked down.\nGet *up.*",
-   "s2": "Then build\nsomething *better.*",
-   "closer": "It's time to\n*build.*",
-   "img1": "fight",
-   "img2": "craft",
-   "style": "anton",
-   "caption": "Get knocked down. Get up. Then build something better."
-  },
-  {
-   "id": "hands",
-   "s1": "Master\n*hands.*",
-   "s2": "The world still runs\non people who can\nmake *things.*",
-   "closer": "Learn to\n*build.*",
-   "img1": "craft",
-   "img2": "craft",
-   "caption": "The world still runs on people who can make things."
-  },
-  {
-   "id": "noone",
-   "s1": "Nobody's coming\nto build it\n*for you.*",
-   "s2": "Good.",
-   "closer": "It's time to\n*build.*",
-   "img1": "frontier",
-   "img2": "industry",
-   "style": "black",
-   "caption": "Nobody's coming to build it for you. Good."
-  }
- ],
- "formulas": [
-  "WELDERS + CODERS = *BUILDERS*",
-  "FAITH + GRIT = *BUILD*",
-  "RANCHERS + ROCKETEERS = *BUILDERS*",
-  "IDEAS + REPS = *COMPANIES*",
-  "PROVEN FOUNDERS + BRILLIANT STUDENTS = *WORLD-CHANGING COMPANIES*",
-  "STEEL + SWEAT = *SKYLINES*",
-  "STUDENTS + FOUNDERS = *BUILDERS*",
-  "HANDS + HEART = *CRAFT*"
- ]
+  "reel_hooks": [
+    {
+      "id": "distance",
+      "series": "empire",
+      "label": "Empire State Building  /  New York",
+      "shots": [
+        "empire-151",
+        "empire-157",
+        "empire-166",
+        "empire-232"
+      ],
+      "lines": [
+        "Where do you put 58,000 tons of steel?",
+        "On Fifth Avenue, there’s no room.",
+        "So it goes straight up."
+      ],
+      "caption": "The Empire State Building site had no storage space for steel. Watch the truck pull up and the derrick take the load. The next piece had to arrive when the crew could set it."
+    },
+    {
+      "id": "deck",
+      "series": "empire",
+      "label": "Empire State Building  /  New York",
+      "shots": [
+        "empire-188",
+        "empire-232",
+        "empire-283",
+        "empire-297"
+      ],
+      "lines": [
+        "A skyscraper needs a workbench.",
+        "The crew laid planks across the beams.",
+        "The bench was a whole floor."
+      ],
+      "caption": "Look down between the columns in Empires of Steel. As the frame went up, a temporary floor gave the next crew somewhere to stand."
+    },
+    {
+      "id": "nine-derricks",
+      "series": "empire",
+      "label": "Empire State Building  /  New York",
+      "shots": [
+        "empire-90",
+        "empire-188",
+        "empire-225",
+        "empire-232"
+      ],
+      "lines": [
+        "Nine derricks in a basement.",
+        "That’s where the steelwork started.",
+        "Look for the first columns."
+      ],
+      "caption": "Before there was a Manhattan skyline to photograph, nine derricks were already at work below street level on the Empire State Building."
+    },
+    {
+      "id": "mast",
+      "series": "empire",
+      "label": "Empire State Building  /  New York",
+      "shots": [
+        "empire-531",
+        "empire-484",
+        "empire-498",
+        "empire-517"
+      ],
+      "lines": [
+        "How do you finish the top?",
+        "Follow the beam on the cable.",
+        "Somebody meets it up there."
+      ],
+      "caption": "The last few feet of a lift, high above New York. U.S. Steel’s film cuts from the hoist to the man waiting for the beam on the Empire State Building."
+    },
+    {
+      "id": "windows",
+      "series": "empire",
+      "label": "Empire State Building  /  New York",
+      "shots": [
+        "empire-411",
+        "empire-337",
+        "empire-367",
+        "empire-353"
+      ],
+      "lines": [
+        "Look between the windows.",
+        "Those strips run up the building.",
+        "Now watch one go in."
+      ],
+      "caption": "The Empire State Building from the street, then from inside the frame. The film calls out the continuous stainless steel strips along the windows."
+    },
+    {
+      "id": "first-column",
+      "series": "empire",
+      "label": "Empire State Building  /  New York",
+      "shots": [
+        "empire-103",
+        "empire-116",
+        "empire-125",
+        "empire-242"
+      ],
+      "lines": [
+        "Before the first column,",
+        "a crew had to get the base right.",
+        "The column lands on that base."
+      ],
+      "caption": "U.S. Steel filmed the Empire State Building from the bottom up. It’s worth stopping at the base of a column to see how many hands it took to set it."
+    },
+    {
+      "id": "signal",
+      "series": "craft",
+      "label": "Flint, Michigan  /  1936",
+      "shots": [
+        "craft-0431",
+        "craft-0432",
+        "craft-0439",
+        "craft-0440"
+      ],
+      "lines": [
+        "How do you film precision?",
+        "Start with a pair of hands.",
+        "End on the tip of a *needle.*"
+      ],
+      "caption": "In Master Hands, the camera gets close enough to see a tool move under a worker’s fingers. Four shots from the film the Jam Handy Organization made for Chevrolet in 1936."
+    },
+    {
+      "id": "pattern",
+      "series": "craft",
+      "label": "Flint, Michigan  /  1936",
+      "shots": [
+        "craft-0426",
+        "craft-0428",
+        "craft-0431",
+        "craft-0432"
+      ],
+      "lines": [
+        "Before a car could roll out,",
+        "somebody had to make the tools.",
+        "Here’s the work up close."
+      ],
+      "caption": "The camera in Master Hands spends time with the toolmakers before it takes us to the assembly line. Flint, Michigan, 1936."
+    },
+    {
+      "id": "heat",
+      "series": "craft",
+      "label": "Flint, Michigan  /  1936",
+      "shots": [
+        "craft-0470",
+        "craft-0478",
+        "craft-0471",
+        "craft-0473"
+      ],
+      "lines": [
+        "Watch the foundryman’s glasses.",
+        "The light changes on his face.",
+        "Here’s what he’s looking at."
+      ],
+      "caption": "Look at how much light the hot metal throws across the shop. Four close-ups from the foundry sequence in Master Hands, made for Chevrolet."
+    },
+    {
+      "id": "scale",
+      "series": "craft",
+      "label": "Flint, Michigan  /  1936",
+      "shots": [
+        "craft-0452",
+        "craft-0464",
+        "craft-0478",
+        "craft-0490"
+      ],
+      "lines": [
+        "Follow the metal through Flint.",
+        "First it runs like water.",
+        "Then a machinist takes over."
+      ],
+      "caption": "Chevrolet commissioned a film of its factories in 1936. You can follow a car through the plant long before there’s anything you’d recognize as a car."
+    },
+    {
+      "id": "change",
+      "series": "craft",
+      "label": "Flint, Michigan  /  1936",
+      "shots": [
+        "craft-0490",
+        "craft-0492",
+        "craft-0501",
+        "craft-0500"
+      ],
+      "lines": [
+        "Look past the machinist.",
+        "That coil is taking shape.",
+        "Watch the last turn."
+      ],
+      "caption": "A spring being wound in a Chevrolet factory. At full speed, keep your eye on the right end of the coil."
+    },
+    {
+      "id": "wheel",
+      "series": "craft",
+      "label": "Flint, Michigan  /  1936",
+      "shots": [
+        "craft-0514",
+        "craft-0517",
+        "craft-0521",
+        "craft-0524"
+      ],
+      "lines": [
+        "Keep looking at the center.",
+        "A different pair of hands.",
+        "Another circle."
+      ],
+      "caption": "Jam Handy’s crew filmed Chevrolet workers fitting one part inside another. We lined up four circles from the factory floor."
+    },
+    {
+      "id": "line",
+      "series": "craft",
+      "label": "Flint, Michigan  /  1936",
+      "shots": [
+        "craft-0536",
+        "craft-0533",
+        "craft-0549",
+        "craft-0544"
+      ],
+      "lines": [
+        "One engine fills the frame.",
+        "Then you see the next one.",
+        "How many can you count?"
+      ],
+      "caption": "The factory floor in Master Hands, from the man working at a single engine to a line of them. Flint, Michigan, 1936."
+    },
+    {
+      "id": "crossing",
+      "series": "frontier",
+      "label": "Gunnison, Colorado  /  1950",
+      "shots": [
+        "frontier-0222",
+        "frontier-0227",
+        "frontier-0230",
+        "frontier-0305"
+      ],
+      "lines": [
+        "How wide is the valley?",
+        "Use the two riders for scale.",
+        "Now find the herd."
+      ],
+      "caption": "There’s a line of cattle at the base of the mountains. It almost disappears in a wide shot of the summer drive near Gunnison."
+    },
+    {
+      "id": "summer",
+      "series": "frontier",
+      "label": "Gunnison, Colorado  /  1950",
+      "shots": [
+        "frontier-0325",
+        "frontier-0310",
+        "frontier-0313",
+        "frontier-0311"
+      ],
+      "lines": [
+        "Summer pasture is uphill.",
+        "Try getting a herd through here.",
+        "Watch the rider at the tree line."
+      ],
+      "caption": "The open range looks different from inside the timber. These Colorado riders are moving cattle toward summer pasture in American Cowboy."
+    },
+    {
+      "id": "dust",
+      "series": "frontier",
+      "label": "Gunnison, Colorado  /  1950",
+      "shots": [
+        "frontier-0302",
+        "frontier-0308",
+        "frontier-0326",
+        "frontier-0305"
+      ],
+      "lines": [
+        "From here, the valley looks empty.",
+        "Come down to ground level.",
+        "Now try counting the herd."
+      ],
+      "caption": "The camera in American Cowboy gives us two very different views of the same job in Gunnison, Colorado."
+    },
+    {
+      "id": "tracks",
+      "series": "frontier",
+      "label": "Gunnison, Colorado  /  1950",
+      "shots": [
+        "frontier-0189",
+        "frontier-0219",
+        "frontier-0220",
+        "frontier-0222"
+      ],
+      "lines": [
+        "A pickup rolls out of the yard.",
+        "Two riders take a different route.",
+        "Over the rails, on *horseback.*"
+      ],
+      "caption": "Two ways to leave the Roberson ranch in American Cowboy. Look at the path the horses take past the fence."
+    },
+    {
+      "id": "snow",
+      "series": "frontier",
+      "label": "Gunnison, Colorado  /  1950",
+      "shots": [
+        "frontier-0179",
+        "frontier-0176",
+        "frontier-0305",
+        "frontier-0325"
+      ],
+      "lines": [
+        "Same ranch. Two seasons.",
+        "Snow across the feed ground.",
+        "Dust behind the herd."
+      ],
+      "caption": "Winter feeding and the summer drive on the Roberson ranch. Watch what the wind picks up in each shot."
+    },
+    {
+      "id": "tail",
+      "series": "frontier",
+      "label": "Gunnison, Colorado  /  1950",
+      "shots": [
+        "frontier-0326",
+        "frontier-0311",
+        "frontier-0316",
+        "frontier-0321"
+      ],
+      "lines": [
+        "Watch the back of the herd.",
+        "The open ground runs out.",
+        "Now try turning a cow *in the timber.*"
+      ],
+      "caption": "The camera follows a Colorado cattle drive into the trees. Watch the change in pace once the rider can no longer see the whole herd. From American Cowboy, filmed on the Roberson Hereford Ranch."
+    },
+    {
+      "id": "diameter",
+      "series": "apollo",
+      "label": "Michoud  /  Apollo program",
+      "shots": [
+        "space-0713",
+        "space-0714",
+        "space-0712",
+        "space-0720"
+      ],
+      "lines": [
+        "How big is a rocket stage?",
+        "Use the people for scale.",
+        "Then use the truck."
+      ],
+      "caption": "The Apollo program at Michoud in New Orleans. Follow the curve of the hardware from the factory floor to the transporter outside."
+    },
+    {
+      "id": "sideways",
+      "series": "apollo",
+      "label": "Michoud  /  Apollo program",
+      "shots": [
+        "space-0709",
+        "space-0708",
+        "space-0721",
+        "space-0723"
+      ],
+      "lines": [
+        "A rocket stands on end.",
+        "Getting it out of the factory",
+        "is a sideways trip."
+      ],
+      "caption": "Before the launch pad came a slow ride out of Michoud. This NASA film shows Apollo hardware leaving the factory on its side."
+    },
+    {
+      "id": "road",
+      "series": "apollo",
+      "label": "Michoud  /  Apollo program",
+      "shots": [
+        "space-0722",
+        "space-0720",
+        "space-0712",
+        "space-0723"
+      ],
+      "lines": [
+        "Count the wheels under that load.",
+        "Now look at the wide end.",
+        "That’s the back of a rocket stage."
+      ],
+      "caption": "There’s a whole transport operation between the factory and the launch pad. This one was filmed at NASA’s Michoud Assembly Facility."
+    },
+    {
+      "id": "empty",
+      "series": "artemis",
+      "label": "Artemis I  /  Nov. 16, 2022",
+      "shots": [
+        "space-0671",
+        "space-0672",
+        "space-0673",
+        "space-0674"
+      ],
+      "lines": [
+        "How far did the crew go?",
+        "Nobody was on board.",
+        "Orion went 268,563 miles from Earth."
+      ],
+      "caption": "NASA flew Artemis I without astronauts. The test took Orion 43,471 miles beyond the far side of the Moon before the trip home."
+    },
+    {
+      "id": "clock",
+      "series": "artemis",
+      "label": "Artemis I  /  Nov. 16, 2022",
+      "shots": [
+        "space-0672",
+        "space-0673",
+        "space-0674",
+        "space-0676"
+      ],
+      "lines": [
+        "Florida, 1:47 a.m.",
+        "Orion was off to the Moon.",
+        "It came home 25 days later."
+      ],
+      "caption": "One continuous view of the Artemis I launch, cut down to a few seconds. The uncrewed flight lasted 25 days, 10 hours and 53 minutes."
+    },
+    {
+      "id": "walkout",
+      "series": "dragon",
+      "label": "Crew-4  /  April 27, 2022",
+      "shots": [
+        "space-0696",
+        "space-0697",
+        "space-0701",
+        "space-0705"
+      ],
+      "lines": [
+        "A walk down a hallway.",
+        "Then a ride to orbit.",
+        "Crew-4 left at 3:52 a.m."
+      ],
+      "caption": "Kjell Lindgren, Bob Hines, Jessica Watkins and Samantha Cristoforetti on their way to the International Space Station. April 27, 2022, Florida time."
+    },
+    {
+      "id": "crew-light",
+      "series": "dragon",
+      "label": "Crew-4  /  April 27, 2022",
+      "shots": [
+        "space-0701",
+        "space-0703",
+        "space-0705",
+        "space-0706"
+      ],
+      "lines": [
+        "Watch the white suits.",
+        "Now find the light above the water.",
+        "All four are in there."
+      ],
+      "caption": "A few cuts from NASA’s footage of Crew-4. The four people walking toward the camera left Kennedy Space Center on a Falcon 9 that morning."
+    },
+    {
+      "id": "bridge",
+      "series": "dragon",
+      "label": "Crew-2  /  April 2021",
+      "shots": [
+        "space-0679",
+        "space-0688",
+        "space-0682",
+        "space-0684"
+      ],
+      "lines": [
+        "See the bridge to the rocket?",
+        "It’s how the crew gets aboard.",
+        "It swings clear *42 minutes* before launch."
+      ],
+      "caption": "NASA put the walkway on Crew-2’s timetable: close the hatch at 3:54 a.m., retract the access arm at 5:07, lift off at 5:49. All times Eastern. The film shows the pad before launch day."
+    },
+    {
+      "id": "daylight",
+      "series": "dragon",
+      "label": "Crew-2  /  April 2021",
+      "shots": [
+        "space-0682",
+        "space-0684",
+        "space-0688",
+        "space-0691"
+      ],
+      "lines": [
+        "Same pad. Same rocket.",
+        "Darkness gives way to daylight.",
+        "Falcon 9 hasn’t gone anywhere."
+      ],
+      "caption": "NASA filmed the pad over two days in April 2021. We put four views in order from dark to light, before Crew-2 left Florida."
+    }
+  ],
+  "quotes": [
+    {
+      "id": "two-clocks",
+      "series": "ford",
+      "by": "Henry Ford",
+      "work": "My Life and Work · with Samuel Crowther",
+      "source": "https://www.gutenberg.org/ebooks/7213",
+      "text": "It had two dials and it was quite a curiosity in the neighbourhood.",
+      "focus": "Two times in one town",
+      "context": "The railroad kept one time. The town still ran on the sun. Henry Ford got tired of the difference and made a watch that showed both.",
+      "closer": "Which clock would you set your watch by?"
+    },
+    {
+      "id": "watch",
+      "series": "ford",
+      "by": "Henry Ford",
+      "work": "My Life and Work · with Samuel Crowther",
+      "source": "https://www.gutenberg.org/ebooks/7213",
+      "text": "Often I took a broken watch and tried to put it together.",
+      "focus": "Thirteen",
+      "context": "That’s how old Ford says he was when he got a watch back together and it kept time.",
+      "closer": "The last test was to leave it running."
+    },
+    {
+      "id": "chain",
+      "series": "ford",
+      "by": "Henry Ford",
+      "work": "My Life and Work · with Samuel Crowther",
+      "source": "https://www.gutenberg.org/ebooks/7213",
+      "text": "Finally, I had to carry a chain and chain it to a lamp post whenever I left it anywhere.",
+      "focus": "The first car",
+      "context": "Ford had trouble parking his experimental car in Detroit. Every time he walked away, somebody tried to drive it.",
+      "closer": "His problem was getting people to leave it alone."
+    },
+    {
+      "id": "magneto",
+      "series": "ford",
+      "by": "Henry Ford",
+      "work": "My Life and Work · with Samuel Crowther",
+      "source": "https://www.gutenberg.org/ebooks/7213",
+      "text": "We tried it on assembling the flywheel magneto.",
+      "focus": "April 1913",
+      "context": "For its first assembly line test, Ford picked one part of the ignition system. A single worker used to assemble it in about twenty minutes.",
+      "closer": "Split among 29 operations, it took *13 minutes and 10 seconds.*"
+    },
+    {
+      "id": "height",
+      "series": "ford",
+      "by": "Henry Ford",
+      "work": "My Life and Work · with Samuel Crowther",
+      "source": "https://www.gutenberg.org/ebooks/7213",
+      "text": "In the early part of 1914 we elevated the assembly line.",
+      "focus": "Two heights",
+      "context": "Ford describes one line at 26¾ inches and another at 24½ inches. They served crews of different heights.",
+      "closer": "Two and a quarter inches mattered to the men on the line."
+    },
+    {
+      "id": "sell",
+      "series": "ford",
+      "by": "Henry Ford",
+      "work": "My Life and Work · with Samuel Crowther",
+      "source": "https://www.gutenberg.org/ebooks/7213",
+      "text": "That was my first sale.",
+      "focus": "Detroit",
+      "context": "Ford says he drove his experimental car about a thousand miles. Then Charles Ainsley bought it for $200.",
+      "closer": "The car had been built for an experiment. Ainsley wanted to drive it."
+    },
+    {
+      "id": "wing",
+      "series": "wright",
+      "by": "Orville Wright",
+      "work": "How We Made the First Flight",
+      "source": "https://www.gutenberg.org/ebooks/25420",
+      "text": "Wilbur ran at the side of the machine, holding the wing to balance it on the track.",
+      "focus": "December 17, 1903",
+      "context": "Orville was at the controls. A 27-mile wind slowed the start enough for Wilbur to keep up on foot.",
+      "closer": "Forty feet down the track, the Flyer left his hands."
+    },
+    {
+      "id": "toss",
+      "series": "wright",
+      "by": "Orville Wright",
+      "work": "How We Made the First Flight",
+      "source": "https://www.gutenberg.org/ebooks/25420",
+      "text": "Wilbur won.",
+      "focus": "The coin toss",
+      "context": "The brothers tossed a coin to decide who would get the first try. Wilbur’s attempt on December 14 failed.",
+      "closer": "Three days later it was Orville’s turn."
+    },
+    {
+      "id": "two-props",
+      "series": "wright",
+      "by": "Orville Wright",
+      "work": "How We Made the First Flight",
+      "source": "https://www.gutenberg.org/ebooks/25420",
+      "text": "For two reasons we decided to use two propellers.",
+      "focus": "Opposite directions",
+      "context": "The Wrights wanted to move more air. They also wanted the gyroscopic action of one propeller to cancel the other’s.",
+      "closer": "One design decision solved both problems."
+    },
+    {
+      "id": "shaft",
+      "series": "wright",
+      "by": "Orville Wright",
+      "work": "How We Made the First Flight",
+      "source": "https://www.gutenberg.org/ebooks/25420",
+      "text": "On stopping the motor we discovered that one of the tubular shafts had cracked!",
+      "focus": "November 28",
+      "context": "A test indoors put the Wrights’ flight plans on hold. They needed a new set of propeller shafts.",
+      "closer": "The next trip was back to the shop in Dayton."
+    },
+    {
+      "id": "practice",
+      "series": "carnegie",
+      "by": "Andrew Carnegie",
+      "work": "Autobiography of Andrew Carnegie",
+      "source": "https://www.gutenberg.org/ebooks/17976",
+      "text": "I was surprised at the ease with which I learned the new language.",
+      "focus": "The telegraph office",
+      "context": "An operator named Maclean could take a message by ear. Carnegie, still a messenger boy, decided to learn how to do it too.",
+      "closer": "He was learning to read with *his ears.*"
+    },
+    {
+      "id": "cellar",
+      "series": "carnegie",
+      "by": "Andrew Carnegie",
+      "work": "Autobiography of Andrew Carnegie",
+      "source": "https://www.gutenberg.org/ebooks/17976",
+      "text": "It was too much for me.",
+      "focus": "The bobbin factory",
+      "context": "Young Carnegie ran the steam engine in the cellar. At night, he’d sit up in bed imagining the boiler pressure was wrong.",
+      "closer": "He could leave the factory. The gauges came home with him."
+    },
+    {
+      "id": "scott",
+      "series": "carnegie",
+      "by": "Andrew Carnegie",
+      "work": "Autobiography of Andrew Carnegie",
+      "source": "https://www.gutenberg.org/ebooks/17976",
+      "text": "Mr. Scott was not to be found.",
+      "focus": "The Pennsylvania Railroad",
+      "context": "Freight trains sat on sidings in both directions. Only the superintendent could give a train order. Andrew Carnegie was at the telegraph.",
+      "closer": "Carnegie gave the orders in Scott’s name. By the time Scott arrived, the trains were moving."
+    },
+    {
+      "id": "books",
+      "series": "franklin",
+      "by": "Benjamin Franklin",
+      "work": "Autobiography",
+      "source": "https://www.gutenberg.org/ebooks/20203",
+      "text": "I now had access to better books.",
+      "focus": "The print shop",
+      "context": "Franklin was apprenticed to his brother, a printer. The trade put him in reach of people who would lend him books.",
+      "closer": "What comes with an apprenticeship besides the trade?"
+    },
+    {
+      "id": "imitate",
+      "series": "franklin",
+      "by": "Benjamin Franklin",
+      "work": "Autobiography",
+      "source": "https://www.gutenberg.org/ebooks/20203",
+      "text": "I thought the writing excellent, and wished, if possible, to imitate it.",
+      "focus": "The Spectator",
+      "context": "Franklin took notes on each sentence, set them aside for days, then wrote the essay again from his notes.",
+      "closer": "Only then did he open the original."
+    },
+    {
+      "id": "shelf",
+      "series": "franklin",
+      "by": "Benjamin Franklin",
+      "work": "Autobiography",
+      "source": "https://www.gutenberg.org/ebooks/20203",
+      "text": "It was lik’d and agreed to, and we fill’d one end of the room with such books as we could best spare.",
+      "focus": "The club library",
+      "context": "Franklin’s club pooled the books its members could spare. Within about a year, everyone took their books home again.",
+      "closer": "His next attempt was a subscription library."
+    },
+    {
+      "id": "printer",
+      "series": "franklin",
+      "by": "Benjamin Franklin",
+      "work": "Autobiography",
+      "source": "https://www.gutenberg.org/ebooks/20203",
+      "text": "In 1733 I sent one of my journeymen to Charleston, South Carolina, where a printer was wanting.",
+      "focus": "A second shop",
+      "context": "Franklin supplied the press and type. The printer was to send him one third of the profits.",
+      "closer": "Now the printer had to keep books as well as print them."
+    },
+    {
+      "id": "gate",
+      "series": "scripture",
+      "by": "Nehemiah 3:29",
+      "work": "King James Version",
+      "source": "https://www.gutenberg.org/ebooks/10",
+      "text": "After them repaired Zadok the son of Immer over against his house.",
+      "focus": "Zadok’s section",
+      "context": "Nehemiah names the people who repaired the wall of Jerusalem. For Zadok he gives an address: the stretch opposite his own house.",
+      "closer": "Zadok’s stretch of wall began at home."
+    },
+    {
+      "id": "distance",
+      "series": "scripture",
+      "by": "Nehemiah 4:19",
+      "work": "King James Version",
+      "source": "https://www.gutenberg.org/ebooks/10",
+      "text": "The work is great and large, and we are separated upon the wall, one far from another.",
+      "focus": "Along the wall",
+      "context": "The crews were spread too far apart to hear one another. Nehemiah kept a trumpeter beside him.",
+      "closer": "The sound would tell them where to gather."
+    },
+    {
+      "id": "barn",
+      "series": "scripture",
+      "by": "Proverbs 14:4",
+      "work": "King James Version",
+      "source": "https://www.gutenberg.org/ebooks/10",
+      "text": "Where no oxen are, the crib is clean: but much increase is by the strength of the ox.",
+      "focus": "An empty stall",
+      "context": "You can keep a feeding trough spotless by getting rid of the ox. Come plowing season, you’ll miss him.",
+      "closer": "What would a spotless workshop tell you about the work?"
+    },
+    {
+      "id": "house",
+      "series": "scripture",
+      "by": "Psalm 127:1",
+      "work": "King James Version",
+      "source": "https://www.gutenberg.org/ebooks/10",
+      "text": "Except the LORD build the house, they labour in vain that build it",
+      "focus": "The next line",
+      "context": "The second half of Psalm 127:1 moves from a building site to the city wall. Now it’s the watchman keeping vigil.",
+      "closer": "Who keeps the city while the watchman sleeps?"
+    },
+    {
+      "id": "hear",
+      "series": "scripture",
+      "by": "James 1:19",
+      "work": "King James Version",
+      "source": "https://www.gutenberg.org/ebooks/10",
+      "text": "let every man be swift to hear, slow to speak, slow to wrath",
+      "focus": "Across the table",
+      "context": "Take a founder into a meeting with a student team. Give the students a problem to solve and watch who speaks first.",
+      "closer": "How long can you listen before you start pitching?"
+    },
+    {
+      "id": "tower",
+      "series": "scripture",
+      "by": "Luke 14:28",
+      "work": "King James Version",
+      "source": "https://www.gutenberg.org/ebooks/10",
+      "text": "For which of you, intending to build a tower, sitteth not down first, and counteth the cost, whether he have sufficient to finish it?",
+      "focus": "The foundation",
+      "context": "In the next verse, the builder has laid the foundation and run out of means to finish. The cost of starting was never in doubt.",
+      "closer": "Could you afford to finish the tower?"
+    },
+    {
+      "id": "flock",
+      "series": "scripture",
+      "by": "Proverbs 27:23",
+      "work": "King James Version",
+      "source": "https://www.gutenberg.org/ebooks/10",
+      "text": "Be thou diligent to know the state of thy flocks, and look well to thy herds.",
+      "focus": "The inspection",
+      "context": "A herd can look fine from the road. The animal that needs your attention may be standing behind the others.",
+      "closer": "When did you last walk the whole field?"
+    },
+    {
+      "id": "measure",
+      "series": "scripture",
+      "by": "Proverbs 11:1",
+      "work": "King James Version",
+      "source": "https://www.gutenberg.org/ebooks/10",
+      "text": "A false balance is abomination to the LORD: but a just weight is his delight.",
+      "focus": "The scale",
+      "context": "Both the merchant and the customer can see the needle. Only one of them knows whether the scale reads true.",
+      "closer": "Who checks the scale before the shop opens?"
+    },
+    {
+      "id": "field",
+      "series": "scripture",
+      "by": "Proverbs 31:16",
+      "work": "King James Version",
+      "source": "https://www.gutenberg.org/ebooks/10",
+      "text": "She considereth a field, and buyeth it: with the fruit of her hands she planteth a vineyard.",
+      "focus": "The purchase",
+      "context": "She’s buying land with a particular crop in mind. She already knows where the money to plant it will come from. In the studio, we’d ask her one more question.",
+      "closer": "Who’s going to buy *the grapes?*"
+    },
+    {
+      "id": "ruffner",
+      "series": "studio",
+      "by": "Anthony Ruffner",
+      "work": "Founder & CEO, Turn",
+      "source": "lib/data/portfolio-projects.ts · TESTIMONIALS",
+      "text": "Coming into the engagement, I thought it would be predominantly mentorship. I was wrong.",
+      "focus": "Apartment turnovers",
+      "context": "Turn makes software for the days between move-out and move-in. Students worked on the brand and the design of the product.",
+      "closer": "Ruffner expected to give advice. He got design work back."
+    },
+    {
+      "id": "evergreen",
+      "series": "studio",
+      "by": "John Kronlokken",
+      "work": "Founder & CEO, Evergreen",
+      "source": "lib/data/portfolio-projects.ts · TESTIMONIALS",
+      "text": "I wouldn’t hesitate to bring an ACU student on.",
+      "focus": "The job search",
+      "context": "Kronlokken was building a platform for job seekers. Students studied the market and wrote a plan for reaching Evergreen’s first customers.",
+      "closer": "A job search project gave the founder a look at people he’d hire."
+    },
+    {
+      "id": "freshmen",
+      "series": "studio",
+      "by": "Mario Butler-Johnson",
+      "work": "Co-founder & CEO, World Value Revolution",
+      "source": "lib/data/portfolio-projects.ts · TESTIMONIALS",
+      "text": "I genuinely couldn’t believe they were only freshmen.",
+      "focus": "Campbell and Yakira",
+      "context": "Butler-Johnson singles out the questions Campbell asked and the opportunities Yakira spotted on her own.",
+      "closer": "What would you give a freshman to own next semester?"
+    },
+    {
+      "id": "coach",
+      "series": "studio",
+      "by": "Paul Kent Gravy",
+      "work": "Founder & CEO, Today Matters",
+      "source": "lib/data/portfolio-projects.ts · TESTIMONIALS",
+      "text": "Cole has been outstanding on our startup — smart, technically capable, coachable, hardworking, and a true team player.",
+      "focus": "Coachable",
+      "context": "One word in Gravy’s description of Cole deserves a second look. A founder has to be able to correct a student’s work.",
+      "closer": "The second draft tells you whether the advice landed."
+    }
+  ]
 }

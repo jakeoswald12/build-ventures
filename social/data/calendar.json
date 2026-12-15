@@ -1,37 +1,446 @@
 {
-  "_note": "Events the machine plans around. On an event day, at least one of the nine options is about it. 'quote' is optional; without one, a generic event quote is built from 'line'. 'feature' links to features.json. Add Build Ventures events (pitch competition, demo days) here.",
   "events": [
-    {"id": "billofrights", "date": "12-15", "name": "Bill of Rights Day", "quote": {"s1": "Free men\nbuild.", "sub": "Bill of Rights Day · December 15, 1791", "s2": "To speak. To gather.\nTo worship.\nTo *build.*", "closer": "Don't waste\n*your freedom.*", "img1": "frontier", "img2": "craft", "style": "black"}, "caption": "The Bill of Rights was ratified on December 15, 1791. The freedom to speak, to gather, to worship, and to work and build without asking permission.\n\nWe don't take it for granted. We put it to work.", "tags": "#BillOfRightsDay"},
-    {"id": "gemini-rendezvous", "date": "12-15", "name": "Gemini 6A and 7 rendezvous (1965)", "feature": "gemini"},
-    {"id": "wright-day", "date": "12-17", "name": "Wright Brothers Day", "feature": "wright", "quote": {"s1": "December 17, 1903.\n12 seconds.\n120 feet.", "s2": "Everything since\nstarted *there.*", "closer": "Go build your\n*first flight.*", "img1": "wright", "img2": "launch"}, "caption": "December 17, 1903. Twelve seconds, 120 feet, Kitty Hawk.\n\nHappy Wright Brothers Day.", "tags": "#WrightBrothersDay"},
-    {"id": "christmas-eve", "date": "12-24", "name": "Christmas Eve", "feature": "apollo8", "quote": {"s1": "In the beginning\nGod created\nthe heaven\nand the earth.", "sub": "Genesis 1:1 · read from lunar orbit by Apollo 8, Christmas Eve 1968", "s2": "Merry *Christmas.*", "closer": "From all of us at\n*Build Ventures.*", "img1": "earth", "img2": "apollo", "style": "black"}, "caption": "Christmas Eve, 1968: the Apollo 8 crew read Genesis from lunar orbit.\n\nMerry Christmas from Build Ventures.", "tags": "#ChristmasEve #Apollo8"},
-    {"id": "christmas", "date": "12-25", "name": "Christmas", "quote": {"s1": "For unto us\na child is born.", "sub": "Isaiah 9:6", "s2": "Merry *Christmas.*", "closer": "From all of us at\n*Build Ventures.*", "img1": "frontier", "img2": "earth", "style": "black"}, "caption": "\"For unto us a child is born.\" (Isaiah 9:6, KJV)\n\nMerry Christmas from all of us at Build Ventures.", "tags": "#MerryChristmas"},
-    {"id": "nye", "date": "12-31", "name": "New Year's Eve", "line": ["Next year,", "*build it.*"], "tags": "#NewYearsEve"},
-    {"id": "newyear", "date": "01-01", "name": "New Year's Day", "line": ["New year.", "Same *mission.*"], "tags": "#HappyNewYear"},
-    {"id": "mlk-2027", "date": "2027-01-18", "name": "Martin Luther King Jr. Day", "line": ["Faith is taking\nthe first step.", "Then *keep building.*"], "tags": "#MLKDay"},
-    {"id": "glenn", "date": "02-20", "name": "John Glenn orbits Earth (1962)", "line": ["February 20, 1962.\nFirst American\nin orbit.", "Godspeed, *builders.*"], "tags": "#JohnGlenn"},
-    {"id": "presidents-2027", "date": "2027-02-15", "name": "Presidents' Day", "line": ["Leaders\n*build.*", "Be one."], "tags": "#PresidentsDay"},
-    {"id": "easter-2027", "date": "2027-03-28", "name": "Easter", "quote": {"s1": "He is not here:\nfor he is risen.", "sub": "Matthew 28:6", "s2": "Happy *Easter.*", "closer": "From all of us at\n*Build Ventures.*", "img1": "frontier", "img2": "earth", "style": "black"}, "caption": "\"He is not here: for he is risen.\" (Matthew 28:6, KJV)\n\nHappy Easter.", "tags": "#Easter #HeIsRisen"},
-    {"id": "sts1", "date": "04-12", "name": "First Space Shuttle launch (1981)", "line": ["April 12, 1981.\nThe first reusable\nspaceship flies.", "Build what *lasts.*"], "tags": "#SpaceShuttle"},
-    {"id": "shepard", "date": "05-05", "name": "Alan Shepard, first American in space (1961)", "line": ["May 5, 1961.\nFifteen minutes.\nFirst American in space.", "Somebody has to\ngo *first.*"], "tags": "#AlanShepard"},
-    {"id": "mothers-2027", "date": "2027-05-09", "name": "Mother's Day", "line": ["Behind every builder,\na mom who\n*believed first.*", "Happy Mother's Day."], "tags": "#MothersDay"},
-    {"id": "goldenspike", "date": "05-10", "name": "Transcontinental Railroad completed (1869)", "line": ["May 10, 1869.\nTwo railroads meet\nat Promontory Summit.", "A continent,\n*connected.*"], "tags": "#GoldenSpike"},
-    {"id": "lindbergh", "date": "05-21", "name": "Lindbergh lands in Paris (1927)", "line": ["May 21, 1927.\nNew York to Paris,\nnonstop. Alone.", "Bet on *yourself.*"], "tags": "#Lindbergh"},
-    {"id": "demo2", "date": "05-30", "name": "Crew Dragon Demo-2 launch (2020)", "feature": "demo2"},
-    {"id": "memorial-2027", "date": "2027-05-31", "name": "Memorial Day", "line": ["They gave\neverything.", "Build something\n*worthy of it.*"], "tags": "#MemorialDay"},
-    {"id": "flagday", "date": "06-14", "name": "Flag Day", "line": ["Long may\nshe *wave.*", "Keep building."], "tags": "#FlagDay"},
-    {"id": "juneteenth", "date": "06-19", "name": "Juneteenth", "line": ["Freedom is\nthe foundation.", "Build *on it.*"], "tags": "#Juneteenth"},
-    {"id": "fathers-2027", "date": "2027-06-20", "name": "Father's Day", "line": ["The first builder\nyou ever saw.", "Happy *Father's Day.*"], "tags": "#FathersDay"},
-    {"id": "july4", "date": "07-04", "name": "Independence Day", "line": ["Born July 4th.\n*Built* every day since.", "Happy Independence Day."], "tags": "#July4th #IndependenceDay"},
-    {"id": "apollo11", "date": "07-20", "name": "Apollo 11 Moon landing (1969)", "feature": "saturnv", "line": ["July 20, 1969.\nWe went.", "Let's go *again.*"], "tags": "#Apollo11"},
-    {"id": "labor-2027", "date": "2027-09-06", "name": "Labor Day", "feature": "masterhands", "line": ["Honor the\n*work.*", "Happy Labor Day."], "tags": "#LaborDay"},
-    {"id": "patriot", "date": "09-11", "name": "Patriot Day", "line": ["We remember.", "Then we *rebuild.*"], "tags": "#NeverForget"},
-    {"id": "rice", "date": "09-12", "name": "JFK's Moon speech at Rice (1962)", "line": ["We choose\nto go to the Moon.", "Choose *hard things.*"], "tags": "#WeChooseToGoToTheMoon"},
-    {"id": "longcount", "date": "09-22", "name": "The Long Count (1927)", "feature": "longcount"},
-    {"id": "sputnik", "date": "10-04", "name": "Sputnik launches (1957)", "line": ["October 4, 1957.\nThe wake-up call.", "Answer *yours.*"], "tags": "#SpaceRace"},
-    {"id": "yeager", "date": "10-14", "name": "Chuck Yeager breaks the sound barrier (1947)", "line": ["October 14, 1947.\nMach 1.", "Break *your* barrier."], "tags": "#ChuckYeager"},
-    {"id": "veterans", "date": "11-11", "name": "Veterans Day", "line": ["To everyone\nwho served:", "*Thank you.*"], "tags": "#VeteransDay"},
-    {"id": "thanksgiving-2027", "date": "2027-11-25", "name": "Thanksgiving", "line": ["Grateful for\nthe builders\nwho came before.", "Happy *Thanksgiving.*"], "tags": "#Thanksgiving"},
-    {"id": "pearlharbor", "date": "12-07", "name": "Pearl Harbor Remembrance Day", "line": ["December 7, 1941.\nAmerica rebuilt\nand answered.", "We *remember.*"], "tags": "#PearlHarbor"}
+    {
+      "id": "billofrights",
+      "date": "12-15",
+      "name": "Bill of Rights Day",
+      "card": {
+        "series": "calendar",
+        "by": "First Amendment",
+        "work": "Bill of Rights · 1791",
+        "text": "the right of the people peaceably to assemble, and to petition the Government for a redress of grievances.",
+        "focus": "Twelve proposals",
+        "context": "Congress sent the states twelve proposed amendments. On December 15, 1791, ten of them became the Bill of Rights.",
+        "closer": "The words we call the First Amendment were in Article Three.",
+        "source": "https://www.archives.gov/milestone-documents/bill-of-rights",
+        "note": false
+      }
+    },
+    {
+      "id": "gemini-rendezvous",
+      "date": "12-15",
+      "name": "Gemini 6A and 7 rendezvous (1965)",
+      "feature": "gemini"
+    },
+    {
+      "id": "wright-day",
+      "date": "12-17",
+      "name": "Wright Brothers Day",
+      "feature": "wright"
+    },
+    {
+      "id": "christmas-eve",
+      "date": "12-24",
+      "name": "Christmas Eve",
+      "feature": "apollo8"
+    },
+    {
+      "id": "christmas",
+      "date": "12-25",
+      "name": "Christmas",
+      "card": {
+        "series": "calendar",
+        "by": "Isaiah 9:6",
+        "work": "King James Version",
+        "text": "For unto us a child is born, unto us a son is given",
+        "focus": "Unto us",
+        "context": "Isaiah says it twice in a single line. The words tell us who the gift is for.",
+        "closer": "Merry Christmas from BUILD Ventures.",
+        "source": "https://www.gutenberg.org/ebooks/10",
+        "note": false
+      }
+    },
+    {
+      "id": "nye",
+      "date": "12-31",
+      "name": "New Year's Eve",
+      "card": {
+        "series": "calendar",
+        "by": "Psalm 90:12",
+        "work": "King James Version",
+        "text": "So teach us to number our days, that we may apply our hearts unto wisdom.",
+        "focus": "December 31",
+        "context": "Before setting next year’s calendar, take out this year’s. Find a day you would gladly spend the same way again.",
+        "closer": "Who was there with you?",
+        "source": "https://www.gutenberg.org/ebooks/10",
+        "note": false
+      }
+    },
+    {
+      "id": "newyear",
+      "date": "01-01",
+      "name": "New Year's Day",
+      "card": {
+        "series": "calendar",
+        "by": "Ecclesiastes 3:2",
+        "work": "King James Version",
+        "text": "a time to plant, and a time to pluck up that which is planted;",
+        "focus": "January 1",
+        "context": "The second half of the sentence is easy to miss when you’re making plans for the year.",
+        "closer": "Which project has had its season?",
+        "source": "https://www.gutenberg.org/ebooks/10",
+        "note": false
+      }
+    },
+    {
+      "id": "mlk-2027",
+      "date": "2027-01-18",
+      "name": "Martin Luther King Jr. Day",
+      "card": {
+        "series": "calendar",
+        "by": "Montgomery bus boycott",
+        "work": "Martin Luther King Jr. Day",
+        "text": "How do you get a city to work without the buses?",
+        "focus": "The car pool",
+        "context": "During the boycott led by Martin Luther King Jr., more than 200 people volunteered their cars.",
+        "closer": "Montgomery had roughly 100 pickup points.",
+        "source": "https://www.nps.gov/articles/montgomery-bus-boycott.htm",
+        "note": true
+      }
+    },
+    {
+      "id": "glenn",
+      "date": "02-20",
+      "name": "John Glenn orbits Earth (1962)",
+      "card": {
+        "series": "calendar",
+        "by": "John Glenn",
+        "work": "Friendship 7 · February 20, 1962",
+        "text": "The third time around Earth",
+        "focus": "First in orbit",
+        "context": "John Glenn became the first American to orbit Earth. The two earlier U.S. crewed spaceflights had been suborbital.",
+        "closer": "Glenn made three orbits in a single flight.",
+        "source": "https://www.nasa.gov/history/60-years-ago-john-glenn-the-first-american-to-orbit-the-earth-aboard-friendship-7/",
+        "note": true
+      }
+    },
+    {
+      "id": "presidents-2027",
+      "date": "2027-02-15",
+      "name": "Presidents' Day",
+      "card": {
+        "series": "calendar",
+        "by": "Abraham Lincoln",
+        "work": "Gettysburg Address",
+        "text": "The world will little note, nor long remember what we say here but it can never forget what they did here.",
+        "focus": "At Gettysburg",
+        "context": "Lincoln was there to dedicate a cemetery. By his own account, the soldiers had already consecrated the ground.",
+        "closer": "He expected the words to fade first.",
+        "source": "https://www.nps.gov/linc/learn/historyculture/gettysburgaddress.htm",
+        "note": false
+      }
+    },
+    {
+      "id": "easter-2027",
+      "date": "2027-03-28",
+      "name": "Easter",
+      "card": {
+        "series": "calendar",
+        "by": "Matthew 28:6",
+        "work": "King James Version",
+        "text": "He is not here: for he is risen, as he said.",
+        "focus": "The invitation",
+        "context": "The next sentence in Matthew is an invitation to look inside the tomb.",
+        "closer": "“Come, see the place where the Lord lay.”",
+        "source": "https://www.gutenberg.org/ebooks/10",
+        "note": false
+      }
+    },
+    {
+      "id": "sts1",
+      "date": "04-12",
+      "name": "First Space Shuttle launch (1981)",
+      "card": {
+        "series": "calendar",
+        "by": "John Young and Robert Crippen",
+        "work": "Columbia · April 12, 1981",
+        "text": "An empty cargo bay was part of the test.",
+        "focus": "STS-1",
+        "context": "On the first shuttle flight, Young and Crippen opened and closed the payload bay doors in orbit.",
+        "closer": "After 36 orbits, Columbia landed on a runway.",
+        "source": "https://www.nasa.gov/history/sts1/pages/columbia.html",
+        "note": true
+      }
+    },
+    {
+      "id": "shepard",
+      "date": "05-05",
+      "name": "Alan Shepard, first American in space (1961)",
+      "card": {
+        "series": "calendar",
+        "by": "Alan Shepard",
+        "work": "Freedom 7 · May 5, 1961",
+        "text": "Launch date and landing date: May 5.",
+        "focus": "Freedom 7",
+        "context": "On the first U.S. human spaceflight, Alan Shepard tested how a person could function in space.",
+        "closer": "The other half of the test was getting him home.",
+        "source": "https://www.nasa.gov/mission/mercury-redstone-3-freedom-7/",
+        "note": true
+      }
+    },
+    {
+      "id": "mothers-2027",
+      "date": "2027-05-09",
+      "name": "Mother's Day",
+      "card": {
+        "series": "calendar",
+        "by": "Proverbs 31:28",
+        "work": "King James Version",
+        "text": "Her children arise up, and call her blessed;",
+        "focus": "Her work",
+        "context": "Earlier in the same chapter, she buys a field and plants a vineyard with the proceeds of her work.",
+        "closer": "For the mothers who taught us their trade. Happy Mother’s Day.",
+        "source": "https://www.gutenberg.org/ebooks/10",
+        "note": false
+      }
+    },
+    {
+      "id": "goldenspike",
+      "date": "05-10",
+      "name": "Transcontinental Railroad completed (1869)",
+      "card": {
+        "series": "calendar",
+        "by": "Promontory Summit, Utah",
+        "work": "May 10, 1869",
+        "text": "The telegram was four letters long.",
+        "focus": "Two railroads",
+        "context": "At Promontory Summit, the Central Pacific and Union Pacific met. A telegraph carried the news across the country.",
+        "closer": "D-O-N-E.",
+        "source": "https://www.nps.gov/articles/getaway-gosp.htm",
+        "note": true
+      }
+    },
+    {
+      "id": "lindbergh",
+      "date": "05-21",
+      "name": "Lindbergh lands in Paris (1927)",
+      "card": {
+        "series": "calendar",
+        "by": "Charles Lindbergh",
+        "work": "Spirit of St. Louis · May 1927",
+        "text": "Across the Atlantic without a windshield",
+        "focus": "More room for fuel",
+        "context": "Extra fuel tanks took up the space in front of the pilot. Lindbergh worried a periscope would add drag.",
+        "closer": "It helped him clear the chimneys on takeoff.",
+        "source": "https://airandspace.si.edu/stories/editorial/stories-inside-spirit-st-louis",
+        "note": true
+      }
+    },
+    {
+      "id": "demo2",
+      "date": "05-30",
+      "name": "Crew Dragon Demo-2 launch (2020)",
+      "feature": "demo2"
+    },
+    {
+      "id": "memorial-2027",
+      "date": "2027-05-31",
+      "name": "Memorial Day",
+      "card": {
+        "series": "calendar",
+        "by": "Abraham Lincoln",
+        "work": "Gettysburg Address",
+        "text": "The brave men living and dead who struggled here, have consecrated it far above our poor power to add or detract.",
+        "focus": "A resting place",
+        "context": "Lincoln spoke at Gettysburg to dedicate ground for those who had given their lives there.",
+        "closer": "On Memorial Day, we remember those who did not come home.",
+        "source": "https://www.nps.gov/linc/learn/historyculture/gettysburgaddress.htm",
+        "note": false
+      }
+    },
+    {
+      "id": "flagday",
+      "date": "06-14",
+      "name": "Flag Day",
+      "card": {
+        "series": "calendar",
+        "by": "Continental Congress",
+        "work": "Flag Act · June 14, 1777",
+        "text": "thirteen stars, white in a blue field, representing a new constellation.",
+        "focus": "The design",
+        "context": "The resolution specified thirteen alternating red and white stripes and a blue field for the stars.",
+        "closer": "The word Congress chose for the union was “constellation.”",
+        "source": "https://unwritten-record.blogs.archives.gov/2022/06/13/celebrating-flag-day/",
+        "note": false
+      }
+    },
+    {
+      "id": "juneteenth",
+      "date": "06-19",
+      "name": "Juneteenth",
+      "card": {
+        "series": "calendar",
+        "by": "General Order No. 3",
+        "work": "Texas · June 19, 1865",
+        "text": "all slaves are free.",
+        "focus": "Two pages",
+        "context": "The order announcing freedom in Texas starts on one page of a handwritten volume and continues on the next.",
+        "closer": "Two and a half years had passed since the Emancipation Proclamation.",
+        "source": "https://www.archives.gov/news/articles/juneteenth-original-document",
+        "note": false
+      }
+    },
+    {
+      "id": "fathers-2027",
+      "date": "2027-06-20",
+      "name": "Father's Day",
+      "card": {
+        "series": "calendar",
+        "by": "Proverbs 4:1",
+        "work": "King James Version",
+        "text": "Hear, ye children, the instruction of a father, and attend to know understanding.",
+        "focus": "The lesson",
+        "context": "Think of something you can do without looking down at your hands. Who stood beside you the first time you tried it?",
+        "closer": "For the fathers who stayed to show us again.",
+        "source": "https://www.gutenberg.org/ebooks/10",
+        "note": false
+      }
+    },
+    {
+      "id": "july4",
+      "date": "07-04",
+      "name": "Independence Day",
+      "card": {
+        "series": "calendar",
+        "by": "Declaration of Independence",
+        "work": "July 4, 1776",
+        "text": "we mutually pledge to each other our Lives, our Fortunes and our sacred Honor.",
+        "focus": "The last sentence",
+        "context": "At the end of the Declaration, the signers make a promise. Look closely at who receives it.",
+        "closer": "“To each other.”",
+        "source": "https://www.archives.gov/founding-docs/declaration-transcript",
+        "note": false
+      }
+    },
+    {
+      "id": "apollo11",
+      "date": "07-20",
+      "name": "Apollo 11 Moon landing (1969)",
+      "feature": "saturnv"
+    },
+    {
+      "id": "labor-2027",
+      "date": "2027-09-06",
+      "name": "Labor Day",
+      "feature": "masterhands"
+    },
+    {
+      "id": "patriot",
+      "date": "09-11",
+      "name": "Patriot Day",
+      "card": {
+        "series": "calendar",
+        "by": "National September 11 Memorial",
+        "work": "New York",
+        "text": "Who should be next to whom?",
+        "focus": "The names",
+        "context": "The memorial’s designers considered where people were when they died. Families could also ask to have particular names placed together.",
+        "closer": "The memorial calls these “meaningful adjacencies.”",
+        "source": "https://www.911memorial.org/connect/blog/meaning-behind-arrangement-911-memorial-names",
+        "note": true
+      }
+    },
+    {
+      "id": "rice",
+      "date": "09-12",
+      "name": "JFK's Moon speech at Rice (1962)",
+      "card": {
+        "series": "calendar",
+        "by": "John F. Kennedy",
+        "work": "Rice University · September 12, 1962",
+        "text": "Because that goal will serve to organize and measure the best of our energies and skills.",
+        "focus": "Houston, Texas",
+        "context": "Kennedy gave the country a destination and a deadline in the same sentence.",
+        "closer": "“We choose to go to the Moon in this decade”",
+        "source": "https://ntrs.nasa.gov/citations/19940010921",
+        "note": false
+      }
+    },
+    {
+      "id": "longcount",
+      "date": "09-22",
+      "name": "The Long Count (1927)",
+      "feature": "longcount"
+    },
+    {
+      "id": "sputnik",
+      "date": "10-04",
+      "name": "Sputnik launches (1957)",
+      "card": {
+        "series": "calendar",
+        "by": "Sputnik",
+        "work": "October 4, 1957",
+        "text": "A radio beacon that circled Earth",
+        "focus": "96 minutes",
+        "context": "Sputnik sent a regular beep as it traveled around Earth. One lap took an hour and 36 minutes.",
+        "closer": "You could hear the space age on a radio.",
+        "source": "https://www.nasa.gov/history/sputnik/sputorig.html",
+        "note": true
+      }
+    },
+    {
+      "id": "yeager",
+      "date": "10-14",
+      "name": "Chuck Yeager breaks the sound barrier (1947)",
+      "card": {
+        "series": "calendar",
+        "by": "Chuck Yeager",
+        "work": "Bell X-1 · October 14, 1947",
+        "text": "Mach 1.06",
+        "focus": "43,000 feet",
+        "context": "That was Yeager’s altitude when he took the Bell X-1 through the sound barrier.",
+        "closer": "For the first time, a pilot had flown faster than sound.",
+        "source": "https://www.nasa.gov/aeronautics/first-generation-x-1/",
+        "note": true
+      }
+    },
+    {
+      "id": "veterans",
+      "date": "11-11",
+      "name": "Veterans Day",
+      "card": {
+        "series": "calendar",
+        "by": "Armistice",
+        "work": "November 11, 1918",
+        "text": "The eleventh hour",
+        "focus": "November 11",
+        "context": "The armistice took effect at the eleventh hour of the eleventh day of the eleventh month.",
+        "closer": "On Veterans Day, we thank everyone who served.",
+        "source": "https://department.va.gov/veterans-day/history-of-veterans-day/",
+        "note": true
+      }
+    },
+    {
+      "id": "thanksgiving-2027",
+      "date": "2027-11-25",
+      "name": "Thanksgiving",
+      "card": {
+        "series": "calendar",
+        "by": "Abraham Lincoln",
+        "work": "Thanksgiving proclamation · October 3, 1863",
+        "text": "The year that is drawing toward its close has been filled with the blessings of fruitful fields and healthful skies.",
+        "focus": "October 1863",
+        "context": "In the middle of the Civil War, Lincoln asked Americans to set aside the last Thursday of November for thanksgiving.",
+        "closer": "He began with the fields and the sky.",
+        "source": "https://obamawhitehouse.archives.gov/sites/default/files/docs/transcript_for_abraham_lincoln_thanksgiving_proclamation_1863.pdf",
+        "note": false
+      }
+    },
+    {
+      "id": "pearlharbor",
+      "date": "12-07",
+      "name": "Pearl Harbor Remembrance Day",
+      "card": {
+        "series": "calendar",
+        "by": "USS Arizona Memorial",
+        "work": "Pearl Harbor · December 7, 1941",
+        "text": "A room for the names",
+        "focus": "The shrine",
+        "context": "A memorial spans the sunken USS Arizona. In its shrine room, the names of the men lost aboard the ship are engraved on the wall.",
+        "closer": "Today we remember them.",
+        "source": "https://www.nps.gov/valr/learn/historyculture/uss-arizona.htm",
+        "note": true
+      }
+    }
   ]
 }

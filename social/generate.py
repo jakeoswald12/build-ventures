@@ -1,191 +1,194 @@
-"""Daily batch: nine post options for one day (3 hype reels, 3 quote carousels, 3 builder features).
-
-Usage: python social/generate.py 2026-12-16 [--history history.json] [--only reel-2]
-Writes social/out/<day>/batch.json plus media. Rotation avoids repeating what was offered
-recently (history = {"offered": {id: "YYYY-MM-DD"}} from the review desk). On an event day,
-at least one option is about the event.
-"""
-import argparse, datetime as dt, json, pathlib, random, sys
+"""Generate nine desk options, or replace exactly one slot with --only."""
+import argparse
+import datetime as dt
+import json
+import math
+import pathlib
+import random
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "engine"))
-from html_render import Renderer, CACHE  # noqa: E402
-import carousel as C  # noqa: E402
-import reel as R  # noqa: E402
+from html_render import Renderer, CACHE
+import carousel as C
+import reel as R
 
-DATA = ROOT / "data"
-LINES = json.load(open(DATA / "lines.json"))
-FEATURES = {f["id"]: f for f in json.load(open(DATA / "features.json"))["features"]}
-EVENTS = json.load(open(DATA / "calendar.json"))["events"]
-SONGS = json.load(open(DATA / "songs.json"))
-STILLS = {s["id"]: s for s in json.load(open(DATA / "stills.json"))}
-HAVE = {sid for sid in STILLS if (CACHE / "stills" / f"{sid}.jpg").exists()}
-CLIPS = R.LIB
-TAGS = "#buildventures #itstimetobuild #builders"
 
-# quote image tags -> stills
-TAGMAP = {"launch": ["launch"], "hardtech": ["engine", "hardtech"], "space": ["space"], "apollo": ["apollo"], "earth": ["earth"],
-          "wright": ["wright"], "frontier": ["frontier"], "craft": ["craft"], "industry": ["industry"], "construction": ["construction"], "fight": ["fight"]}
+def load(name):
+    return json.loads((ROOT / "data" / f"{name}.json").read_text())
 
-def sentence(t):
-    t = t.replace("*", "").replace("\n", " ").replace("…", "").strip()
-    t = " ".join(t.split()).lower()
-    return t[:1].upper() + t[1:]
 
-def still_path(sid): return str(CACHE / "stills" / f"{sid}.jpg")
+LINES = load("lines")
+EVENTS = load("calendar")["events"]
+SONGS = load("songs")
+STILLS = {s["id"]: s for s in load("stills")}
+HAVE = {sid for sid in STILLS if (CACHE / "stills" / (sid + ".jpg")).is_file()}
+CLIPS = {cid for cid in R.BYID if R.clip_path(cid).is_file()}
+FEATURES = {f["id"]: f for f in load("features")["features"]}
+BANKS = {"feature": list(FEATURES.values()), "hook": LINES["reel_hooks"], "quote": LINES["quotes"]}
+SOURCES = {f"{key}:{x['id']}": x for key, bank in BANKS.items() for x in bank}
+
 
 def events_on(day):
-    md = day.strftime("%m-%d"); full = day.isoformat()
-    return [e for e in EVENTS if e["date"] in (md, full)]
+    return [e for e in EVENTS if e["date"] in (day.strftime("%m-%d"), day.isoformat())]
 
-def rotate(items, key, history, rng, k):
-    """Least-recently-offered first, ties broken by the day's seed."""
-    off = history.get("offered", {})
-    items = list(items); rng.shuffle(items)
-    items.sort(key=lambda x: off.get(f"{key}:{x['id']}", "0000"))
-    return items[:k]
 
-def pick_still(tag, rng, avoid):
-    want = TAGMAP.get(tag, [tag])
-    pool = [s for s in STILLS.values() if s["id"] in HAVE and set(want) & set(s["tags"]) and s["id"] not in avoid]
-    if not pool: pool = [s for s in STILLS.values() if s["id"] in HAVE and s["id"] not in avoid]
-    pool.sort(key=lambda s: ("hero" not in s["tags"], rng.random()))
-    s = pool[0] if rng.random() < 0.6 else rng.choice(pool)
-    avoid.add(s["id"]); return s
+def photos(item):
+    return {page["img"] for page in item.get("pages", []) if page.get("img")} | (
+        {item["cover"]} if item.get("cover") else set())
 
-# ---------------- reels ----------------
-PALETTES = [
-    ["frontier", "industry", "craft", "space", "fight", "construction"],
-    ["space", "industry", "craft", "space", "construction"],
-    ["frontier", "fight", "construction", "craft", "industry"],
-    ["frontier", "frontier", "craft", "space"],
-]
 
-def emph_end(line):
-    """End-card line: outline the last word, the way the site titles end (IT'S TIME TO *BUILD.*)."""
-    if "*" in line: return line
-    words = line.split(" ")
-    return " ".join(words[:-1] + ["*" + words[-1] + "*"]) if len(words) > 1 else line
+def calendar_card(event, feature):
+    if not feature:
+        return event["card"]
+    return dict(note=True, series=feature["series"], text=feature["title"], by=feature["label"],
+                work=event["name"], focus="From the archive", context=feature["pages"][0]["text"],
+                closer=feature["closer"], source=feature["sources"][0])
 
-def reel_script(hook, song, rng):
-    bpm = song["bpm"]; unit = 2 if bpm > 138 else 1   # fast songs: cut on every other beat
-    pal = rng.choice(PALETTES); used = set()
-    def clip(theme=None, hero=False):
-        pool = [c for c in CLIPS if (theme is None or c["theme"] == theme) and c["id"] not in used and (c["hero"] or not hero)]
-        if not pool: pool = [c for c in CLIPS if c["id"] not in used]
-        c = rng.choice(pool); used.add(c["id"]); return c["id"]
-    ground = lambda: rng.choice(["white", "white", "ink"])
-    segs = [{"clip": None, "beats": 2 * unit, "ground": rng.choice(["white", "ink"]), "text": hook["a"], "size": 200}]
-    for _ in range(3):
-        segs.append({"clip": clip(rng.choice(pal)), "beats": 2 * unit, "ground": ground()})
-    segs.append({"clip": "flash"})
-    tiles = [still_path(x) for x in rng.sample(sorted(HAVE), min(10, len(HAVE)))]
-    segs.append({"clip": "wall", "beats": 4 * unit, "ground": "white", "tiles": tiles, "text": rng.choice(LINES["formulas"]), "size": 150})
-    for _ in range(rng.choice([4, 5, 6])):
-        segs.append({"clip": clip(rng.choice(pal)), "beats": 1 * unit, "ground": ground()})
-    segs.append({"clip": "flash"})
-    payoff_theme = "space" if "space" in pal and rng.random() < 0.5 else rng.choice(pal)
-    segs.append({"clip": clip(payoff_theme, hero=True), "beats": 4 * unit, "mode": "bleed", "text": hook["b"], "size": 210, "pos": "center"})
-    return {"bpm": bpm, "segments": segs, "endcard": {"line": emph_end(hook["end"]), "beats": 4 * unit}}
 
-# ---------------- main ----------------
-def build(day, history, outdir, only=None, seed=None):
-    rng = random.Random(seed or day.isoformat())
-    evs = events_on(day)
-    posts = []
-    out = outdir / day.isoformat(); out.mkdir(parents=True, exist_ok=True)
+def script(hook, bpm, paper):
+    segments = []
+    for step, (line, shots) in enumerate(zip(hook["lines"], [[0], [1, 2], [3]]), 1):
+        seconds = max(2.2, len(line.split()) / 3.3)
+        beats = math.ceil(seconds * bpm / 60)
+        for n, shot in enumerate(shots):
+            hold = beats if len(shots) == 1 else (beats // 2 if n == 0 else beats - beats // 2)
+            segments.append(dict(clip=hook["shots"][shot], text=line, step=step, beats=hold))
+    return dict(bpm=bpm, segments=segments, label=hook["label"], paper=paper)
 
-    def new(pid, fmt, title, caption, song, why, event=None, source=None):
-        p = dict(id=pid, format=fmt, title=title, caption=caption, song={"title": song["title"], "artist": song["artist"]},
-                 cue=song["cue"], why=why, event=event, source=source, day=day.isoformat(), media=[], version=1)
-        (out / pid).mkdir(exist_ok=True); posts.append(p); return p
 
-    reel_songs = rotate([dict(s, id=s["title"]) for s in SONGS["reel"]], "song", history, rng, 3)
-    car_songs = rotate([dict(s, id=s["title"]) for s in SONGS["carousel"]], "csong", history, rng, 6)
+def plan(day, history, rng, old=None, only=None):
+    offered = history.get("offered", {})
+    upcoming = {e["feature"] for offset in range(1, 8) for e in events_on(day + dt.timedelta(days=offset))
+                if "feature" in e}
+    blocked, tracks, series, images, shots = set(), set(), set(), set(), set()
+    chosen = {key: [] for key in BANKS}
 
-    # ---- choose content ----
-    hooks = rotate(LINES["reel_hooks"], "hook", history, rng, 3)
-    for e in evs:  # an event line becomes one reel's hook
-        if e.get("line") and not any(h.get("event") for h in hooks):
-            a, b = e["line"]
-            hooks[-1] = {"id": "ev-" + e["id"], "a": a.upper().replace("\n", " "), "b": b, "end": "IT'S TIME TO BUILD.",
-                         "caption": f"{a} {b}".replace("*", "").replace("\n", " ") + "\n\n" + e["name"] + ".", "event": e["name"], "tags": e.get("tags", "")}
-    quotes = []
-    for e in evs:
-        if e.get("quote"):
-            q = dict(e["quote"], id="ev-" + e["id"], caption=e.get("caption", e["name"]), event=e["name"], tags=e.get("tags", ""))
-            quotes.append(q)
-        elif e.get("line") and not e.get("feature"):
-            a, b = e["line"]
-            quotes.append({"id": "ev-" + e["id"], "s1": a, "s2": b, "closer": "It's time to\n*build.*", "img1": "frontier", "img2": "space",
-                           "caption": f"{a} {b}".replace("*", "").replace("\n", " "), "event": e["name"], "tags": e.get("tags", "")})
-    quotes = quotes[:1] + rotate([q for q in LINES["quotes"]], "quote", history, rng, 3 - len(quotes[:1]))
-    ok = lambda f: f["cover"] in HAVE and all(pg["img"] in HAVE for pg in f["pages"])
-    feats = [FEATURES[e["feature"]] | {"event": e["name"]} for e in evs if e.get("feature") and ok(FEATURES[e["feature"]])][:2]
-    feats += rotate([f for f in FEATURES.values() if ok(f) and f["id"] not in {x["id"] for x in feats}], "feature", history, rng, 3 - len(feats))
+    def reserve(item):
+        series.add(item["series"])
+        images.update(photos(item))
+        shots.update(item.get("shots", []))
 
-    with Renderer() as r:
-        # ---- reels ----
-        for i, (h, song) in enumerate(zip(hooks, reel_songs), 1):
-            pid = f"reel-{i}"
-            if only and only != pid: continue
-            s = reel_script(h, song, rng)
-            p = new(pid, "reel", sentence(h["a"] + " " + h["b"]),
-                    h["caption"] + "\n\n" + (h.get("tags", "") + " " + TAGS).strip(), song,
-                    f"Hook '{h['id']}', cut to ~{song['bpm']} BPM.", event=h.get("event"), source="hook:" + h["id"])
-            p["cue"] = song["cue"] + f" Cuts land on a ~{song['bpm']} BPM grid."
-            _, dur = R.render(s, str(out / pid / "reel.mp4"), r)
-            p["media"] = ["reel.mp4"]; p["duration"] = round(dur, 1); p["script"] = s
-            p["credits"] = sorted({R.BYID[sg["clip"]]["credit"] for sg in s["segments"] if sg.get("clip") in R.BYID})
-
-        # ---- quotes ----
-        for i, (q, song) in enumerate(zip(quotes, car_songs[:3]), 1):
-            pid = f"quote-{i}"
-            if only and only != pid: continue
-            p = new(pid, "quote", sentence(q["s1"]), q["caption"] + "\n\n" + (q.get("tags", "") + " " + TAGS).strip(),
-                    song, "Event post." if q.get("event") else f"Quote '{q['id']}'.", event=q.get("event"), source="quote:" + q["id"])
-            avoid = set(); d = out / pid
-            st1 = pick_still(q["img1"], rng, avoid); st2 = pick_still(q["img2"], rng, avoid)
-            tiles = [still_path(pick_still(t, rng, avoid)["id"]) for t in (q["img1"], q["img2"], "space", "craft", "frontier")]
-            if rng.random() < 0.5:   # type slide first, photo second, or the other way round
-                C.quote_type(r, str(d / "1.jpg"), q["s1"], 1, 3, tiles=tiles, sub=q.get("sub"), dark=rng.random() < 0.3)
-                C.quote_photo(r, str(d / "2.jpg"), still_path(st2["id"]), q["s2"], 2, 3, pos=st2["pos"])
+    if old:
+        for post in old["posts"]:
+            source = post.get("source")
+            blocked.add(source)
+            tracks.add(post["song"]["title"])
+            if post["id"] != only and source in SOURCES:
+                reserve(SOURCES[source])
+    else:
+        for event in events_on(day):
+            item = FEATURES.get(event.get("feature"))
+            if item and photos(item) <= HAVE:
+                key = "feature"
             else:
-                C.quote_photo(r, str(d / "1.jpg"), still_path(st1["id"]), q["s1"], 1, 3, pos=st1["pos"])
-                C.quote_type(r, str(d / "2.jpg"), q["s2"], 2, 3, tiles=tiles[:4], sub=q.get("sub"), dark=rng.random() < 0.3)
-            C.closer(r, str(d / "3.jpg"), q["closer"], 3, 3)
-            p["media"] = ["1.jpg", "2.jpg", "3.jpg"]; p["credits"] = sorted({st1["credit"], st2["credit"]})
+                key, item = "quote", calendar_card(event, item) | {"id": "ev-" + event["id"]}
+            chosen[key].append(item | {"event": event["name"]})
+            blocked.add(f"{key}:{item['id']}")
+            reserve(item)
 
-        # ---- features ----
-        for i, (f, song) in enumerate(zip(feats, car_songs[3:]), 1):
-            pid = f"feature-{i}"
-            if only and only != pid: continue
-            p = new(pid, "feature", f["title"].replace("*", ""), f["caption"] + "\n\n" + (f.get("tags", "") + " " + TAGS).strip(), song,
-                    "Event feature." if f.get("event") else f"Builder feature '{f['id']}'.", event=f.get("event"), source="feature:" + f["id"])
-            d = out / pid; cov = STILLS[f["cover"]]; n = len(f["pages"]) + 2
-            C.feature_cover(r, str(d / "1.jpg"), still_path(cov["id"]), emph_end(f["title"]), n, pos=cov["pos"], size=f.get("cover_size", 130))
-            creds = {cov["credit"]}
-            for j, pg in enumerate(f["pages"], 2):
-                st = STILLS[pg["img"]]; creds.add(st["credit"])
-                C.feature_page(r, str(d / f"{j}.jpg"), still_path(st["id"]), pg["text"], j, n, pos=st["pos"], caption=pg.get("caption", st["caption"]))
-            C.feature_closer(r, str(d / f"{n}.jpg"), f["closer"], n)
-            p["media"] = [f"{j}.jpg" for j in range(1, n + 1)]; p["credits"] = sorted(creds)
+    for key, bank in BANKS.items():
+        fmt = "reel" if key == "hook" else key
+        if only and not only.startswith(fmt + "-"):
+            continue
+        pool = [x for x in bank if f"{key}:{x['id']}" not in blocked
+                and photos(x) <= HAVE and set(x.get("shots", [])) <= CLIPS]
+        rng.shuffle(pool)
+        while len(chosen[key]) < (1 if only else 3):
+            if not pool:
+                raise RuntimeError(f"Insufficient complete {fmt} stories in the media cache")
+            themes = {R.BYID[c]["theme"] for c in shots}
 
-    batch = {"day": day.isoformat(), "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-             "events": [e["name"] for e in evs], "posts": posts}
-    if only:  # merge a single re-cut into the existing batch
-        old = json.load(open(out / "batch.json"))
-        for k, p in enumerate(old["posts"]):
-            if p["id"] == only:
-                posts[0]["version"] = p.get("version", 1) + 1; old["posts"][k] = posts[0]
-        batch = old
-    json.dump(batch, open(out / "batch.json", "w"), indent=1)
+            def rank(x):
+                frames = set(x.get("shots", []))
+                return (bool(frames & shots), bool(photos(x) & images),
+                        key == "feature" and x["id"] in upcoming,
+                        any(R.BYID[c]["theme"] in themes for c in frames),
+                        x["series"] in {s["series"] for s in chosen[key]},
+                        offered.get(f"{key}:{x['id']}", ""), x["series"] in series,
+                        max((offered.get("shot:" + c, "") for c in frames), default=""))
+
+            pick = min(pool, key=rank)
+            chosen[key].append(pick)
+            reserve(pick)
+            pool.remove(pick)
+
+    for key, fmt in (("hook", "reel"), ("quote", "quote"), ("feature", "feature")):
+        playlist, prefix = ("reel", "song:") if fmt == "reel" else ("carousel", "csong:")
+        songs = [s for s in SONGS[playlist] if s["title"] not in tracks]
+        rng.shuffle(songs)
+        songs.sort(key=lambda s: offered.get(prefix + s["title"], ""))
+        for i, item in enumerate(chosen[key], 1):
+            song = songs[i-1]
+            tracks.add(song["title"])
+            yield only or f"{fmt}-{i}", fmt, f"{key}:{item['id']}", item, song
+
+
+def build(day, history, outdir, only=None, seed=None):
+    out = outdir / day.isoformat()
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / "batch.json"
+    old = json.loads(path.read_text()) if only else None
+    slots = {p["id"]: p for p in old["posts"]} if old else {}
+    if only and only not in slots:
+        raise ValueError(f"Unknown re-cut {only}")
+    options = list(plan(day, history, random.Random(seed or day.isoformat()), old, only))
+    with Renderer() as r:
+        for pid, fmt, source, item, song in options:
+            d = out / pid
+            d.mkdir(exist_ok=True)
+            version = slots.get(pid, {}).get("version", 0) + 1
+            dark = (int(pid[-1]) + version) % 2 == 0
+            notes = {}
+            if fmt == "reel":
+                title = item["lines"][0]
+                caption = item["caption"]
+                cut = script(item, song["bpm"], not dark)
+                duration = R.render(cut, d / "reel.mp4", r)
+                notes = dict(script=cut, duration=round(duration, 1))
+                media = ["reel.mp4"]
+                credits = {R.BYID[c]["credit"] for c in item["shots"]}
+                caption += "\n\nFilm: " + "; ".join(sorted(credits))
+                why = item["label"]
+            elif fmt == "quote":
+                C.quote(r, d, item, dark)
+                title = item["text"]
+                line = title if item.get("note") else f"“{title}”"
+                caption = f"{line}\n{item['by']} · {item['work']}\n\n{item['context']}\n\n{item['closer']}"
+                credits = set()
+                why = f"{item['by']}, {item['work']}. Source: {item['source']}"
+                media = ["1.jpg", "2.jpg", "3.jpg"]
+            else:
+                C.feature(r, d, item, STILLS)
+                title, caption = item["title"], item["caption"]
+                credits = {STILLS[sid]["credit"] for sid in photos(item)}
+                why = "Sources: " + " · ".join(item["sources"])
+                media = [f"{j}.jpg" for j in range(1, 6)]
+            slots[pid] = dict(id=pid, format=fmt, title=title.replace("*", "").replace("\n", " "),
+                              caption=caption.replace("*", "") + "\n\n#buildventures", day=day.isoformat(),
+                              song={"title": song["title"], "artist": song["artist"]}, cue=song["cue"],
+                              source=source, why=why, event=item.get("event"), credits=sorted(credits),
+                              media=media, version=version, **notes)
+    if len(slots) != 9:
+        raise RuntimeError("Incomplete batch")
+    batch = old or dict(day=day.isoformat(), events=[e["name"] for e in events_on(day)],
+                        generated=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
+    batch["posts"] = list(slots.values())
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(batch, indent=1))
+    tmp.replace(path)
     return batch
+
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("day"); ap.add_argument("--history"); ap.add_argument("--only"); ap.add_argument("--seed")
-    a = ap.parse_args()
-    hist = json.load(open(a.history)) if a.history else {}
-    b = build(dt.date.fromisoformat(a.day), hist, ROOT / "out", a.only, a.seed or (a.day + (a.only or '') + dt.datetime.now().isoformat() if a.only else None))
-    print(json.dumps({"day": b["day"], "events": b["events"], "posts": [p["id"] + ": " + p["title"] for p in b["posts"]]}, indent=1))
+    ap.add_argument("day")
+    ap.add_argument("--history")
+    ap.add_argument("--only")
+    ap.add_argument("--seed")
+    args = ap.parse_args()
+    hist = json.loads(pathlib.Path(args.history).read_text()) if args.history else {}
+    seed = args.seed or (dt.datetime.now().isoformat() if args.only else None)
+    b = build(dt.date.fromisoformat(args.day), hist, ROOT / "out", args.only, seed)
+    print(json.dumps({"day": b["day"], "events": b["events"],
+                      "posts": [p["id"] + ": " + p["title"] for p in b["posts"]]}, indent=1))
