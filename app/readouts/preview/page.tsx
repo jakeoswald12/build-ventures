@@ -7,6 +7,7 @@ import {
   RECIPIENTS,
   getRecipient,
   latestWeek,
+  localPilot,
   readoutHref,
 } from "@/lib/readouts/registry";
 
@@ -27,6 +28,7 @@ export default async function PilotHub({
 }: {
   searchParams: Promise<{ r?: string }>;
 }) {
+  if (!localPilot()) notFound();
   const staff = getRecipient((await searchParams).r);
   if (staff?.role !== "staff") notFound();
   const p = PROJECTS[0];

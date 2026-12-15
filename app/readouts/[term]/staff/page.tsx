@@ -7,6 +7,7 @@ import {
   getRecipient,
   getSchool,
   latestWeek,
+  localPilot,
   progress,
   readoutHref,
   statusLabel,
@@ -60,9 +61,11 @@ export default async function StaffPage({ params, searchParams }: Props) {
             <b>{projects[0].termLabel}</b>
           </span>
           <span>Latest week per project, including drafts</span>
-          <Link href={`/readouts/preview?r=${viewer.token}`}>
-            Preview pilot views and emails
-          </Link>
+          {localPilot() && (
+            <Link href={`/readouts/preview?r=${viewer.token}`}>
+              Preview pilot views and emails
+            </Link>
+          )}
         </div>
       </header>
 

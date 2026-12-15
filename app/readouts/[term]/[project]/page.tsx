@@ -25,6 +25,7 @@ export default async function ReadoutPage({ params, searchParams }: Props) {
   const p = getProject(term, project);
   if (!p) notFound();
   const viewer = getRecipient(r);
+  if (r !== undefined && !viewer) notFound();
   const staff = viewer?.role === "staff";
   const weeks = publishedWeeks(p, staff);
   const week =
