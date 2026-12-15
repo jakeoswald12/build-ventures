@@ -13,17 +13,10 @@ DATA = ROOT / "data"
 UA = {"User-Agent": "build-ventures-social/1.0 (+https://build-ventures.com)"}
 
 FONTS = {  # Google Fonts (OFL)
-    "Anton-Regular.ttf": "ofl/anton/Anton-Regular.ttf",
-    "UnifrakturMaguntia-Book.ttf": "ofl/unifrakturmaguntia/UnifrakturMaguntia-Book.ttf",
-    "InstrumentSerif-Regular.ttf": "ofl/instrumentserif/InstrumentSerif-Regular.ttf",
-    "InstrumentSerif-Italic.ttf": "ofl/instrumentserif/InstrumentSerif-Italic.ttf",
-    "Fraunces.ttf": "ofl/fraunces/Fraunces%5BSOFT,WONK,opsz,wght%5D.ttf",
-    "Inter.ttf": "ofl/inter/Inter%5Bopsz,wght%5D.ttf",
-    "Oswald.ttf": "ofl/oswald/Oswald%5Bwght%5D.ttf",
     "Archivo.ttf": "ofl/archivo/Archivo%5Bwdth,wght%5D.ttf",  # the site's label/body face
 }
 
-def fetch(url, out, tries=4):
+def fetch(url, out, tries=3):
     out = pathlib.Path(out)
     if out.exists() and out.stat().st_size > 0:
         return out
@@ -38,7 +31,8 @@ def fetch(url, out, tries=4):
             os.replace(str(out) + ".part", out)
             return out
         except Exception as e:
-            print(f"  retry {i+1} {url}: {e}", file=sys.stderr); time.sleep(5 * (i + 1))
+            print(f"  retry {i+1} {url}: {e}", file=sys.stderr)
+            if i + 1 < tries: time.sleep(2 ** i)
     print(f"  SKIP (could not download) {url}", file=sys.stderr)
     return None
 
@@ -52,6 +46,7 @@ def extract_clip(c):
     out.parent.mkdir(parents=True, exist_ok=True)
     if not src_path(c["url"]).exists():
         return
+    tmp = out.with_suffix(".part.mp4")
     vf = []
     if c.get("crop") == "edge":
         vf.append("crop=iw*0.86:ih*0.86:iw*0.02:ih*0.02")  # trims a corner logo bug
@@ -59,7 +54,8 @@ def extract_clip(c):
         vf.append("crop=" + c["crop"])
     vf.append("scale='min(1920,iw)':-2")
     subprocess.run(["ffmpeg", "-v", "error", "-ss", str(c["start"]), "-i", str(src_path(c["url"])), "-t", str(round(c["end"] - c["start"], 2)),
-                    "-an", "-vf", ",".join(vf), "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-y", str(out)], check=True)
+                    "-an", "-vf", ",".join(vf), "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-y", str(tmp)], check=True)
+    tmp.replace(out)
 
 def film_still(s, clips):
     out = CACHE / "stills" / f"{s['id']}.jpg"
@@ -84,6 +80,16 @@ def main():
         fetch("https://raw.githubusercontent.com/google/fonts/main/" + path, CACHE / "fonts" / name)
     clips = json.load(open(DATA / "clips.json")); byid = {c["id"]: c for c in clips}
     stills = json.load(open(DATA / "stills.json"))
+    # Discard empty clips and interrupted JPEG downloads before planning repairs.
+    for folder, suffix in (("clips","mp4"), ("stills","jpg")):
+        directory = CACHE / folder
+        directory.mkdir(parents=True, exist_ok=True)
+        for path in directory.glob("*." + suffix):
+            with path.open("rb") as stream:
+                stream.seek(max(0, path.stat().st_size - 65536))
+                tail = stream.read()
+            if (suffix == "jpg" and not tail.endswith(b"\xff\xd9")) or (suffix == "mp4" and not tail):
+                path.unlink()
     # Only download a source film if something still has to be cut from it: once the clips
     # and stills are cached, a run never touches the archives at all.
     need = {c["url"] for c in clips if not (CACHE / "clips" / f"{c['id']}.mp4").exists()}
