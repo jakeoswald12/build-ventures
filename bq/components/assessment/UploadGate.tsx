@@ -34,7 +34,8 @@ export function UploadGate({ children }: { children: ReactNode }) {
             <div className="border border-ink px-4 py-3 text-center text-sm text-ink">
               <p>
                 {failedJobs.length} video upload{failedJobs.length > 1 ? "s" : ""} couldn&rsquo;t
-                complete. Don&rsquo;t worry &mdash; your responses were recorded.
+                complete. Keep this tab open and retry before requesting results.
+                We need all 12 answers to prepare your profile.
               </p>
               <button
                 type="button"

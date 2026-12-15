@@ -132,6 +132,12 @@ export function IntelligenceRadarSlide({
 
       {/* Footer */}
       <div className="shrink-0">
+        {hideCorpus && (
+          <p className="mx-auto w-full max-w-3xl text-sm text-body">
+            The chart scales to your highest point, not a percentile.
+            Missing categories are estimated from neighboring points.
+          </p>
+        )}
         {/* Category description (tap/hover reveal) */}
         <div
           className="w-full max-w-3xl mx-auto min-h-8 flex items-center justify-start"

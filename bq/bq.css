@@ -131,6 +131,9 @@ html.readout-dark {
 .bq [class*="rounded-full"]:not(a, button) {
   border-radius: 9999px !important;
 }
+.bq button.bg-ink.text-paper {
+  color: var(--bq-paper);
+}
 
 /* Charts draw with SVG colour attributes in the original Swiss Ink hexes.
    CSS beats presentation attributes, so each hex is pointed at the theme here

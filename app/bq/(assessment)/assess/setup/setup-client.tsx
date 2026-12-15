@@ -128,6 +128,7 @@ export function SetupClient() {
 
       setCameraStatus(hasVideo ? "granted" : "denied");
       setMicStatus(hasAudio ? "granted" : "denied");
+      if (hasVideo && hasAudio) runProbe();
     } catch (err) {
       const status = resolveDeviceError(err);
       setCameraStatus(status);
@@ -206,27 +207,30 @@ export function SetupClient() {
               <span className="text-ink" aria-hidden="true">
                 &mdash;
               </span>
-              The assessment takes about 20&nbsp;minutes
+              This preview isn&rsquo;t recorded. Practice is.
             </li>
             <li className="flex items-start gap-3 py-2.5">
               <span className="text-ink" aria-hidden="true">
                 &mdash;
               </span>
-              Your responses are recorded via webcam
+              If you consent after practice, your three unscored clips
+              will upload. If you decline, they&rsquo;re discarded.
             </li>
             <li className="flex items-start gap-3 py-2.5">
               <span className="text-ink" aria-hidden="true">
                 &mdash;
               </span>
-              You cannot retake individual sections
+              You can&rsquo;t redo an answer once you submit it.
             </li>
           </ul>
 
           {/* Denied state — retry button */}
-          {(cameraStatus === "denied" || micStatus === "denied") && (
+          {(cameraStatus === "denied" || micStatus === "denied" ||
+            cameraStatus === "error" || micStatus === "error") && (
             <p className="text-sm text-text-secondary">
-              Please allow camera and microphone access in your browser settings,
-              then{" "}
+              {cameraStatus === "error" || micStatus === "error"
+                ? "Check that your camera and microphone are connected and close any other apps using them, then "
+                : "Allow camera and microphone access in your browser settings, then "}
               <button
                 type="button"
                 onClick={retryPermissions}
@@ -246,7 +250,7 @@ export function SetupClient() {
             disabled={!isReady}
             onClick={handleStart}
           >
-            I&rsquo;m Ready
+            Start practice
           </Button>
 
           {DevSkipButton && (
@@ -312,4 +316,3 @@ function ConnectionWarning({ tier }: { tier: SpeedTier }) {
     </div>
   );
 }
-

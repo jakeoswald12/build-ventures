@@ -61,8 +61,8 @@ export function PersonalityRadarSlide({ data }: PersonalityRadarSlideProps) {
           transition={{ duration: 0.5, delay: 0.15 }}
           className="mt-2 text-sm text-muted"
         >
-          Based on peer-reviewed research on traits correlated with
-          entrepreneurial success
+          These scores summarize how you rated yourself on the questionnaire.
+          They aren&rsquo;t percentiles or predictions of success.
         </motion.p>
       </div>
 

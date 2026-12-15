@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
-export const alt = "Builder's Quotient — a psychometric assessment from Build Ventures";
+export const alt = "Builder's Quotient — four business decisions from Build Ventures";
 export const contentType = "image/png";
 
 const PAPER = "#ffffff";
@@ -59,8 +59,7 @@ export default async function OGImage() {
             fontSize: 28,
           }}
         >
-          A psychometric assessment of practical intelligence, creative reasoning, and
-          entrepreneurial topology.
+          Talk through four business decisions on camera. Compare your reasoning with founders.
         </div>
       </div>
     ),

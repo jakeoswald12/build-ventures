@@ -153,5 +153,5 @@ export function NarrativeSheet({
 export function IntelligenceNarrativeSlide({
   data,
 }: IntelligenceNarrativeSlideProps) {
-  return <NarrativeSheet label="Your Intelligence Profile" narrative={data.narrative} />;
+  return <NarrativeSheet label="Your reasoning in these scenarios" narrative={data.narrative} />;
 }

@@ -40,15 +40,15 @@ export function DisclaimerSlide() {
           className="mt-8 grid gap-5 border-t border-ink pt-6 text-[clamp(16px,1.4vw,18px)] leading-[1.55] text-body md:mt-12 md:grid-cols-2 md:gap-8"
         >
           <p>
-            Your Builder Profile captures how you reason, communicate, and
-            approach problems{" "}<em className="not-italic font-semibold text-ink">right now</em>. It measures where you are
-            today&mdash;not your ceiling.
+            This profile is based on what you said in four timed scenarios.
+            A match means your answers shared features with a founder&rsquo;s
+            profile. It doesn&rsquo;t predict how your business will do.
           </p>
 
           <p>
-            Every entrepreneur you were compared to started somewhere.
-            Strengths can be sharpened. Growth areas can be developed.
-            What matters most is what you do next.
+            Pick one decision you made. What fact would make you change
+            your mind? Ask a teammate what they would need to know before
+            making the same call.
           </p>
         </motion.div>
 

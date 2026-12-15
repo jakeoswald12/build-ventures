@@ -23,7 +23,7 @@ export function ArchetypeSlide({ data }: Props) {
                 className="w-full max-w-4xl border-2 border-ink bg-paper"
             >
                 <header className="flex items-center justify-between gap-4 border-b border-ink px-4 py-3 text-sm font-semibold text-ink md:px-6">
-                    <span>Your Archetype</span>
+                    <span>Your archetype for these four scenarios</span>
                     <span aria-hidden="true" className="block h-2.5 w-2.5 bg-vermilion" />
                 </header>
 

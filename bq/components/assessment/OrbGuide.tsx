@@ -151,14 +151,17 @@ export function OrbGuide({ script, onContinue, onSkip }: OrbGuideProps) {
         className="relative z-10 flex flex-col items-center justify-end gap-3 pb-12 min-h-44 sm:min-h-20"
       >
         {playbackState === "idle" && (
-          <div className="w-full px-6 sm:px-0 sm:w-auto">
+          <div className="flex w-full flex-col items-center gap-3 px-6 sm:w-auto sm:flex-row sm:px-0">
             <Button
               onClick={startPlayback}
               size="lg"
               className="w-full sm:w-auto sm:min-w-44"
             >
-              Begin
+              Begin audio
             </Button>
+            <button type="button" onClick={handleSkip} className="min-h-11 text-sm underline underline-offset-4">
+              Skip audio
+            </button>
           </div>
         )}
 
