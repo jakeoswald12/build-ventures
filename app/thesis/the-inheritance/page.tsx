@@ -11,7 +11,7 @@ import { MODEL } from '@/lib/data/thesis'
 
 const TITLE = 'The Inheritance'
 const DESCRIPTION =
-  'The West produced the largest improvement in human life on record. It is now spending that inheritance faster than it adds to it. The evidence, and the case for building again.'
+  'We think we’re spending the West’s Christian inheritance. Here’s what we intend to do about it with an hour of a founder’s time each week.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -42,23 +42,32 @@ const READING = [
 ]
 
 const SOURCES = [
+  { title: 'John Harvard’s gift and the library fire', href: 'https://askarc.hul.harvard.edu/faq/326814', site: 'Harvard University Archives' },
+  { title: 'Tale of John Harvard’s surviving book', href: 'https://news.harvard.edu/gazette/story/2007/11/tale-of-john-harvards-surviving-book/', site: 'Harvard Gazette' },
   { title: 'A history of global living conditions', href: 'https://ourworldindata.org/a-history-of-global-living-conditions', site: 'Our World in Data' },
-  { title: 'West Africa Squadron', href: 'https://en.wikipedia.org/wiki/West_Africa_Squadron', site: 'Wikipedia' },
-  { title: 'U.S. fertility rates drop to record low in 2025 (CDC provisional data)', href: 'https://www.ksl.com/article/51481355/us-fertility-rates-drop-to-record-low-in-2025-as-births-fall', site: 'KSL' },
+  { title: 'Declaration of Independence: A Transcription', href: 'https://www.archives.gov/founding-docs/declaration-transcript', site: 'National Archives' },
+  { title: 'The meeting in Rochester, July 5, 1852', href: 'https://frederickdouglasspapersproject.com/s/digitaledition/item/16068', site: 'Frederick Douglass Papers Project' },
+  { title: 'Frederick Douglass, What to the Slave Is the Fourth of July?', href: 'https://constitutioncenter.org/media/files/12.3_Primary_Source__Frederick_Douglass%2C_What_to_the_Slave_is_the_Fourth_of_July_%281852%29_.pdf', site: 'National Constitution Center' },
+  { title: 'The Course of Empire series', href: 'https://explorethomascole.org/project/course-of-empire-series-page/', site: 'Thomas Cole National Historic Site' },
+  { title: 'The Consummation of Empire', href: 'https://explorethomascole.org/project/the-consummation-of-empire/', site: 'Thomas Cole National Historic Site' },
+  { title: 'Destruction', href: 'https://explorethomascole.org/project/destruction/', site: 'Thomas Cole National Historic Site' },
+  { title: 'Desolation', href: 'https://explorethomascole.org/project/desolation/', site: 'Thomas Cole National Historic Site' },
+  { title: 'Sir John Glubb, The Fate of Empires and Search for Survival', href: 'https://people.uncw.edu/kozloffm/glubb.pdf', site: 'UNC Wilmington' },
+  { title: 'Births: Provisional Data for 2025', href: 'https://www.cdc.gov/nchs/data/vsrr/vsrr043.pdf', site: 'CDC' },
   { title: 'A record-high share of 40-year-olds in the U.S. have never been married', href: 'https://www.pewresearch.org/short-reads/2023/06/28/a-record-high-share-of-40-year-olds-in-the-us-have-never-been-married/', site: 'Pew Research Center' },
   { title: 'U.S. church membership falls below majority for first time', href: 'https://news.gallup.com/poll/341963/church-membership-falls-below-majority-first-time.aspx', site: 'Gallup' },
   { title: 'Public trust in government: 1958–2025', href: 'https://www.pewresearch.org/politics/2025/12/04/public-trust-in-government-1958-2025/', site: 'Pew Research Center' },
   { title: 'NAEP scores for the class of 2024 show major declines', href: 'https://www.chalkbeat.org/2025/09/09/naep-scores-12th-grade-math-reading-declines/', site: 'Chalkbeat' },
   { title: '2023 Youth Risk Behavior Survey results', href: 'https://www.cdc.gov/yrbs/results/2023-yrbs-results.html', site: 'CDC' },
   { title: 'What is the national debt costing us?', href: 'https://www.pgpf.org/article/what-is-the-national-debt-costing-us/', site: 'Peter G. Peterson Foundation' },
-  { title: 'Ferguson’s Law', href: 'https://www.hoover.org/research/fergusons-law', site: 'Hoover Institution' },
-  { title: 'California’s high-speed rail faces rising costs, delays', href: 'https://dailybruin.com/2026/10/11/californias-high-speed-rail-faces-rising-costs-delays-ahead-of-2040-debut/', site: 'Daily Bruin' },
-  { title: 'WSJ/NORC poll: religion, patriotism and having children diminish in importance', href: 'https://www.ncregister.com/cna/wsj-poll-religion-patriotism-and-having-children-diminish-in-importance-for-americans', site: 'National Catholic Register' },
-  { title: 'Gen Z drives sharp decline in American pride (Gallup)', href: 'https://cssh.northeastern.edu/gen-z-drives-sharp-decline-in-american-pride-poll/', site: 'Northeastern University' },
-  { title: 'Young Americans and socialism (Cato/YouGov survey, 2025)', href: 'https://www.cato.org/blog/young-americans-socialism-too-much-thats-problem-libertarians-must-fix', site: 'Cato Institute' },
   { title: 'A World Split Apart', href: 'https://www.solzhenitsyncenter.org/a-world-split-apart', site: 'The Aleksandr Solzhenitsyn Center' },
+  { title: 'A Model of Christian Charity', href: 'https://teachingamericanhistory.org/document/a-model-of-christian-charity-2/', site: 'Teaching American History' },
+  { title: 'The Greatest Drama Ever Staged', href: 'https://www.plough.com/articles/the-greatest-drama-ever-staged', site: 'Plough' },
   { title: 'George Washington to Samuel Washington, 18 December 1776', href: 'https://founders.archives.gov/documents/Washington/03-07-02-0299', site: 'Founders Online' },
-  { title: 'The Course of Empire series', href: 'https://explorethomascole.org/project/course-of-empire-series-page/', site: 'Thomas Cole National Historic Site' },
+  { title: 'James Monroe', href: 'https://www.mountvernon.org/library/digitalhistory/digital-encyclopedia/article/james-monroe', site: 'George Washington’s Mount Vernon' },
+  { title: 'Battle of Trenton', href: 'https://www.mountvernon.org/library/digitalhistory/digital-encyclopedia/article/battle-of-trenton', site: 'George Washington’s Mount Vernon' },
+  { title: 'Verses on the Prospect of Planting Arts and Learning in America', href: 'https://americainclass.org/wp-content/uploads/2014/02/2_BERKELEY-VERSES-ON-THE-PROSPECT-OF-PLANTING-ARTS-AND-LEARNING-IN-AMERICA.pdf', site: 'National Humanities Center' },
+  { title: 'Westward the Course of Empire Takes Its Way', href: 'https://www.aoc.gov/explore-capitol-campus/art/westward-course-empire-takes-its-way', site: 'Architect of the Capitol' },
 ]
 
 export default function TheInheritancePage() {
@@ -67,7 +76,7 @@ export default function TheInheritancePage() {
       title={TITLE}
       author="Jake Oswald"
       back="/thesis#philosophy"
-      dek="The West produced the largest improvement in human life on record. It is now spending that inheritance faster than it adds to it. This is the evidence, and the reason we build."
+      dek={DESCRIPTION}
       next={{
         section: 'Model',
         anchor: 'model',
@@ -76,66 +85,42 @@ export default function TheInheritancePage() {
       }}
     >
       <P>
-        For almost all of human history, the life of an ordinary person was short and poor, and nobody expected
-        otherwise. In 1820 about four of every five people on earth lived in what we now call extreme poverty. One in ten
-        could read. More than four in ten children died before their fifth birthday, in palaces as well as in huts.
+        In 1638 John Harvard, a Massachusetts minister, left half his estate and his entire library to the
+        college that now bears his name.
       </P>
       <P>
-        Then, in one corner of the world, the lines turned. Today fewer than one person in ten lives in extreme poverty.
-        Nearly nine in ten can read. Child mortality has fallen tenfold, and life expectancy has doubled on every
-        continent. Nothing like it had happened before, in any civilization, in five thousand years of records.
+        In 1764 Harvard Hall caught fire. By then the college had about 5,000 books. Some 400 escaped the fire.
+        Students and faculty had checked them out.
       </P>
       <P>
-        The turn began in a particular place: northwestern Europe and the countries it founded. Historians argue about
-        how much credit belongs to coal, to trade, to law and to ideas. They do not argue about where it started, or
-        that the rest of the world grew richer by adopting what was worked out there. This essay is about that
-        inheritance: where it came from, what is happening to it, and what Build Ventures intends to do about it.
+        We run a venture studio affiliated with Austin Christian University. We intend to give a share of our profits
+        to the university’s endowment. People understand why a university would want a share of a business.
+        It takes a little longer to explain why we want an hour of the founder’s time every week.
       </P>
 
       <H2>What the West built</H2>
       <P>
-        Start with the institutions. The university is an invention of medieval Christendom: Paris and Oxford grew out
-        of church schools, and centuries later Harvard, Yale and Princeton were founded to train ministers. The hospital
-        as a public institution goes back to Basil of Caesarea, a bishop, around the year 370. The principle that a king
-        is under the law was written into Magna Carta in 1215, with the Archbishop of Canterbury at the center of the
-        negotiation.
+        As late as 1820, an estimated one person in ten over the age of fifteen could read and write.
+        Today nearly nine in ten can.
       </P>
       <P>
-        Modern science was built largely by people who believed that a rational God had made an orderly world, and that
-        it could therefore be understood. Copernicus was a cathedral canon. Kepler trained as a theologian. Newton wrote
-        more about theology than about physics. Gregor Mendel, who founded genetics, was a friar. Georges Lemaître, who
-        first proposed what became the Big Bang theory, was a priest. The same was true of the arts. Bach signed his
-        scores <em>Soli Deo Gloria</em>, to the glory of God alone, and Handel wrote <em>Messiah</em> in twenty-four
-        days.
+        Those are world figures. We can’t put the whole gain to the West’s account. We can say exactly what we
+        admire about the minister in Charlestown. He thought enough of the education of people he would never meet
+        to give them half of what he owned.
       </P>
       <P>
-        The moral inheritance is the hardest to see, because we live inside it. Slavery was practiced by nearly every
-        civilization on record, and almost none of them thought it needed defending. The movement to abolish it began
-        among Quakers and evangelicals in Britain and America, and they paid for it. Between 1807 and 1860 the Royal
-        Navy’s West Africa Squadron seized about 1,600 slave ships and freed about 150,000 Africans.
+        We count the freedom to dispose of your property as you see fit among the great achievements of the West.
+        As Christians we believe we’ll have to answer to God for what we see fit to do with it.
       </P>
       <P>
-        The historian Tom Holland argues in <em>Dominion</em> that the convictions modern people treat as obvious are
-        not obvious at all: that every person has equal dignity, that the weak have a claim on the strong, that power
-        must answer to something above itself. The ancient world found these ideas strange or offensive. They entered
-        history through Christianity. The Harvard anthropologist Joseph Henrich, working from data and not from
-        doctrine, reaches a compatible conclusion. He finds that the medieval Church’s reshaping of marriage and family
-        is a main reason Western people learned to trust strangers, form voluntary associations and build markets that
-        work between people who are not kin.
+        On July 5, 1852, the Reverend Robert Raymond read the Declaration of Independence to an audience in
+        Rochester, New York. They applauded. They had just heard that all men are created equal and that “they
+        are endowed by their Creator with certain unalienable Rights.”
       </P>
       <P>
-        The American founding stands inside this tradition. The Declaration of Independence rests its argument on a
-        theological claim, that all men “are endowed by their Creator with certain unalienable Rights,” and it refers to
-        God four times. The founders were not all orthodox believers; Jefferson was not. But the logic they used is
-        Christian in structure. A right that a government grants, a government can take back. They put human rights out
-        of the state’s reach by placing their source above it.
-      </P>
-      <P>
-        None of this erases the West’s crimes: slavery, conquest, the treatment of native peoples. But consider how
-        those crimes came to be condemned. Frederick Douglass and Martin Luther King Jr. did not appeal to a morality
-        from outside the West. They held the country to its own Declaration and its own Scriptures and demanded that it
-        mean them. A civilization that can be indicted by its own principles has something most civilizations have
-        lacked.
+        Frederick Douglass then asked whether those principles extended to the people still held as property in
+        the United States. The audience applauded him too. We like that detail. It makes it hard to maintain
+        that a man has to choose between loving his country and holding it to its word.
       </P>
 
       <H2>Noon</H2>
@@ -147,90 +132,70 @@ export default function TheInheritancePage() {
         caption={<>Thomas Cole, <em>The Consummation of Empire</em>, 1835–36. New-York Historical Society.</>}
       />
       <P>
-        In the 1830s the American painter Thomas Cole painted the life of a civilization in five canvases. All five show
-        the same bay under the same rock: first wilderness, then farmland, then imperial splendor, then destruction,
-        then ruin. The third, <em>The Consummation of Empire</em>, is set at noon. The harbor is lined with marble, a
-        conqueror is carried through the city in triumph, and every surface is gilded. It shows a people who have
-        everything they could want, and no one in the picture is looking at anything beyond himself.
+        Look at the bridge in the lower left. The ruler is crossing it in a procession. Someone has gone to the
+        trouble of hanging garlands along the parapet.
       </P>
-      <P>When Cole advertised the series in the New York papers, he printed four lines of Byron with it:</P>
-      <Quote cite="Lord Byron, Childe Harold’s Pilgrimage, Canto IV, 1818">
+      <P>
+        Thomas Cole painted this harbor five times. He chose noon for the third painting, when the city is at the
+        height of its prosperity. To explain the series he quoted Byron:
+      </P>
+      <Quote cite="Lord Byron, Childe Harold’s Pilgrimage, as quoted by Thomas Cole">
         There is the moral of all human tales;
         <br />
-        ’Tis but the same rehearsal of the past,
+        ’Tis but the same rehearsal of the past.
         <br />
-        First Freedom, and then Glory — when that fails,
+        First Freedom and then Glory—when that fails,
         <br />
-        Wealth, vice, corruption, — barbarism at last.
+        Wealth, vice, corruption—barbarism at last.
       </Quote>
       <P>
-        Apply the sequence to the United States. Freedom was won by the founding generation. Glory came in the century
-        and a half that followed: a continent settled, two world wars won, men on the moon. Then came wealth, on a scale
-        no people had ever known. Cole’s question is what follows wealth.
+        Sir John Glubb went so far as to put a number on it. He reckoned that a great power gets about 250 years.
+        He gave Britain the years 1700 to 1950. He also conceded that the dates he picked were “largely arbitrary.”
+        We wouldn’t date the end of the American republic by adding 250 to 1776.
       </P>
       <P>
-        The British general Sir John Glubb asked the same question in 1976. He surveyed eleven empires across three
-        thousand years and claimed that they lasted about 250 years each, passing through the same ages in the same
-        order: pioneers, conquest, commerce, affluence, intellect, decadence. Glubb was a soldier and not a historian,
-        and his arithmetic is loose. His central observation is harder to dismiss. Great powers are seldom killed from
-        outside. Prosperity changes what a people wants, and it stops doing the things that made it prosperous. The
-        United States turned 250 in July of this year.
+        What worries us about the third painting is how much we like it. We’d gladly live in that city.
+        We’d like to know who’s going to teach the next generation to build a bridge.
       </P>
 
       <H2>The evidence</H2>
       <P>
-        Whether the West is in decline is a question of fact, and it can be checked. The measures below were chosen
-        because they are hard to argue with. They come from government statistical agencies and long-running surveys,
-        and none of them depends on taste.
+        An inheritance is easy to spend without appearing a dollar poorer. A college can live off gifts from people
+        long dead. A company can live off a product its founder designed. Both can look prosperous for years after
+        they’ve lost the ability to produce anyone like the founder.
       </P>
       <P>
-        <strong>We have stopped having children.</strong> American women now have about 1.6
-        children each, against the 2.1 needed to hold a population steady, and the fertility rate fell to another record
-        low in 2025. In most of Europe it is lower. A quarter of American forty-year-olds have never married. In 1980 it
-        was six percent.
+        We depend on families and churches to pass on much of what we admire about John Harvard. We depend
+        on schools to teach children to read the books. In the United States we have reason to worry about both jobs.
       </P>
       <P>
-        <strong>We have stopped believing and stopped trusting.</strong> In 1999, seventy percent
-        of Americans belonged to a church, synagogue or mosque. By 2020 it was forty-seven percent, the first time the
-        figure had fallen below half in eighty years of polling. In 1964, seventy-seven percent of Americans trusted the
-        federal government to do what is right most of the time. In 2025, seventeen percent did.
+        <strong>Families.</strong> In 1980, 6% of Americans aged forty had never married. In 2021 the figure was 25%.
+        Between 2007 and 2025, births per thousand women aged fifteen to forty-four fell 23%, according to
+        provisional CDC data.
       </P>
       <P>
-        <strong>We are teaching less.</strong> On the 2024 Nation’s Report Card, American high
-        school seniors posted the lowest reading scores in the history of the test, and forty-five percent of them
-        scored below the basic level in math.
+        <strong>Congregations.</strong> In 1999, 70% of American adults told Gallup they belonged to a church,
+        synagogue or mosque. In 2020, 47% did. We care about membership because a child can spend years
+        watching how the adults in a congregation treat one another.
       </P>
       <P>
-        <strong>Our young people are unwell.</strong> In the CDC’s 2023 survey, four in ten high
-        school students reported persistent feelings of sadness or hopelessness. Among girls it was more than half. More
-        than a million Americans have died of drug overdoses since 1999.
+        <strong>Schools.</strong> In 2024, 45% of American twelfth graders scored below the Basic level in math
+        on the National Assessment of Educational Progress. In reading, 32% fell below Basic, up twelve percentage
+        points from 1992.
       </P>
       <P>
-        <strong>We have slowed down.</strong> The Empire State Building went up in 410 days. The
-        Pentagon took sixteen months. California voters approved a high-speed rail line in 2008. Eighteen years later it
-        has not carried a passenger, and its estimated cost has passed $120 billion.
+        <strong>The federal budget.</strong> We’re leaving our children a considerable interest bill, too.
+        The Congressional Budget Office projected more than a trillion dollars in net interest on the federal
+        debt for fiscal 2026 alone.
       </P>
       <P>
-        <strong>We are paying for the present with the future.</strong> The federal debt is roughly
-        $40 trillion. This fiscal year the government will spend more than a trillion dollars on interest alone, which
-        is more than it spends on national defense. The historian Niall Ferguson has argued that great powers which
-        crossed that line, among them Habsburg Spain, Bourbon France, the Ottoman Empire and imperial Britain, did not
-        stay great for long.
+        You can make a bad argument with good figures. Take the CDC’s finding that 40% of high school students
+        reported persistent sadness or hopelessness in 2023. Leave out the 42% who said so in 2021 and it fits
+        neatly into a story of uninterrupted decline.
       </P>
       <P>
-        Rome is the comparison everyone reaches for, and the details are closer than the cliché suggests. By the reign
-        of Augustus, Rome’s upper classes were having so few children that the emperor passed laws penalizing the
-        unmarried and the childless. A century later the satirist Juvenal wrote that a people who had once handed out
-        commands and legions now wanted only two things, bread and circuses. Over the two hundred years after Nero, the
-        emperors cut the silver in the coinage from more than ninety percent to less than five in order to pay their
-        bills. The falling birth rate, the taste for entertainment over public duty and the debased money are all on the
-        list above.
-      </P>
-      <P>
-        It is fair to say what this evidence does not show. The West is still rich and still inventive, and it is still
-        where most of the world’s migrants want to go. Decline at this stage is not collapse. It is a set of trend
-        lines that all point the same way, in a society that has mostly stopped looking at them. In Cole’s terms, the
-        fourth painting has not arrived. It is late in the afternoon of the third.
+        We can’t tell from a census how good a father a man will be, much less whether we’re due for Cole’s
+        fourth painting. Look again at the bridge.
       </P>
       <Plate
         src={IMG + '4-destruction.jpg'}
@@ -239,153 +204,95 @@ export default function TheInheritancePage() {
         caption={<>Thomas Cole, <em>Destruction</em>, 1836. The fourth painting in the series.</>}
       />
 
-      <H2>A civilization that dislikes itself</H2>
+      <H2>What we’ve lost confidence in</H2>
       <P>
-        Statistics measure what a people does. They say less about what it believes. What follows in this section is my
-        own reading, and a reader is free to weigh it differently.
+        In 1964, 77% of Americans said they trusted the government in Washington to do the right thing most of the
+        time or just about always. In September 2025, 17% did. We’d hesitate to prescribe a course in patriotism
+        as the remedy. Washington could try earning some of that trust back.
       </P>
       <P>
-        The mood inside the West has turned against the West. In 1998, seventy percent of Americans told pollsters that
-        patriotism was very important to them. In 2023, thirty-eight percent did. Over the same years religion fell from
-        sixty-two percent to thirty-nine, having children from fifty-nine to thirty, and community involvement from
-        forty-seven to twenty-seven. One value rose, and it was money. The survey changed its method along the way,
-        which probably overstates the size of the drop, but other polls show the same direction. In 2025 Gallup found
-        that the share of Americans who are extremely or very proud of their country was the lowest since it began
-        asking. Among the youngest adults it was about four in ten.
+        We have the same objection to telling young Americans to have more faith in free enterprise. Suppose a
+        high school senior takes us up on our offer to work for course credit. The founder keeps what she builds.
+        If he’s too busy to meet with her, she’s learned something about free enterprise that we’d have a hard time
+        talking her out of.
       </P>
-      <P>
-        Something filled the space. A generation was taught to read its own history chiefly as a record of oppression,
-        and to see the rule of law, markets and the family less as achievements than as instruments of power. That
-        reading descends from Marx, who taught that history is a struggle between oppressor and oppressed and that
-        inherited institutions exist to protect the oppressor. It is now common well beyond the people who would call
-        themselves Marxists. In a 2025 survey by the Cato Institute and YouGov, sixty-two percent of Americans under
-        thirty held a favorable view of socialism, and thirty-four percent held a favorable view of communism, a system
-        that killed tens of millions of its own citizens in the last century.
-      </P>
-      <P>
-        This has happened before. The educated class of late imperial Russia came to despise its own country, its church
-        and its inheritance long before 1917, and Dostoevsky described where that contempt would lead more than forty
-        years in advance. Aleksandr Solzhenitsyn survived the camps that followed. When he later tried to explain the
-        catastrophe, he said he could not improve on what he had heard old people say when he was a child:
-      </P>
-      <Quote cite="Aleksandr Solzhenitsyn, Templeton Address, 1983">
-        Men have forgotten God; that’s why all this has happened.
+      <P>In 1978 Aleksandr Solzhenitsyn told the graduating class at Harvard:</P>
+      <Quote cite="Aleksandr Solzhenitsyn, A World Split Apart">
+        A decline in courage may be the most striking feature that an outside observer notices in the West today.
       </Quote>
       <P>
-        Five years earlier he had told a graduating class at Harvard what he saw in his new home: “A decline in courage
-        may be the most striking feature that an outside observer notices in the West today.”
-      </P>
-      <P>
-        The philosopher Roger Scruton had a word for the attitude: oikophobia, the repudiation of one’s own home. Its
-        strangest feature is that it judges the West by standards that only the West supplied. The beliefs that the
-        strong owe something to the weak, that every person counts equally and that a nation should confess its sins
-        are Christian ideas. The West’s critics are drawing on the same inheritance as everyone else, and have
-        forgotten who left it to them.
+        He went on to single out the people in charge. We’d start there too. A founder has considerably more say
+        than a high school senior over what happens in his company.
       </P>
 
       <H2>Building for what</H2>
       <P>
-        If the inheritance is Christian, the next question is whether it can be kept without the faith. The founders
-        did not think so. John Adams wrote in 1798 that the Constitution “was made only for a moral and religious
-        People. It is wholly inadequate to the government of any other.”
+        We’re in business to make a profit. We’d like to make enough of one to put a sizable sum into ACU’s
+        endowment. It would be convenient to think that settles our obligations to the people who help us earn it.
       </P>
       <P>
-        His reasoning was practical. A free country divides power among its citizens and then has to trust them with it.
-        A free market rewards whatever people want, so everything depends on what they want. Remove the conviction that
-        a person answers to God and owes something to his neighbor, and liberty turns into appetite. Wealth is pursued
-        for comfort, comfort is defended with debt, and the state grows to manage people who no longer manage
-        themselves. C. S. Lewis described the result in 1943: “We make men without chests and expect of them virtue and
-        enterprise.”
+        John Winthrop’s <em>A Model of Christian Charity</em> is famous for the city upon a hill. Earlier in the
+        same piece he considers a man who comes to you for a loan. You know he has no prospect of paying you back.
+        Winthrop says to give him what he needs. The man asked for a loan. You know better than to make him one.
       </P>
       <P>
-        This is why we do not think the West can be renewed on economic grounds alone. A person can build for money,
-        but money stops being a reason at about the point where the builder becomes comfortable. The people who built
-        the West built for something else. They believed that the world was made good, that work was a calling, and
-        that their lives were not their own. We think they were right. Their reasons worked because they were true, and
-        a West that builds for other reasons will lose its way again.
-      </P>
-      <P>
-        The difficulty is that Christianity in the modern West has stopped looking like any of this. For most of two
-        thousand years the faith led. It raised the cathedrals, founded the universities, commissioned the art and
-        trained many of the best minds of every century. Today it is widely seen as a private comfort, pleasant and
-        harmless. Dorothy Sayers saw this coming in 1938:
+        We think Christ’s command to love our neighbor applies to the terms of the deal itself. Dorothy Sayers
+        had a good description of the temptation to make him easier to live with:
       </P>
       <Quote cite="Dorothy L. Sayers, The Greatest Drama Ever Staged, 1938">
-        We have very efficiently pared the claws of the Lion of Judah, certified Him “meek and mild,” and recommended
-        Him as a fitting household pet for pale curates and pious old ladies.
+        We have very efficiently pared the claws of the Lion of Judah, certified him “meek and mild,” and recommended
+        him as a fitting household pet for pale curates and pious old ladies.
       </Quote>
       <P>
-        Many Christians know this and have wanted to change it for a generation. There are conferences, books, funds
-        and networks devoted to faith and work, and the desire behind them is real and widely shared. What that desire
-        has been waiting for is something built at scale: places where young believers do work of the highest standard,
-        in public, in large numbers. That is what we are trying to build.
+        In our case, the person who ought to get the most expensive part of the deal is the student. She ought to
+        get the attention of the person whose time the company can least afford to spare.
       </P>
 
       <H2>The last hour</H2>
       <P>
-        In December 1776 the American Revolution was nearly over. Washington had lost New York and been chased across
-        New Jersey. His army had shrunk to a few thousand men, and most of their enlistments expired on December 31. On
-        the 18th he wrote to his brother Samuel that unless a new army could be recruited quickly, “I think the game is
-        pretty near up.”
+        On December 18, 1776, George Washington wrote to his brother Samuel about the state of his army. Most of
+        the enlistments would expire within a fortnight. Unless he could recruit a new army in a hurry, he wrote,
+        “I think the game is pretty near up.”
       </P>
       <P>
-        A week later he staked what was left on one throw. On Christmas night he took about 2,400 men across the
-        Delaware through floating ice and a storm, marched them nine miles in the dark, and attacked the garrison at
-        Trenton in the morning. The password for the night was “Victory or Death.” The attack succeeded, the army
-        survived the winter, and the country exists.
+        On Christmas night James Monroe crossed the Delaware with the advance guard. At Trenton he took command
+        when his captain was wounded. Monroe was eighteen.
       </P>
       <P>
-        Look at who was on that march. Washington was 44. Alexander Hamilton, commanding an artillery company, was about
-        21. James Monroe, a lieutenant, was 18, and was shot through the shoulder leading a charge on the Hessian guns.
-        Earlier that year Jefferson had written the Declaration at 33, and Madison was 25. The founding was largely the
-        work of people the modern world would consider too young to be trusted with anything important.
+        We have no desire to put an eighteen-year-old in Monroe’s circumstances. We do find it odd that we’re
+        willing to let a student that age make a very expensive decision about where to go to college and reluctant
+        to let him make a much less expensive mistake in one of our businesses.
       </P>
       <P>
-        We think the West is in a December of its own. The measures above have been falling for two generations, and
-        there is a point past which they become very hard to turn. But the young people we work with every term do not
-        match the statistics. They grew up in comfort and found it thin. Many of them are tired of being entertained.
-        They want real work, real responsibility and something worth giving their lives to, and very few institutions
-        are offering it to them.
+        The great advantage of a semester is that there’s time to get the work wrong and do it over.
+        If the founder first sees it at the final presentation, we’ve wasted that advantage.
       </P>
 
       <H2>Make building admirable again</H2>
       <P>
-        A civilization cannot be argued back into believing in itself. The argument has been made well and often, and
-        the trend lines have not moved. What moves people, the young above all, is example. They become what they
-        admire.
+        Connor Dore came to us through Jupiter Christian School in Florida. He helped build HALLEE, the AI
+        assistant for the CARE app. When it came time to present the product, CARE’s founder, Tevin Lucas,
+        brought Connor onstage with him.
       </P>
       <P>
-        The first Americans understood this. In 1630, aboard the <em>Arbella</em>, John Winthrop told the Puritans bound
-        for Massachusetts what their colony was for. They would be “as a city upon a hill,” with “the eyes of all
-        people” upon them: a demonstration, visible to the world, of what a community living under God could be. He
-        also told them how it would be built: “We must delight in each other, make others’ conditions our own, rejoice
-        together, mourn together, labor and suffer together.” The early American ideal was a person who built something
-        excellent and spent himself on his neighbors. Private comfort was not the point of it.
+        Tevin could have thanked the student team from the stage. We think sharing it was worth more.
+        A classmate who wants to know how the thing works can ask Connor.
       </P>
       <P>
-        That is the plan. Build Ventures is a venture studio, which means that we build companies. We build them with
-        the most capable young people we can find, nominated by high schools and colleges across the country, and we
-        put those students to work beside founders and operators who have already built great things. The students
-        learn to build by building, on real problems, to a professional standard. The best of what they work on becomes
-        companies that the studio owns alongside those operators.
+        We want young Christians to found companies for the glory of Christ and the good of their neighbors.
+        We doubt we’ll persuade many of them to spend their lives that way if they have to take our word for
+        what it looks like.
       </P>
       <P>
-        The purpose is larger than the companies. We want a generation to see people their own age doing difficult,
-        excellent and useful work, doing it as Christians, and doing it for reasons that have nothing to do with getting
-        comfortable. We want to form young leaders who treat their lives as something to be spent, for the glory of
-        Christ and the good of their neighbors. If enough of them build enough that is plainly good, the argument over
-        whether the West’s principles still work will settle itself, because anyone will be able to look.
-      </P>
-      <P>
-        A century before Cole, the philosopher George Berkeley also imagined history as a drama in five acts. His poem
-        about America gave Cole his title:
+        Cole borrowed the title of his series from a poem about America by George Berkeley. He had to borrow
+        selectively. Here’s how the poem ends:
       </P>
       <Quote cite="George Berkeley, Verses on the Prospect of Planting Arts and Learning in America">
         Westward the course of empire takes its way;
         <br />
         The first four acts already past,
         <br />
-        A fifth shall close the drama with the day:
+        A fifth shall close the drama with the day;
         <br />
         Time’s noblest offspring is the last.
       </Quote>
@@ -393,13 +300,12 @@ export default function TheInheritancePage() {
         src={IMG + 'westward-leutze.jpg'}
         w={2200}
         h={1319}
-        caption={<>Emanuel Leutze, <em>Westward the Course of Empire Takes Its Way</em>, 1861. The mural hangs in the U.S. Capitol and takes its title from Berkeley’s line.</>}
+        caption={<>Emanuel Leutze, <em>Westward the Course of Empire Takes Its Way</em>, Detail. Leutze took the title of his U.S. Capitol mural from Berkeley’s poem.</>}
       />
       <P>
-        Cole’s fifth canvas is a ruin under the moon. Berkeley’s fifth act is the best of the five. The two men were
-        looking at the same country and the same sequence, and they disagreed only about how it ends. That has not been
-        decided yet. It will be decided by what the next generation is given to do, and by whether anyone shows them
-        that it can be done.
+        Cole’s fifth canvas is a ruin under the moon. Berkeley’s fifth act is the best of the five.
+        We’re partial to Berkeley. We’d like to see what Connor does when it’s his company and a high school
+        student asks for an hour of his time.
       </P>
 
       <Reading reading={READING} sources={SOURCES} />
