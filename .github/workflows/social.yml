@@ -5,6 +5,10 @@
 name: Social posts
 
 on:
+  # Backstop for GitHub's scheduler: a daily cloud task pushes to this branch, which
+  # runs the daily batch even if the cron below is skipped.
+  push:
+    branches: [social-tick]
   schedule:
     - cron: "23 * * * *"
   workflow_dispatch:
@@ -60,6 +64,8 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             if [ -n "${{ inputs.day }}" ]; then export DAY="${{ inputs.day }}"; else export DAILY=1; fi
             [ "${{ inputs.force }}" = "true" ] && export FORCE=1
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            export DAILY=1
           elif [ "$HOUR" = "11" ]; then
             export DAILY=1
           fi

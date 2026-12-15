@@ -31,7 +31,7 @@ export async function deskLogin(password: string): Promise<boolean> {
 /**
  * The generator runs in GitHub Actions on this repo. It proves who it is with GitHub's
  * OIDC token, so no shared secret has to be copied anywhere: only a workflow on
- * jakeoswald12/build-ventures, on main, can upload.
+ * jakeoswald12/build-ventures, on main (or the social-tick backstop branch), can upload.
  */
 const JWKS = createRemoteJWKSet(new URL("https://token.actions.githubusercontent.com/.well-known/jwks"));
 export const OIDC_AUDIENCE = "build-ventures-social";
@@ -43,7 +43,7 @@ export async function verifyGenerator(req: Request): Promise<boolean> {
   if (!jwt) return false;
   try {
     const { payload } = await jwtVerify(jwt, JWKS, { issuer: "https://token.actions.githubusercontent.com", audience: OIDC_AUDIENCE });
-    return payload.repository === REPO && payload.ref === "refs/heads/main";
+    return payload.repository === REPO && (payload.ref === "refs/heads/main" || payload.ref === "refs/heads/social-tick");
   } catch {
     return false;
   }
