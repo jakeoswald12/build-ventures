@@ -66,6 +66,7 @@ const SOURCES = [
   { title: 'George Washington to Samuel Washington, 18 December 1776', href: 'https://founders.archives.gov/documents/Washington/03-07-02-0299', site: 'Founders Online' },
   { title: 'James Monroe', href: 'https://www.mountvernon.org/library/digitalhistory/digital-encyclopedia/article/james-monroe', site: 'George Washington’s Mount Vernon' },
   { title: 'Battle of Trenton', href: 'https://www.mountvernon.org/library/digitalhistory/digital-encyclopedia/article/battle-of-trenton', site: 'George Washington’s Mount Vernon' },
+  { title: 'CARE reveals Hallee at a private event in Austin', href: 'https://www.prlog.org/13188469-care-reveals-hallee-health-and-wellness-superintelligence-at-private-event-in-austin.html', site: 'CARE via PRLog' },
   { title: 'Verses on the Prospect of Planting Arts and Learning in America', href: 'https://americainclass.org/wp-content/uploads/2014/02/2_BERKELEY-VERSES-ON-THE-PROSPECT-OF-PLANTING-ARTS-AND-LEARNING-IN-AMERICA.pdf', site: 'National Humanities Center' },
   { title: 'Westward the Course of Empire Takes Its Way', href: 'https://www.aoc.gov/explore-capitol-campus/art/westward-course-empire-takes-its-way', site: 'Architect of the Capitol' },
 ]
@@ -75,6 +76,7 @@ export default function TheInheritancePage() {
     <EssayShell
       title={TITLE}
       author="Jake Oswald"
+      date="Revised December 2026"
       back="/thesis#philosophy"
       dek={DESCRIPTION}
       next={{
@@ -271,8 +273,8 @@ export default function TheInheritancePage() {
       <H2>Make building admirable again</H2>
       <P>
         Connor Dore came to us through Jupiter Christian School in Florida. He helped build HALLEE, the AI
-        assistant for the CARE app. When it came time to present the product, CARE’s founder, Tevin Lucas,
-        brought Connor onstage with him.
+        assistant for the CARE app. At a private event in Austin, CARE’s founder, Tevin Lucas, introduced
+        HALLEE. Connor showed the audience how it worked.
       </P>
       <P>
         Tevin could have thanked the student team from the stage. We think sharing it was worth more.
@@ -284,8 +286,8 @@ export default function TheInheritancePage() {
         what it looks like.
       </P>
       <P>
-        Cole borrowed the title of his series from a poem about America by George Berkeley. He had to borrow
-        selectively. Here’s how the poem ends:
+        The words <em>The Course of Empire</em> turn up in the last stanza of George Berkeley’s poem about
+        America. Berkeley had quite a different ending in mind:
       </P>
       <Quote cite="George Berkeley, Verses on the Prospect of Planting Arts and Learning in America">
         Westward the course of empire takes its way;
