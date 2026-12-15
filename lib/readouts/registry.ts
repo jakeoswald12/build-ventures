@@ -142,14 +142,22 @@ export const getSchool = (id: string) => SCHOOLS.find((s) => s.id === id);
 export const publishedWeeks = (p: Project, includeDrafts = false): Week[] =>
   p.weeks.filter((w) => includeDrafts || w.status === "published");
 
-export const latestWeek = (p: Project, includeDrafts = false) => {
-  const ws = publishedWeeks(p, includeDrafts);
-  return ws[ws.length - 1];
-};
+export const latestWeek = (p: Project, includeDrafts = false) =>
+  publishedWeeks(p, includeDrafts).at(-1);
 
 /** Who may see a student's flag, personal questions and full engagement facts. */
 export const canSeeDetail = (r: Recipient | undefined, studentId: string) =>
-  !!r && (r.role === "staff" || r.students.includes(studentId));
+  !!r &&
+  (r.role === "staff" ||
+    (r.role !== "public" && r.students.includes(studentId)));
+
+export const statusLabel = {
+  active: "Active",
+  standout: "Standout",
+  flag: "Check in",
+  quiet: "No update recorded",
+  left: "Left the team",
+};
 
 export const progress = (p: Project, week: number) => {
   const done = p.milestones.filter(
@@ -158,7 +166,9 @@ export const progress = (p: Project, week: number) => {
   return {
     done,
     total: p.milestones.length,
-    pct: Math.round((done / p.milestones.length) * 100),
+    pct: p.milestones.length
+      ? Math.round((done / p.milestones.length) * 100)
+      : 0,
   };
 };
 

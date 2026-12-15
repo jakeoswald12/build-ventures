@@ -9,19 +9,12 @@ import {
   latestWeek,
   progress,
   readoutHref,
+  statusLabel,
 } from "@/lib/readouts/registry";
 
 type Props = {
   params: Promise<{ term: string }>;
   searchParams: Promise<{ r?: string; f?: string }>;
-};
-
-const LABEL = {
-  active: "Active",
-  standout: "Standout",
-  flag: "Not contributing",
-  quiet: "No update",
-  left: "Left",
 };
 
 export default async function StaffPage({ params, searchParams }: Props) {
@@ -34,12 +27,18 @@ export default async function StaffPage({ params, searchParams }: Props) {
 
   const rows = projects.flatMap((p) => {
     const w = latestWeek(p, true);
+    if (!w) return [];
     return p.students
-      .filter((st) => !st.leftWeek && w.students[st.id])
+      .filter(
+        (st) => st.joinedWeek <= w.n && (!st.leftWeek || st.leftWeek > w.n),
+      )
       .map((st) => ({ st, p, w, sw: w.students[st.id] }));
   });
-  const shown = rows.filter((x) => f === "all" || x.sw.status === f);
-  const count = (k: string) => rows.filter((x) => x.sw.status === k).length;
+  const shown = rows.filter(
+    (x) => f === "all" || (x.sw?.status ?? "quiet") === f,
+  );
+  const count = (k: string) =>
+    rows.filter((x) => (x.sw?.status ?? "quiet") === k).length;
   const filter = (k: string, label: string) => (
     <Link
       key={k}
@@ -60,7 +59,10 @@ export default async function StaffPage({ params, searchParams }: Props) {
           <span>
             <b>{projects[0].termLabel}</b>
           </span>
-          <span>Latest week, including drafts waiting for review</span>
+          <span>Latest week per project, including drafts</span>
+          <Link href={`/readouts/preview?r=${viewer.token}`}>
+            Preview pilot views and emails
+          </Link>
         </div>
       </header>
 
@@ -68,19 +70,19 @@ export default async function StaffPage({ params, searchParams }: Props) {
         <div className={s.stats}>
           <div className={s.stat}>
             <b>{rows.length}</b>
-            <span>Students</span>
+            <span>Student roles</span>
           </div>
           <div className={s.stat}>
             <b>{count("flag")}</b>
-            <span>Not contributing</span>
+            <span>Check-ins needed</span>
           </div>
           <div className={s.stat}>
             <b>{count("standout")}</b>
-            <span>Standout this week</span>
+            <span>Standout updates</span>
           </div>
           <div className={s.stat}>
             <b>{projects.length}</b>
-            <span>Projects in pilot</span>
+            <span>Projects</span>
           </div>
         </div>
       </section>
@@ -94,44 +96,46 @@ export default async function StaffPage({ params, searchParams }: Props) {
                 <th>Project</th>
                 <th>Week</th>
                 <th>Checkpoints</th>
-                <th>Pace</th>
-                <th>Flagged</th>
+                <th>Check-ins</th>
                 <th>Readout</th>
               </tr>
             </thead>
             <tbody>
               {projects.map((p) => {
                 const w = latestWeek(p, true);
+                if (!w)
+                  return (
+                    <tr key={p.slug}>
+                      <td data-label="Project">{p.name}</td>
+                      <td data-label="Week" colSpan={4}>
+                        No readout yet
+                      </td>
+                    </tr>
+                  );
                 const pr = progress(p, w.n);
-                const expected = w.n / p.termWeeks;
-                const behind = pr.done / pr.total < expected - 0.15;
-                const flagged = Object.values(w.students).filter(
-                  (x) => x.status === "flag",
+                const flagged = rows.filter(
+                  (x) => x.p === p && x.sw?.status === "flag",
                 ).length;
                 return (
                   <tr key={p.slug}>
-                    <td>
+                    <td data-label="Project">
                       <b>{p.name}</b>
                       <div className={s.muted}>{p.founder.company}</div>
                     </td>
-                    <td>
+                    <td data-label="Week">
                       {w.n} of {p.termWeeks}
-                      {w.status === "draft" ? (
-                        <div className={s.muted}>Draft</div>
-                      ) : null}
+                      <div className={s.muted}>
+                        {w.status === "draft" ? "Draft" : "Published"} · {w.end}
+                      </div>
                     </td>
-                    <td>
-                      {pr.done} of {pr.total} ({pr.pct}%)
+                    <td data-label="Checkpoints">
+                      {pr.total ? `${pr.done} of ${pr.total}` : "Not set"}
+                      {p.pilotNotes && (
+                        <div className={s.muted}>Reconstructed for pilot</div>
+                      )}
                     </td>
-                    <td>
-                      <span
-                        className={`${s.chip} ${behind ? s.chipFlag : s.chipQuiet}`}
-                      >
-                        {behind ? "Behind" : "On track"}
-                      </span>
-                    </td>
-                    <td>{flagged}</td>
-                    <td>
+                    <td data-label="Check-ins">{flagged}</td>
+                    <td data-label="Readout">
                       <Link href={readoutHref(p, { r: viewer.token, w: w.n })}>
                         {w.status === "draft" ? "Review draft" : "Open"}
                       </Link>
@@ -148,7 +152,7 @@ export default async function StaffPage({ params, searchParams }: Props) {
         <h2 className={s.h2}>Students</h2>
         <div className={s.filters}>
           {filter("all", `All (${rows.length})`)}
-          {filter("flag", `Not contributing (${count("flag")})`)}
+          {filter("flag", `Check in (${count("flag")})`)}
           {filter("standout", `Standout (${count("standout")})`)}
           {filter("quiet", `No update (${count("quiet")})`)}
           {filter("active", `Active (${count("active")})`)}
@@ -162,54 +166,55 @@ export default async function StaffPage({ params, searchParams }: Props) {
                 <th>Project</th>
                 <th>Status</th>
                 <th>Last Work Update</th>
-                <th>Messages</th>
                 <th>Missed</th>
-                <th>Readout Opens</th>
               </tr>
             </thead>
             <tbody>
-              {shown.map(({ st, p, sw }) => (
+              {!shown.length && (
+                <tr>
+                  <td colSpan={6}>No students match this filter.</td>
+                </tr>
+              )}
+              {shown.map(({ st, p, sw, w }) => (
                 <tr
                   key={st.id + p.slug}
-                  className={sw.status === "flag" ? s.rowFlag : ""}
+                  className={sw?.status === "flag" ? s.rowFlag : ""}
                 >
-                  <td>
+                  <td data-label="Student">
                     <b>{st.name}</b>
                     <div className={s.muted}>{st.role}</div>
                   </td>
-                  <td>{getSchool(st.schoolId)?.name}</td>
-                  <td>
+                  <td data-label="School">{getSchool(st.schoolId)?.name}</td>
+                  <td data-label="Project">
                     <Link
-                      href={`${readoutHref(p, { r: viewer.token })}#student-${st.id}`}
+                      href={`${readoutHref(p, { r: viewer.token, w: w.n })}${sw ? `#student-${st.id}` : ""}`}
                     >
                       {p.name}
                     </Link>
                   </td>
-                  <td>
+                  <td data-label="Status">
                     <span
-                      className={`${s.chip} ${sw.status === "flag" ? s.chipFlag : sw.status === "standout" ? s.chipStandout : s.chipQuiet}`}
+                      className={`${s.chip} ${sw?.status === "flag" ? s.chipFlag : sw?.status === "standout" ? s.chipStandout : s.chipQuiet}`}
                     >
-                      {LABEL[sw.status]}
+                      {sw ? statusLabel[sw.status] : "Unknown"}
                     </span>
-                    {sw.flag ? (
+                    {sw?.flag ? (
                       <div className={s.muted} style={{ marginTop: 6 }}>
                         {sw.flag}
                       </div>
                     ) : null}
                   </td>
-                  <td>{sw.lastUpdate ?? "—"}</td>
-                  <td>{sw.messages}</td>
-                  <td>{sw.missed?.join("; ") ?? "—"}</td>
-                  <td className={s.muted}>No sends yet</td>
+                  <td data-label="Last work update">
+                    {sw?.lastUpdate ?? "Unknown"}
+                  </td>
+                  <td data-label="Missed">
+                    {sw?.missed?.join("; ") ?? "None recorded"}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className={s.sub} style={{ marginTop: 12 }}>
-          Readout opens fill in once emails go out. Each recipient has their own
-          link, so opens are counted per parent, teacher and principal.
-        </p>
       </section>
     </main>
   );

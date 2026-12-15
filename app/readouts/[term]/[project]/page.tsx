@@ -28,14 +28,9 @@ export default async function ReadoutPage({ params, searchParams }: Props) {
   const staff = viewer?.role === "staff";
   const weeks = publishedWeeks(p, staff);
   const week =
-    (w && weeks.find((x) => x.n === Number(w))) || latestWeek(p, staff);
+    w === undefined
+      ? latestWeek(p, staff)
+      : weeks.find((x) => x.n === Number(w));
   if (!week) notFound();
-  return (
-    <Readout
-      p={p}
-      w={week}
-      viewer={viewer}
-      previewLabel={viewer ? `Sent to ${viewer.name}` : undefined}
-    />
-  );
+  return <Readout p={p} w={week} viewer={viewer} />;
 }

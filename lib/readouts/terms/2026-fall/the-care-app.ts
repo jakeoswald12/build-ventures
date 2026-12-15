@@ -57,13 +57,12 @@ export const careApp: Project = {
     "Three workstreams in priority order: AI marketing systems and creative content, sales to organizations, and data analysis for preventive care.",
   termWeeks: 14,
   flagRule:
-    "A student is flagged after more than 3 weeks without a work update. Flags started in week 7 this term, when weekly check-ins began.",
+    "Starting in week 7, the team used three weeks without a recorded update as a reason to check in.",
   pilotNotes: [
-    "Built from Slack only. Most of this team worked inside CARE’s Microsoft Teams, which this pilot cannot see, so flags may undercount work.",
-    "Fall calls were not recorded, so there are no call clips.",
-    "Fall tasks were not tracked, so “Assigned” only shows tasks someone posted in Slack.",
-    "Fall had no signed scope with checkpoints or deliverables. Both were drafted from the team’s Slack for this pilot.",
-    "CARE did not share user or sales numbers with the team, so there is no numbers section.",
+    "Reconstructed from Slack only. Work in CARE’s Microsoft Teams is missing. A gap in updates doesn’t mean a student did no work.",
+    "Fall calls were not recorded. We only know about tasks mentioned in Slack.",
+    "The team had no signed list of checkpoints or deliverables. We reconstructed them from Slack and estimated progress.",
+    "CARE did not share user or sales figures with the team.",
   ],
   product: {
     name: "The CARE App",
@@ -211,7 +210,7 @@ export const careApp: Project = {
       by: ["connor"],
       startedWeek: 6,
       doneWeek: 7,
-      note: "Internal to CARE. Screenshots will be added once CARE shares them.",
+      note: "Internal to CARE.",
     },
     {
       id: "atlas",
@@ -232,7 +231,7 @@ export const careApp: Project = {
       by: ["merci"],
       startedWeek: 7,
       doneWeek: 7,
-      note: "The video file is in Slack and will play here once it is uploaded.",
+      note: "Shared in the team’s Slack channel.",
     },
     {
       id: "church-research",
@@ -830,7 +829,7 @@ export const careApp: Project = {
       published: "2026-11-06",
       status: "published",
       summary:
-        "A light week. Jake Oswald shared an influencer outreach guide for the ambassador program. Connor missed the Tuesday meeting and told the team ahead of time.",
+        "Jake Oswald shared a guide to finding creators for the ambassador program.",
       done: [
         "Jake Oswald shared an influencer outreach guide for the ambassador program.",
         "Connor offered to walk Iva through the marketing dashboard and Atlas.",
@@ -946,7 +945,7 @@ export const careApp: Project = {
           did: [],
           messages: 0,
           lastUpdate: "Oct 20",
-          flag: "No work update since joining on Oct 20 (3 weeks). Needs to be re-engaged.",
+          flag: "No work update recorded in Slack since joining on Oct 20 (3 weeks).",
           questions: [
             "How’s your project going? I noticed you haven’t posted an update to your team since you joined.",
             "What have you been asked to work on for CARE?",
@@ -1004,7 +1003,7 @@ export const careApp: Project = {
           did: [],
           messages: 0,
           lastUpdate: "Oct 27",
-          flag: "No work update since Oct 27 (3 weeks). Needs to be re-engaged.",
+          flag: "No work update recorded in Slack since Oct 27 (3 weeks).",
           questions: [
             "How’s ambassador outreach going? I noticed you haven’t posted an update to your team since Oct 27.",
             "Has any creator agreed to be an ambassador?",
@@ -1016,7 +1015,7 @@ export const careApp: Project = {
           did: [],
           messages: 0,
           lastUpdate: "Oct 20",
-          flag: "No work update since joining on Oct 20 (4 weeks). Needs to be re-engaged.",
+          flag: "No work update recorded in Slack since joining on Oct 20 (4 weeks).",
         },
       },
       featured: "adoption-is-an-option",
@@ -1067,7 +1066,7 @@ export const careApp: Project = {
           assigned: [
             { task: "Test HALLEE and send Connor feedback", done: null },
           ],
-          flag: "No work update since Oct 27 (4 weeks). Needs to be re-engaged.",
+          flag: "No work update recorded in Slack since Oct 27 (4 weeks).",
         },
         mackenzie: {
           status: "flag",
@@ -1077,7 +1076,7 @@ export const careApp: Project = {
           assigned: [
             { task: "Test HALLEE and send Connor feedback", done: null },
           ],
-          flag: "No work update since joining on Oct 20 (5 weeks). Needs to be re-engaged.",
+          flag: "No work update recorded in Slack since joining on Oct 20 (5 weeks).",
         },
       },
       featured: "velora",
@@ -1136,15 +1135,13 @@ export const careApp: Project = {
         },
       ],
       summary:
-        "Connor released HALLEE, CARE’s AI assistant, to the whole team on Apple TestFlight.",
+        "Connor released HALLEE, CARE’s AI assistant, to the team for testing through Apple’s TestFlight app.",
       done: [
         "HALLEE is live for every team member on TestFlight. Testers can ask it questions about their health and the CARE app.",
       ],
       wins: [],
       problems: [],
-      concerns: [
-        "Three of the four high school students have not posted a work update in at least three weeks.",
-      ],
+      concerns: [],
       next: [
         "Everyone tests HALLEE and sends Connor feedback.",
         "Final summary for the founder, due the last week of the term.",
@@ -1179,7 +1176,7 @@ export const careApp: Project = {
           assigned: [
             { task: "Test HALLEE and send Connor feedback", done: null },
           ],
-          flag: "No work update since Nov 10 (3 weeks). Needs to be re-engaged.",
+          flag: "No work update recorded in Slack since Nov 10 (3 weeks).",
           questions: [
             "How’s the church staff version of CARE coming along? I noticed you haven’t posted an update to your team since Nov 10.",
             "Have you had a chance to test HALLEE?",
@@ -1194,7 +1191,7 @@ export const careApp: Project = {
           assigned: [
             { task: "Test HALLEE and send Connor feedback", done: null },
           ],
-          flag: "No work update since Oct 27 (5 weeks). Needs to be re-engaged.",
+          flag: "No work update recorded in Slack since Oct 27 (5 weeks).",
         },
         mackenzie: {
           status: "flag",
@@ -1204,7 +1201,7 @@ export const careApp: Project = {
           assigned: [
             { task: "Test HALLEE and send Connor feedback", done: null },
           ],
-          flag: "No work update since joining on Oct 20 (6 weeks). Needs to be re-engaged.",
+          flag: "No work update recorded in Slack since joining on Oct 20 (6 weeks).",
         },
       },
       featured: "athletes-ocean",
@@ -1226,7 +1223,7 @@ export const careApp: Project = {
       status: "draft",
       noChange: true,
       summary:
-        "No new project work has been reported in Slack this week so far. Iva missed the Dec 8 meeting and told the team ahead of time.",
+        "No new project work has been reported in Slack this week so far.",
       // SAMPLE DATA so the Meetings layout can be reviewed. Only the Dec 8 date and Iva's
       // absence are real (from Slack); times, lengths, summaries and the external call are
       // placeholders. Remove `sample: true` and the made-up fields once real calls are synced.
@@ -1271,7 +1268,6 @@ export const careApp: Project = {
       problems: [],
       concerns: [
         "No new project work has been reported in Slack this week so far.",
-        "Three of the four high school students have not posted a work update in at least four weeks.",
         "One week remains in the term and the final summary for the founder has not been started.",
       ],
       next: ["Final summary for the founder."],
@@ -1288,7 +1284,7 @@ export const careApp: Project = {
           did: [],
           messages: 0,
           lastUpdate: "Nov 10",
-          flag: "No work update since Nov 10 (4 weeks). Needs to be re-engaged.",
+          flag: "No work update recorded in Slack since Nov 10 (4 weeks).",
         },
         iva: {
           status: "flag",
@@ -1296,14 +1292,14 @@ export const careApp: Project = {
           messages: 1,
           lastUpdate: "Oct 27",
           missed: ["Dec 8 meeting (volunteering; told the team that day)"],
-          flag: "No work update since Oct 27 (6 weeks). Needs to be re-engaged.",
+          flag: "No work update recorded in Slack since Oct 27 (6 weeks).",
         },
         mackenzie: {
           status: "flag",
           did: [],
           messages: 0,
           lastUpdate: "Oct 20",
-          flag: "No work update since joining on Oct 20 (7 weeks). Needs to be re-engaged.",
+          flag: "No work update recorded in Slack since joining on Oct 20 (7 weeks).",
         },
       },
       sources: [

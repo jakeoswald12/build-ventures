@@ -225,17 +225,28 @@
 .summary {
   font-size: clamp(1.2rem, 2.4vw, 1.5rem);
   line-height: 1.4;
-  max-width: 40ch;
+  max-width: 68ch;
   letter-spacing: -0.01em;
 }
-.summaryNoChange {
-  color: var(--ink-2);
+.banner + .summary,
+.banner details {
+  margin-top: 10px;
+}
+.banner summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.meta a,
+.banner a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .lists {
   margin-top: 28px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 12px;
 }
 .list {
@@ -1114,6 +1125,43 @@
 .table td a {
   white-space: nowrap;
 }
+@media (max-width: 860px) {
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    min-width: 0;
+  }
+  .table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .table td {
+    padding: 6px 16px;
+    border: 0;
+  }
+  .table td a {
+    white-space: normal;
+  }
+  .table tr {
+    padding: 10px 0;
+  }
+  .table tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  .table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 600;
+    color: var(--ink-2);
+    font-size: 0.75rem;
+    margin-bottom: 3px;
+  }
+}
 
 /* ── Team, avatars, week picker, questions ───────────── */
 .headGrid {
@@ -1350,10 +1398,8 @@
   font-weight: 650;
 }
 .dTag {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  z-index: 1;
+  align-self: flex-start;
+  margin-left: 6px;
   box-shadow: 0 1px 4px rgba(14, 14, 12, 0.12);
 }
 .dVisual {
@@ -1521,7 +1567,7 @@
   white-space: nowrap;
 }
 .hero {
-  padding-top: 8px;
+  padding-top: 28px;
 }
 .heroGrid {
   display: grid;
@@ -1787,7 +1833,7 @@
 .carouselNext {
   right: -56px;
 }
-@media (max-width: 1180px) {
+@media (max-width: 1280px) {
   .carouselPrev {
     left: 10px;
   }
@@ -1970,6 +2016,7 @@
 
 @media (max-width: 760px) {
   .lists {
+    grid-auto-flow: row;
     grid-template-columns: 1fr;
   }
 }
@@ -2732,6 +2779,9 @@
   }
   .sInfo::before {
     content: none;
+  }
+  .sCell:empty {
+    display: none;
   }
 }
 
