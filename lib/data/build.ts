@@ -345,11 +345,17 @@ const ECOSYSTEM_ORDER = [
   "Sovereign's Capital", 'Praxis', 'Faith Driven Entrepreneur', "Solving the World's Greatest Problems", 'Fireroad', 'Wave Ventures',
   'Mission 3A', '11 Tribes', 'Keystone Capital', 'Waterstone Impact Fund', 'Missional Labs', 'Convene', 'C12',
   'Stackhouse Ventures', "The Lion's Den", 'Christian Economic Forum', 'Our Appologies', 'Startup Garage', 'Commissioned',
+  'Whop', 'Verso Jobs',
 ]
 /** Shorter names for the home page list. */
 const ECOSYSTEM_LABELS: Record<string, string> = { "Solving the World's Greatest Problems": 'Solving.com', 'Faith Driven Entrepreneur': 'FDE' }
 const ECOSYSTEM_IMAGES: Record<string, string> = { Convene: '/images/build-ventures/convene.jpg', Fireroad: '/images/build-ventures/fireroad.jpg' }
-const ECOSYSTEM_CARDS = (STARTUPS_DECK.find((s) => s.slug === 'networking') as { cards: OrgCard[] } | undefined)?.cards ?? []
+/** Partners that aren't on the startups-deck wall. */
+const ECOSYSTEM_EXTRA: OrgCard[] = [
+  { name: 'Whop', href: 'https://edu.whop.com', image: '/images/build-ventures/whop.jpg', objectPosition: 'left center' },
+  { name: 'Verso Jobs', href: 'https://www.versojobs.com', image: '/images/build-ventures/verso-jobs.jpg', objectPosition: 'center 40%' },
+]
+const ECOSYSTEM_CARDS = [...((STARTUPS_DECK.find((s) => s.slug === 'networking') as { cards: OrgCard[] } | undefined)?.cards ?? []), ...ECOSYSTEM_EXTRA]
 export const ECOSYSTEM: Venture[] = ECOSYSTEM_ORDER.map((n) => {
   const c = ECOSYSTEM_CARDS.find((x) => x.name === n) ?? { name: n }
   const label = ECOSYSTEM_LABELS[n] ?? n
