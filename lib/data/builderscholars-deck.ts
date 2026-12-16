@@ -514,7 +514,7 @@ const APPLY: IntroApplySlide = {
   byline: {
     name: 'Jake Oswald',
     title: 'Director of Entrepreneurship · ACU',
-    photo: '/images/headshots/jake-oswald.png',
+    photo: '/images/headshots/jake-oswald-cropped.jpg',
   },
   bylineAction: {
     href: 'https://www.linkedin.com/in/jake-oswald/',
