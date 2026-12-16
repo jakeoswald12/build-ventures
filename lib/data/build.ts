@@ -352,7 +352,7 @@ const ECOSYSTEM_LABELS: Record<string, string> = { "Solving the World's Greatest
 const ECOSYSTEM_IMAGES: Record<string, string> = { Convene: '/images/build-ventures/convene.jpg', Fireroad: '/images/build-ventures/fireroad.jpg' }
 /** Partners that aren't on the startups-deck wall. */
 const ECOSYSTEM_EXTRA: OrgCard[] = [
-  { name: 'Whop', href: 'https://edu.whop.com', image: '/images/build-ventures/whop.jpg', objectPosition: 'left center' },
+  { name: 'Whop', href: 'https://edu.whop.com', image: '/images/build-ventures/whop.jpg', objectPosition: 'center 55%' },
   { name: 'Verso Jobs', href: 'https://www.versojobs.com', image: '/images/build-ventures/verso-jobs.jpg', objectPosition: 'center 40%' },
 ]
 const ECOSYSTEM_CARDS = [...((STARTUPS_DECK.find((s) => s.slug === 'networking') as { cards: OrgCard[] } | undefined)?.cards ?? []), ...ECOSYSTEM_EXTRA]
