@@ -1,35 +1,45 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { TopBar } from "@/components/readouts/Readout";
 import s from "@/components/readouts/readouts.module.css";
 import {
   PROJECTS,
   RECIPIENTS,
+  getRecipient,
   latestWeek,
+  localPilot,
   readoutHref,
 } from "@/lib/readouts/registry";
 
 export const metadata = { title: "Readouts pilot" };
 
 const WHAT: Record<string, string> = {
-  public:
-    "The project link with no token. Flags show as “No update this week.”",
+  public: "Team work and next steps, without private check-ins.",
   parent:
-    "Their student’s card first, with flags and questions for that student.",
+    "Their student first, with a private check-in and questions where available.",
   teacher: "Same as a parent, for each student they referred.",
-  principal: "One page for all of the school’s students.",
-  student: "Their own card. If flagged, a heads-up to fix it before Friday.",
-  staff:
-    "Every flag, the draft week waiting for review, and the sources behind each line.",
+  principal: "One page for the students on their roster.",
+  student: "The latest published week, with their own check-in.",
+  staff: "Check-ins, drafts and source notes.",
 };
 
-export default function PilotHub() {
+export default async function PilotHub({
+  searchParams,
+}: {
+  searchParams: Promise<{ r?: string }>;
+}) {
+  if (!localPilot()) notFound();
+  const staff = getRecipient((await searchParams).r);
+  if (staff?.role !== "staff") notFound();
   const p = PROJECTS[0];
   const latest = latestWeek(p);
   const draft = latestWeek(p, true);
+  if (!latest) notFound();
   const href = (token?: string, w?: number) => readoutHref(p, { r: token, w });
   const school = RECIPIENTS.find((r) => r.role === "principal")!;
-  const staff = RECIPIENTS.find((r) => r.role === "staff")!;
-  const mack = RECIPIENTS.find((r) => r.token === "s2m7k4d1")!;
+  const student = RECIPIENTS.find(
+    (r) => r.role === "student" && draft?.students[r.students[0]]?.flag,
+  );
 
   return (
     <main className={s.page}>
@@ -39,7 +49,9 @@ export default function PilotHub() {
         <p className={s.lede}>
           {p.name}, {p.termLabel}, rebuilt week by week from the team’s Slack.
           Weeks 1–{latest.n} are written as they would have been published that
-          Friday. Week {draft.n} is this week’s draft, waiting for review.
+          Friday. {draft?.status === "draft" && `Week ${draft.n} is a draft.`}{" "}
+          These private preview links give access as the named recipient. Do not
+          forward them.
         </p>
       </header>
 
@@ -66,11 +78,7 @@ export default function PilotHub() {
             <span className={s.muted}>{WHAT.principal}</span>
           </Link>
           {RECIPIENTS.filter((r) => r.role === "student").map((r) => (
-            <Link
-              key={r.token}
-              className={s.hubCard}
-              href={href(r.token, draft.n)}
-            >
+            <Link key={r.token} className={s.hubCard} href={href(r.token)}>
               <b>{r.name} (student)</b>
               <span className={s.muted}>{WHAT.student}</span>
             </Link>
@@ -81,8 +89,7 @@ export default function PilotHub() {
           >
             <b>ACU staff dashboard</b>
             <span className={s.muted}>
-              Every student in one table, filtered by who is contributing and
-              who is not.
+              Filter by update status and see who needs a check-in.
             </span>
           </Link>
           <Link className={s.hubCard} href={href(staff.token)}>
@@ -117,7 +124,7 @@ export default function PilotHub() {
         </div>
         <p className={s.sub} style={{ marginTop: 12 }}>
           Opens as Connor Dore’s parent. Weeks 4, 5 and 10 show how a week with
-          no new work reads.
+          no new work reported in Slack reads.
         </p>
       </section>
 
@@ -134,24 +141,20 @@ export default function PilotHub() {
               <span className={s.muted}>Week {latest.n} email</span>
             </Link>
           ))}
-          <Link
-            className={s.hubCard}
-            href={`/readouts/email?r=${mack.token}&w=${draft.n}&h=48`}
-          >
-            <b>Mackenzie Kendall, 48-hour heads-up</b>
-            <span className={s.muted}>
-              Sent Wednesday when a flag is coming
-            </span>
-          </Link>
-          <Link
-            className={s.hubCard}
-            href={`/readouts/email?r=${mack.token}&w=${draft.n}&h=24`}
-          >
-            <b>Mackenzie Kendall, 24-hour heads-up</b>
-            <span className={s.muted}>
-              Sent Thursday if nothing has changed
-            </span>
-          </Link>
+          {student &&
+            draft?.status === "draft" &&
+            [48, 24].map((hours) => (
+              <Link
+                key={hours}
+                className={s.hubCard}
+                href={`/readouts/email?r=${student.token}&w=${draft.n}&h=${hours}`}
+              >
+                <b>
+                  {student.name}, {hours}-hour check-in
+                </b>
+                <span className={s.muted}>Student preview only</span>
+              </Link>
+            ))}
         </div>
       </section>
 

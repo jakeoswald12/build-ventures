@@ -7,7 +7,12 @@ import {
   buildHeadsUp,
   buildWeeklyEmail,
 } from "@/lib/readouts/email";
-import { PROJECTS, getRecipient, latestWeek } from "@/lib/readouts/registry";
+import {
+  PROJECTS,
+  getRecipient,
+  latestWeek,
+  publishedWeeks,
+} from "@/lib/readouts/registry";
 
 type Props = { searchParams: Promise<{ r?: string; w?: string; h?: string }> };
 
@@ -16,25 +21,25 @@ export default async function EmailPreview({ searchParams }: Props) {
   const { r, w, h } = await searchParams;
   const viewer = getRecipient(r);
   if (!viewer) notFound();
-  const week = Number(w) || latestWeek(PROJECTS[0]).n;
-  let email = buildWeeklyEmail(viewer, week, "");
-  if (h === "48" || h === "24") {
-    const sw = PROJECTS.flatMap((p) =>
-      p.weeks
-        .filter((x) => x.n === week)
-        .map((x) => x.students[viewer.students[0]]),
-    )[0];
-    if (!sw?.flag) notFound();
-    email = buildHeadsUp(viewer, Number(h) as 48 | 24, sw.flag, "");
-  }
-  const link = (href?: string) =>
-    href ? `${href}${href.includes("?") ? "&" : "?"}w=${week}` : undefined;
+  const week = w === undefined ? latestWeek(PROJECTS[0])?.n : Number(w);
+  if (!week) notFound();
+  const email =
+    h === "48" || h === "24"
+      ? buildHeadsUp(viewer, h === "48" ? 48 : 24, week, "")
+      : !h && publishedWeeks(PROJECTS[0]).some((x) => x.n === week)
+        ? buildWeeklyEmail(viewer, week, "")
+        : undefined;
+  if (!email) notFound();
 
   return (
     <main className={s.page}>
       <TopBar right="Email preview" />
       <section className={s.section} style={{ paddingTop: 32 }}>
-        <div className={s.tableWrap} style={{ padding: 0 }}>
+        <h1 className={s.h2}>Email preview · Not sent</h1>
+        <div
+          className={s.tableWrap}
+          style={{ padding: 0, overflowWrap: "anywhere" }}
+        >
           <div
             style={{
               padding: "16px 20px",
@@ -87,7 +92,7 @@ export default async function EmailPreview({ searchParams }: Props) {
                   l.href ? (
                     <a
                       key={l.label}
-                      href={email.kind === "heads-up" ? l.href : link(l.href)}
+                      href={l.href}
                       style={{
                         display: "block",
                         padding: "14px 16px",
@@ -126,8 +131,7 @@ export default async function EmailPreview({ searchParams }: Props) {
           </div>
         </div>
         <p className={s.sub} style={{ marginTop: 12 }}>
-          Each link and the open pixel carry this recipient’s token (
-          {viewer.token}).
+          These links are private to the recipient. Please don’t forward them.
         </p>
       </section>
     </main>

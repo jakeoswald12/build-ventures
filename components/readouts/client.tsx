@@ -16,12 +16,10 @@ import s from "./readouts.module.css";
 
 /** Records that a recipient opened a readout, and how long they stayed. */
 export function Beacon({
-  token,
   project,
   week,
   view,
 }: {
-  token?: string;
   project: string;
   week: number;
   view: string;
@@ -31,7 +29,6 @@ export function Beacon({
     const body = (event: string, extra: Record<string, unknown> = {}) =>
       JSON.stringify({
         event,
-        token: token ?? null,
         project,
         week,
         view,
@@ -60,7 +57,6 @@ export function Beacon({
         project,
         week,
         view,
-        recipient: token ?? "none",
       });
     } catch {}
     let sent = false;
@@ -71,7 +67,7 @@ export function Beacon({
     };
     document.addEventListener("visibilitychange", leave);
     return () => document.removeEventListener("visibilitychange", leave);
-  }, [token, project, week, view]);
+  }, [project, week, view]);
   return null;
 }
 
@@ -198,7 +194,10 @@ export function WeekPicker({
     } catch {}
     if (!id) return;
     const el = document.getElementById(id);
-    if (!el) return;
+    if (!el) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     const top = el.getBoundingClientRect().top + window.scrollY - 64;
     window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
   }, [current]);
@@ -244,18 +243,19 @@ export function WeekPicker({
 }
 
 /** Light / dark switch. The choice is remembered in this browser. */
+function flipTheme() {
+  const dark = document.documentElement.classList.toggle("readout-dark");
+  try {
+    localStorage.setItem("readout-theme", dark ? "dark" : "light");
+  } catch {}
+}
+
 export function ThemeToggle() {
-  const flip = () => {
-    const dark = document.documentElement.classList.toggle("readout-dark");
-    try {
-      localStorage.setItem("readout-theme", dark ? "dark" : "light");
-    } catch {}
-  };
   return (
     <button
       type="button"
       className={s.themeToggle}
-      onClick={flip}
+      onClick={flipTheme}
       aria-label="Switch between light and dark mode"
     >
       <span className={s.toDark}>
@@ -270,21 +270,14 @@ export function ThemeToggle() {
 
 /** Light/dark switch inside the hamburger sheet; shown on phones only. */
 export function ThemeMenuItem() {
-  const [dark, setDark] = useState(false);
-  useEffect(() => {
-    setDark(document.documentElement.classList.contains("readout-dark"));
-  }, []);
-  const flip = () => {
-    const d = document.documentElement.classList.toggle("readout-dark");
-    try {
-      localStorage.setItem("readout-theme", d ? "dark" : "light");
-    } catch {}
-    setDark(d);
-  };
   return (
-    <button type="button" className={s.themeMenu} onClick={flip}>
-      {dark ? <Sun size={14} /> : <Moon size={14} />}
-      {dark ? "Light mode" : "Dark mode"}
+    <button type="button" className={s.themeMenu} onClick={flipTheme}>
+      <span className={s.toLight}>
+        <Sun size={14} /> Light mode
+      </span>
+      <span className={s.toDark}>
+        <Moon size={14} /> Dark mode
+      </span>
     </button>
   );
 }
@@ -549,7 +542,7 @@ export function SnapScroller({ header = 64 }: { header?: number }) {
         es.forEach((e) => {
           if (e.isIntersecting) e.target.setAttribute("data-in", "");
         }),
-      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
     );
     secs.forEach((el) => io.observe(el));
 
@@ -557,7 +550,8 @@ export function SnapScroller({ header = 64 }: { header?: number }) {
       const t = e.target as HTMLElement | null;
       if (
         t &&
-        (/input|textarea|select/i.test(t.tagName) || t.isContentEditable)
+        (/input|textarea|select|button|summary|video/i.test(t.tagName) ||
+          t.isContentEditable)
       )
         return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -575,13 +569,21 @@ export function SnapScroller({ header = 64 }: { header?: number }) {
             ? -1
             : 0;
       if (!dir) return;
-      e.preventDefault();
       const y = window.scrollY + header + 8;
       let idx = 0;
       secs.forEach((el, i) => {
         if (el.getBoundingClientRect().top + window.scrollY <= y) idx = i;
       });
       const n = Math.min(secs.length - 1, Math.max(0, idx + dir));
+      const current = secs[idx].getBoundingClientRect();
+      if (
+        n === idx ||
+        (dir > 0
+          ? current.bottom > window.innerHeight + 1
+          : current.top < header - 1)
+      )
+        return;
+      e.preventDefault();
       secs[n].scrollIntoView({
         behavior: reduce ? "auto" : "smooth",
         block: "start",

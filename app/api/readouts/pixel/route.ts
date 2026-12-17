@@ -4,6 +4,6 @@ const GIF = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA
 
 export async function GET(req: Request) {
   const u = new URL(req.url)
-  console.log(JSON.stringify({ type: 'readout_email_open', token: u.searchParams.get('r'), week: u.searchParams.get('w'), kind: u.searchParams.get('k') ?? 'weekly', at: new Date().toISOString() }))
+  console.log(JSON.stringify({ type: 'readout_email_open', week: u.searchParams.get('w'), kind: u.searchParams.get('k') ?? 'weekly', at: new Date().toISOString() }))
   return new Response(GIF, { headers: { 'content-type': 'image/gif', 'cache-control': 'no-store, private' } })
 }

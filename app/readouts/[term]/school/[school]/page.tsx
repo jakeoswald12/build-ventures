@@ -6,28 +6,23 @@ import s from "@/components/readouts/readouts.module.css";
 import {
   OTHER_PROJECTS,
   PROJECTS,
+  canSeeDetail,
   getRecipient,
   getSchool,
   latestWeek,
+  publishedWeeks,
   readoutHref,
+  statusLabel,
 } from "@/lib/readouts/registry";
 
 type Props = {
   params: Promise<{ term: string; school: string }>;
-  searchParams: Promise<{ r?: string }>;
-};
-
-const LABEL = {
-  active: "Active",
-  standout: "Standout contributor",
-  flag: "Not contributing",
-  quiet: "No update this week",
-  left: "Left the team",
+  searchParams: Promise<{ r?: string; w?: string }>;
 };
 
 export default async function SchoolPage({ params, searchParams }: Props) {
   const { term, school: schoolId } = await params;
-  const { r } = await searchParams;
+  const { r, w: requested } = await searchParams;
   const viewer = getRecipient(r);
   const school = getSchool(schoolId);
   if (
@@ -41,37 +36,57 @@ export default async function SchoolPage({ params, searchParams }: Props) {
     notFound();
 
   const rows = PROJECTS.filter((p) => p.term === term).flatMap((p) => {
-    const w = latestWeek(p);
+    const w =
+      requested === undefined
+        ? latestWeek(p)
+        : publishedWeeks(p).find((week) => week.n === Number(requested));
+    if (!w) return [];
     return p.students
-      .filter((st) => st.schoolId === schoolId && !st.leftWeek)
+      .filter(
+        (st) =>
+          st.schoolId === schoolId &&
+          canSeeDetail(viewer, st.id) &&
+          st.joinedWeek <= w.n &&
+          (!st.leftWeek || st.leftWeek >= w.n),
+      )
       .map((st) => ({ st, p, w, sw: w.students[st.id] }));
   });
   if (!rows.length) notFound();
-  const w = rows[0].w;
+  const count = new Set(rows.map(({ st }) => st.id)).size;
+  const notes = [
+    ...new Set(rows.map(({ p }) => p.pilotNotes?.[0]).filter(Boolean)),
+  ];
 
   return (
     <main className={s.page}>
-      <Beacon
-        token={viewer.token}
-        project={`${term}/school/${schoolId}`}
-        week={w.n}
-        view={viewer.role}
-      />
+      {new Set(rows.map(({ w }) => w.n)).size === 1 && (
+        <Beacon
+          project={`${term}/school/${schoolId}`}
+          week={rows[0].w.n}
+          view={viewer.role}
+        />
+      )}
       <TopBar right={`Sent to ${viewer.name}`} />
       <header className={s.head}>
         <h1 className={s.title}>{school.name}</h1>
         <div className={s.meta}>
           <span>
-            <b>{rows.length} students</b> in Build
+            <b>
+              {count} {count === 1 ? "student" : "students"}
+            </b>{" "}
+            in Build
           </span>
-          <span>
-            {rows[0].p.termLabel}, week {w.n}
-          </span>
+          <span>{rows[0].p.termLabel}</span>
         </div>
+        {notes.map((note) => (
+          <p key={note} className={s.banner}>
+            {note}
+          </p>
+        ))}
       </header>
 
       <section className={s.section}>
-        <h2 className={s.h2}>Your Students This Week</h2>
+        <h2 className={s.h2}>Published student updates</h2>
         <div className={s.tableWrap}>
           <table className={s.table}>
             <thead>
@@ -84,20 +99,20 @@ export default async function SchoolPage({ params, searchParams }: Props) {
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ st, p, sw }) => (
+              {rows.map(({ st, p, w, sw }) => (
                 <tr
                   key={st.id + p.slug}
                   className={sw?.status === "flag" ? s.rowFlag : ""}
                 >
-                  <td>
+                  <td data-label="Student">
                     <b>{st.name}</b>
                     <div className={s.muted}>{st.role}</div>
                   </td>
-                  <td>
+                  <td data-label="Project">
                     <Link
-                      href={`${readoutHref(p, { r: viewer.token })}#student-${st.id}`}
+                      href={`${readoutHref(p, { r: viewer.token, w: w.n })}#student-${st.id}`}
                     >
-                      {p.name}
+                      {p.name} · Week {w.n}
                     </Link>
                     {st.otherProjects?.map((o) => (
                       <div key={o} className={s.muted}>
@@ -105,18 +120,18 @@ export default async function SchoolPage({ params, searchParams }: Props) {
                       </div>
                     ))}
                   </td>
-                  <td>
+                  <td data-label="This week">
                     {sw?.did.length ? (
                       sw.did.join(" ")
                     ) : (
-                      <span className={s.muted}>No work update this week.</span>
+                      <span className={s.muted}>No work update recorded.</span>
                     )}
                   </td>
-                  <td>
+                  <td data-label="Status">
                     <span
                       className={`${s.chip} ${sw?.status === "flag" ? s.chipFlag : sw?.status === "standout" ? s.chipStandout : s.chipQuiet}`}
                     >
-                      {sw ? LABEL[sw.status] : "—"}
+                      {sw ? statusLabel[sw.status] : "Unknown"}
                     </span>
                     {sw?.flag ? (
                       <div className={s.muted} style={{ marginTop: 6 }}>
@@ -124,7 +139,9 @@ export default async function SchoolPage({ params, searchParams }: Props) {
                       </div>
                     ) : null}
                   </td>
-                  <td>{sw?.lastUpdate ?? "—"}</td>
+                  <td data-label="Last work update">
+                    {sw?.lastUpdate ?? "Unknown"}
+                  </td>
                 </tr>
               ))}
             </tbody>

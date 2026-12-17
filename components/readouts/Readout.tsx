@@ -1,4 +1,4 @@
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type {
   Deliverable,
   Featured,
@@ -71,61 +71,15 @@ function Avatar({
   );
 }
 
-/** Three questions for a parent or teacher, tied to what this student did this week. */
-function questionsFor(
-  sw: StudentWeek | undefined,
-  w: Week,
-  outstanding: string[],
-): string[] {
-  // Two questions about this week's work, one about the project at large (always the week's third).
-  let qs = sw?.questions?.length
-    ? [sw.questions[0], sw.questions[1], w.questions[2]]
-    : [...w.questions];
-  if (sw?.status === "flag" && sw.lastUpdate) {
-    qs = [
-      `How’s your project going? I noticed you haven’t posted an update to your team since ${sw.lastUpdate}.`,
-      outstanding[0]
-        ? `Where are you on “${outstanding[0].replace(/\.$/, "")}”?`
-        : "What have you been asked to work on next?",
-      "Is anything getting in the way?",
+function studentQuestions(sw: StudentWeek, w: Week) {
+  if (sw.flag)
+    return [
+      "What have you worked on that we may have missed?",
+      "Where could the team help?",
     ];
-  }
-  const missed = sw?.missed?.[0]?.match(/^(\w{3} \d{1,2}) meeting/);
-  if (missed && !qs.some((q) => q.includes("missed")))
-    qs = [
-      `I saw you missed the ${missed[1]} team meeting. Did you catch up on what you missed?`,
-      qs[0],
-      qs[2],
-    ];
-  return qs;
+  return (sw.questions?.length ? sw.questions : w.questions).slice(0, 2);
 }
 
-/** Header titles for each section after the first, in page order. */
-const SECTION_TITLES = [
-  "Updates",
-  "Meetings",
-  "Deliverables",
-  "Other Projects",
-];
-
-/** One or two questions a parent or teacher could ask this student about this week. */
-function studentQuestions(
-  sw: StudentWeek | undefined,
-  w: Week,
-  outstanding: string[],
-  detail: boolean,
-): string[] {
-  if (!sw || sw.status === "left") return [];
-  // A concern stays private to the people who can see it, so others get neutral questions.
-  const hidden = !detail && sw.status === "flag";
-  if (!hidden && (sw.questions?.length || sw.status === "flag"))
-    return questionsFor(sw, w, outstanding).slice(0, 2);
-  if (outstanding[0])
-    return [`Where are you on “${outstanding[0].replace(/\.$/, "")}”?`];
-  return [w.questions[2] ?? w.questions[0]].filter(Boolean);
-}
-
-/** Founder, advisor, team leader and team members, in a grid with no lonely last row. */
 /** A student's school, linked to its website when we have one. */
 function SchoolLink({ st }: { st: Student }) {
   const school = getSchool(st.schoolId);
@@ -281,7 +235,7 @@ const deliverableStatus = (d: Deliverable, week: number): DStatus =>
 const D_LABEL: Record<DStatus, string> = {
   complete: "Complete",
   progress: "In progress",
-  scoped: "Scoped",
+  scoped: "Planned",
 };
 
 /** The latest percent-complete estimate on or before this week. */
@@ -312,9 +266,9 @@ function Deliverables({ p, week }: { p: Project; week: number }) {
           const st = deliverableStatus(d, week);
           return (
             <article key={d.id} className={s.deliverable}>
-              <div className={s.dVisual}>
-                {st !== "scoped" && d.media?.length ? (
-                  d.media.map((m) =>
+              {st !== "scoped" && d.media?.length ? (
+                <div className={s.dVisual}>
+                  {d.media.map((m) =>
                     m.type === "video" ? (
                       <video
                         key={m.src}
@@ -327,21 +281,22 @@ function Deliverables({ p, week }: { p: Project; week: number }) {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img key={m.src} src={m.src} alt={m.caption ?? d.title} />
                     ),
-                  )
-                ) : (
-                  <div className={s.dPlaceholder} aria-hidden />
-                )}
-              </div>
+                  )}
+                </div>
+              ) : null}
               <span
                 className={`${s.chip} ${s.dTag} ${st === "complete" ? s.chipComplete : st === "progress" ? s.chipProgress : s.chipScoped}`}
               >
                 {st === "progress" && pctFor(d, week) !== undefined
-                  ? `${pctFor(d, week)}% complete`
+                  ? `Estimated ${pctFor(d, week)}%`
                   : D_LABEL[st]}
               </span>
               <div className={s.dBody}>
                 <h3>{d.title}</h3>
                 <p className={s.muted}>{d.detail}</p>
+                {st !== "scoped" && d.note ? (
+                  <p className={s.note}>{d.note}</p>
+                ) : null}
                 {st !== "scoped" && d.url ? (
                   <a
                     className={s.btn}
@@ -388,42 +343,27 @@ type StudentRow = {
   questions: string[];
 };
 
-/** Who each student is sits to the left; their week sits in one shared table to the right. */
-/** Days between a "Nov 23" style date and the week's last day (YYYY-MM-DD). */
-function daysSince(lastSeen: string | undefined, weekEnd: string): number {
-  if (!lastSeen) return Infinity;
-  const end = new Date(`${weekEnd}T12:00:00`);
-  let seen = new Date(`${lastSeen}, ${end.getFullYear()} 12:00:00`);
-  if (Number.isNaN(seen.getTime())) return 0;
-  if (seen > end)
-    seen = new Date(`${lastSeen}, ${end.getFullYear() - 1} 12:00:00`);
-  return Math.round((end.getTime() - seen.getTime()) / 86400000);
-}
-
-/** A student not seen for more than this many days is marked Disengaged. */
-const DISENGAGED_AFTER_DAYS = 7;
-
-function StudentTable({
-  rows,
-  showQuestions,
-  weekEnd,
-}: {
-  rows: StudentRow[];
-  showQuestions: boolean;
-  weekEnd: string;
-}) {
+function StudentTable({ rows }: { rows: StudentRow[] }) {
+  if (!rows.length)
+    return (
+      <p className={s.muted}>No student updates were recorded this week.</p>
+    );
+  const showQuestions = rows.some((row) => row.questions.length);
   const heads = [
-    "Completed This Week",
-    "Outstanding",
+    "Reported this week",
+    "Work in progress",
     ...(showQuestions ? ["Questions to Ask"] : []),
   ];
-  const list = (items: string[]) => (
-    <ul>
-      {(items.length ? items : ["None"]).map((x) => (
-        <li key={x}>{x}</li>
-      ))}
-    </ul>
-  );
+  const list = (items: string[], fallback: string) =>
+    items.length ? (
+      <ul>
+        {items.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ul>
+    ) : (
+      fallback
+    );
   return (
     <div className={s.sTable} style={{ ["--n" as string]: heads.length }}>
       <div className={`${s.sRow} ${s.sRowHead}`}>
@@ -435,10 +375,9 @@ function StudentTable({
           ))}
         </div>
       </div>
-      {rows.map(({ st, sw, mine, outstanding, questions }) => {
+      {rows.map(({ st, sw, mine, detail, outstanding, questions }) => {
         const left = sw.status === "left";
-        const away =
-          !left && daysSince(sw.lastUpdate, weekEnd) > DISENGAGED_AFTER_DAYS;
+        const checkIn = detail && sw.flag;
         return (
           <div
             key={st.id}
@@ -447,8 +386,8 @@ function StudentTable({
               s.sRow,
               mine ? s.sRowMine : "",
               left ? s.sRowLeft : "",
-              away ? s.sRowAway : "",
-              !left && !away && sw.lastUpdate ? s.sRowStar : "",
+              checkIn ? s.sRowAway : "",
+              detail && sw.status === "standout" ? s.sRowStar : "",
             ].join(" ")}
           >
             <div className={s.sCells}>
@@ -480,19 +419,19 @@ function StudentTable({
                 </span>
                 <div className={s.sInfoText}>
                   <b>{st.name}</b>
-                  <span>
-                    {st.role === "Team leader" ? "Team Leader" : "Team Member"}
-                  </span>
+                  <span>{st.role}</span>
                   <span className={s.sSchool}>
                     <SchoolLink st={st} />
                   </span>
-                  {!left ? (
+                  {detail && !left ? (
                     <span
-                      className={`${s.chip} ${s.sChip} ${away ? s.chipAway : sw.lastUpdate ? s.chipStandout : s.chipSeen}`}
+                      className={`${s.chip} ${s.sChip} ${checkIn ? s.chipAway : sw.status === "standout" ? s.chipStandout : s.chipSeen}`}
                     >
-                      {sw.lastUpdate
-                        ? `Last seen ${sw.lastUpdate}`
-                        : "No updates yet"}
+                      {checkIn
+                        ? "Check in"
+                        : sw.lastUpdate
+                          ? `Last update ${sw.lastUpdate}`
+                          : "No update recorded"}
                     </span>
                   ) : null}
                 </div>
@@ -502,14 +441,14 @@ function StudentTable({
               ) : (
                 <>
                   <div className={s.sCell} data-label={heads[0]}>
-                    {list(sw.did)}
+                    {checkIn || list(sw.did, "No update recorded.")}
                   </div>
                   <div className={s.sCell} data-label={heads[1]}>
-                    {list(outstanding)}
+                    {list(outstanding, "None listed.")}
                   </div>
                   {showQuestions ? (
                     <div className={s.sCell} data-label={heads[2]}>
-                      {list(questions)}
+                      {list(questions, "")}
                     </div>
                   ) : null}
                 </>
@@ -531,28 +470,13 @@ function meetingDay(iso: string) {
   });
 }
 
-/** This week's internal and external calls, side by side, with who came and who didn't. */
 function Meetings({
-  p,
-  w,
-  roster,
+  meetings,
+  staff,
 }: {
-  p: Project;
-  w: Week;
-  roster: Student[];
+  meetings: Meeting[];
+  staff: boolean;
 }) {
-  const advisors = p.team
-    .filter((m) => m.role === "Advisor")
-    .map((m) => m.name);
-  const founders = p.team
-    .filter((m) => m.role === "Founder")
-    .map((m) => m.name);
-  const students = roster
-    .filter(
-      (st) => st.joinedWeek <= w.n && !(st.leftWeek && st.leftWeek <= w.n),
-    )
-    .map((st) => st.name);
-  const kinds: Meeting["kind"][] = ["internal", "external"];
   const names = (items: string[] | undefined, fallback: string) => (
     <ul>
       {(items?.length ? items : [fallback]).map((x) => (
@@ -564,24 +488,12 @@ function Meetings({
   );
   return (
     <div className={s.meetings}>
-      {kinds.map((kind) => {
-        const m = w.meetings?.find((x) => x.kind === kind);
-        // Advisors and students are on every call; the founder only joins the external one.
-        const expected = [
-          ...(kind === "external" ? founders : []),
-          ...advisors,
-          ...students,
-        ];
-        const absent =
-          m?.absent ??
-          (m?.attended
-            ? expected.filter((n) => !m.attended!.includes(n))
-            : undefined);
-        const label = kind === "internal" ? "Internal" : "External";
+      {meetings.map((m, i) => {
+        const label = m.kind === "internal" ? "Team call" : "Founder call";
         return (
-          <article key={kind} className={s.meeting}>
-            <div className={s.mVideo}>
-              {m?.video ? (
+          <article key={i} className={s.meeting}>
+            {m.video ? (
+              <div className={s.mVideo}>
                 <video
                   src={m.video}
                   poster={m.poster}
@@ -589,38 +501,29 @@ function Meetings({
                   preload="none"
                   playsInline
                 />
-              ) : (
-                <div className={s.mEmpty}>
-                  <Play size={22} aria-hidden />
-                  <span>
-                    {m
-                      ? "Recording not connected yet"
-                      : "No call on file this week"}
-                  </span>
-                </div>
-              )}
-            </div>
+              </div>
+            ) : null}
             <h3 className={s.mTitle}>
               {label}
-              {m?.sample ? <em className={s.mSample}>Sample</em> : null}
-              {m ? (
-                <span>
-                  {meetingDay(m.date)}
-                  {m.time ? `, ${m.time}` : ""}
-                  {m.minutes ? ` · ${m.minutes} min` : ""}
-                </span>
-              ) : null}
+              <span>
+                {meetingDay(m.date)}
+                {m.time ? `, ${m.time}` : ""}
+                {m.minutes ? ` · ${m.minutes} min` : ""}
+              </span>
             </h3>
-            {m?.summary ? <p className={s.mSummary}>{m.summary}</p> : null}
-            {m ? (
+            {m.summary ? <p className={s.mSummary}>{m.summary}</p> : null}
+            {staff ? (
               <div className={s.mCols}>
                 <div>
                   <h4>Present</h4>
-                  {names(m.attended, "Not tracked yet")}
+                  {names(
+                    m.attended,
+                    m.attended ? "None listed" : "Not tracked",
+                  )}
                 </div>
                 <div>
                   <h4>Absent</h4>
-                  {names(absent, m.attended ? "None" : "Not tracked yet")}
+                  {names(m.absent, m.absent ? "None listed" : "Not tracked")}
                 </div>
               </div>
             ) : null}
@@ -633,8 +536,15 @@ function Meetings({
 
 function Lists({ w }: { w: Week }) {
   const blocks: [string, string, string[]][] = [
-    ["win", "Wins", [...w.done, ...w.wins]],
-    ["risk", "Concerns", [...w.problems, ...w.concerns]],
+    ["win", "Wins", [...(w.noChange ? [] : w.done), ...w.wins]],
+    [
+      "risk",
+      "Concerns",
+      [
+        ...w.problems,
+        ...w.concerns.filter((item) => !w.summary.includes(item)),
+      ],
+    ],
     ["next", "Next", w.next],
   ];
   const shown = blocks.filter(([, , items]) => items.length);
@@ -699,12 +609,10 @@ export function Readout({
   p,
   w,
   viewer,
-  previewLabel,
 }: {
   p: Project;
   w: Week;
   viewer?: Recipient;
-  previewLabel?: string;
 }) {
   const staff = viewer?.role === "staff";
   const weeks = publishedWeeks(p, staff);
@@ -714,43 +622,32 @@ export function Readout({
       (!st.leftWeek || st.leftWeek >= w.n) &&
       w.students[st.id],
   );
-  const mineIds = viewer && viewer.role !== "staff" ? viewer.students : [];
-  // Team leader first, then by contribution: standouts, active, no update, concerns, left.
-  const rank = { standout: 0, active: 1, quiet: 2, flag: 3, left: 4 } as const;
-  const score = (st: Student) => {
-    const sw = w.students[st.id];
-    return (
-      (st.role === "Team leader" ? -100 : 0) +
-      rank[sw.status] * 10 -
-      Math.min(sw.messages, 9)
-    );
-  };
-  const ordered = [...roster].sort((a, b) => score(a) - score(b));
-  const mine = roster.filter((st) => mineIds.includes(st.id));
+  const mine = roster.filter((st) => !staff && canSeeDetail(viewer, st.id));
+  const ordered = [...mine, ...roster.filter((st) => !mine.includes(st))];
+  const meetings = w.meetings?.filter((m) => !m.sample) ?? [];
+  const titles = [
+    "Updates",
+    ...(meetings.length ? ["Meetings"] : []),
+    "Deliverables",
+    "Other Projects",
+  ];
   // This week's pick first, then the rest of the term's featured projects.
   const featured = [
     ...(w.featured && FEATURED[w.featured] ? [FEATURED[w.featured]] : []),
     ...Object.values(FEATURED).filter((f) => f.slug !== w.featured),
   ].filter((f) => f.slug !== p.slug);
-  const ownFlag =
-    viewer?.role === "student"
-      ? mine.map((st) => w.students[st.id]).find((x) => x?.flag)
-      : undefined;
-  const out = (st: Student) => outstandingFor(p, st, w.students[st.id], w.n);
-
   return (
     <main className={`${s.page} ${s.snapPage}`}>
       <Beacon
-        token={viewer?.token}
         project={`${p.term}/${p.slug}`}
         week={w.n}
         view={viewer?.role ?? "public"}
       />
-      <RevealObserver />
-      <SnapScroller />
+      <RevealObserver key={`reveal-${w.n}`} />
+      <SnapScroller key={`snap-${w.n}`} />
       <ReadoutHeader
         name={p.name}
-        titles={SECTION_TITLES}
+        titles={titles}
         week={{
           current: w.n,
           total: p.termWeeks,
@@ -766,21 +663,37 @@ export function Readout({
       <section className={s.snap} data-snap id="overview">
         <header className={s.head}>
           <h1 className={s.srOnly}>{p.name}</h1>
-          <ProductCard product={p.product} team={p.team} />
           {w.status === "draft" ? (
             <div className={`${s.banner} ${s.bannerDraft}`}>
-              This week is a draft waiting for review. It goes out Friday
-              afternoon once approved.
+              Draft for staff review. This week has not been published.
             </div>
           ) : null}
-          {ownFlag ? (
-            <div className={`${s.banner} ${s.bannerFlag}`}>
-              <strong>Heads-up before Friday.</strong> Your card is marked as a
-              concern: {ownFlag.flag} Your parents and teacher will see this in
-              Friday’s update. Post a work update in your team’s Slack channel
-              before Friday at 9 am to clear it.
-            </div>
+          <p className={s.summary}>
+            {w.summary || "No team update was recorded this week."}
+          </p>
+          <div className={s.meta}>
+            <span>{p.termLabel}</span>
+            {mine.map((st) => (
+              <a key={st.id} href={`#student-${st.id}`}>
+                See {st.first}’s update
+              </a>
+            ))}
+          </div>
+          {p.pilotNotes?.length ? (
+            <aside className={s.banner}>
+              <strong>About this pilot. </strong>
+              {p.pilotNotes[0]}
+              <details>
+                <summary>What this report covers</summary>
+                <ul className={s.notes}>
+                  {p.pilotNotes.slice(1).map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+                </ul>
+              </details>
+            </aside>
           ) : null}
+          <ProductCard product={p.product} team={p.team} />
         </header>
 
         <section className={s.section}>
@@ -800,33 +713,42 @@ export function Readout({
       <section className={s.snap} data-snap id="updates">
         <section className={s.section}>
           <StudentTable
-            weekEnd={w.end}
-            rows={ordered.map((st) => ({
-              st,
-              sw: w.students[st.id],
-              mine: mineIds.includes(st.id),
-              detail: canSeeDetail(viewer, st.id),
-              outstanding: out(st),
-              questions:
-                viewer?.role === "student"
-                  ? []
-                  : studentQuestions(
-                      w.students[st.id],
-                      w,
-                      out(st),
-                      canSeeDetail(viewer, st.id),
-                    ),
-            }))}
-            showQuestions={viewer?.role !== "student"}
+            rows={ordered.map((st) => {
+              const sw = w.students[st.id];
+              const detail = canSeeDetail(viewer, st.id);
+              return {
+                st,
+                sw,
+                detail,
+                mine: mine.includes(st),
+                outstanding: outstandingFor(p, st, sw, w.n),
+                questions:
+                  detail && viewer?.role !== "student"
+                    ? studentQuestions(sw, w)
+                    : [],
+              };
+            })}
           />
+          {ordered.some(
+            (st) => canSeeDetail(viewer, st.id) && w.students[st.id].flag,
+          ) ? (
+            <p className={s.banner}>
+              {p.flagRule} Missing work or need help?{" "}
+              <a href="mailto:jake@build.ventures">
+                Tell Jake what changed or what’s in the way.
+              </a>
+            </p>
+          ) : null}
         </section>
       </section>
 
-      <section className={s.snap} data-snap id="meetings">
-        <section className={s.section}>
-          <Meetings p={p} w={w} roster={roster} />
+      {meetings.length ? (
+        <section className={s.snap} data-snap id="meetings">
+          <section className={s.section}>
+            <Meetings meetings={meetings} staff={staff} />
+          </section>
         </section>
-      </section>
+      ) : null}
 
       <section className={s.snap} data-snap id="deliverables">
         <Deliverables p={p} week={w.n} />
@@ -839,7 +761,10 @@ export function Readout({
           <section className={s.section}>
             <h2 className={s.h2}>Sources</h2>
             <p className={s.sub}>
-              Staff only. Every line above comes from one of these.
+              Staff only.{" "}
+              {w.sources.length
+                ? "Records available for this week."
+                : "No sources attached to this week."}
             </p>
             <ul className={s.sources}>
               {w.sources.map((src, i) => (
