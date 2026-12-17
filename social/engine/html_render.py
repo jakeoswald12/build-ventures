@@ -37,7 +37,6 @@ html,body{{overflow:hidden;-webkit-font-smoothing:antialiased}}
 .wm{{font-family:'zuume-edge',sans-serif;font-weight:700;font-style:italic;text-transform:uppercase;letter-spacing:.01em;line-height:1}}
 .lab{{font-family:'Archivo',Helvetica,sans-serif;font-stretch:72%;font-weight:500;text-transform:uppercase;letter-spacing:.02em}}
 .body{{font-family:'Archivo',Helvetica,sans-serif;font-weight:400;line-height:1.38}}
-.cur{{display:inline-block;width:.42em;height:.74em;background:var(--signal);margin-left:.08em;vertical-align:baseline;transform:translateY(.02em)}}
 .bw{{filter:grayscale(1) contrast(1.15) brightness(.97)}}
 """
 
@@ -56,14 +55,36 @@ def img_uri(path):
 # The site's type-in: random glyphs settle into an outlined word left to right (OutlineScramble.tsx).
 # Deterministic per frame, so a re-render is identical.
 SCRAMBLE_JS = r"""
+// Measure final text in the actual kit face before animating or capturing.
+window.__fit=function(el){
+  if(el.dataset.fitted)return;
+  const max=Number(el.dataset.fit), min=Number(el.dataset.min||48);
+  let size=parseFloat(getComputedStyle(el).fontSize);
+  el.style.textWrap='balance';
+  while(el.scrollHeight>max || el.scrollWidth>el.clientWidth+1){
+    size-=2;
+    if(size<min)throw Error('Text outside safe area: '+el.textContent);
+    el.style.fontSize=size+'px';
+  }
+  el.dataset.fitted='1';
+};
 window.__GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/+*';
 window.__rand=function(seed){let x=Math.sin(seed*9301+49297)*233280;return x-Math.floor(x)};
 window.__scramble=function(el,progress,seed){
-  if(!el.__orig){el.__orig=el.textContent}
+  if(!el.__orig){
+    el.__orig=el.textContent;
+    // Keep the settled word's width throughout the scramble.
+    if(el.getClientRects().length===1){
+      const width=el.getBoundingClientRect().width;
+      el.style.display='inline-block';el.style.width=width+'px';
+      el.style.whiteSpace='nowrap';el.style.overflow='clip';el.style.verticalAlign='bottom';
+    }
+  }
   const o=el.__orig, settled=Math.floor(Math.max(0,Math.min(1,progress))*o.length);
   let s='';for(let i=0;i<o.length;i++){const c=o[i];
     s+=(i<settled||c===' ')?c:window.__GLYPHS[Math.floor(window.__rand(seed*131+i*7)*window.__GLYPHS.length)]}
   el.textContent=s;
+  if(progress>=1)el.style.overflow="visible";
 };
 """
 
@@ -78,18 +99,34 @@ class Renderer:
     def __exit__(self, *a):
         self.ctx.close(); self.b.close(); self.p.stop()
 
-    def _page(self, body, w, h, css, bg):
+    def _page(self, *args):
+        # Retry a transient kit or navigation failure once with a fresh page.
+        for attempt in range(2):
+            try:
+                return self._open(*args)
+            except Exception:
+                for pg in self.ctx.pages:
+                    pg.close()
+                if attempt:
+                    raise
+
+    def _open(self, body, w, h, css, bg):
         pg = self.ctx.new_page(); pg.set_viewport_size({"width": w, "height": h})
         doc = (f"<!doctype html><html><head><meta charset='utf-8'><link rel='stylesheet' href='{KIT}'>"
                f"<style>{BASE_CSS}html,body{{width:{w}px;height:{h}px;background:{bg}}}{css}</style>"
                f"<script>{SCRAMBLE_JS}</script></head><body>{body}</body></html>")
         pg.route(RENDER_URL, lambda route: route.fulfill(status=200, content_type="text/html; charset=utf-8", body=doc))
-        pg.goto(RENDER_URL, wait_until="networkidle")
-        pg.evaluate("document.fonts.ready")
-        if not pg.evaluate("document.fonts.check(\"700 40px zuume-edge\")"):
-            pg.wait_for_timeout(1500)
-            if not pg.evaluate("document.fonts.check(\"700 40px zuume-edge\")"):
-                raise RuntimeError("Zuume Edge did not load from the Adobe Fonts kit")
+        pg.goto(RENDER_URL, wait_until="load")
+        ready = pg.evaluate("""async () => {
+          const fonts = await Promise.all(['700 40px zuume-edge','italic 700 40px zuume-edge',
+            '500 32px Archivo'].map(f => document.fonts.load(f,'BUILD')));
+          await document.fonts.ready;
+          return fonts.every(matches => matches.length && matches.every(f => f.status === 'loaded'));
+        }""")
+        if not ready:
+            pg.close()
+            raise RuntimeError("Missing Zuume Edge, italic, or Archivo. Refusing fallback type.")
+        pg.evaluate("document.querySelectorAll('[data-fit]').forEach(el=>{if(el.offsetWidth) __fit(el)})")
         return pg
 
     def render(self, body, out, w, h, css="", bg=WHITE):
