@@ -28,7 +28,7 @@ const transition = {
 };
 
 const intelligenceLoadingSteps = [
-  "Submitting your responses\u2026",
+  "Results requested",
 ];
 
 // --- Explore card ---
@@ -227,7 +227,8 @@ function StudentVariant() {
           You&rsquo;re All Set
         </h1>
         <p className="mt-6 max-w-xl text-[clamp(17px,1.5vw,19px)] leading-relaxed text-body">
-          Thanks for taking the Builders Quotient. We&rsquo;ll get your scores back to you soon. In the meantime, explore what we&rsquo;re building at&nbsp;ACU.
+          We&rsquo;ll send your profile link by email and text when it&rsquo;s ready.
+          Keep this tab open until your uploads finish.
         </p>
       </motion.div>
 
@@ -335,7 +336,8 @@ function GeneralVariant() {
           You&rsquo;re All Set
         </h1>
         <p className="mt-6 max-w-xl text-[clamp(17px,1.5vw,19px)] leading-relaxed text-body">
-          Thanks for taking the Builders Quotient. We&rsquo;ll get your scores back to you soon. In the meantime, explore what we&rsquo;re building at&nbsp;ACU.
+          We&rsquo;ll send your profile link by email and text when it&rsquo;s ready.
+          Keep this tab open until your uploads finish.
         </p>
       </motion.div>
 
@@ -389,7 +391,8 @@ function DefaultVariant() {
           You&rsquo;re All Set
         </h1>
         <p className="mt-6 max-w-xl text-[clamp(17px,1.5vw,19px)] leading-relaxed text-body">
-          Thanks for taking the Builders Quotient. We&rsquo;ll get your scores back to you soon.
+          We&rsquo;ll send your profile link by email and text when it&rsquo;s ready.
+          Keep this tab open until your uploads finish.
         </p>
       </motion.div>
 

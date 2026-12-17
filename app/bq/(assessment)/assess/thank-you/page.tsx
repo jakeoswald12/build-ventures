@@ -3,7 +3,7 @@ import { readSessionCookie } from "@/bq/lib/assessment/session-cookie";
 import { ThankYouContent } from "./thank-you-content";
 
 export const metadata = {
-  title: "Your Results Are Ready \u2014 Builders Quotient",
+  title: "Results requested",
 };
 
 type Props = {

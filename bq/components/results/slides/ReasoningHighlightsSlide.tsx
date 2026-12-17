@@ -54,7 +54,7 @@ export function ReasoningHighlightsSlide({
           transition={{ duration: 0.5 }}
           className="border-t-2 border-ink pt-3 pb-1 text-sm font-semibold text-ink"
         >
-          Your Strengths
+          Your highest-rated categories in these answers
         </motion.p>
       </div>
 
@@ -129,7 +129,7 @@ export function ReasoningHighlightsSlide({
             style={{ backgroundColor: ACCENT_COLOR.pi }}
           />
           <span className="text-[13px] text-muted">
-            Practical Intelligence
+            Practical reasoning
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -139,7 +139,7 @@ export function ReasoningHighlightsSlide({
             style={{ backgroundColor: ACCENT_COLOR.ci }}
           />
           <span className="text-[13px] text-muted">
-            Creative Intelligence
+            Creative reasoning
           </span>
         </div>
       </motion.div>

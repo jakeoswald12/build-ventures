@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "BQ Data",
   description:
-    "Explore 16 entrepreneur archetypes derived from real cognitive data. See how 248 entrepreneurs across 220 industries reason and create.",
+    "Explore founder interviews grouped by problem-solving and creative approaches in Builder's Quotient.",
 };
 
 export default async function EntrepreneurExplorerPage() {
@@ -51,18 +51,18 @@ export default async function EntrepreneurExplorerPage() {
 
   const communicationHighlights = [
     {
-      eyebrow: "Shared baseline",
+      eyebrow: "Average rating",
       value: composureTrait ? `${Math.round(composureTrait.mean * 100)}%` : "\u2014",
       traitName: "Composure Under Pressure",
-      detail: "Composure under pressure stays high across the corpus.",
+      detail: "Mean composure rating across the interview profiles.",
     },
     {
-      eyebrow: "Widest spread",
+      eyebrow: "Range of ratings",
       value: formalityTrait
         ? `${Math.round(formalityTrait.min * 100)}\u2013${Math.round(formalityTrait.max * 100)}%`
         : "\u2014",
       traitName: "Formality",
-      detail: "Formality is where founder styles split most sharply.",
+      detail: "Lowest and highest formality ratings in these interviews.",
     },
   ];
 
@@ -70,11 +70,12 @@ export default async function EntrepreneurExplorerPage() {
     <main id="main-content">
       <PageHeader
         eyebrow="Builder’s Quotient Research"
-        title={<>How do the world&apos;s top entrepreneurs think?</>}
+        title={<>How founders make decisions</>}
         lede={
           <>
-            We analyzed {stats.totalEntrepreneurs} entrepreneurs across{" "}
-            {stats.totalIndustries} industries to map how they reason and create.
+            Explore {stats.totalEntrepreneurs} founders across{" "}
+            {stats.totalIndustries} industries. These profiles describe the people
+            in this collection. They don&rsquo;t tell us which approach leads to success.
           </>
         }
       >
@@ -92,23 +93,23 @@ export default async function EntrepreneurExplorerPage() {
         <div className="border-t border-ink">
           <StatCard
             value={`${stats.pctInsightDriven}%`}
-            label="are insight-driven creators"
-            sublabel="Lead with intuition, not validation"
+            label="classified as insight-driven"
+            sublabel="On the creative reasoning map"
           />
           <StatCard
-            value="#1 differentiator"
-            label={stats.topDifferentiator}
-            sublabel="The skill that separates entrepreneurs most"
+            value={`${stats.pctExploratory}%`}
+            label="classified as exploratory"
+            sublabel="On the practical reasoning map"
           />
           <StatCard
             value={`${stats.dominantArchetype.pct}%`}
-            label={`are ${stats.dominantArchetype.name.replace(/^The /, "")}s`}
-            sublabel="Nearly half share one archetype"
+            label={stats.dominantArchetype.name}
+            sublabel="Most common archetype in this collection"
           />
           <StatCard
             value={`${stats.emptyArchetypeCount} archetypes`}
-            label="have zero entrepreneurs"
-            sublabel="What kind is almost unheard of?"
+            label="with no founders here"
+            sublabel="Other groups may look different"
           />
         </div>
       </Section>
@@ -117,7 +118,7 @@ export default async function EntrepreneurExplorerPage() {
         n="02"
         label="Archetypes"
         title="16 Archetypes"
-        lede="Our framework organizes entrepreneurial thinking into 16 archetypes based on practical intelligence and creative intelligence profiles."
+        lede="Four approaches to solving problems crossed with four approaches to spotting opportunities give us 16 possible combinations."
       >
         <ArchetypeGrid cells={gridCells} maxCount={maxCount} />
 
@@ -139,16 +140,12 @@ export default async function EntrepreneurExplorerPage() {
         lede={
           <>
             <span className="hidden md:inline">
-              Each dot is a real entrepreneur, positioned by the two strongest
-              axes within practical and creative intelligence. Clusters reveal
-              the archetypes. Hover to see who they are; click to explore a
-              profile.
+              Each dot represents a founder. Hover for a name or click to read
+              how that founder approached decisions.
             </span>
             <span className="md:hidden">
-              Each dot is a real entrepreneur, positioned by the two strongest
-              axes within practical and creative intelligence. Clusters reveal
-              the archetypes. Tap a dot to see who they are, then tap the arrow
-              to open their profile.
+              Each dot represents a founder. Tap for a name, then tap the arrow
+              to open the profile.
             </span>
           </>
         }
@@ -163,8 +160,8 @@ export default async function EntrepreneurExplorerPage() {
           title="How Entrepreneurs Communicate"
           lede={
             <>
-              Video analysis of {stats.totalEntrepreneurs}&nbsp;entrepreneurs reveals
-              what&apos;s universal and what&apos;s polarizing in how they present.
+              These ratings describe how founders came across in recorded
+              interviews. A different audience or setting could change them.
             </>
           }
         >
@@ -186,7 +183,7 @@ export default async function EntrepreneurExplorerPage() {
 
           <ChartBlock
             title="Entrepreneurial Average — Communication Profile"
-            description="The shape of a typical founder across 20 behavioral dimensions, averaged from video interviews."
+            description="Average ratings for 20 communication features in the available interview profiles."
           >
             <CorpusCommunicationRadar
               corpusAvgPersonalityVector={corpusAvgPersonalityVector}
@@ -202,8 +199,8 @@ export default async function EntrepreneurExplorerPage() {
 
           {personalityVectors && (
             <ChartBlock
-              title={<>Five Traits, {stats.totalEntrepreneurs}&nbsp;Founders</>}
-              description="Each dot is one entrepreneur. On some traits founders converge on a shared baseline; on others they spread wide open—style over consensus."
+              title={<>Five Traits, {personalityVectors.length}&nbsp;Profiles</>}
+              description="Each dot is one profile. Compare the spread of ratings for each trait."
             >
               <BeeSwarmChart
                 personalityVectors={personalityVectors}

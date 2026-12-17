@@ -144,9 +144,8 @@ export function EmailCapture() {
             Get Your Results
           </h1>
           <p className="mt-5 text-[length:var(--text-fluid-base)] leading-relaxed text-body">
-            Our algorithms take some time to process your results.
-            Enter your details to receive your personalized Builders Quotient
-            profile via email and text within the next 24&nbsp;hours.
+            We&rsquo;ll send a link to your profile by email and text when
+            it&rsquo;s ready. You don&rsquo;t need to sign up for ACU updates.
           </p>
         </div>
 
@@ -168,7 +167,7 @@ export function EmailCapture() {
               htmlFor="phone"
               className="mb-1.5 block text-[length:var(--text-fluid-sm)] font-medium text-text-primary"
             >
-              Phone number
+              US phone number
             </label>
             <Input
               ref={phoneRef}
@@ -198,8 +197,7 @@ export function EmailCapture() {
               id="phone-disclosure"
               className="mt-1.5 text-[length:var(--text-fluid-xs)] leading-relaxed text-text-secondary"
             >
-              We&rsquo;ll text you once when your results are ready. No spam,
-              ever. Message&nbsp;&amp;&nbsp;data rates may apply.
+              Enter 10 digits. Message&nbsp;&amp;&nbsp;data rates may apply.
             </p>
           </div>
 
@@ -278,7 +276,7 @@ export function EmailCapture() {
             <legend className="mb-2 text-[length:var(--text-fluid-sm)] font-medium text-text-primary">
               What best describes you?{" "}
               <span className="font-normal text-text-secondary">
-                So we can personalize your results
+                This helps us suggest next steps.
               </span>
             </legend>
             <input type="hidden" name="leadType" value={leadType ?? ""} />

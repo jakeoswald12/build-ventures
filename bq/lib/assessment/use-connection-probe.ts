@@ -17,6 +17,7 @@ type UseConnectionProbeReturn = {
 };
 
 const PROBE_SIZE_BYTES = 256 * 1024; // 256 KB
+const RANDOM_CHUNK_BYTES = 65_536;
 
 function classifySpeed(mbps: number): SpeedTier {
   if (mbps > 5) return "fast";
@@ -38,7 +39,9 @@ export function useConnectionProbe(): UseConnectionProbeReturn {
     try {
       // Generate random payload
       const payload = new Uint8Array(PROBE_SIZE_BYTES);
-      crypto.getRandomValues(payload);
+      for (let offset = 0; offset < payload.length; offset += RANDOM_CHUNK_BYTES) {
+        crypto.getRandomValues(payload.subarray(offset, offset + RANDOM_CHUNK_BYTES));
+      }
 
       const start = performance.now();
 

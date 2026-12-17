@@ -200,8 +200,8 @@ export function ResultsExperience({ data, token }: Props) {
       <IntelligenceRadarSlide
         key="pi-radar"
         data={{ radar: data.piRadar }}
-        title="Your Reasoning Profile"
-        eyebrow="Practical intelligence"
+        title="How you tackled problems"
+        eyebrow="Practical reasoning"
         variant="pi"
         hideCorpus
       />,
@@ -210,8 +210,8 @@ export function ResultsExperience({ data, token }: Props) {
       <IntelligenceRadarSlide
         key="ci-radar"
         data={{ radar: data.ciRadar }}
-        title="Your Thinking Profile"
-        eyebrow="Creative intelligence"
+        title="How you spotted opportunities"
+        eyebrow="Creative reasoning"
         variant="ci"
         hideCorpus
       />,
@@ -322,7 +322,8 @@ export function ResultsExperience({ data, token }: Props) {
       if (!splashComplete) return;
       if (
         e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
+        e.target instanceof HTMLTextAreaElement ||
+        (e.key === " " && e.target instanceof HTMLButtonElement)
       ) {
         return;
       }
@@ -402,7 +403,7 @@ export function ResultsExperience({ data, token }: Props) {
         {reducedMotion ? (
           <div
             ref={slideScrollRef}
-            className="h-full overflow-y-auto md:overflow-hidden overscroll-contain scrollbar-hide"
+            className="h-full overflow-y-auto overscroll-contain scrollbar-hide"
             key={currentSection}
           >
             {sections[currentSection]}
@@ -418,7 +419,7 @@ export function ResultsExperience({ data, token }: Props) {
               animate="center"
               exit="exit"
               transition={transition}
-              className="h-full overflow-y-auto md:overflow-hidden overscroll-contain scrollbar-hide"
+              className="h-full overflow-y-auto overscroll-contain scrollbar-hide"
             >
               {sections[currentSection]}
             </motion.div>
@@ -438,6 +439,19 @@ export function ResultsExperience({ data, token }: Props) {
         />
 
         {/* Navigation arrows */}
+        {isFirst && (
+          <button
+            type="button"
+            onClick={() => {
+              setHasNavigated(true);
+              setDirection(1);
+              setCurrentSection(sections.length - 1);
+            }}
+            className="absolute bottom-4 left-4 z-10 min-h-11 bg-paper px-2 text-sm underline underline-offset-4 md:left-auto md:right-4"
+          >
+            View share cards
+          </button>
+        )}
         {!isFirst && (
           <NavArrow direction="back" onClick={goPrev} isDesktop={isDesktop} />
         )}

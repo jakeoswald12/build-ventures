@@ -906,11 +906,12 @@ export function VignetteExperience({
                         Scenario {step} of {totalSteps}
                       </p>
                       <h1 className="font-display text-[clamp(34px,8vw,56px)] font-semibold leading-[0.98] tracking-[-0.045em] text-ink">
-                        {vignetteType === "practical" ? "Practical Intelligence" : "Creative Intelligence"}
+                        {vignetteType === "practical" ? "Solve a problem" : "Spot an opportunity"}
                       </h1>
                       <p className="text-[length:var(--text-fluid-sm)] leading-relaxed text-text-secondary">
-                        You&rsquo;ll hear a real-world scenario narrated to you.
-                        Listen carefully&nbsp;&mdash; afterward, you&rsquo;ll respond on camera.
+                        Three questions. For each, you have {BUFFER_1_SECONDS} seconds
+                        to think before recording starts automatically, then up to{" "}
+                        {RECORDING_1_SECONDS} seconds to answer. You can finish early.
                       </p>
                     </div>
 

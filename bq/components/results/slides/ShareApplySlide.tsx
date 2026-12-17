@@ -146,7 +146,7 @@ function MatchupCard({ data, matchType, isExporting }: MatchupCardProps) {
 
     const isReasoning = matchType === "reasoning";
     const label = isReasoning ? "Reasoning" : "Communication";
-    const founderLabel = isReasoning ? "Thinks like" : "Communicates like";
+    const founderLabel = isReasoning ? "Reasoning match" : "Communication match";
     const displayName = data.applicant.displayName || "You";
 
     return (
@@ -296,7 +296,7 @@ function ArchetypeCard({ data, isExporting }: { data: ResultsPageData, isExporti
     return (
         <CardShell isExporting={isExporting} label="Profile" cta="Find your archetype">
             <div className="px-[6cqw] pt-[7cqw]">
-                <p className="text-[3.6cqw] text-muted">{data.applicant.displayName || "You"} is</p>
+                <p className="text-[3.6cqw] text-muted">{data.applicant.displayName || "My profile"}</p>
             </div>
             <div className="mt-auto flex flex-col px-[6cqw] pb-[7cqw]">
                 <p className="flex items-center gap-[2cqw] text-[4.4cqw] font-semibold" style={{ color: VERMILION }}>
@@ -516,7 +516,7 @@ export function ShareApplySlide({ data }: ShareApplySlideProps) {
         "flex h-11 w-11 shrink-0 select-none items-center justify-center border border-ink text-ink transition-colors duration-150 hover:bg-ink hover:text-paper touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-paper";
 
     return (
-        <section className="relative flex min-h-full flex-col items-center justify-center overflow-x-hidden px-4 pt-14 pb-24 md:h-full md:pt-16 md:pb-6">
+        <section className="relative flex min-h-full flex-col items-center justify-center px-4 pt-14 pb-24 md:pt-16 md:pb-6">
             {/* Header */}
             <motion.div
                 initial={{ opacity: 0 }}
@@ -616,15 +616,18 @@ export function ShareApplySlide({ data }: ShareApplySlideProps) {
                     )}
                 </button>
 
-                {/* Copy Link */}
+                <p id="share-scope" className="text-center text-sm text-body">
+                    Anyone with the link can see your full profile.
+                </p>
                 <button
                     type="button"
                     onClick={handleCopyLink}
+                    aria-describedby="share-scope"
                     disabled={isExporting}
                     className="flex min-h-11 w-full items-center justify-center gap-1.5 border border-ink px-6 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-ink/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
                 >
                     <LinkIcon />
-                    {copied ? "Link Copied!" : "Copy Link to Results"}
+                    {copied ? "Link Copied!" : "Copy Full Profile Link"}
                 </button>
 
                 {/* Apply CTA — admissions only */}

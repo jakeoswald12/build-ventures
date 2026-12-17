@@ -14,35 +14,35 @@ import s from "./landing.module.css";
 const ASSESS_HREF = "/bq/assess/overview";
 
 const STEPS = [
-  ["Watch", "Observe real entrepreneurs navigating critical business moments through AI-narrated vignettes."],
-  ["Think", "Analyze the situation and decide what you would do in the entrepreneur's position."],
-  ["Respond", "Share your reasoning on camera. The AI captures not just what you say, but how you think."],
-  ["Discover", "Receive a detailed profile of your entrepreneurial thinking across intelligence and personality domains."],
+  ["Listen", "Hear four stories from founders. Each stops at a decision."],
+  ["Think", "What would you do next? You have 30 seconds to think before each answer."],
+  ["Respond", "Answer three questions per story on camera. You have up to 75 seconds for each answer."],
+  ["Compare", "Get a link to your profile by email and text after your answers are processed."],
 ] as const;
 
 const GETS = [
-  ["How you hold up", "Your problem-solving when the pressure is on."],
-  ["What you see", "Your eye for opportunity when resources are thin."],
-  ["Who to study", "A real entrepreneur who thinks like you."],
+  ["How you solve", "Which parts of a messy problem did you tackle first?"],
+  ["What you see", "Where did you spot an opportunity?"],
+  ["Who to study", "Which founders took a similar approach?"],
 ] as const;
 
 // The public sample profile at /bq/results/test-jordan-maker, summarised.
 const SAMPLE = {
   tagline: "Digs deep, tests everything, finds real gold",
   matches: [
-    ["Thinks like", "Dylan Patel", "SemiAnalysis"],
-    ["Communicates like", "Andy Dunn", "Bonobos"],
+    ["Reasoning match", "Dylan Patel", "SemiAnalysis"],
+    ["Communication match", "Andy Dunn", "Bonobos"],
   ],
   strengths: ["Risk assessment", "Action planning"],
   growth: ["Decision architecture", "Constraint analysis"],
 } as const;
 
 const FAQS = [
-  ["How long does it take?", "About 20 minutes — the vignettes and your recorded responses."],
-  ["Can I retake it?", "As many times as you like. Every attempt gets its own permanent results link. There's a two-hour wait between attempts."],
-  ["Do I need to prepare?", "No."],
-  ["How is it scored?", "By AI trained on data from {count} real entrepreneurs."],
-  ["What happens to my video?", "It's processed securely, used solely for your profile, and never shared with third parties."],
+  ["How long does it take?", "Set aside 35 minutes. The 12 answers alone can take 21 minutes including thinking time. You can finish early."],
+  ["Can I retake it?", "You can start a new attempt after two hours. Each attempt has its own results link."],
+  ["What do I need?", "A camera, a microphone, an email address and a US phone number for your results. If you're under 18, get a parent or guardian’s permission first."],
+  ["How is it scored?", "AI compares the reasoning you explain with a set of actions and questions identified for each story. A founder match describes similarities in these answers. It doesn't predict whether you'll succeed in business."],
+  ["What happens to my video?", "If you agree to continue after practice, we upload the practice clips too. Service providers process recordings for transcription and analysis. Our privacy policy sets a one-year retention period for recordings."],
   ["What devices work?", "A laptop or desktop, in Chrome, Firefox or Safari."],
 ] as const;
 
@@ -61,7 +61,7 @@ function BqLanding({ founderCount }: { founderCount: number }) {
               Builder&apos;s <em>Quotient</em>
             </>
           }
-          lede="A psychometric assessment that maps your practical intelligence, creative reasoning, and entrepreneurial topology."
+          lede="Talk through four business decisions on camera. See where your reasoning overlaps with a founder’s."
         >
           <div className={s.heroRow2}>
             <div className={`${bv.linkStack} ${s.ctas}`}>
@@ -78,8 +78,8 @@ function BqLanding({ founderCount }: { founderCount: number }) {
         <section className={`${bv.stats} ${bv.statsSignal} ${s.stats3} keep-dark`} aria-label="The data">
           {[
             [count, "Entrepreneurs studied"],
-            ["350,000+", "Videos evaluated"],
-            ["5,000+", "Real decisions extracted"],
+            ["4", "Scenarios"],
+            ["12", "Recorded answers"],
           ].map(([num, what], i) => (
             <div key={what} data-reveal style={d(i)}>
               <b>{num}</b>
@@ -108,8 +108,7 @@ function BqLanding({ founderCount }: { founderCount: number }) {
       <Section id="data" n="02" label="The data" tone="paper" title={<>{count} founders, <em>one framework.</em></>}>
         <div className={s.stack}>
           <p className={`${bv.callout} ${s.wideCallout}`} data-reveal>
-            We analyzed hundreds of thousands of videos to find the highest-quality entrepreneurial decision-making moments — and distilled them into a
-            rigorous scoring framework.
+            Explore the decisions founders described in interviews. Compare the problems they noticed and the options they considered.
           </p>
           <div className={`${bv.linkStack} ${s.ctas}`}>
             <Link className={bv.bigLink} href="/bq/data" data-reveal>
@@ -122,7 +121,7 @@ function BqLanding({ founderCount }: { founderCount: number }) {
         </div>
       </Section>
 
-      <Section id="how" n="03" label="How it works" title={<>Watch. Think. <em>Respond. Discover.</em></>}>
+      <Section id="how" n="03" label="How it works" title={<>Listen. Think. <em>Respond. Compare.</em></>}>
         <ol className={`${bv.timeline} ${bv.timeline4}`}>
           {STEPS.map(([title, body], i) => (
             <li key={title} data-reveal style={d(i)}>
@@ -134,14 +133,14 @@ function BqLanding({ founderCount }: { founderCount: number }) {
         </ol>
       </Section>
 
-      <Section id="discover" n="04" label="What you discover" tone="ink" title={<><em>Two intelligences,</em><br />measured from how you reason.</>}>
+      <Section id="discover" n="04" label="What you discover" tone="ink" title={<><em>Two ways</em><br />to approach a problem.</>}>
         <div className={s.two}>
           <div data-reveal>
             <svg viewBox="0 0 64 64" aria-hidden="true">
               <path fill="currentColor" d="M0 0H64V16H0Z M0 24H40V40H0Z M0 48H24V64H0Z" />
             </svg>
-            <h3>Practical intelligence</h3>
-            <p>How you navigate real business situations—diagnosing problems, choosing strategies, and taking action.</p>
+            <h3>Solving problems</h3>
+            <p>What went wrong? Explain what you would do first and what you would give up.</p>
           </div>
           <div data-reveal style={d(1)}>
             <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -151,8 +150,8 @@ function BqLanding({ founderCount }: { founderCount: number }) {
               />
               <path fill="var(--signal)" d="M24 24H40V40H24Z" transform="rotate(45 32 32)" />
             </svg>
-            <h3>Creative intelligence</h3>
-            <p>How you generate novel solutions—observing patterns, reframing problems, and communicating ideas.</p>
+            <h3>Spotting opportunities</h3>
+            <p>What could you build? Explain who would use it and how you would test the idea.</p>
           </div>
         </div>
       </Section>
@@ -160,13 +159,13 @@ function BqLanding({ founderCount }: { founderCount: number }) {
       <Section id="results" n="05" label="What you get back">
         <div className={s.results}>
           <h2 className={`${bv.secTitle} ${s.resTitle}`}>
-            Find out which founder
+            Find a founder
             <br />
-            <em>you think like.</em>
+            <em>to study.</em>
           </h2>
           <div className={`${s.resSide} ${s.resLeft}`}>
             <p className={bv.callout} data-reveal>
-              Twenty minutes of your reasoning, matched against {count} real entrepreneurs. This is what comes back.
+              See how a sample set of answers compares with the founders in BQ Data.
             </p>
             <div className={bv.linkStack}>
               <Link className={bv.bigLink} href={ASSESS_HREF} data-reveal>
@@ -216,7 +215,7 @@ function BqLanding({ founderCount }: { founderCount: number }) {
               </div>
             </div>
             <footer className={s.sheetFoot}>
-              Plus your reasoning map, creative map, communication style and shareable cards. One of sixteen archetypes.
+              See the maps behind this profile and save a card to share.
             </footer>
           </article>
         </div>
@@ -237,8 +236,8 @@ function BqLanding({ founderCount }: { founderCount: number }) {
               <path fill="currentColor" fillRule="evenodd" d="M0 0H40V40H0Z M8 8V32H32V8Z" />
               <path fill="var(--signal)" d="M18 12H22V22H18Z M18 18H28V22H18Z" />
             </svg>
-            <h3>~20 Minutes</h3>
-            <p>Set aside uninterrupted time; you can&apos;t pause and resume.</p>
+            <h3>Allow 35 minutes</h3>
+            <p>Once a question starts, its timer won&apos;t pause. Keep the tab open while your recordings upload.</p>
           </div>
           <div data-reveal style={d(2)}>
             <svg viewBox="0 0 40 40" aria-hidden="true">
@@ -252,13 +251,13 @@ function BqLanding({ founderCount }: { founderCount: number }) {
 
       <Section id="faq" n="07" label="FAQ" title={<>Questions<em>.</em></>}>
         <div className={bv.rules}>
-          {FAQS.map(([q, raw], i) => (
+          {FAQS.map(([q, answer], i) => (
             <details key={q} data-reveal>
               <summary>
                 <span>{pad(i + 1)}</span>
                 {q}
               </summary>
-              <p className={s.answer}>{raw.replace("{count}", count)}</p>
+              <p className={s.answer}>{answer}</p>
             </details>
           ))}
         </div>
@@ -267,7 +266,7 @@ function BqLanding({ founderCount }: { founderCount: number }) {
       <Section id="begin" n="08" label="Your turn" tone="ink" title={<>Ready to find out <em>how you think?</em></>}>
         <div className={bv.split}>
           <p className={bv.callout} data-reveal>
-            Take the Builder&apos;s Quotient assessment and discover your entrepreneurial intelligence profile.
+            Talk through a decision as if a founder had just asked for your advice.
           </p>
           <div className={bv.linkStack}>
             <Link className={bv.bigLink} href={ASSESS_HREF} data-reveal>

@@ -17,15 +17,10 @@ export function ReasoningMatchSlide({ data }: ReasoningMatchSlideProps) {
       accentColor={ACCENT}
       label="Reasoning Match"
       domainLabel="Reasoning Style"
-      primaryHeading="Your reasoning most resembles"
-      runnerUpHeading="You also reason like"
-      emptyHeading="Reasoning match coming soon"
-      emptyBody={
-        <>
-          We&rsquo;re building intelligence-based entrepreneur matching. Check back
-          soon.
-        </>
-      }
+      primaryHeading="Closest match for these answers"
+      runnerUpHeading="Other matches"
+      emptyHeading="No reasoning match available"
+      emptyBody={<>This profile doesn&rsquo;t include a founder comparison.</>}
     />
   );
 }

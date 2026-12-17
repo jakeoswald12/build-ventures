@@ -252,30 +252,23 @@ export function VignetteNarrator({
     if (useAudioMode) return;
     if (!isActive || words.length === 0) return;
 
-    if (prefersReducedMotion) {
-      if (!hasCompletedRef.current) {
-        hasCompletedRef.current = true;
-        const id = setTimeout(onComplete, 1500);
-        return () => clearTimeout(id);
-      }
-      return;
-    }
-
     const timers: ReturnType<typeof setTimeout>[] = [];
 
-    words.forEach((word, i) => {
-      const timer = setTimeout(() => {
-        setTimerRevealedCount(i + 1);
-      }, word.startTime * 1000);
-      timers.push(timer);
-    });
+    if (!prefersReducedMotion) {
+      words.forEach((word, i) => {
+        const timer = setTimeout(() => {
+          setTimerRevealedCount(i + 1);
+        }, word.startTime * 1000);
+        timers.push(timer);
+      });
+    }
 
     const completionTimer = setTimeout(() => {
       if (!hasCompletedRef.current) {
         hasCompletedRef.current = true;
         onComplete();
       }
-    }, totalDuration * 1000);
+    }, prefersReducedMotion ? 1500 : totalDuration * 1000);
     timers.push(completionTimer);
 
     return () => {
