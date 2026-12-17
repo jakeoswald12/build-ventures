@@ -5,6 +5,7 @@ Once a day (DAILY=1): make the nine options for tomorrow (America/Chicago), if n
 """
 import datetime as dt, json, os, pathlib, subprocess, sys
 from zoneinfo import ZoneInfo
+from publish import offered_keys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PY = sys.executable
@@ -37,6 +38,10 @@ def main():
                 print("already have", day); continue
             sh(PY, str(ROOT / "generate.py"), day, "--history", str(ROOT / "history.json"))
             sh(PY, str(ROOT / "publish.py"), "upload", day)
+            batch = json.loads((ROOT / "out" / day / "batch.json").read_text())
+            offered = state["history"].setdefault("offered", {})
+            offered.update(dict.fromkeys(offered_keys(batch), day))
+            (ROOT / "history.json").write_text(json.dumps(state["history"]))
 
 if __name__ == "__main__":
     main()

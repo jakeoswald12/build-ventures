@@ -1,4 +1,4 @@
-"""Renders brand HTML to images and to animation frames with headless Chrome.
+"""Renders brand HTML to images with headless Chrome.
 
 The brand face, Zuume Edge, comes from Build Ventures' own Adobe Fonts kit (axv1uuz), the
 same kit build-ventures.com loads. The kit only serves its own domain, so every page here is
@@ -37,7 +37,6 @@ html,body{{overflow:hidden;-webkit-font-smoothing:antialiased}}
 .wm{{font-family:'zuume-edge',sans-serif;font-weight:700;font-style:italic;text-transform:uppercase;letter-spacing:.01em;line-height:1}}
 .lab{{font-family:'Archivo',Helvetica,sans-serif;font-stretch:72%;font-weight:500;text-transform:uppercase;letter-spacing:.02em}}
 .body{{font-family:'Archivo',Helvetica,sans-serif;font-weight:400;line-height:1.38}}
-.cur{{display:inline-block;width:.42em;height:.74em;background:var(--signal);margin-left:.08em;vertical-align:baseline;transform:translateY(.02em)}}
 .bw{{filter:grayscale(1) contrast(1.15) brightness(.97)}}
 """
 
@@ -53,17 +52,18 @@ def img_uri(path):
     p = pathlib.Path(path); ext = p.suffix.lstrip(".").lower().replace("jpg", "jpeg")
     return f"data:image/{ext};base64," + base64.b64encode(p.read_bytes()).decode()
 
-# The site's type-in: random glyphs settle into an outlined word left to right (OutlineScramble.tsx).
-# Deterministic per frame, so a re-render is identical.
-SCRAMBLE_JS = r"""
-window.__GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/+*';
-window.__rand=function(seed){let x=Math.sin(seed*9301+49297)*233280;return x-Math.floor(x)};
-window.__scramble=function(el,progress,seed){
-  if(!el.__orig){el.__orig=el.textContent}
-  const o=el.__orig, settled=Math.floor(Math.max(0,Math.min(1,progress))*o.length);
-  let s='';for(let i=0;i<o.length;i++){const c=o[i];
-    s+=(i<settled||c===' ')?c:window.__GLYPHS[Math.floor(window.__rand(seed*131+i*7)*window.__GLYPHS.length)]}
-  el.textContent=s;
+FIT_JS = r"""
+window.__fit=function(el){
+  if(el.dataset.fitted)return;
+  const max=Number(el.dataset.fit), min=Number(el.dataset.min||48);
+  let size=parseFloat(getComputedStyle(el).fontSize);
+  el.style.textWrap='balance';
+  while(el.scrollHeight>max || el.scrollWidth>el.clientWidth+1){
+    size-=2;
+    if(size<min)throw Error('Text outside safe area: '+el.textContent);
+    el.style.fontSize=size+'px';
+  }
+  el.dataset.fitted='1';
 };
 """
 
@@ -74,39 +74,61 @@ class Renderer:
         exe = os.environ.get("CHROME_PATH", "/usr/bin/google-chrome")
         self.b = self.p.chromium.launch(executable_path=exe if os.path.exists(exe) else None)
         self.ctx = self.b.new_context(device_scale_factor=1)
+        self.page = None
         return self
     def __exit__(self, *a):
         self.ctx.close(); self.b.close(); self.p.stop()
 
-    def _page(self, body, w, h, css, bg):
-        pg = self.ctx.new_page(); pg.set_viewport_size({"width": w, "height": h})
+    def _page(self):
+        for attempt in range(2):
+            try:
+                return self._open()
+            except Exception:
+                for pg in self.ctx.pages:
+                    pg.close()
+                if attempt:
+                    raise
+
+    def _open(self):
+        pg = self.ctx.new_page()
         doc = (f"<!doctype html><html><head><meta charset='utf-8'><link rel='stylesheet' href='{KIT}'>"
-               f"<style>{BASE_CSS}html,body{{width:{w}px;height:{h}px;background:{bg}}}{css}</style>"
-               f"<script>{SCRAMBLE_JS}</script></head><body>{body}</body></html>")
+               f"<style>{BASE_CSS}</style><style id='layout'></style>"
+               f"<script>{FIT_JS}</script></head><body></body></html>")
         pg.route(RENDER_URL, lambda route: route.fulfill(status=200, content_type="text/html; charset=utf-8", body=doc))
-        pg.goto(RENDER_URL, wait_until="networkidle")
-        pg.evaluate("document.fonts.ready")
-        if not pg.evaluate("document.fonts.check(\"700 40px zuume-edge\")"):
-            pg.wait_for_timeout(1500)
-            if not pg.evaluate("document.fonts.check(\"700 40px zuume-edge\")"):
-                raise RuntimeError("Zuume Edge did not load from the Adobe Fonts kit")
+        pg.goto(RENDER_URL, wait_until="load")
+        ready = pg.evaluate("""async () => {
+          const fonts = await Promise.all(['700 40px zuume-edge','italic 700 40px zuume-edge',
+            '500 32px Archivo'].map(f => document.fonts.load(f,'BUILD')));
+          await document.fonts.ready;
+          return fonts.every(matches => matches.length && matches.every(f => f.status === 'loaded'));
+        }""")
+        if not ready:
+            pg.close()
+            raise RuntimeError("Missing Zuume Edge, italic, or Archivo. Refusing fallback type.")
+        return pg
+
+    def layout(self, body, w, h, css, bg):
+        if self.page is None:
+            self.page = self._page()
+        pg = self.page
+        pg.set_viewport_size({"width": w, "height": h})
+        pg.evaluate("""async ([body, css]) => {
+          document.getElementById('layout').textContent = css;
+          document.body.innerHTML = body;
+          await Promise.all([...document.images].map(img => img.decode()));
+          await document.fonts.ready;
+          document.querySelectorAll('[data-fit]').forEach(el => __fit(el));
+          const main = document.querySelector('main');
+          if (main && (main.scrollHeight > main.clientHeight || main.scrollWidth > main.clientWidth))
+            throw Error('Overflow: ' + main.innerText);
+        }""", [body, f"html,body{{width:{w}px;height:{h}px;background:{bg}}}{css}"])
         return pg
 
     def render(self, body, out, w, h, css="", bg=WHITE):
         """One still. .jpg -> JPEG (q93), .png -> PNG (transparent if bg='transparent')."""
-        pg = self._page(body, w, h, css, bg)
+        pg = self.layout(body, w, h, css, bg)
         if str(out).endswith(".jpg"):
             pg.screenshot(path=str(out), type="jpeg", quality=93)
         else:
             pg.screenshot(path=str(out), omit_background=(bg == "transparent"))
-        pg.close(); return out
-
-    def frames(self, body, out_dir, w, h, n, css="", bg="transparent"):
-        """An animation: the page defines window.__frame(i); one PNG per frame into out_dir/%05d.png."""
-        pathlib.Path(out_dir).mkdir(parents=True, exist_ok=True)
-        pg = self._page(body, w, h, css, bg)
-        for i in range(n):
-            pg.evaluate(f"window.__frame({i})")
-            pg.screenshot(path=f"{out_dir}/{i:05d}.png", omit_background=(bg == "transparent"))
-        pg.close()
-        return f"{out_dir}/%05d.png"
+        return out
