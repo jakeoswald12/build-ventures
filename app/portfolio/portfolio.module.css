@@ -35,7 +35,7 @@
 .grid li { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .tile { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 2; padding: 18px; color: inherit; text-decoration: none; overflow: hidden; }
 .gridMark { display: grid; place-items: center; width: 100%; height: 100%; transition: opacity 0.3s, transform 0.4s var(--ease); }
-.gridMark img { max-width: 72%; max-height: 42%; width: auto; height: auto; object-fit: contain; filter: brightness(0); opacity: 0.85; }
+.gridMark img { max-width: calc(72% * min(var(--s, 1), 1.2)); max-height: calc(42% * var(--s, 1)); width: auto; height: auto; object-fit: contain; filter: brightness(0); opacity: 0.85; }
 :global(html.readout-dark) .gridMark img { filter: brightness(0) invert(1); }
 .gridName { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.15rem, 1.7vw, 1.75rem); line-height: 1; text-align: center; }
 .gridWhat { position: absolute; inset: 0; display: grid; align-content: center; gap: 6px; padding: 16px; text-align: center; font-size: 13px; line-height: 1.35; color: var(--soft); opacity: 0; transform: translateY(8px); transition: opacity 0.3s, transform 0.4s var(--ease); }
@@ -57,3 +57,6 @@ a.tile:hover { background: color-mix(in srgb, var(--fg) 4%, transparent); }
 .tileCta .gridName { color: var(--signal); }
 .tileCta:hover { background: var(--signal) !important; }
 .tileCta:hover .gridName { color: #0e0e0c; }
+
+/* A company with no logo file, set as a wordmark: bold sans-serif, not the display face. */
+.wordmark { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 800; font-size: clamp(1.5rem, 2.1vw, 2.1rem); letter-spacing: -0.03em; line-height: 1; opacity: 0.85; }
