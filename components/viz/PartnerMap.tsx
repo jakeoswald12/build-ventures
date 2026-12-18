@@ -26,32 +26,23 @@ export const CURRENT_COLLEGES = COLLEGES.map(([n, st]) => PARTNER_UNIVERSITIES.f
 
 /**
  * The map shows twice today's schools for now (Dec 2026): the partners above
- * plus an equal number more from the map data, so the network reads as the
- * national one it is becoming. Dots carry no names while the list is not final.
+ * plus an equal number more from the map data, placed in major metros, so the
+ * network reads as the national one it is becoming. Dots carry no names while the list is not final.
  */
-/** Pick `n` more schools spread across the country: each pick is the school farthest from every dot already placed. */
-function spread(pool: MapSchool[], placed: MapSchool[], n: number) {
-  const out: MapSchool[] = []
-  const all = [...placed]
-  const left = pool.filter((p) => !placed.includes(p))
-  while (out.length < n && left.length) {
-    let best = 0
-    let bestD = -1
-    left.forEach((p, i) => {
-      const d = Math.min(...all.map((q) => Math.hypot(p.x - q.x, p.y - q.y)))
-      if (d > bestD) {
-        bestD = d
-        best = i
-      }
-    })
-    const [pick] = left.splice(best, 1)
-    out.push(pick)
-    all.push(pick)
-  }
-  return out
-}
-const MORE_COLLEGES = spread(PARTNER_UNIVERSITIES, CURRENT_COLLEGES, CURRENT_COLLEGES.length)
-const MORE_HIGH_SCHOOLS = spread(PARTNER_HIGH_SCHOOLS, [...CURRENT_HIGH_SCHOOLS, ...CURRENT_COLLEGES, ...MORE_COLLEGES], CURRENT_HIGH_SCHOOLS.length)
+/**
+ * The added dots sit on real schools in major metros the current partners
+ * don't cover yet, one per city (city, state as in the map data).
+ */
+const MORE_HS_CITIES = [
+  'Houston, TX', 'Dallas, TX', 'San Antonio, TX', 'Nashville, TN', 'Phoenix, AZ', 'Indianapolis, IN', 'Atlanta, GA',
+  'Miami, FL', 'Tampa, FL', 'Raleigh, NC', 'Seattle, WA', 'Las Vegas, NV', 'Salt Lake City, UT', 'St. Louis, MO',
+  'Columbus, OH', 'Louisville, KY', 'Milwaukee, WI', 'Omaha, NE', 'New Orleans, LA', 'Memphis, TN', 'Tulsa, OK',
+]
+const MORE_COLLEGE_CITIES = ['Chicago, IL', 'Nashville, TN', 'Houston, TX', 'San Diego, CA', 'Lakewood, CO', 'St. Davids, PA', 'Oklahoma City, OK']
+const firstIn = (pool: MapSchool[], skip: MapSchool[], cities: string[]) =>
+  cities.map((c) => pool.find((p) => `${p.city}, ${p.state}` === c && !skip.includes(p))).filter((p): p is MapSchool => !!p)
+const MORE_HIGH_SCHOOLS = firstIn(PARTNER_HIGH_SCHOOLS, CURRENT_HIGH_SCHOOLS, MORE_HS_CITIES)
+const MORE_COLLEGES = firstIn(PARTNER_UNIVERSITIES, CURRENT_COLLEGES, MORE_COLLEGE_CITIES)
 const DOTS = [
   ...[...CURRENT_HIGH_SCHOOLS, ...MORE_HIGH_SCHOOLS].map((s) => ({ s, univ: false })),
   ...[...CURRENT_COLLEGES, ...MORE_COLLEGES].map((s) => ({ s, univ: true })),
