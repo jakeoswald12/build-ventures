@@ -195,6 +195,7 @@ export function PartnerSchoolForm() {
   return (
     <form className={styles.form} onSubmit={onSubmit}>
       <Honeypot />
+      <h3 className={styles.formTitle}>Let&apos;s Collaborate:</h3>
       <div className={styles.row}>
         <Field label="First name" name="ps-first" required autoComplete="given-name" />
         <Field label="Last name" name="ps-last" required autoComplete="family-name" />
