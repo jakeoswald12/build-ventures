@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   async headers() {
     const noindex = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }]
     return [
+      // Video chunks never change in place (a new cut gets a new folder), so browsers and the CDN can keep them.
+      { source: '/videos/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/readouts/:path*', headers: noindex },
       // The Instagram desk is private.
       { source: '/desk-9b4q', headers: noindex },

@@ -429,11 +429,11 @@ export const ADVISOR_PHOTOS_V2: Record<string, string> = Object.fromEntries(
 
 /**
  * Connor Dore's story film for the home page spotlight, streamed as HLS
- * (1080p/720p/480p). VIDEO_BASE is where the encoded files live.
+ * (1080p/720p/480p, 4-second fMP4 chunks) from public/videos, so Vercel's CDN
+ * serves it. A new cut goes in a new folder (-v2 …) so cached chunks never mix.
  */
-const VIDEO_BASE = process.env.NEXT_PUBLIC_VIDEO_BASE ?? '/videos'
 export const CONNOR_VIDEO = {
-  src: `${VIDEO_BASE}/connor-dore/master.m3u8`,
+  src: '/videos/connor-dore-v1/master.m3u8',
   poster: '/images/build-ventures/spotlight/connor-video-poster.jpg',
   title: 'Connor Dore: from nominee to Builder Scholar',
 }
