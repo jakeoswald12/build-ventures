@@ -8,7 +8,7 @@ import { ProjectWall } from '@/components/bv/ProjectWall'
 import { Spotlight } from '@/components/bv/Spotlight'
 import { ScrambleIn } from '@/components/bv/ScrambleIn'
 import { RulesAccordion } from '@/components/pitch/Rules'
-import { ADVISORS, ADVISOR_PHOTOS_V2 } from '@/lib/data/build'
+import { ADVISORS, ADVISOR_PHOTOS_V2, CONNOR_VIDEO } from '@/lib/data/build'
 import styles from '@/components/bv/bv.module.css'
 
 export const metadata: Metadata = {
@@ -100,7 +100,7 @@ export default function BuilderScholarsPage() {
       </Section>
 
       <Section id="spotlight" panel="free" n="03" label="Student spotlight">
-        <Spotlight still title={<>This could be <em><ScrambleIn text="you." /></em></>} />
+        <Spotlight still video={CONNOR_VIDEO} title={<>This could be <em><ScrambleIn text="you." /></em></>} />
       </Section>
 
       <Section n="03" label="How it works" tone="ink">
