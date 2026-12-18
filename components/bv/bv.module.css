@@ -717,6 +717,12 @@
    where the panel opens them while the story scrolls by, until it ends. */
 .spotPinned .spotStage { top: clamp(112px, 15.5svh, 168px); }
 .spotPinned .spotStill { width: min(100%, 80svh); }
+/* Home "This could be you": the frame is 16:9 (it becomes a video), the wider left column, and slightly smaller step titles. */
+@media (min-width: 861px) {
+  .spotPinned { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .spotPinned .spotStill { width: 100%; aspect-ratio: 16 / 9; }
+  .spotPinned .story h3 { font-size: clamp(1.9rem, 3.3vw, 3.4rem); }
+}
 /* Room after the last step so it can reach the middle of the screen and light up. */
 .spotPinned .story { padding-bottom: 30svh; }
 
