@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Page } from '@/components/bv/Page'
 import { Section } from '@/components/bv/Section'
-import { ContactForm } from '@/components/forms/Wireframe'
+import { ContactForm } from '@/components/forms/Forms'
 import styles from '@/components/bv/bv.module.css'
 
 export const metadata: Metadata = { title: 'Contact', description: 'Build with Build Ventures: founders, investors, schools and partners.' }

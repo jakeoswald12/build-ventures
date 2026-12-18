@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import { Page } from '@/components/bv/Page'
-import { PageHero, Section } from '@/components/bv/Section'
+import { Section } from '@/components/bv/Section'
 import bv from '@/components/bv/bv.module.css'
 import { PORTFOLIO, type PortfolioCompany } from '@/lib/data/portfolio'
+import { PARTNER_PROJECTS } from '@/lib/data/partners'
 import { CrowdiLogo } from './CrowdiLogo'
 import { RedlinLogo } from './RedlinLogo'
 import { RedlinSheet } from './RedlinSheet'
@@ -10,10 +11,8 @@ import s from './portfolio.module.css'
 
 export const metadata: Metadata = {
   title: 'Portfolio',
-  description: 'Startups built at Build Ventures: Unify, Launch.Kids, Crowdi and Redlin.',
+  description: 'Studio companies Build Ventures builds and owns (Launch.Kids, Unify, Crowdi and Redlin), and the companies we have built for.',
 }
-
-const pad = (n: number) => String(n).padStart(2, '0')
 
 /** The company's logo where we have one, otherwise its name in the display face. */
 function CompanyMark({ c }: { c: PortfolioCompany }) {
@@ -37,46 +36,112 @@ function CompanyMark({ c }: { c: PortfolioCompany }) {
   return <>{c.name}</>
 }
 
+/** One studio company: the product on top, then its logo, stage, pitch and link. */
+function Studio({ c, i }: { c: PortfolioCompany; i: number }) {
+  return (
+    <article className={s.card} id={c.key}>
+      <figure className={`${s.shot} keep-dark`} data-reveal>
+        {c.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={c.image} alt={`${c.name}: ${c.line}`} loading={i > 1 ? 'lazy' : undefined} />
+        ) : (
+          <RedlinSheet />
+        )}
+      </figure>
+      <div className={s.copy}>
+        <div className={s.head} data-reveal>
+          <h3 className={s.mark}>
+            <CompanyMark c={c} />
+          </h3>
+          <span className={s.stage}>{c.stage}</span>
+        </div>
+        <p className={s.line} data-reveal>
+          {c.line}
+        </p>
+        <p className={s.what} data-reveal>
+          {c.what}
+        </p>
+        {c.href ? (
+          <a className={s.visit} href={c.href} target="_blank" rel="noopener noreferrer" data-reveal>
+            {c.hrefLabel} <span aria-hidden="true">↗</span>
+          </a>
+        ) : null}
+      </div>
+    </article>
+  )
+}
+
+const PAIRS = [PORTFOLIO.slice(0, 2), PORTFOLIO.slice(2, 4)]
+
 export default function PortfolioPage() {
   return (
     <Page>
-      <PageHero
-        title="Portfolio"
-        lede="Companies built in the studio by proven founders and the students who work alongside them."
-      />
-
-      {PORTFOLIO.map((c, i) => (
-        <Section key={c.key} id={c.key} n={pad(i + 1)} label={c.stage} tone={i % 2 ? 'paper' : 'bone'}>
-          <div className={s.row}>
-            <div className={s.copy}>
-              <h2 className={`${bv.secTitle} ${s.mark}`}>
-                <CompanyMark c={c} />
-              </h2>
-              <p className={s.line} data-reveal>
-                {c.line}
-              </p>
-              <p className={s.what} data-reveal>
-                {c.what}
-              </p>
-              {c.href ? (
-                <div className={bv.linkStack}>
-                  <a className={bv.bigLink} href={c.href} target="_blank" rel="noopener noreferrer" data-reveal>
-                    {c.hrefLabel} <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              ) : null}
-            </div>
-            <figure className={`${s.shot} keep-dark`} data-reveal>
-              {c.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={c.image} alt={`${c.name}: ${c.line}`} loading={i ? 'lazy' : undefined} />
-              ) : (
-                <RedlinSheet />
-              )}
-            </figure>
+      <h1 style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>Portfolio</h1>
+      {PAIRS.map((pair, p) => (
+        <Section
+          key={p}
+          id={p ? 'studio-2' : 'studio'}
+          n={p ? undefined : '01'}
+          label="Studio Companies"
+          tone={p ? 'paper' : 'bone'}
+          title={p ? undefined : <>Studio <em>Companies.</em></>}
+          lede={p ? undefined : 'Ventures we build and own.'}
+        >
+          <div className={s.pair}>
+            {pair.map((c, i) => (
+              <Studio key={c.key} c={c} i={p * 2 + i} />
+            ))}
           </div>
         </Section>
       ))}
+
+      <Section
+        id="partners"
+        n="02"
+        label="Partner Projects"
+        tone="bone"
+        title={<>Partner <em>Projects.</em></>}
+        lede="Companies we've built for."
+      >
+        <ul className={s.grid}>
+          {PARTNER_PROJECTS.map((c, i) => {
+            const inner = (
+              <>
+                <span className={s.gridMark}>
+                  {c.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={c.logo} alt={c.name} loading="lazy" />
+                  ) : (
+                    <span className={s.gridName}>{c.name}</span>
+                  )}
+                </span>
+                <span className={s.gridWhat}>
+                  {c.logo ? <b>{c.name}</b> : null}
+                  {c.what}
+                </span>
+              </>
+            )
+            return (
+              <li key={c.name} data-reveal style={{ '--d': i % 6 } as React.CSSProperties}>
+                {c.href ? (
+                  <a className={s.tile} href={c.href} target="_blank" rel="noopener noreferrer">
+                    {inner}
+                  </a>
+                ) : (
+                  <div className={s.tile}>{inner}</div>
+                )}
+              </li>
+            )
+          })}
+          <li data-reveal>
+            <a className={`${s.tile} ${s.tileCta}`} href="/contact">
+              <span className={s.gridName}>
+                Bring us a project <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </Section>
     </Page>
   )
 }

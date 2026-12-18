@@ -1,0 +1,86 @@
+/* The How to Win guide (/how-to-win). */
+
+/* 22 example ideas: a numbered, ruled grid. */
+.ideas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--fg); }
+@media (max-width: 1000px) { .ideas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .ideas { grid-template-columns: 1fr; } }
+.ideas li { display: grid; grid-template-columns: 2.6em 1fr; gap: 10px; padding: 16px 18px 18px 0; border-bottom: 1px solid var(--line); font-size: clamp(0.98rem, 1.1vw, 1.08rem); line-height: 1.4; }
+.ideas li > span { font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1; color: var(--signal); }
+
+/* Idea generator: four steps, the questions under each. */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--fg); }
+@media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .steps { grid-template-columns: 1fr; } }
+.steps > li { position: relative; padding: 18px 22px 26px 0; }
+.steps > li::before { content: ''; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--signal); }
+.steps h3, .structure h3 { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.8rem, 2.6vw, 2.6rem); line-height: 0.92; margin: 8px 0 6px; }
+.steps p { color: var(--soft); margin: 0 0 12px; }
+.steps ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; font-size: 0.96rem; line-height: 1.45; color: var(--soft); }
+.num { font-stretch: 72%; font-size: 0.8rem; color: var(--soft); }
+
+/* Pitch structure: five cards, the example script opens under each. */
+.structure { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--fg); align-items: start; }
+@media (max-width: 1100px) { .structure { grid-template-columns: 1fr; } }
+.structure > li { padding: 18px 20px 24px 0; display: grid; gap: 8px; align-content: start; }
+.structure p { color: var(--soft); margin: 0; font-size: 0.98rem; }
+.scriptToggle { justify-self: start; background: none; border: 0; border-bottom: 1.5px solid currentColor; padding: 0 0 2px; color: inherit; font: inherit; font-stretch: 80%; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; cursor: pointer; }
+.scriptToggle:hover { color: var(--signal); }
+.script { margin: 4px 0 0; padding: 12px 0 0 14px; border-left: 3px solid var(--signal); font-size: 0.95rem; line-height: 1.5; font-style: italic; }
+
+/* The script worksheet. */
+.sheet { display: grid; gap: 18px; background: var(--paper); padding: clamp(20px, 3vw, 36px); }
+.sheetHead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: end; }
+@media (max-width: 760px) { .sheetHead { grid-template-columns: 1fr; } }
+.sheetTeam span, .boxHead small { font-stretch: 72%; font-size: 0.74rem; font-weight: 500; text-transform: uppercase; color: var(--soft); }
+.sheetTeam input { display: block; width: 100%; border: 0; border-bottom: 1px solid var(--fg); background: transparent; color: inherit; padding: 6px 0 8px; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.6rem, 2.6vw, 2.4rem); outline: none; }
+.sheetTeam input:focus { border-bottom-color: var(--signal); }
+.meter { position: relative; display: grid; gap: 2px; padding-bottom: 10px; }
+.meter b { font-family: var(--display); font-size: clamp(2.2rem, 3.4vw, 3.2rem); line-height: 0.9; }
+.meter span { font-size: 0.85rem; color: var(--soft); }
+.meter i { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--signal); transition: width 0.3s; }
+.meter::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--line); z-index: -1; }
+.meter[data-over] b, .meter[data-over] span { color: #c4361a; }
+.box { display: grid; gap: 4px; }
+.boxHead { display: flex; justify-content: space-between; align-items: baseline; }
+.boxHead b { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: 1.4rem; }
+.boxQ { font-size: 0.92rem; color: var(--soft); }
+.box textarea { width: 100%; border: 1px solid var(--line); background: transparent; color: inherit; padding: 10px 12px; font: inherit; font-size: 1rem; line-height: 1.5; resize: vertical; outline: none; }
+.box textarea:focus { border-color: var(--signal); }
+.sheetActions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.sheetActions small { color: var(--soft); font-size: 0.85rem; }
+.btn { border: 0; border-radius: 999px; background: var(--signal); color: #0e0e0c; padding: 12px 22px; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: 1.05rem; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.btn:hover { background: var(--fg); color: var(--bg, #ecebe5); }
+.btnGhost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+
+/* Rubric scorer. */
+.rubric { display: grid; border-top: 2px solid var(--fg); }
+.rubricRow { display: grid; grid-template-columns: minmax(150px, 0.9fr) minmax(0, 2fr) 3ch; gap: 20px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 700px) { .rubricRow { grid-template-columns: 1fr 3ch; } .rubricSlider { grid-column: 1 / -1; grid-row: 2; } }
+.rubricName b { display: block; font-family: var(--display); text-transform: uppercase; font-size: 1.35rem; line-height: 1; }
+.rubricName small { color: var(--soft); font-size: 0.85rem; }
+.rubricSlider { display: grid; gap: 6px; }
+.rubricSlider input { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; background: linear-gradient(to right, var(--signal) var(--p), var(--line) var(--p)); border-radius: 3px; outline: none; cursor: pointer; }
+.rubricSlider input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--fg); border: 3px solid var(--signal); }
+.rubricSlider input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--fg); border: 3px solid var(--signal); }
+.rubricLabel { font-size: 0.88rem; color: var(--soft); }
+.rubricScore { font-family: var(--display); font-size: 2rem; text-align: right; }
+.rubricTotal { display: flex; justify-content: space-between; align-items: baseline; padding-top: 14px; }
+.rubricTotal span { font-stretch: 72%; text-transform: uppercase; font-weight: 600; font-size: 0.85rem; }
+.rubricTotal b { font-family: var(--display); font-size: clamp(2.6rem, 4vw, 3.8rem); line-height: 1; color: var(--signal); }
+
+/* Prizes. */
+.prizes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--fg); }
+@media (max-width: 900px) { .prizes { grid-template-columns: 1fr; } }
+.prizes li { padding: 18px 22px 24px 0; display: grid; gap: 6px; align-content: start; }
+.prizes small { font-stretch: 72%; text-transform: uppercase; font-weight: 600; font-size: 0.8rem; color: var(--soft); }
+.prizes b { font-family: var(--display); text-transform: uppercase; font-size: clamp(1.9rem, 3vw, 3rem); line-height: 0.92; }
+.prizes p { color: var(--soft); margin: 0; }
+
+/* Print the worksheet alone (the rest of the page is hidden in app/globals.css). */
+@media print {
+  :global(html[data-print='worksheet']) .sheet, :global(html[data-print='worksheet']) .sheet * { visibility: visible; }
+  :global(html[data-print='worksheet']) .sheet { position: absolute; inset: 0 0 auto 0; background: #fff; color: #000; padding: 0; }
+  .sheetActions, .meter i { display: none; }
+  .box { break-inside: avoid; }
+  .box textarea { min-height: 150px; border: 1px solid #999; }
+}

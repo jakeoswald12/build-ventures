@@ -4,7 +4,7 @@ import { PanelShell } from '@/components/bv/PanelShell'
 import { PageHero, Section } from '@/components/bv/Section'
 import { EssayCard } from '@/components/thesis/Essay'
 import { Flywheel } from '@/components/thesis/Flywheel'
-import { InvolvedForm } from '@/components/forms/Wireframe'
+import { InvolvedForm } from '@/components/forms/Forms'
 import bv from '@/components/bv/bv.module.css'
 import {
   ESSAYS,

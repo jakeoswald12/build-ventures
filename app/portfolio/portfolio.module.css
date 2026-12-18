@@ -1,27 +1,59 @@
-/* Portfolio: logo and copy on the left, the product on the right, one company per section.
-   The two columns start level, and together they sit centred on the screen. */
-.row { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 80px); align-items: start; margin-block: auto; }
-:global([data-v2] section):has(> .row) { padding-bottom: clamp(112px, 15.5svh, 168px); }
-.mark { margin: 0; line-height: 1; }
-@media (max-width: 900px) { .row { grid-template-columns: 1fr; } }
-.copy { display: grid; gap: clamp(18px, 2.4vw, 28px); }
-.line { font-size: clamp(1.3rem, 2.2vw, 2rem); line-height: 1.2; font-weight: 600; max-width: 24ch; }
-.what { color: var(--soft); max-width: 52ch; font-size: clamp(1rem, 1.2vw, 1.12rem); }
+/* Portfolio. Studio Companies: two companies side by side, one column each, the
+   product on top and its story underneath. Partner Projects: a logo grid. */
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 72px); align-items: start; margin-top: clamp(20px, 3svh, 40px); }
+@media (max-width: 900px) { .pair { grid-template-columns: 1fr; gap: 56px; } }
+.card { display: grid; gap: clamp(18px, 2.4svh, 28px); align-content: start; }
+.copy { display: grid; gap: clamp(12px, 1.6svh, 20px); }
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.mark { margin: 0; line-height: 1; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(2rem, 3.4vw, 3.4rem); }
+.stage { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); border: 1px solid var(--line); padding: 5px 9px; white-space: nowrap; }
+.line { font-size: clamp(1.05rem, 1.35vw, 1.45rem); line-height: 1.2; font-weight: 600; margin: 0; }
+/* Wide screens: each pitch stays on one line. */
+@media (min-width: 1200px) { .line { white-space: nowrap; } }
+.what { color: var(--soft); max-width: 72ch; font-size: clamp(0.95rem, 1.05vw, 1.05rem); margin: 0; }
+.visit { justify-self: start; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.2rem, 1.6vw, 1.6rem); color: inherit; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; transition: color 0.3s; }
+.visit:hover, .visit:focus-visible { color: var(--signal, #ff5a1f); }
+
 /* Photography is black and white until you touch it (as on the rest of the site). */
-.shot { margin: 0; background: #0e0e0c; border: 1px solid var(--line); overflow: hidden; aspect-ratio: 16 / 10; }
+.shot { margin: 0; background: #0e0e0c; border: 1px solid var(--line); overflow: hidden; height: clamp(180px, 30svh, 380px); }
+@media (max-width: 900px) { .shot { height: auto; aspect-ratio: 16 / 9; } }
 .shot img, .shot svg { display: block; width: 100%; height: 100%; object-fit: cover; }
 .shot img { transition: transform 1.2s var(--ease); }
 .shot:hover img { filter: none; transform: scale(1.015); }
-
 :global(html:not(.readout-dark)) .shot { background: color-mix(in srgb, var(--ink) 5%, var(--bone)); }
 
 /* Company logos in place of the names: one base height, scaled per logo so they sit at a similar visual weight. */
-.logo { display: block; height: calc(clamp(40px, min(5.4vw, 7.4svh), 96px) * var(--logo-scale, 1)); width: auto; max-width: 100%; color: var(--fg); }
+.logo { display: block; height: calc(clamp(30px, min(3.4vw, 5svh), 62px) * var(--logo-scale, 1)); width: auto; max-width: 100%; color: var(--fg); }
 :global(html:not(.readout-dark)) .logoImg { filter: invert(1); }
 :global(html.readout-dark) .logoOnLight, :global(html:not(.readout-dark)) .logoOnDark { display: none; }
 
-/* Phones: no screen-height centring, just an even gap between companies. */
-@media (max-width: 760px) {
-  .row { margin-block: 0; }
-  :global([data-v2] section):has(> .row) { padding-bottom: 40px; }
+/* Partner Projects: every logo set in one solid colour so the grid reads as one set. */
+.grid { list-style: none; margin: clamp(24px, 4svh, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.grid li { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.tile { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 2; padding: 18px; color: inherit; text-decoration: none; overflow: hidden; }
+.gridMark { display: grid; place-items: center; width: 100%; height: 100%; transition: opacity 0.3s, transform 0.4s var(--ease); }
+.gridMark img { max-width: 72%; max-height: 42%; width: auto; height: auto; object-fit: contain; filter: brightness(0); opacity: 0.85; }
+:global(html.readout-dark) .gridMark img { filter: brightness(0) invert(1); }
+.gridName { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.15rem, 1.7vw, 1.75rem); line-height: 1; text-align: center; }
+.gridWhat { position: absolute; inset: 0; display: grid; align-content: center; gap: 6px; padding: 16px; text-align: center; font-size: 13px; line-height: 1.35; color: var(--soft); opacity: 0; transform: translateY(8px); transition: opacity 0.3s, transform 0.4s var(--ease); }
+.gridWhat b { font-family: var(--display); text-transform: uppercase; font-size: 1.05rem; color: var(--fg); letter-spacing: 0.02em; }
+.tile:hover .gridMark, .tile:focus-visible .gridMark { opacity: 0; transform: translateY(-8px); }
+.tile:hover .gridWhat, .tile:focus-visible .gridWhat { opacity: 1; transform: none; }
+a.tile:hover { background: color-mix(in srgb, var(--fg) 4%, transparent); }
+/* Phones can't hover: show the line under the logo instead. */
+@media (hover: none) {
+  .tile { aspect-ratio: auto; min-height: 120px; gap: 8px; align-content: center; }
+  .gridMark { height: 48px; }
+  .gridMark img { max-height: 100%; }
+  .gridWhat { position: static; opacity: 1; transform: none; font-size: 12px; padding: 0; }
+  .gridWhat b { display: none; }
 }
+
+/* The grid's last tile: an invitation to bring a project. */
+.tileCta { color: var(--fg); background: color-mix(in srgb, var(--signal) 12%, transparent); }
+.tileCta .gridName { color: var(--signal); }
+.tileCta:hover { background: var(--signal) !important; }
+.tileCta:hover .gridName { color: #0e0e0c; }

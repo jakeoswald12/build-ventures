@@ -107,3 +107,6 @@ html[data-motion='on'] :is([class*='__secTitle'], [class*='__pageTitle'])[data-r
   main[data-snap] > footer,
   [data-v2] main > footer { min-height: 0; }
 }
+
+/* How to Win guide: "Print worksheet" prints the worksheet alone. */
+@media print { html[data-print='worksheet'] body * { visibility: hidden; } }

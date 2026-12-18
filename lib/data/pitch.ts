@@ -2,15 +2,15 @@
  * The 2027 National High School Pitch Competition, as told on build-ventures.com.
  *
  * Adapted from the competition's home on the ACU site (lib/data/pitch-2027.ts
- * in acu-website), where registration, uploads and the How to Win guide still
- * live. When a date, rule or prize changes there, change it here too.
+ * in acu-website). The How to Win guide (/how-to-win) and video uploads now live
+ * here. When a date, rule or prize changes there, change it here too.
  */
 import type { Person } from './build'
 
 export const ACU_PITCH = 'https://www.austinchristianuniversity.org/pitch'
 export const REGISTER_URL = `${ACU_PITCH}#register`
 export const HOW_TO_WIN_URL = '#guide'
-export const UPLOAD_URL = 'https://www.austinchristianuniversity.org/upload'
+export const UPLOAD_URL = '#upload'
 export const GLOO_HACKATHON_URL = 'https://gloo.com/ai/hackathon'
 
 export const STATS = [
@@ -72,7 +72,7 @@ export const RULES: { title: string; items: (string | { lead: string; sub: strin
           'Revenue: how it makes money, with a realistic first-year forecast.',
         ],
       },
-      'A teacher uploads the video (MP4 or MOV, up to 2 GB) before the deadline, with the team roster, the venture’s name, a one-sentence summary and any prototype link.',
+      'A teacher uploads the video (MP4 or MOV, up to 5 GB) before the deadline, with the team roster, the venture’s name, a one-sentence summary and any prototype link.',
     ],
   },
   {

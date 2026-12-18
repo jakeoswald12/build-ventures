@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import { HIDDEN_PAGES } from './lib/site/hidden'
 
 const nextConfig: NextConfig = {
   images: { unoptimized: true },
@@ -21,6 +22,13 @@ const nextConfig: NextConfig = {
       { source: '/desk-9b4q', headers: noindex },
       // A BQ results link belongs to one person.
       { source: '/bq/results/:path*', headers: noindex },
+      // Pages held back for now (lib/site/hidden.ts): reachable by link, never indexed.
+      ...HIDDEN_PAGES.flatMap((p) => [
+        { source: p, headers: noindex },
+        { source: `${p}/:path*`, headers: noindex },
+      ]),
+      // The How to Win guide is unlocked by a form, so it stays out of search.
+      { source: '/how-to-win', headers: noindex },
     ]
   },
 }

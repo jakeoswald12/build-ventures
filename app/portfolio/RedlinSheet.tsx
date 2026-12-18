@@ -23,7 +23,7 @@ export function RedlinSheet() {
     [800, 451, 56, 30, 866, 404, '3'],
   ]
   return (
-    <svg viewBox="0 0 1000 625" role="img" aria-label="A floor plan sheet with three findings clouded in red">
+    <svg viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A floor plan sheet with three findings clouded in red">
       <rect width="1000" height="625" fill="#ecebe5" />
       <g stroke="#0e0e0c" strokeWidth="0.8" strokeDasharray="18 5 3 5" opacity="0.35">
         {[120, 320, 520, 720, 880].map((x) => (

@@ -1,7 +1,7 @@
 import { ScrambleIn } from './ScrambleIn'
 import { HOME_ABROAD_NOTES } from '@/lib/data/build'
 import { PartnerMap } from '@/components/viz/PartnerMap'
-import { PartnerSchoolForm } from '@/components/forms/Wireframe'
+import { PartnerSchoolForm } from '@/components/forms/Forms'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { Abroad } from './Abroad'
 import { EcosystemIndex, WaysIn } from './Blocks'

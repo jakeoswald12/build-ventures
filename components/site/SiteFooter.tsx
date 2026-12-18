@@ -4,6 +4,7 @@ import { InstagramStrip } from "./InstagramStrip";
 import { SOCIAL } from "./social";
 import { FooterWord } from "./FooterWord";
 import { NAV } from "./nav";
+import { SHOW_INSTAGRAM_FEED } from "@/lib/site/hidden";
 import styles from "./site.module.css";
 
 
@@ -15,7 +16,7 @@ export function SiteFooter() {
         <h2 className={styles.footBig}>
           <span className={styles.outline}><FooterWord text="Build" /></span> with us.
         </h2>
-        <InstagramStrip />
+        {SHOW_INSTAGRAM_FEED && <InstagramStrip />}
       </div>
 
       <div className={styles.footCols}>

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import { Page } from '@/components/bv/Page'
 import { PageHero, Section } from '@/components/bv/Section'
-import Link from 'next/link'
-import { NominationForm } from '@/components/forms/Wireframe'
+import { NominationForm } from '@/components/forms/Forms'
 import { People } from '@/components/bv/Blocks'
+import { AdvisorsMore } from '@/components/bv/AdvisorsMore'
 import { ProjectWall } from '@/components/bv/ProjectWall'
 import { Spotlight } from '@/components/bv/Spotlight'
 import { ScrambleIn } from '@/components/bv/ScrambleIn'
@@ -39,9 +39,11 @@ const STEPS = [
   { t: 'Present', d: 'At the end of the semester, teams present their work to leadership.' },
 ]
 
-/** The advisors shown here, seven across in this order; the Team page lists everyone. */
+/** The advisors shown first, seven across in this order; "See all advisors" opens the rest below. */
 const FEATURED = ['Ethan Woo', 'Marshall Cunningham', 'Nate Steele', 'Mary Brownlee', 'Trey Achterhoff', 'Morgan Potts Gamble', 'Max Gangestad']
 const FEATURED_ADVISORS = FEATURED.map((n) => ADVISORS.find((a) => a.name === n)).filter((a): a is (typeof ADVISORS)[number] => !!a)
+/** Everyone else, opened in place by "See all advisors". */
+const MORE_ADVISORS = ADVISORS.filter((a) => !FEATURED.includes(a.name))
 
 
 /**
@@ -139,12 +141,11 @@ export default function BuilderScholarsPage() {
         <div className={`${styles.advisorsFit} ${styles.peopleColor} ${styles.peopleSeven}`}>
           <People people={FEATURED_ADVISORS} photos={ADVISOR_PHOTOS_V2} />
         </div>
-        <div className={`${styles.split} ${styles.advisorsCta}`}>
-          <span />
-          <Link className={styles.bigLink} href="/team#advisors" data-reveal>
-            Meet all advisors <span aria-hidden="true">→</span>
-          </Link>
-        </div>
+        <AdvisorsMore count={ADVISORS.length}>
+          <div className={`${styles.advisorsFit} ${styles.peopleColor} ${styles.peopleSeven}`}>
+            <People people={MORE_ADVISORS} photos={ADVISOR_PHOTOS_V2} />
+          </div>
+        </AdvisorsMore>
       </Section>
 
       <Section id="nominate" n="05" label="For schools" tone="signal">

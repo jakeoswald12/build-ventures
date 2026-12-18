@@ -995,3 +995,7 @@
 @media (max-width: 760px) {
   .secTitle em, .pageTitle em, .indexMore button, .faceTbd em { -webkit-text-stroke-width: 1px; }
 }
+
+/* Builder Scholars: the rest of the advisors, opened in place under the featured seven. */
+.advisorsMore { margin-top: clamp(28px, 4.5svh, 56px); }
+button.bigLink { background: none; border-width: 0 0 2px; color: inherit; cursor: pointer; width: 100%; text-align: left; }

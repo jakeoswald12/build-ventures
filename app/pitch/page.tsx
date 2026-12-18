@@ -3,7 +3,7 @@ import { Page } from '@/components/bv/Page'
 import { PageHero, Section } from '@/components/bv/Section'
 import { People } from '@/components/bv/Blocks'
 import { HoverIndex } from '@/components/bv/HoverIndex'
-import { GuideForm, UploadForm } from '@/components/forms/Wireframe'
+import { GuideForm, UploadForm } from '@/components/forms/Forms'
 import { PitchGrid, VideoStack } from '@/components/pitch/Videos'
 import { RulesAccordion } from '@/components/pitch/Rules'
 import styles from '@/components/bv/bv.module.css'
@@ -79,7 +79,7 @@ export default function PitchPage() {
               Get the How to Win guide <span aria-hidden="true">↓</span>
             </a>
             <a className={styles.bigLink} href={UPLOAD_URL} data-reveal>
-              Upload your pitch video <span aria-hidden="true">↗</span>
+              Upload your pitch video <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
