@@ -8,9 +8,27 @@ import styles from './video.module.css'
  * cut into 4-second chunks), so each viewer gets the size their connection can
  * carry and can switch mid-play: Safari plays HLS itself, other browsers load
  * hls.js on demand. Branded controls: a big play button over the poster, then
- * play/pause, a scrubbable progress bar, time, mute and fullscreen.
+ * play/pause, a scrubbable progress bar, time, mute, fullscreen and a menu
+ * (speed, picture in picture). The bar shows for the first seconds of playback,
+ * while the pointer is over the video, and whenever it's paused. Plain MP4s
+ * play directly.
  */
-export function BrandVideo({ src, poster, title, ratio = '2 / 1' }: { src: string; poster: string; title: string; ratio?: string }) {
+export function BrandVideo({
+  src,
+  poster,
+  title,
+  ratio = '2 / 1',
+  compact = false,
+}: {
+  src: string
+  /** Optional: a plain MP4 with no poster shows its own frame at 1 second instead. */
+  poster?: string
+  title: string
+  ratio?: string
+  /** A square, icon-only play button (for grids of small videos). */
+  compact?: boolean
+}) {
+  const hls = src.includes('.m3u8')
   const wrap = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const [started, setStarted] = useState(false)
@@ -19,13 +37,21 @@ export function BrandVideo({ src, poster, title, ratio = '2 / 1' }: { src: strin
   const [t, setT] = useState(0)
   const [dur, setDur] = useState(0)
   const [buffered, setBuffered] = useState(0)
-  const [idle, setIdle] = useState(false)
+  const [hover, setHover] = useState(false)
+  const [recent, setRecent] = useState(false)
+  const [menu, setMenu] = useState(false)
+  const [rate, setRate] = useState(1)
+  const wakeTimer = useRef(0)
 
   // Attach the stream only once someone presses play, so the page doesn't download video nobody watches.
   const attach = async () => {
     const v = video.current
     if (!v || v.dataset.ready) return
     v.dataset.ready = '1'
+    if (!hls) {
+      if (!v.currentSrc) v.src = src
+      return
+    }
     if (v.canPlayType('application/vnd.apple.mpegurl')) {
       v.src = src
       return
@@ -60,7 +86,15 @@ export function BrandVideo({ src, poster, title, ratio = '2 / 1' }: { src: strin
   useEffect(() => {
     const v = video.current
     if (!v) return
-    const on = () => setPlaying(!v.paused)
+    const on = () => {
+      setPlaying(!v.paused)
+      // Show the bar for the first seconds after playback starts.
+      if (!v.paused) {
+        setRecent(true)
+        window.clearTimeout(wakeTimer.current)
+        wakeTimer.current = window.setTimeout(() => setRecent(false), 2500)
+      }
+    }
     const time = () => {
       setT(v.currentTime)
       if (v.buffered.length) setBuffered(v.buffered.end(v.buffered.length - 1))
@@ -83,22 +117,13 @@ export function BrandVideo({ src, poster, title, ratio = '2 / 1' }: { src: strin
     }
   }, [])
 
-  // Hide the controls after a moment of stillness while playing.
-  useEffect(() => {
-    if (!playing) return setIdle(false)
-    let id = window.setTimeout(() => setIdle(true), 2200)
-    const el = wrap.current
-    const wake = () => {
-      setIdle(false)
-      window.clearTimeout(id)
-      id = window.setTimeout(() => setIdle(true), 2200)
-    }
-    el?.addEventListener('pointermove', wake)
-    return () => {
-      window.clearTimeout(id)
-      el?.removeEventListener('pointermove', wake)
-    }
-  }, [playing])
+  // The bar stays up for a few seconds after playback starts or the viewer taps or moves, then only while hovering.
+  const wake = () => {
+    setRecent(true)
+    window.clearTimeout(wakeTimer.current)
+    wakeTimer.current = window.setTimeout(() => setRecent(false), 2500)
+  }
+  const barUp = !playing || hover || recent || menu
 
   const seek = (e: React.PointerEvent<HTMLDivElement>) => {
     const v = video.current
@@ -122,7 +147,14 @@ export function BrandVideo({ src, poster, title, ratio = '2 / 1' }: { src: strin
       style={{ aspectRatio: ratio }}
       data-started={started ? '' : undefined}
       data-playing={playing ? '' : undefined}
-      data-idle={idle ? '' : undefined}
+      data-compact={compact ? '' : undefined}
+      data-bar={barUp ? '' : undefined}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(true)}
+      onPointerLeave={() => {
+        setHover(false)
+        setMenu(false)
+      }}
+      onPointerDown={wake}
       onKeyDown={(e) => {
         if (e.key === ' ' || e.key === 'k') {
           e.preventDefault()
@@ -130,13 +162,23 @@ export function BrandVideo({ src, poster, title, ratio = '2 / 1' }: { src: strin
         }
       }}
     >
-      <video ref={video} className={styles.video} poster={poster} playsInline preload="none" muted={muted} onClick={toggle} aria-label={title} />
+      <video
+        ref={video}
+        className={styles.video}
+        poster={poster}
+        src={hls ? undefined : `${src}#t=1`}
+        playsInline
+        preload={hls ? 'none' : 'metadata'}
+        muted={muted}
+        onClick={toggle}
+        aria-label={title}
+      />
       {!started ? (
         <button type="button" className={styles.bigPlay} onClick={play} aria-label={`Play: ${title}`}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
           </svg>
-          <span>Watch {clock(dur || 165)}</span>
+          {compact ? null : <span>Watch {clock(dur || 165)}</span>}
         </button>
       ) : (
         <div className={styles.bar}>
@@ -188,6 +230,51 @@ export function BrandVideo({ src, poster, title, ratio = '2 / 1' }: { src: strin
               <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" strokeWidth="2" fill="none" />
             </svg>
           </button>
+          <div className={styles.more}>
+            <button type="button" className={styles.ctl} onClick={() => setMenu((m) => !m)} aria-label="More options" aria-expanded={menu}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="5" r="2" fill="currentColor" />
+                <circle cx="12" cy="12" r="2" fill="currentColor" />
+                <circle cx="12" cy="19" r="2" fill="currentColor" />
+              </svg>
+            </button>
+            {menu ? (
+              <div className={styles.menu} role="menu">
+                <p>Speed</p>
+                <div className={styles.rates}>
+                  {[1, 1.25, 1.5, 2].map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={rate === r}
+                      data-on={rate === r ? '' : undefined}
+                      onClick={() => {
+                        if (video.current) video.current.playbackRate = r
+                        setRate(r)
+                      }}
+                    >
+                      {r}×
+                    </button>
+                  ))}
+                </div>
+                {typeof document !== 'undefined' && document.pictureInPictureEnabled ? (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className={styles.menuItem}
+                    onClick={() => {
+                      setMenu(false)
+                      if (document.pictureInPictureElement) document.exitPictureInPicture()
+                      else video.current?.requestPictureInPicture().catch(() => {})
+                    }}
+                  >
+                    Picture in picture
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
         </div>
       )}
     </div>

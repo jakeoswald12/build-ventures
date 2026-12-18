@@ -7,12 +7,15 @@
 /* Before the first play: the poster in full colour with a big orange play button in the middle. */
 .bigPlay { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: inline-flex; align-items: center; gap: 12px; border: 0; padding: 12px 20px 12px 14px; background: var(--signal, #ff5a1f); color: #0e0e0c; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.1rem, 1.5vw, 1.5rem); line-height: 1; cursor: pointer; transition: background 0.25s, color 0.25s, transform 0.25s; }
 .bigPlay svg { width: 1.4em; height: 1.4em; }
-.bigPlay:hover, .bigPlay:focus-visible { background: #ecebe5; transform: translateY(-2px); }
+.player:hover .bigPlay, .bigPlay:focus-visible { background: #ecebe5; transform: translateY(-3px); }
+/* Compact (grids of small videos): a square orange button, black triangle in the middle. */
+.player[data-compact] .bigPlay { padding: 0; width: clamp(48px, 4.2vw, 64px); aspect-ratio: 1; justify-content: center; }
+.player[data-compact] .bigPlay svg { width: 46%; height: 46%; margin-left: 6%; }
 
 /* The control bar: hidden while playing and the pointer is still. */
 .bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 28px 14px 12px; background: linear-gradient(to top, rgba(14, 14, 12, 0.85), transparent); color: #ecebe5; transition: opacity 0.35s; }
-.player[data-idle] .bar { opacity: 0; }
-.player[data-idle] { cursor: none; }
+.player[data-started]:not([data-bar]) .bar { opacity: 0; pointer-events: none; }
+.player[data-started][data-playing]:not([data-bar]) { cursor: none; }
 .ctl { flex: 0 0 auto; display: grid; place-items: center; width: 34px; height: 34px; border: 0; background: none; color: inherit; cursor: pointer; padding: 0; transition: color 0.2s; }
 .ctl svg { width: 22px; height: 22px; }
 .ctl:hover, .ctl:focus-visible { color: var(--signal, #ff5a1f); }
@@ -26,3 +29,17 @@
 .track:hover::before, .track:hover .buf, .track:hover .fill { height: 5px; }
 .time { flex: 0 0 auto; font-stretch: 72%; font-weight: 600; font-size: 0.8rem; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
 @media (max-width: 560px) { .time { display: none; } }
+
+/* The ⋮ menu: speed and picture in picture. */
+.more { position: relative; }
+.menu { position: absolute; right: 0; bottom: calc(100% + 8px); min-width: 180px; background: #1a1a18; border: 1px solid rgba(236, 234, 227, 0.16); padding: 10px; display: grid; gap: 8px; z-index: 3; }
+.menu p { margin: 0; font-stretch: 72%; font-weight: 600; font-size: 0.72rem; text-transform: uppercase; color: #a3a19a; }
+.rates { display: flex; gap: 4px; }
+.rates button, .menuItem { border: 1px solid rgba(236, 234, 227, 0.2); background: none; color: #ecebe5; font: inherit; font-size: 0.8rem; padding: 5px 8px; cursor: pointer; }
+.rates button[data-on] { background: var(--signal, #ff5a1f); border-color: var(--signal, #ff5a1f); color: #0e0e0c; }
+.menuItem { text-align: left; }
+.rates button:hover, .menuItem:hover { border-color: var(--signal, #ff5a1f); }
+/* Small players: tighter bar. */
+.player[data-compact] .bar { gap: 6px; padding: 22px 8px 6px; }
+.player[data-compact] .ctl { width: 28px; height: 28px; }
+.player[data-compact] .ctl svg { width: 18px; height: 18px; }

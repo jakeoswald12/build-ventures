@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { BrandVideo } from '@/components/bv/BrandVideo'
 import styles from './videos.module.css'
 
 /** A YouTube video (id) or a self-hosted file (src, with a poster image). */
@@ -67,13 +68,13 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
   )
 }
 
-/** A grid of pitch videos (self-hosted files), each labelled with the venture's name. */
+/** A grid of pitch videos (self-hosted files) in Build's player, each labelled with the venture's name. */
 export function PitchGrid({ items }: { items: { name: string; video: string }[] }) {
   return (
     <ul className={styles.grid}>
       {items.map((w, i) => (
         <li key={w.name} data-reveal style={{ '--d': i % 4 } as React.CSSProperties}>
-          <video src={`${w.video}#t=1`} controls preload="metadata" playsInline />
+          <BrandVideo src={w.video} title={`${w.name} pitch video`} ratio="16 / 9" compact />
           <b>{w.name}</b>
         </li>
       ))}

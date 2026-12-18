@@ -230,7 +230,7 @@ export default function PitchPage() {
         n="07"
         label="Partners"
         title={<>Co-hosted by<br /><em>great partners.</em></>}
-        lede="Austin Christian University and Build Ventures co-host the competition alongside Christian school associations, educators and ministries from across the country, all working to activate the next generation of world-changing Christian entrepreneurs."
+        lede="Build Ventures and Austin Christian University co-host the competition alongside Christian school associations, educators and ministries from across the country, all working to activate the next generation of world-changing Christian entrepreneurs."
       >
         <div className={styles.partnersIndex}>
           <HoverIndex
