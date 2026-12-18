@@ -4,10 +4,8 @@
 .video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0e0e0c; cursor: pointer; }
 .player:fullscreen .video { object-fit: contain; }
 
-/* Before the first play: the poster in black and white (like the site's photos) with a big orange play button. */
-.player:not([data-started]) .video { filter: grayscale(1) contrast(1.05); transition: filter 0.5s; }
-.player:not([data-started]):hover .video { filter: none; }
-.bigPlay { position: absolute; left: clamp(14px, 2vw, 24px); bottom: clamp(14px, 2vw, 24px); display: inline-flex; align-items: center; gap: 12px; border: 0; padding: 12px 20px 12px 14px; background: var(--signal, #ff5a1f); color: #0e0e0c; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.1rem, 1.5vw, 1.5rem); line-height: 1; cursor: pointer; transition: background 0.25s, color 0.25s, transform 0.25s; }
+/* Before the first play: the poster in full colour with a big orange play button in the middle. */
+.bigPlay { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: inline-flex; align-items: center; gap: 12px; border: 0; padding: 12px 20px 12px 14px; background: var(--signal, #ff5a1f); color: #0e0e0c; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.1rem, 1.5vw, 1.5rem); line-height: 1; cursor: pointer; transition: background 0.25s, color 0.25s, transform 0.25s; }
 .bigPlay svg { width: 1.4em; height: 1.4em; }
 .bigPlay:hover, .bigPlay:focus-visible { background: #ecebe5; transform: translateY(-2px); }
 

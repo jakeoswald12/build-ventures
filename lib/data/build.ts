@@ -434,6 +434,6 @@ export const ADVISOR_PHOTOS_V2: Record<string, string> = Object.fromEntries(
  */
 export const CONNOR_VIDEO = {
   src: '/videos/connor-dore-v1/master.m3u8',
-  poster: '/images/build-ventures/spotlight/connor-video-poster.jpg',
+  poster: '/images/build-ventures/spotlight/connor-video-poster-2.jpg',
   title: 'Connor Dore: from nominee to Builder Scholar',
 }
