@@ -71,6 +71,8 @@ export function BrandVideo({
     const v = video.current
     if (!v) return
     await attach()
+    // The thumbnail is the frame at 1s (#t=1 on plain MP4s); playback itself starts from the top.
+    if (!started && !hls) v.currentTime = 0
     setStarted(true)
     try {
       await v.play()
