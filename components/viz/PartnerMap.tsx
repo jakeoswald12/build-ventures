@@ -37,8 +37,11 @@ const MORE_HS_CITIES = [
   'Houston, TX', 'Dallas, TX', 'San Antonio, TX', 'Nashville, TN', 'Phoenix, AZ', 'Indianapolis, IN', 'Atlanta, GA',
   'Miami, FL', 'Tampa, FL', 'Raleigh, NC', 'Seattle, WA', 'Las Vegas, NV', 'Salt Lake City, UT', 'St. Louis, MO',
   'Columbus, OH', 'Louisville, KY', 'Milwaukee, WI', 'Omaha, NE', 'New Orleans, LA', 'Memphis, TN', 'Tulsa, OK',
+  // A few more along each coast.
+  'Boston, MA', 'New York, NY', 'Philadelphia, PA', 'Washington, DC', 'Charlotte, NC', 'Jacksonville, FL',
+  'Portland, OR', 'San Francisco, CA', 'Los Angeles, CA', 'San Diego, CA', 'Fresno, CA',
 ]
-const MORE_COLLEGE_CITIES = ['Chicago, IL', 'Nashville, TN', 'Houston, TX', 'San Diego, CA', 'Lakewood, CO', 'St. Davids, PA', 'Oklahoma City, OK']
+const MORE_COLLEGE_CITIES = ['Chicago, IL', 'Nashville, TN', 'Houston, TX', 'San Diego, CA', 'Lakewood, CO', 'St. Davids, PA', 'Oklahoma City, OK', 'Virginia Beach, VA', 'Rocklin, CA']
 const firstIn = (pool: MapSchool[], skip: MapSchool[], cities: string[]) =>
   cities.map((c) => pool.find((p) => `${p.city}, ${p.state}` === c && !skip.includes(p))).filter((p): p is MapSchool => !!p)
 const MORE_HIGH_SCHOOLS = firstIn(PARTNER_HIGH_SCHOOLS, CURRENT_HIGH_SCHOOLS, MORE_HS_CITIES)
@@ -53,13 +56,13 @@ const rank = (i: number) => {
   return x - Math.floor(x)
 }
 const ORDER = DOTS.map((_, i) => i).sort((a, b) => rank(a) - rank(b))
-const STEP = 2000 / DOTS.length
+const STEP = 670 / DOTS.length
 const DELAY = new Map(ORDER.map((i, k) => [i, Math.round(k * STEP)]))
 
 /**
  * Build's partner schools: colleges in signal orange, high schools in gray.
- * When the map comes on screen the dots appear one by one, like a
- * constellation, over about two seconds.
+ * When the map comes on screen the dots blink on one by one, like a
+ * constellation, in about two-thirds of a second.
  */
 export function PartnerMap() {
   const ref = useRef<HTMLDivElement>(null)
