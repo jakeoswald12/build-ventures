@@ -11,7 +11,7 @@
  * no logo yet shows its name in the display face.
  */
 /** `wordmark`: no logo file; the name is set as a bold sans-serif wordmark. */
-export type PartnerProject = { name: string; what: string; href?: string; logo?: string; wordmark?: boolean; /** Logo size relative to the others (default 1). */ scale?: number }
+export type PartnerProject = { name: string; what: string; href?: string; logo?: string; wordmark?: boolean; /** Logo size relative to the others (default 1). */ scale?: number; /** For a logo whose file is tiny (HeyZoe's SVG is 78px wide): its height as a % of the tile. */ height?: number }
 
 const BV = (f: string) => `/images/build-ventures/logos/${f}.png`
 const RO = (f: string) => `/images/readouts/featured/${f}`
@@ -24,11 +24,12 @@ export const PARTNER_PROJECTS: PartnerProject[] = [
   { name: 'Regent Bank', what: 'Community banking', href: 'https://www.regent.bank', logo: BV('regent-bank') },
   { name: 'Overflow', what: 'Generosity platform for churches and nonprofits', href: 'https://www.overflow.co', logo: BV('overflow') },
   { name: 'Stratofied', what: 'A marketplace for student loans', href: 'https://stratofied.io', logo: RO('stratofied-logo.svg') },
-  { name: 'HeyZoe', what: 'Software for longevity clinics', href: 'https://heyzoe.com', logo: RO('heyzoe-logo.svg') },
+  { name: 'HeyZoe', what: 'Software for longevity clinics', href: 'https://heyzoe.com', logo: RO('heyzoe-logo.svg'), height: 32 },
   { name: 'Array', what: 'Field apps for crews on site', href: 'https://array.so', logo: RO('array-logo.svg') },
   { name: 'Tektones', what: 'Building sets that bring Bible stories to life', href: 'https://tektones.com', logo: BV('tektones') },
   { name: 'Baxo', what: 'AI performance reviews', href: 'https://baxo.ai', logo: BV('baxo') },
   { name: 'Waterside by Ulteum', what: 'Lakeside residences on Gull Lake', href: 'https://gull.life', logo: BV('waterside') },
+  { name: 'Museum of the Bible', what: 'A museum of the Bible’s history, story and impact in Washington, D.C.', href: 'https://www.museumofthebible.org', logo: BV('museum-of-the-bible') },
   { name: 'Noble Joe Coffee', what: 'A restored 1947 coffee truck in Austin', href: 'https://www.noblejoe.com', logo: BV('noble-joe'), scale: 1.25 },
   { name: 'The Care App', what: 'Care coordination and wellness', href: 'https://thecare.app', logo: BV('care-app') },
   { name: 'Evergreen', what: 'Human-first job search', href: 'https://evergreencareer.ai', logo: BV('evergreen') },

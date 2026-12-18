@@ -330,7 +330,8 @@ const WALL_EXTRA: Venture[] = [
   { name: 'Gloo', href: 'https://gloo.com', photos: ['/images/build-ventures/spotlight/connor-6.jpg', ...WP('gloo', 2)] },
   { name: 'Importal', href: 'https://importal.ai', photos: WP('importal', 3) },
   { name: 'Poetic', href: 'https://poetic.com', photos: WP('poetic', 3) },
-  { name: 'vDNA', photos: WP('vdna', 3) },
+  // Museum of the Bible took vDNA's place on the wall (Dec 2026): same slot, so it lands on the same card.
+  { name: 'Museum of the Bible', href: 'https://www.museumofthebible.org', photos: WP('museum-of-the-bible', 1) },
   { name: 'The Golf House', href: 'https://www.thegolfhousetx.com', photos: WP('golf-house', 3) },
   { name: 'Crowdi', href: '/portfolio', photos: WP('crowdi', 3) },
   { name: 'Redlin', href: '/portfolio', photos: WP('redline', 3) },

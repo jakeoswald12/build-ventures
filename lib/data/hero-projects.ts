@@ -195,6 +195,12 @@ export const HERO_PROJECTS: Record<string, HeroProject> = {
     disciplines: ['Research', 'Strategy', 'Software Dev'],
     draft: true,
   },
+  'Museum of the Bible': {
+    about: 'A museum in Washington, D.C. that invites people to engage with the history, narrative and impact of the Bible.',
+    did: TBD,
+    disciplines: ['Marketing', 'Content', 'Strategy'],
+    draft: true,
+  },
   vDNA: {
     about: 'A digital identity protocol that registers a person’s face and voice, so they’re paid when AI uses their likeness.',
     did: 'Students worked on its research, strategy and software in spring 2026.',

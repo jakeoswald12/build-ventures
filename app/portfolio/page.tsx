@@ -108,7 +108,7 @@ export default function PortfolioPage() {
                 <span className={s.gridMark}>
                   {c.logo ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={c.logo} alt={c.name} loading="lazy" style={c.scale ? ({ '--s': c.scale } as React.CSSProperties) : undefined} />
+                    <img src={c.logo} alt={c.name} loading="lazy" style={c.height ? { height: `${c.height}%`, width: 'auto', maxHeight: 'none' } : c.scale ? ({ '--s': c.scale } as React.CSSProperties) : undefined} />
                   ) : c.wordmark ? (
                     <span className={s.wordmark}>{c.name}</span>
                   ) : (
