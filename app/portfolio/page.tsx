@@ -55,11 +55,8 @@ function Studio({ c, i }: { c: PortfolioCompany; i: number }) {
           </h3>
           <span className={s.stage}>{c.stage}</span>
         </div>
-        <p className={s.line} data-reveal>
-          {c.line}
-        </p>
         <p className={s.what} data-reveal>
-          {c.what}
+          <b>{c.line}</b> {c.what}
         </p>
         {c.href ? (
           <a className={s.visit} href={c.href} target="_blank" rel="noopener noreferrer" data-reveal>

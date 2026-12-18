@@ -39,7 +39,7 @@ export const PORTFOLIO: PortfolioCompany[] = [
     name: 'Unify',
     line: 'Self-building software for nonprofits and churches.',
     what:
-      'Unify reads Planning Center or Rock with the access you already have and shows what’s stuck: quiet follow-ups, new people nobody has called. Nothing changes without a person’s yes.',
+      'Eliminate tens of thousands of dollars in annual overhead by building your own custom software stack in minutes.',
     stage: 'Private beta',
     href: 'https://unify.build',
     hrefLabel: 'unify.build',
@@ -64,7 +64,7 @@ export const PORTFOLIO: PortfolioCompany[] = [
     name: 'Redlin',
     line: 'AI-powered quality control for architects and engineers.',
     what:
-      'Redlin checks a drawing set against your prototype and change notices and pins every finding to its sheet and grid. When it can’t confirm an answer it says Not Found, and your reviewers make every call.',
+      'Redlin checks a drawing set against your prototype and flags every discrepancy, eliminating thousands of hours of labor.',
     stage: 'In development',
     href: 'https://redlin.io',
     hrefLabel: 'redlin.io',
