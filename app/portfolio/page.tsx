@@ -84,8 +84,7 @@ export default function PortfolioPage() {
           n={p ? undefined : '01'}
           label="Studio Companies"
           tone={p ? 'paper' : 'bone'}
-          title={p ? undefined : <>Studio <em>Companies.</em></>}
-          lede={p ? undefined : 'Ventures we build and own.'}
+          title={p ? undefined : <>Ventures we <em>build and own.</em></>}
         >
           <div className={s.pair}>
             {pair.map((c, i) => (
@@ -100,8 +99,7 @@ export default function PortfolioPage() {
         n="02"
         label="Partner Projects"
         tone="bone"
-        title={<>Partner <em>Projects.</em></>}
-        lede="Companies we've built for."
+        title={<>Great companies <em>we&apos;ve built for.</em></>}
       >
         <ul className={s.grid}>
           {PARTNER_PROJECTS.map((c, i) => {
