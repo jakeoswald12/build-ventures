@@ -7,7 +7,7 @@ import styles from './bv.module.css'
  * "See all advisors": the rest of the advisors open in place below the featured
  * row, so the page doesn't send people to the Team page while it is hidden.
  */
-export function AdvisorsMore({ children, count }: { children: React.ReactNode; count: number }) {
+export function AdvisorsMore({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false)
   return (
     <>
@@ -25,7 +25,7 @@ export function AdvisorsMore({ children, count }: { children: React.ReactNode; c
           {open ? (
             <>Show fewer <span aria-hidden="true">↑</span></>
           ) : (
-            <>See all {count} advisors <span aria-hidden="true">↓</span></>
+            <>See all advisors <span aria-hidden="true">↓</span></>
           )}
         </button>
       </div>

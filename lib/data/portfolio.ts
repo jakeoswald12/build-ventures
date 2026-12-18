@@ -26,7 +26,7 @@ export const PORTFOLIO: PortfolioCompany[] = [
     name: 'Launch.Kids',
     line: 'Kids build real apps. Real games. Real software.',
     what:
-      'A kid says what they want, Launch builds it, and seconds later they are playing it. One workspace for ages 5 and up, at home, in class or across a whole school: a chore chart that turns stars into screen time, a times-tables race to the moon, a recycling leaderboard every class checks on Friday.',
+      'A kid says what they want and Launch builds it in seconds. One workspace for ages 5 and up, at home, in class or across a whole school.',
     stage: 'Free to start',
     href: 'https://launch.kids',
     hrefLabel: 'launch.kids',
@@ -39,7 +39,7 @@ export const PORTFOLIO: PortfolioCompany[] = [
     name: 'Unify',
     line: 'Self-building software for nonprofits and churches.',
     what:
-      'Unify connects to Planning Center or Rock and reads it as you, with the access you already have. It shows what is stuck in a church’s data: follow-ups gone quiet, new people nobody has called, groups nobody can find. Staff can ask it questions or have it build a page, and nothing is written back without a person’s yes.',
+      'Unify reads Planning Center or Rock with the access you already have and shows what’s stuck: quiet follow-ups, new people nobody has called. Nothing changes without a person’s yes.',
     stage: 'Private beta',
     href: 'https://unify.build',
     hrefLabel: 'unify.build',
@@ -52,7 +52,7 @@ export const PORTFOLIO: PortfolioCompany[] = [
     name: 'Crowdi',
     line: 'Ads made by the crowd, for the crowd.',
     what:
-      'Anyone can make an ad and anyone can fund one. Crowdi runs it on TikTok, and the creator earns from every dollar it raises. Nonprofits and businesses post briefs asking their audience to make ads for them, approve the ones they like, and keep funding whatever performs.',
+      'Anyone can make an ad and anyone can fund one. Crowdi runs it on TikTok, and the creator earns from every dollar it raises.',
     stage: 'Private beta',
     href: 'https://crowdi.co',
     hrefLabel: 'crowdi.co',
@@ -64,7 +64,7 @@ export const PORTFOLIO: PortfolioCompany[] = [
     name: 'Redlin',
     line: 'AI-powered quality control for architects and engineers.',
     what:
-      'Redlin checks a drawing set against your prototype and change notices, and fills in your code review with the section cited on every answer. Every finding is pinned to its sheet and grid and sorted by what it needs from you. When it can’t confirm an answer, it says Not Found, and your reviewers make every call.',
+      'Redlin checks a drawing set against your prototype and change notices and pins every finding to its sheet and grid. When it can’t confirm an answer it says Not Found, and your reviewers make every call.',
     stage: 'In development',
     href: 'https://redlin.io',
     hrefLabel: 'redlin.io',

@@ -99,7 +99,7 @@ export default function PortfolioPage() {
         n="02"
         label="Partner Projects"
         tone="bone"
-        title={<>Great companies<br /><em>we&apos;ve built for.</em></>}
+        title={<>Great companies<br /><em>we&apos;re building for.</em></>}
       >
         <ul className={s.grid}>
           {PARTNER_PROJECTS.map((c, i) => {

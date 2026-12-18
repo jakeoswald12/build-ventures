@@ -141,7 +141,7 @@ export default function BuilderScholarsPage() {
         <div className={`${styles.advisorsFit} ${styles.peopleColor} ${styles.peopleSeven}`}>
           <People people={FEATURED_ADVISORS} photos={ADVISOR_PHOTOS_V2} />
         </div>
-        <AdvisorsMore count={ADVISORS.length}>
+        <AdvisorsMore>
           <div className={`${styles.advisorsFit} ${styles.peopleColor} ${styles.peopleSeven}`}>
             <People people={MORE_ADVISORS} photos={ADVISOR_PHOTOS_V2} />
           </div>
