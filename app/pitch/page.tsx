@@ -6,6 +6,9 @@ import { HoverIndex } from '@/components/bv/HoverIndex'
 import { GuideForm, UploadForm } from '@/components/forms/Forms'
 import { PitchGrid, VideoStack } from '@/components/pitch/Videos'
 import { RulesAccordion } from '@/components/pitch/Rules'
+import { Spotlight } from '@/components/bv/Spotlight'
+import { ScrambleIn } from '@/components/bv/ScrambleIn'
+import { CONNOR_VIDEO } from '@/lib/data/build'
 import styles from '@/components/bv/bv.module.css'
 import {
   GLOO_HACKATHON_URL,
@@ -102,6 +105,10 @@ export default function PitchPage() {
           ))}
         </ol>
         </div>
+      </Section>
+
+      <Section id="spotlight" panel="free" n="02" label="Student spotlight">
+        <Spotlight still video={CONNOR_VIDEO} title={<>This could be <em><ScrambleIn text="you." /></em></>} />
       </Section>
 
       <Section id="timeline" n="03" label="Timeline" tone="paper" title={<>Key <em>dates.</em></>}>
