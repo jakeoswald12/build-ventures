@@ -8,7 +8,7 @@
  */
 
 export const THESIS_SUMMARY =
-  'Build Ventures finds young people with exceptional ability, puts them to work with proven founders and operators, and builds world-changing companies.'
+  'At BUILD Ventures, we pair exceptional high school and college students with proven operators. Some of those semester projects grow into joint ventures.'
 
 export const OVERVIEW_INTRO =
   'Build Ventures is a venture studio affiliated with Austin Christian University. It works with companies through student teams, and builds companies of its own.'
@@ -17,15 +17,15 @@ export const OVERVIEW_INTRO =
 export const OVERVIEW = [
   {
     title: 'Purpose',
-    text: 'Find young people with unusual ability, train them on real company work, and build companies with them. The goal is 1,000 builders who go on to found or lead companies in their industries.',
+    text: 'We want 1,000 of our students to go on to found or lead companies. We start by finding out who can take responsibility for a piece of someone else’s business.',
   },
   {
     title: 'Structure',
-    text: 'A for-profit company, separately owned and permanently affiliated with Austin Christian University. A share of profits goes to ACU’s endowment.',
+    text: 'We’re affiliated with Austin Christian University. Our plan calls for a separately owned, for-profit studio with a permanent tie to ACU and a share of profits going to its endowment.',
   },
   {
     title: 'Work',
-    text: 'Founders bring projects to student teams, who work on them for a semester for course credit. The studio also co-founds companies with operators and holds equity in them. Companies and investors do not pay.',
+    text: 'A founder gives a student team a semester’s project and about an hour a week. Students earn course credit. The company pays nothing and keeps the equity and intellectual property.',
   },
 ]
 
@@ -39,22 +39,22 @@ export const SECTIONS = [
 ] as const
 
 export const PHILOSOPHY = [
-  'The West produced the largest improvement in human life on record. Its principles are the rule of law, free markets, free speech, industriousness, honor, and the belief that every person bears the image of God and is meant to create. They grew out of the Christian faith, and they still work. What has weakened is the West’s confidence in them and its habit of building. It has fewer children, less faith, less trust and more debt than at any time in living memory, and too few of its young people are given real work at the age when it would shape them most.',
-  'The studio holds that this can be reversed, and that argument alone will not reverse it. The case for the West has to be shown: young people building excellent companies, in public, for reasons larger than themselves. Build Ventures finds young people with the makings of greatness and puts them to work alongside proven founders and operators. It prepares them for the burden of leadership and stewardship, so that they pursue glory, honor and self-sacrifice rather than wealth, accolades or comfort.',
+  'We think we’re spending the West’s Christian inheritance. We want the freedom to start a company and keep the profits. We also believe we’ll answer to God for what we do with that freedom.',
+  'Take the student who works on a project for course credit. She bears the image of God. If we give her a semester of errands, we’ve spent part of her education on our own convenience. We want her to build something the company will use and to have her name on it. Her classmates ought to be able to see what she did. That’s a better argument for a life of Christian service than we can make in a speech.',
 ]
 
 export const MODEL = {
   intro: [
-    'The thesis is not tied to an industry. The studio’s advantage is its model: free work, done by a large group of the country’s most capable young people, for the most experienced founders and operators.',
-    'The old words for the arrangement are kings and cupbearers. Kings are proven owners and operators with more opportunities than time. Cupbearers are capable young people who need real work and someone to learn from. The studio’s job is to match them, at scale.',
-    'The arrangement works because each side gets what it lacks. Founders get capable help, at no cost, on work they have no time for. Students get real work, someone to learn from and academic credit. And when a project turns up an opportunity worth building, the studio builds it with the operator who found it, as a joint venture. It expects to start about six companies a year this way.',
+    'If you bring us a project, we ask you to meet with the students every week, especially the weeks when the work is wrong and it would be faster to fix it yourself.',
+    'We call the two parties kings and cupbearers. The king is an operator with more opportunities than time. The cupbearer is a student who earns a harder assignment by doing the first one well. A volunteer advisor coaches the team between meetings with the founder.',
+    'Sometimes the founder has a problem other companies would pay to solve. We can then agree to start a separate company with the operator and share ownership. Our goal is about six such joint ventures a year. We also start companies of our own.',
   ],
 }
 
 export const OPPORTUNITIES = [
-  'An 18-year-old’s business ideas are usually poor. That is not a lack of intelligence; it is a lack of information. Ask someone who has built three or four companies and they already have ideas for the fourth and fifth, and they can say where the opportunity is and why.',
-  'Great business opportunities are discovered, not invented. Like a paleontologist who knows where to dig, the people who find them have spent years in an industry and can see a need before anyone has named it.',
-  'So students do not start with their own ideas. They work on problems and opportunities that proven operators have already found, and learn to see them.',
+  'We wouldn’t ask an 18-year-old to pitch us a business in commercial construction. We’d put the student to work with someone who builds health clubs.',
+  'At Life Time, a new club means another set of drawings to check against local building codes. Our students built software to find the applicable codes and check drawings.',
+  'The operator knew where to dig. The next question for us is whether anyone else would buy the software. A useful tool for one company can be a perfectly good semester’s work and a poor business.',
 ]
 
 export const PROJECTS = [
@@ -63,15 +63,15 @@ export const PROJECTS = [
 ]
 
 export const FLYWHEEL = [
-  'The studio recruits the best students from high schools and colleges across the country and matches them with the best founders and operators. Excellent work attracts proven operators. Proven operators identify great opportunities. Great opportunities attract elite students, who produce more excellent work.',
-  'Each turn makes the next one easier, and the advantage is how many of both are in one place. The plan grows the network to 500 partner schools by 2030: 350 high schools and 150 colleges and universities.',
+  'We want a founder to come back next semester with a harder problem and bring another founder along. That gives a teacher a good reason to send us the most capable student in the class. If the student does excellent work, we ought to get another introduction.',
+  'Our goal for 2030 is 500 partner schools: 350 high schools and 150 colleges and universities. We could hit that number and still have to recruit every founder from scratch. Repeat projects and introductions will tell us whether the flywheel works.',
 ]
 
 export const REQUESTS = [
-  { label: 'Founders and operators', text: 'Submit an opportunity we can help you bring to life.' },
-  { label: 'Investors', text: "Submit portfolio companies you'd like help scaling." },
-  { label: 'Universities and high schools', text: 'Partner to elevate your entrepreneurial programming.' },
-  { label: 'Teachers and administrators', text: 'Nominate your best and brightest students.' },
+  { label: 'Founders and operators', text: 'Bring us a project you can review each week.' },
+  { label: 'Investors', text: 'Introduce us to a portfolio founder with a project.' },
+  { label: 'Universities and high schools', text: 'Talk to us about offering studio projects for credit.' },
+  { label: 'Teachers and administrators', text: 'Nominate a student you’d trust to lead a team.' },
 ]
 
 /** The essays, one per thesis section (Projects and Requests have none). */
@@ -79,28 +79,28 @@ export const ESSAYS = [
   {
     href: '/thesis/the-inheritance',
     title: 'The Inheritance',
-    text: 'What the West built, the evidence that it is being spent, and why the answer is to build again.',
+    text: 'What a founder owes a student who works for course credit, and why we think it’s a Christian obligation.',
     image: '/thesis/course-of-empire/3-consummation.jpg',
     section: 'philosophy',
   },
   {
     href: '/thesis/kings-and-cupbearers',
     title: 'Kings & Cupbearers',
-    text: 'Great builders stand on the shoulders of earlier ones. On apprenticeship, earned trust, and why a king’s presence predicts what a young person will build.',
+    text: 'Before Nehemiah asked the king for timber to rebuild Jerusalem’s walls, he served him wine.',
     image: '/thesis/art/nehemiah-dore.jpg',
     section: 'model',
   },
   {
     href: '/thesis/sculptures-vs-fossils',
     title: 'Sculptures vs Fossils',
-    text: 'There is no such thing as a business idea, only an accurate diagnosis of a need about to be met. On fossil hunters, and the kind of visionary worth following.',
+    text: 'Charles Willson Peale knew where to dig for a mastodon. We look for operators who know their industry that well.',
     image: '/thesis/art/peale-mastodon.jpg',
     section: 'opportunities',
   },
   {
     href: '/thesis/critical-mass',
     title: 'Critical Mass',
-    text: 'A network grows more valuable with every member. On Metcalfe’s law, density, and the point at which the flywheel turns on its own.',
+    text: 'Why we’d rather have a school full of people who work together than a long list of names.',
     image: '/thesis/art/trouvelot-milky-way-wide.jpg',
     section: 'flywheel',
   },

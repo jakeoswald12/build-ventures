@@ -141,7 +141,7 @@ export default function CriticalMassPage() {
       <P>
         This is why the studio grows through partnerships with Christian high schools and universities across the
         country. Each partner school is already an atomic network. Its teachers, counselors, students, parents and alumni
-        know and trust one another. They share churches, teams and neighborhoods. When a school partners with West
+        know and trust one another. They share churches, teams and neighborhoods. When a school partners with BUILD
         Ventures, it does not add one student. It connects a whole trusted community to the network at once.
       </P>
       <P>
