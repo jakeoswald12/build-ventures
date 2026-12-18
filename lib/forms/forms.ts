@@ -20,5 +20,5 @@ export const GUIDE_COOKIE = 'bv_htw'
 export const GUIDE_PATH = '/how-to-win'
 
 /** Pitch videos: what we accept. */
-export const VIDEO_MAX_BYTES = 5 * 1024 ** 3
+export const VIDEO_MAX_BYTES = 1024 ** 3
 export const VIDEO_TYPES = ['video/mp4', 'video/quicktime', 'video/x-m4v', 'video/webm', 'video/mpeg', 'video/3gpp', 'video/x-msvideo', 'video/avi', 'video/x-matroska']

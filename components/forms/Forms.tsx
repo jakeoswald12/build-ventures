@@ -276,7 +276,7 @@ export function UploadForm() {
     if (status.state === 'sending') return
     const el = e.currentTarget
     if (!file) return setStatus({ state: 'error', message: 'Please choose your pitch video.' })
-    if (file.size > VIDEO_MAX_BYTES) return setStatus({ state: 'error', message: 'Videos can be up to 5 GB.' })
+    if (file.size > VIDEO_MAX_BYTES) return setStatus({ state: 'error', message: 'Videos can be up to 1 GB. Try exporting at 1080p.' })
     setStatus({ state: 'sending', progress: 0 })
     try {
       const r = await fetch('/api/forms/upload-url', {
@@ -322,7 +322,7 @@ export function UploadForm() {
         <span className={styles.dropIcon} aria-hidden="true">↑</span>
         <span>
           <b>{file?.name ?? 'Choose your pitch video'}</b>
-          <small>{file ? `${mb(file.size)} · Click to choose a different file` : 'MP4 or MOV, 2 minutes max. Drop it here or click to browse.'}</small>
+          <small>{file ? `${mb(file.size)} · Click to choose a different file` : 'MP4 or MOV, 2 minutes max, up to 1 GB. Drop it here or click to browse.'}</small>
         </span>
       </label>
       {progress !== undefined && (

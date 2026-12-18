@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   const size = typeof body.size === 'number' ? body.size : 0
   const type = typeof body.type === 'string' ? body.type : ''
   const name = typeof body.name === 'string' ? body.name : 'video'
-  if (!size || size > VIDEO_MAX_BYTES) return NextResponse.json({ ok: false, error: 'Videos can be up to 5 GB.' }, { status: 422 })
+  if (!size || size > VIDEO_MAX_BYTES) return NextResponse.json({ ok: false, error: 'Videos can be up to 1 GB. Try exporting at 1080p.' }, { status: 422 })
   if (type && !VIDEO_TYPES.includes(type)) return NextResponse.json({ ok: false, error: 'Please choose a video file (MP4 or MOV).' }, { status: 422 })
 
   const ext = (name.match(/\.([a-z0-9]{2,5})$/i)?.[1] ?? 'mp4').toLowerCase()

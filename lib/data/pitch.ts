@@ -72,7 +72,7 @@ export const RULES: { title: string; items: (string | { lead: string; sub: strin
           'Revenue: how it makes money, with a realistic first-year forecast.',
         ],
       },
-      'A teacher uploads the video (MP4 or MOV, up to 5 GB) before the deadline, with the team roster, the venture’s name, a one-sentence summary and any prototype link.',
+      'A teacher uploads the video (MP4 or MOV, up to 1 GB) before the deadline, with the team roster, the venture’s name, a one-sentence summary and any prototype link.',
     ],
   },
   {
