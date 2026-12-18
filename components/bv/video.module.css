@@ -43,3 +43,10 @@
 .player[data-compact] .bar { gap: 6px; padding: 22px 8px 6px; }
 .player[data-compact] .ctl { width: 28px; height: 28px; }
 .player[data-compact] .ctl svg { width: 18px; height: 18px; }
+
+/* Phones: the play button is a square with the triangle, no label. */
+@media (max-width: 760px) {
+  .bigPlay { padding: 0; width: 56px; aspect-ratio: 1; justify-content: center; }
+  .bigPlay span { display: none; }
+  .bigPlay svg { width: 46%; height: 46%; margin-left: 6%; }
+}

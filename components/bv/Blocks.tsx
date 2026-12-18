@@ -247,7 +247,7 @@ export function People({ people, dense, six, photos }: { people: Person[]; dense
         const photo = alt ?? photoOf(p.name)
         const zoom = alt ? undefined : PHOTO_ZOOM[p.name]
         return (
-          <li key={p.name} data-reveal style={{ '--d': i % 5 } as React.CSSProperties}>
+          <li key={p.name} data-name={p.name} data-reveal style={{ '--d': i % 5 } as React.CSSProperties}>
             <span className={styles.faceWrap}>
               <span className={styles.face}>
                 {photo ? (

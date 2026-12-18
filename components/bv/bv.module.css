@@ -1005,3 +1005,33 @@
 /* Builder Scholars: the rest of the advisors, opened in place under the featured seven. */
 .advisorsMore { margin-top: clamp(28px, 4.5svh, 56px); }
 button.bigLink { background: none; border-width: 0 0 2px; color: inherit; cursor: pointer; width: 100%; text-align: left; }
+
+/* ── Phones (Dec 2026 mobile pass; desktop unchanged) ─────────────────── */
+/* Vertical timelines (Builder Scholars "From nomination", Pitch "How to enter"): a 1px line that starts at the first dot. */
+@media (max-width: 860px) {
+  .timeline { border-left: 0; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 0; width: 1px; background: var(--fg); }
+  .timeline li::before { left: -5.5px; }
+}
+/* Builder Scholars advisors (two across): six featured; Max opens with the rest; Sam stays off so rows stay even. */
+@media (min-width: 901px) {
+  .advisorsMore li[data-name='Max Gangestad'] { display: none; }
+}
+@media (max-width: 900px) {
+  .advisorsFeatured li[data-name='Max Gangestad'],
+  .advisorsMore li[data-name='Sam LaCrosse'] { display: none; }
+}
+@media (max-width: 760px) {
+  /* Pitch and Builder Scholars heroes: the stats grid's bottom line rests on the bottom of the screen. */
+  .fold { min-height: 100svh; }
+  .fold > header { flex: 1; justify-content: flex-end; }
+  .foldRule { box-sizing: border-box; }
+  /* Key dates: the milestone bright, its date · time quieter, on one line. */
+  .dates:not(.rubric) td:nth-child(2) { color: var(--soft); font-weight: 400; }
+  .dates:not(.rubric) td:nth-child(3)::before { content: '·'; margin: 0 8px 0 2px; }
+  /* Pitch partners: one name per row, no slashes, thumbnails in colour. */
+  .partnersIndex .indexFlow { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; font-size: min(2.2rem, 9vw); row-gap: 0.12em; }
+  .partnersIndex .indexFlow li { white-space: nowrap; }
+  .partnersIndex .indexFlow li::after { content: none !important; }
+  .partnersIndex .indexFlow .indexThumb { filter: none; }
+}

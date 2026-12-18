@@ -44,6 +44,8 @@ const FEATURED = ['Ethan Woo', 'Marshall Cunningham', 'Nate Steele', 'Mary Brown
 const FEATURED_ADVISORS = FEATURED.map((n) => ADVISORS.find((a) => a.name === n)).filter((a): a is (typeof ADVISORS)[number] => !!a)
 /** Everyone else, opened in place by "See all advisors". */
 const MORE_ADVISORS = ADVISORS.filter((a) => !FEATURED.includes(a.name))
+/** Phones show six featured advisors (three rows of two); the seventh, Max, opens with the rest instead, and Sam is hidden there so the full grid ends on an even row (bv.module.css). */
+const MORE_ADVISORS_ALL = [...FEATURED_ADVISORS.slice(6), ...MORE_ADVISORS]
 
 
 /**
@@ -138,12 +140,12 @@ export default function BuilderScholarsPage() {
         title={<>Mentorship from a <em>proven professional.</em></>}
         lede="Each team is coached week to week by a professionally excellent, mission-aligned project advisor."
       >
-        <div className={`${styles.advisorsFit} ${styles.peopleColor} ${styles.peopleSeven}`}>
+        <div className={`${styles.advisorsFit} ${styles.advisorsFeatured} ${styles.peopleColor} ${styles.peopleSeven}`}>
           <People people={FEATURED_ADVISORS} photos={ADVISOR_PHOTOS_V2} />
         </div>
         <AdvisorsMore>
           <div className={`${styles.advisorsFit} ${styles.peopleColor} ${styles.peopleSeven}`}>
-            <People people={MORE_ADVISORS} photos={ADVISOR_PHOTOS_V2} />
+            <People people={MORE_ADVISORS_ALL} photos={ADVISOR_PHOTOS_V2} />
           </div>
         </AdvisorsMore>
       </Section>

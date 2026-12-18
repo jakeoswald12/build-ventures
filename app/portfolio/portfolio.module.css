@@ -63,3 +63,14 @@ a.tile:hover { background: color-mix(in srgb, var(--fg) 4%, transparent); }
 
 /* The pitch leads the description, in bold and in the title colour. */
 .what b { color: var(--fg); font-weight: 700; }
+
+/* Phones: logos only (a tap opens the company's site). */
+@media (max-width: 760px) {
+  .tile { aspect-ratio: 3 / 2; min-height: 0; padding: 14px; }
+  .gridMark { width: 100%; height: 100%; }
+  .gridMark img { max-width: 78%; max-height: calc(44px * var(--s, 1)); }
+  .gridName { font-size: 1.15rem; }
+  /* A logo given an explicit height on desktop (HeyZoe's tiny SVG): a fixed height here. */
+  .gridMark img[style*='height'] { height: 30px !important; }
+  .gridWhat { display: none; }
+}
