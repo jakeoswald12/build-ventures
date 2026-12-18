@@ -1,0 +1,30 @@
+/* Build's video player: carbon frame, orange accents, display-face labels. */
+.player { position: relative; width: 100%; background: #0e0e0c; overflow: hidden; isolation: isolate; }
+.player:fullscreen { aspect-ratio: auto !important; }
+.video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0e0e0c; cursor: pointer; }
+.player:fullscreen .video { object-fit: contain; }
+
+/* Before the first play: the poster in black and white (like the site's photos) with a big orange play button. */
+.player:not([data-started]) .video { filter: grayscale(1) contrast(1.05); transition: filter 0.5s; }
+.player:not([data-started]):hover .video { filter: none; }
+.bigPlay { position: absolute; left: clamp(14px, 2vw, 24px); bottom: clamp(14px, 2vw, 24px); display: inline-flex; align-items: center; gap: 12px; border: 0; padding: 12px 20px 12px 14px; background: var(--signal, #ff5a1f); color: #0e0e0c; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.1rem, 1.5vw, 1.5rem); line-height: 1; cursor: pointer; transition: background 0.25s, color 0.25s, transform 0.25s; }
+.bigPlay svg { width: 1.4em; height: 1.4em; }
+.bigPlay:hover, .bigPlay:focus-visible { background: #ecebe5; transform: translateY(-2px); }
+
+/* The control bar: hidden while playing and the pointer is still. */
+.bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 28px 14px 12px; background: linear-gradient(to top, rgba(14, 14, 12, 0.85), transparent); color: #ecebe5; transition: opacity 0.35s; }
+.player[data-idle] .bar { opacity: 0; }
+.player[data-idle] { cursor: none; }
+.ctl { flex: 0 0 auto; display: grid; place-items: center; width: 34px; height: 34px; border: 0; background: none; color: inherit; cursor: pointer; padding: 0; transition: color 0.2s; }
+.ctl svg { width: 22px; height: 22px; }
+.ctl:hover, .ctl:focus-visible { color: var(--signal, #ff5a1f); }
+.track { position: relative; flex: 1; height: 18px; cursor: pointer; touch-action: none; }
+.track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; transform: translateY(-50%); background: rgba(236, 234, 227, 0.22); }
+.buf, .fill { position: absolute; left: 0; top: 50%; height: 3px; transform: translateY(-50%); }
+.buf { background: rgba(236, 234, 227, 0.4); }
+.fill { background: var(--signal, #ff5a1f); }
+.fill::after { content: ''; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--signal, #ff5a1f); transform: translateY(-50%) scale(0); transition: transform 0.2s; }
+.track:hover .fill::after, .track:focus-visible .fill::after { transform: translateY(-50%) scale(1); }
+.track:hover::before, .track:hover .buf, .track:hover .fill { height: 5px; }
+.time { flex: 0 0 auto; font-stretch: 72%; font-weight: 600; font-size: 0.8rem; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+@media (max-width: 560px) { .time { display: none; } }

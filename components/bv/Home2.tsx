@@ -1,5 +1,5 @@
 import { ScrambleIn } from './ScrambleIn'
-import { HOME_ABROAD_NOTES } from '@/lib/data/build'
+import { CONNOR_VIDEO, HOME_ABROAD_NOTES } from '@/lib/data/build'
 import { PartnerMap } from '@/components/viz/PartnerMap'
 import { PartnerSchoolForm } from '@/components/forms/Forms'
 import { SiteFooter } from '@/components/site/SiteFooter'
@@ -30,18 +30,18 @@ export function Home2() {
         <Personas />
       </Section>
 
+      <Section id="spotlight" panel="free" n="02" label="Student spotlight">
+        <Spotlight still video={CONNOR_VIDEO} title={<>This could be <em><ScrambleIn text="you." /></em></>} />
+      </Section>
+
       <Section
         id="students"
         panel="fit"
-        n="02"
+        n="03"
         label="Students"
         title={<>The most elite <em><ScrambleIn text="high school and college students" /></em> in the country.</>}
       >
         <WaysIn />
-      </Section>
-
-      <Section id="spotlight" panel="free" n="03" label="Student spotlight">
-        <Spotlight still title={<>This could be <em><ScrambleIn text="you." /></em></>} />
       </Section>
 
       <Section

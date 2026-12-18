@@ -426,3 +426,14 @@ export const ADVISOR_PHOTOS_V2: Record<string, string> = Object.fromEntries(
     `/images/build-ventures/people/${n.toLowerCase().replace(/[^a-z]+/g, '-')}-v2.jpg`,
   ]),
 )
+
+/**
+ * Connor Dore's story film for the home page spotlight, streamed as HLS
+ * (1080p/720p/480p). VIDEO_BASE is where the encoded files live.
+ */
+const VIDEO_BASE = process.env.NEXT_PUBLIC_VIDEO_BASE ?? '/videos'
+export const CONNOR_VIDEO = {
+  src: `${VIDEO_BASE}/connor-dore/master.m3u8`,
+  poster: '/images/build-ventures/spotlight/connor-video-poster.jpg',
+  title: 'Connor Dore: from nominee to Builder Scholar',
+}

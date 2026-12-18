@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { STORY, STORY_PHOTOS } from '@/lib/data/build'
+import { BrandVideo } from './BrandVideo'
 import styles from './bv.module.css'
 
 /**
@@ -10,7 +11,7 @@ import styles from './bv.module.css'
  * story — scroll a beat into the middle of the screen (or point at it) and a
  * new print slides to the top.
  */
-export function Spotlight({ still = false, title }: { still?: boolean; title?: React.ReactNode } = {}) {
+export function Spotlight({ still = false, title, video }: { still?: boolean; title?: React.ReactNode; video?: { src: string; poster: string; title: string } } = {}) {
   const [beat, setBeat] = useState(0)
   const refs = useRef<(HTMLLIElement | null)[]>([])
 
@@ -38,8 +39,10 @@ export function Spotlight({ still = false, title }: { still?: boolean; title?: R
             {title}
           </h2>
         ) : null}
-        {still ? (
-          // One still photo in place of the shuffling stack (/home2; a video goes here next).
+        {video ? (
+          <BrandVideo src={video.src} poster={video.poster} title={video.title} />
+        ) : still ? (
+          // One still photo in place of the shuffling stack.
           // eslint-disable-next-line @next/next/no-img-element
           <img src={STORY_PHOTOS[0].src} alt={STORY_PHOTOS[0].alt} className={styles.spotStill} style={{ objectPosition: STORY_PHOTOS[0].pos }} />
         ) : (
