@@ -212,12 +212,11 @@ export const HOME_STEPS: { t: string; d: string }[] = [
 
 /** Student spotlight: one real story, start to finish. */
 export const STORY: { t: string; d: string }[] = [
-  { t: 'Nominated', d: 'Connor Dore is nominated as a Builder Scholar at Jupiter Christian High School in Florida.' },
-  { t: 'Builder Scholar', d: 'Connor is selected and begins working on elite Build Ventures projects.' },
-  { t: 'Gloo Hackathon', d: "A standout, he's invited to join the Unify Hackathon team, which wins the Agentic Track for $20k." },
-  { t: 'Paired with a founder', d: "Connor builds HALLEE, an agentic AI interface that revolutionizes a venture-backed startup, CARE." },
-  { t: 'On stage', d: 'The CARE founder, Tevin Lucas, brings Connor on stage to help give a product launch keynote.' },
-  { t: 'Equity', d: 'Tevin surprises Connor with 100k shares in his startup and a full-time offer as Head of AI.' },
+  { t: 'High school junior', d: 'Connor gets involved in the entrepreneurship program at Jupiter Christian High School in Florida.' },
+  { t: 'Pitch competition', d: 'Connor wins Honorable Mention and a $1,000 prize for his pitch, Leo AI.' },
+  { t: 'Hackathon', d: "A standout, he's invited to join the Unify Hackathon team, which wins the Agentic Track for $20k." },
+  { t: 'Builder Scholar', d: 'Connor builds HALLEE, an agentic AI interface that revolutionizes a venture-backed startup, CARE.' },
+  { t: 'Keynote & offer', d: 'CARE founder Tevin Lucas brings Connor on stage to help give a product launch keynote, then surprises him with 100,000 shares in the startup and a full-time offer as Head of AI.' },
 ]
 export const STORY_PHOTOS: { src: string; alt: string; pos?: string }[] = [
   { src: '/images/build-ventures/spotlight/connor-6.jpg', alt: 'The Build team at the Gloo AI Hackathon' },
