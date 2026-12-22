@@ -32,6 +32,9 @@ def put(url, path):
 def offered_keys(batch):
     keys = []
     for p in batch["posts"]:
+        for segment in p.get("script", {}).get("segments", []):
+            if segment.get("clip") not in (None, "wall", "flash", "end"):
+                keys.append("shot:" + segment["clip"])
         if p.get("source"):
             keys.append(p["source"])
         keys.append(("song:" if p["format"] == "reel" else "csong:") + p["song"]["title"])
@@ -45,9 +48,10 @@ def upload(day, recut=()):
     urls = api("POST", {"action": "begin", "paths": list(files)})["urls"]
     for key, path in files.items():
         put(urls[key], path)
+    keys = offered_keys(batch)
     for p in batch["posts"]:
         p.pop("script", None)
-    api("POST", {"action": "commit", "batch": batch, "offered": [] if recut else offered_keys(batch), "recut": list(recut)})
+    api("POST", {"action": "commit", "batch": batch, "offered": [] if recut else keys, "recut": list(recut)})
     print(f"uploaded {len(files)} files for {day}")
 
 if __name__ == "__main__":

@@ -1,276 +1,586 @@
 {
- "_note": "Copy bank. *word* renders as the brand's outlined italic accent (as on build-ventures.com); + and = render in signal orange. Reel hooks: a = opening title, b = payoff title, end = end-card line. formulas = the site's 'X + Y = Z' title pattern, used on the photo walls.",
+ "_note": "One short thought per post. A matching ID links the reel and carousel. Attributed excerpts include a source. Other lines are original BUILD copy. Asterisks mark outlined words.",
  "reel_hooks": [
   {
-   "id": "calling",
-   "a": "CALLING ALL",
-   "b": "THE BUILDERS.",
-   "end": "IT'S TIME TO BUILD.",
-   "caption": "Calling all the builders. The ranchers, the welders, the engineers, the ones who'd rather make something than complain about it.\n\nIt's time to build."
+   "id": "usa-coast",
+   "series": "frontier",
+   "a": "Builders from",
+   "b": "sea to *shining sea.*",
+   "end": "Build Ventures",
+   "caption": "Builders from sea to shining sea."
   },
   {
-   "id": "fear",
-   "a": "EITHER FEAR THE FUTURE…",
-   "b": "OR *build it.*",
-   "end": "THE FUTURE IS BUILT, NOT PREDICTED.",
-   "caption": "Either fear the future… or build it.\n\nWe know which side we're on."
+   "id": "usa-made",
+   "series": "industry",
+   "a": "Made in",
+   "b": "*America.*",
+   "end": "Build Ventures",
+   "caption": "Made in America."
   },
   {
-   "id": "waiting",
-   "a": "WHAT ARE YOU",
-   "b": "WAITING *for?*",
-   "end": "IT'S TIME TO BUILD.",
-   "caption": "Nobody's coming to build it for you.\n\nWhat are you waiting for?"
+   "id": "usa-home",
+   "series": "frontier",
+   "a": "Built in my",
+   "b": "*hometown.*",
+   "end": "Build Ventures",
+   "caption": "Built in my hometown."
   },
   {
-   "id": "loser",
-   "a": "GET IN, LOSER.",
-   "b": "WE'RE CHANGING *the world.*",
-   "end": "IT'S TIME TO BUILD.",
-   "caption": "Get in, loser. We're changing the world."
+   "id": "usa-dayton",
+   "series": "craft",
+   "a": "Before the airplane,",
+   "b": "a *bicycle shop.*",
+   "end": "Build Ventures",
+   "caption": "Before the airplane, a bicycle shop."
   },
   {
-   "id": "nobody",
-   "a": "NOBODY'S COMING",
-   "b": "TO BUILD IT *for you.*",
-   "end": "SO BUILD IT.",
-   "caption": "Nobody's coming to build it for you.\n\nSo build it."
+   "id": "usa-sky",
+   "series": "industry",
+   "a": "New York went up",
+   "b": "one *beam* at a time.",
+   "end": "Build Ventures",
+   "caption": "New York went up one beam at a time."
   },
   {
-   "id": "sliderules",
-   "a": "THEY BUILT THIS",
-   "b": "WITH *slide rules.*",
-   "end": "WHAT'S YOUR EXCUSE?",
-   "caption": "They went to the Moon with slide rules and grit.\n\nWhat's your excuse?"
+   "id": "usa-farm",
+   "series": "frontier",
+   "a": "Who grew up",
+   "b": "on a *farm?*",
+   "end": "Build Ventures",
+   "caption": "Who grew up on a farm?"
   },
   {
-   "id": "lesstalk",
-   "a": "LESS TALK.",
-   "b": "MORE *build.*",
-   "end": "IT'S TIME TO BUILD.",
-   "caption": "Less talk. More build."
+   "id": "usa-hands",
+   "series": "craft",
+   "a": "Built by",
+   "b": "*hand.*",
+   "end": "Build Ventures",
+   "caption": "Built by hand."
   },
   {
-   "id": "frontier",
-   "a": "THE FRONTIER",
-   "b": "NEVER *closed.*",
-   "end": "GO FIND YOURS.",
-   "caption": "The frontier never closed. It just moved.\n\nGo find yours."
+   "id": "usa-rails",
+   "series": "frontier",
+   "a": "Where the cattle trail",
+   "b": "met the *railroad.*",
+   "end": "Build Ventures",
+   "caption": "Where the cattle trail met the railroad."
   },
   {
-   "id": "fast",
-   "a": "WE USED TO",
-   "b": "BUILD *fast.*",
-   "end": "WE STILL CAN.",
-   "caption": "We used to build fast.\n\nWe still can."
+   "id": "usa-flint",
+   "series": "craft",
+   "a": "Detroit made cars.",
+   "b": "So did *Flint.*",
+   "end": "Build Ventures",
+   "caption": "Detroit made cars. So did Flint."
   },
   {
-   "id": "hard",
-   "a": "HARD THINGS",
-   "b": "ARE THE *point.*",
-   "end": "IT'S TIME TO BUILD.",
-   "caption": "We don't do it because it's easy. Hard things are the point."
+   "id": "usa-orbit",
+   "series": "space",
+   "a": "Made on Earth.",
+   "b": "Used on the *Moon.*",
+   "end": "Build Ventures",
+   "caption": "Made on Earth. Used on the Moon."
   },
   {
-   "id": "misfits",
-   "a": "CALLING ALL",
-   "b": "THE *misfits.*",
-   "end": "THE BUILDERS. THE DREAMERS. YOU.",
-   "caption": "Calling all the misfits, the tinkerers, the ones who can't sit still.\n\nYou're who we're looking for."
+   "id": "usa-next",
+   "series": "space",
+   "a": "Who’s building",
+   "b": "the next *rocket?*",
+   "end": "Build Ventures",
+   "caption": "Who’s building the next rocket?"
   },
   {
-   "id": "dontwatch",
-   "a": "DON'T WATCH",
-   "b": "THE FUTURE. *Build it.*",
-   "end": "IT'S TIME TO BUILD.",
-   "caption": "Don't watch the future happen.\n\nBuild it."
+   "id": "usa-flag",
+   "series": "industry",
+   "a": "That little flag",
+   "b": "on the *label.*",
+   "end": "Build Ventures",
+   "caption": "That little flag on the label."
   },
   {
-   "id": "riseup",
-   "a": "LET US RISE UP",
-   "b": "AND *build.*",
-   "end": "RISE UP AND BUILD.",
-   "caption": "\"Let us rise up and build.\" (Nehemiah 2:18)"
+   "id": "usa-shop",
+   "series": "craft",
+   "a": "Who taught you",
+   "b": "to *weld?*",
+   "end": "Build Ventures",
+   "caption": "Who taught you to weld?"
   },
   {
-   "id": "shipit",
-   "a": "STOP PLANNING.",
-   "b": "START *shipping.*",
-   "end": "IT'S TIME TO BUILD.",
-   "caption": "Stop planning. Start shipping."
+   "id": "usa-harvest",
+   "series": "frontier",
+   "a": "Ever ridden",
+   "b": "in a *tractor cab?*",
+   "end": "Build Ventures",
+   "caption": "Ever ridden in a tractor cab?"
   },
   {
-   "id": "americabuilt",
-   "a": "THIS COUNTRY",
-   "b": "WAS *built.*",
-   "end": "KEEP BUILDING.",
-   "caption": "This country wasn't handed to anybody. It was built.\n\nKeep building."
+   "id": "usa-west",
+   "series": "frontier",
+   "a": "West of the",
+   "b": "*Mississippi.*",
+   "end": "Build Ventures",
+   "caption": "West of the Mississippi."
+  },
+  {
+   "id": "usa-shift",
+   "series": "industry",
+   "a": "While we slept,",
+   "b": "the *night shift.*",
+   "end": "Build Ventures",
+   "caption": "While we slept, the night shift."
+  },
+  {
+   "id": "usa-crew",
+   "series": "space",
+   "a": "Back in orbit",
+   "b": "from *Florida.*",
+   "end": "Build Ventures",
+   "caption": "May 30, 2020. The first crewed launch to orbit from American soil in nearly nine years."
+  },
+  {
+   "id": "usa-moon",
+   "series": "space",
+   "a": "We went to the Moon",
+   "b": "in *1969.*",
+   "end": "Build Ventures",
+   "caption": "We went to the Moon in 1969."
+  },
+  {
+   "id": "usa-mars",
+   "series": "space",
+   "a": "Made on *Mars.*",
+   "b": "*Oxygen.*",
+   "end": "Build Ventures",
+   "caption": "Made on Mars. Oxygen."
+  },
+  {
+   "id": "usa-factory",
+   "series": "industry",
+   "a": "Who builds",
+   "b": "the *factory?*",
+   "end": "Build Ventures",
+   "caption": "Who builds the factory?"
+  },
+  {
+   "id": "usa-church",
+   "series": "craft",
+   "a": "Somebody built",
+   "b": "your *church.*",
+   "end": "Build Ventures",
+   "caption": "Somebody built your church."
+  },
+  {
+   "id": "usa-son",
+   "series": "craft",
+   "a": "Still using your",
+   "b": "grandfather’s *tools?*",
+   "end": "Build Ventures",
+   "caption": "Still using your grandfather’s tools?"
+  },
+  {
+   "id": "usa-steel",
+   "series": "industry",
+   "a": "American *steel.*",
+   "b": "American *skylines.*",
+   "end": "Build Ventures",
+   "caption": "American steel. American skylines."
+  },
+  {
+   "id": "usa-water",
+   "series": "frontier",
+   "a": "Wind above.",
+   "b": "Water *below.*",
+   "end": "Build Ventures",
+   "caption": "Wind above. Water below."
+  },
+  {
+   "id": "usa-pad",
+   "series": "space",
+   "a": "The rocket’s first trip",
+   "b": "was on *tracks.*",
+   "end": "Build Ventures",
+   "caption": "The rocket’s first trip was on tracks."
+  },
+  {
+   "id": "usa-red",
+   "series": "frontier",
+   "a": "Who built",
+   "b": "that *barn?*",
+   "end": "Build Ventures",
+   "caption": "Who built that barn?"
+  },
+  {
+   "id": "usa-pilots",
+   "series": "space",
+   "a": "Before Apollo,",
+   "b": "*Gemini.*",
+   "end": "Build Ventures",
+   "caption": "Before Apollo, Gemini."
+  },
+  {
+   "id": "usa-machinist",
+   "series": "craft",
+   "a": "Who built the engine",
+   "b": "for the *Wright brothers?*",
+   "end": "Build Ventures",
+   "caption": "Who built the engine for the Wright brothers?"
+  },
+  {
+   "id": "text-rice",
+   "series": "space",
+   "a": "We choose to go",
+   "b": "to the *Moon* in this *decade.*",
+   "end": "John F. Kennedy",
+   "caption": "“We choose to go to the Moon in this decade.”\nJohn F. Kennedy · Rice University, 1962"
+  },
+  {
+   "id": "text-lincoln",
+   "series": "frontier",
+   "a": "Government of the people,",
+   "b": "by the people, for the *people*",
+   "end": "Abraham Lincoln",
+   "caption": "“Government of the people, by the people, for the people”\nAbraham Lincoln · Gettysburg Address, 1863"
+  },
+  {
+   "id": "text-genesis",
+   "series": "space",
+   "a": "In the beginning",
+   "b": "God created the heaven and the *earth.*",
+   "end": "Genesis 1:1",
+   "caption": "“In the beginning God created the heaven and the earth.”\nGenesis 1:1 · KJV"
+  },
+  {
+   "id": "text-rise",
+   "series": "craft",
+   "a": "Let us rise up",
+   "b": "and *build.*",
+   "end": "Nehemiah 2:18",
+   "caption": "“Let us rise up and build.”\nNehemiah 2:18 · KJV"
   }
  ],
  "quotes": [
   {
-   "id": "fear",
-   "s1": "Either fear the future,\nor *build it.*",
-   "s2": "Somebody is going\nto build it.\nWhy not *you?*",
-   "closer": "It's time to\n*build.*",
-   "img1": "launch",
-   "img2": "hardtech",
-   "caption": "Either fear the future, or build it."
-  },
-  {
-   "id": "calling",
-   "s1": "Calling all\n*the builders.*",
-   "s2": "The welders. The coders.\nThe ranchers.\nThe *risk-takers.*",
-   "closer": "What are you\n*waiting for?*",
+   "id": "usa-coast",
+   "s1": "Builders",
+   "s2": "from sea",
+   "closer": "to *shining sea.*",
    "img1": "frontier",
-   "img2": "craft",
-   "paper": true,
-   "caption": "The ranchers. The welders. The coders. The risk-takers.\n\nCalling all the builders."
-  },
-  {
-   "id": "waiting",
-   "s1": "What are you\n*waiting for?*",
-   "s2": "Permission\nisn't *coming.*",
-   "closer": "It's time to\n*build.*",
-   "img1": "space",
-   "img2": "industry",
-   "style": "black",
-   "caption": "Permission isn't coming. What are you waiting for?"
-  },
-  {
-   "id": "loser",
-   "s1": "Get in, loser.\nWe're changing\n*the world.*",
-   "s2": "Bring a wrench.",
-   "closer": "It's time to\n*build.*",
-   "img1": "frontier",
-   "img2": "craft",
-   "caption": "Get in, loser. We're changing the world. (Bring a wrench.)"
-  },
-  {
-   "id": "psalm127",
-   "s1": "Except the LORD\nbuild the house,\nthey labour in vain\nthat build it.",
-   "sub": "Psalm 127:1",
-   "s2": "So build *with Him.*",
-   "closer": "Faith. Grit.\n*Build.*",
-   "img1": "construction",
-   "img2": "craft",
-   "style": "black",
-   "caption": "\"Except the LORD build the house, they labour in vain that build it.\" (Psalm 127:1, KJV)"
-  },
-  {
-   "id": "james",
-   "s1": "Faith without works\nis *dead.*",
-   "sub": "James 2:26",
-   "s2": "So get to *work.*",
-   "closer": "It's time to\n*build.*",
-   "img1": "craft",
-   "img2": "industry",
-   "caption": "\"Faith without works is dead.\" (James 2:26, KJV)\n\nSo get to work."
-  },
-  {
-   "id": "nehemiah",
-   "s1": "Let us rise up\nand *build.*",
-   "sub": "Nehemiah 2:18",
-   "s2": "So they strengthened\ntheir hands for\nthis *good work.*",
-   "closer": "Rise up.\n*Build.*",
-   "img1": "construction",
    "img2": "frontier",
-   "style": "black",
-   "caption": "\"Let us rise up and build.\" So they strengthened their hands for this good work. (Nehemiah 2:18, KJV)"
+   "caption": "Builders from sea to shining sea."
   },
   {
-   "id": "frontier",
-   "s1": "The frontier\nnever *closed.*",
-   "s2": "It just moved.",
-   "closer": "Go find\n*yours.*",
-   "img1": "frontier",
-   "img2": "space",
-   "caption": "The frontier never closed. It just moved."
-  },
-  {
-   "id": "sliderules",
-   "s1": "They went to the Moon\nwith *slide rules.*",
-   "s2": "You have a supercomputer\nin your *pocket.*",
-   "closer": "What's your\n*excuse?*",
-   "img1": "apollo",
-   "img2": "craft",
-   "caption": "They went to the Moon with slide rules. You have a supercomputer in your pocket."
-  },
-  {
-   "id": "fast",
-   "s1": "We used to\nbuild *fast.*",
-   "s2": "Empire State Building:\n410 days.",
-   "closer": "We still\n*can.*",
-   "img1": "construction",
-   "img2": "construction",
-   "caption": "We used to build fast. The Empire State Building went up in about 410 days.\n\nWe still can."
-  },
-  {
-   "id": "lesstalk",
-   "s1": "Less talk.\nMore *build.*",
-   "s2": "Nobody remembers\nthe *critics.*",
-   "closer": "It's time to\n*build.*",
+   "id": "usa-made",
+   "s1": "Made",
+   "s2": "in *America.*",
+   "closer": "By American *hands.*",
    "img1": "industry",
-   "img2": "fight",
-   "style": "anton",
-   "caption": "Less talk. More build."
+   "img2": "industry",
+   "caption": "Made in America. By American hands."
   },
   {
-   "id": "dontwatch",
-   "s1": "Don't watch\nthe future.",
-   "s2": "*Build it.*",
-   "closer": "Calling all\n*the builders.*",
-   "img1": "space",
-   "img2": "launch",
-   "caption": "Don't watch the future. Build it."
-  },
-  {
-   "id": "americabuilt",
-   "s1": "This country\nwasn't handed to anyone.",
-   "s2": "It was *built.*",
-   "closer": "Keep\n*building.*",
+   "id": "usa-home",
+   "s1": "My hometown",
+   "s2": "makes the parts",
+   "closer": "that keep America *moving.*",
    "img1": "frontier",
-   "img2": "construction",
-   "caption": "This country wasn't handed to anyone. It was built."
+   "img2": "frontier",
+   "caption": "My hometown makes the parts that keep America moving."
   },
   {
-   "id": "getup",
-   "s1": "Get knocked down.\nGet *up.*",
-   "s2": "Then build\nsomething *better.*",
-   "closer": "It's time to\n*build.*",
-   "img1": "fight",
-   "img2": "craft",
-   "style": "anton",
-   "caption": "Get knocked down. Get up. Then build something better."
-  },
-  {
-   "id": "hands",
-   "s1": "Master\n*hands.*",
-   "s2": "The world still runs\non people who can\nmake *things.*",
-   "closer": "Learn to\n*build.*",
+   "id": "usa-dayton",
+   "s1": "Two brothers.",
+   "s2": "One bicycle shop.",
+   "closer": "Dayton, *Ohio.*",
    "img1": "craft",
    "img2": "craft",
-   "caption": "The world still runs on people who can make things."
+   "caption": "Two brothers. One bicycle shop. Dayton, Ohio."
   },
   {
-   "id": "noone",
-   "s1": "Nobody's coming\nto build it\n*for you.*",
-   "s2": "Good.",
-   "closer": "It's time to\n*build.*",
-   "img1": "frontier",
+   "id": "usa-sky",
+   "s1": "New York City.",
+   "s2": "One steel beam",
+   "closer": "at a *time.*",
+   "img1": "industry",
    "img2": "industry",
-   "style": "black",
-   "caption": "Nobody's coming to build it for you. Good."
+   "caption": "New York City. One steel beam at a time."
+  },
+  {
+   "id": "usa-farm",
+   "s1": "Who grew up",
+   "s2": "on a *farm?*",
+   "closer": "Farm *kids.*",
+   "img1": "frontier",
+   "img2": "frontier",
+   "caption": "Who grew up on a farm? Farm kids."
+  },
+  {
+   "id": "usa-hands",
+   "s1": "Before the factory",
+   "s2": "could make a car,",
+   "closer": "somebody made the *tools.*",
+   "img1": "craft",
+   "img2": "craft",
+   "caption": "Before the factory could make a car, somebody made the tools."
+  },
+  {
+   "id": "usa-rails",
+   "s1": "Texas cattle.",
+   "s2": "Kansas railroads.",
+   "closer": "Abilene, *1867.*",
+   "img1": "frontier",
+   "img2": "frontier",
+   "caption": "Texas cattle. Kansas railroads. Abilene, 1867."
+  },
+  {
+   "id": "usa-flint",
+   "s1": "Chevrolet.",
+   "s2": "Flint, Michigan.",
+   "closer": "*1936.*",
+   "img1": "craft",
+   "img2": "craft",
+   "caption": "Chevrolet. Flint, Michigan. 1936."
+  },
+  {
+   "id": "usa-orbit",
+   "s1": "Built on Earth.",
+   "s2": "Flown to the Moon.",
+   "closer": "Brought *home.*",
+   "img1": "launch",
+   "img2": "launch",
+   "caption": "Built on Earth. Flown to the Moon. Brought home."
+  },
+  {
+   "id": "usa-next",
+   "s1": "Who gets to build",
+   "s2": "the next American",
+   "closer": "*spacecraft?*",
+   "img1": "launch",
+   "img2": "launch",
+   "caption": "Who gets to build the next American spacecraft?"
+  },
+  {
+   "id": "usa-flag",
+   "s1": "Three words",
+   "s2": "on the label.",
+   "closer": "Made in *America.*",
+   "img1": "industry",
+   "img2": "industry",
+   "caption": "Three words on the label. Made in America."
+  },
+  {
+   "id": "usa-shop",
+   "s1": "Who taught you",
+   "s2": "to *weld?*",
+   "closer": "Shop *class.*",
+   "img1": "craft",
+   "img2": "craft",
+   "caption": "Who taught you to weld? Shop class."
+  },
+  {
+   "id": "usa-harvest",
+   "s1": "Ever ridden",
+   "s2": "in a *tractor cab?*",
+   "closer": "Harvest *season.*",
+   "img1": "frontier",
+   "img2": "frontier",
+   "caption": "Ever ridden in a tractor cab? Harvest season."
+  },
+  {
+   "id": "usa-west",
+   "s1": "West of",
+   "s2": "the Mississippi.",
+   "closer": "*Cattle country.*",
+   "img1": "frontier",
+   "img2": "frontier",
+   "caption": "West of the Mississippi. Cattle country."
+  },
+  {
+   "id": "usa-shift",
+   "s1": "The lights are on",
+   "s2": "at the mill.",
+   "closer": "It’s *3 a.m.*",
+   "img1": "industry",
+   "img2": "industry",
+   "caption": "The lights are on at the mill. It’s 3 a.m."
+  },
+  {
+   "id": "usa-crew",
+   "s1": "Nearly nine years",
+   "s2": "between crewed launches to orbit from Florida.",
+   "closer": "May 30, *2020.*",
+   "img1": "launch",
+   "img2": "launch",
+   "caption": "Crew Dragon lifted off from Kennedy Space Center on May 30, 2020."
+  },
+  {
+   "id": "usa-moon",
+   "s1": "Three men went",
+   "s2": "to the Moon.",
+   "closer": "Two *walked on it.*",
+   "img1": "launch",
+   "img2": "launch",
+   "caption": "Three men went to the Moon. Two walked on it."
+  },
+  {
+   "id": "usa-mars",
+   "s1": "What did we make",
+   "s2": "on Mars?",
+   "closer": "*Oxygen.*",
+   "img1": "launch",
+   "img2": "launch",
+   "caption": "What did we make on Mars? Oxygen."
+  },
+  {
+   "id": "usa-factory",
+   "s1": "Who makes",
+   "s2": "the machines",
+   "closer": "that make the *cars?*",
+   "img1": "industry",
+   "img2": "industry",
+   "caption": "Who makes the machines that make the cars?"
+  },
+  {
+   "id": "usa-church",
+   "s1": "Someone cut the wood.",
+   "s2": "Someone hung the doors.",
+   "closer": "Who built your *church?*",
+   "img1": "craft",
+   "img2": "craft",
+   "caption": "Someone cut the wood. Someone hung the doors. Who built your church?"
+  },
+  {
+   "id": "usa-son",
+   "s1": "Still using your",
+   "s2": "grandfather’s *tools?*",
+   "closer": "Three *generations.*",
+   "img1": "craft",
+   "img2": "craft",
+   "caption": "Still using your grandfather’s tools? Three generations."
+  },
+  {
+   "id": "usa-steel",
+   "s1": "From the mill",
+   "s2": "to the Manhattan",
+   "closer": "*skyline.*",
+   "img1": "industry",
+   "img2": "industry",
+   "caption": "From the mill to the Manhattan skyline."
+  },
+  {
+   "id": "usa-water",
+   "s1": "A windmill",
+   "s2": "and a cattle trough.",
+   "closer": "The Great *Plains.*",
+   "img1": "frontier",
+   "img2": "frontier",
+   "caption": "A windmill and a cattle trough. The Great Plains."
+  },
+  {
+   "id": "usa-pad",
+   "s1": "Before liftoff,",
+   "s2": "4.2 miles",
+   "closer": "by *crawler.*",
+   "img1": "launch",
+   "img2": "launch",
+   "caption": "Before liftoff, 4.2 miles by crawler."
+  },
+  {
+   "id": "usa-red",
+   "s1": "Who built",
+   "s2": "that *barn?*",
+   "closer": "American *farms.*",
+   "img1": "frontier",
+   "img2": "frontier",
+   "caption": "Who built that barn? American farms."
+  },
+  {
+   "id": "usa-pilots",
+   "s1": "Before the Moon,",
+   "s2": "ten crewed flights.",
+   "closer": "Project *Gemini.*",
+   "img1": "launch",
+   "img2": "launch",
+   "caption": "Before the Moon, ten crewed flights. Project Gemini."
+  },
+  {
+   "id": "usa-machinist",
+   "s1": "The Wright brothers",
+   "s2": "had a mechanic.",
+   "closer": "*Charlie Taylor.*",
+   "img1": "craft",
+   "img2": "craft",
+   "caption": "The Wright brothers had a mechanic. Charlie Taylor."
+  },
+  {
+   "id": "text-rice",
+   "s1": "We choose to go",
+   "s2": "to the *Moon*",
+   "closer": "in this *decade.*",
+   "sub": "John F. Kennedy · Rice University, 1962",
+   "img1": "earth",
+   "img2": "earth",
+   "caption": "“We choose to go to the Moon in this decade.”\nJohn F. Kennedy · Rice University, 1962"
+  },
+  {
+   "id": "text-kennedy",
+   "s1": "Ask not what your country",
+   "s2": "can do for you —",
+   "closer": "ask what you can do for *your country.*",
+   "sub": "John F. Kennedy · Inaugural Address, 1961",
+   "img1": "industry",
+   "img2": "industry",
+   "caption": "“Ask not what your country can do for you — ask what you can do for your country.”\nJohn F. Kennedy · Inaugural Address, 1961"
+  },
+  {
+   "id": "text-lincoln",
+   "s1": "Government of the people,",
+   "s2": "by the people,",
+   "closer": "for the *people*",
+   "sub": "Abraham Lincoln · Gettysburg Address, 1863",
+   "img1": "frontier",
+   "img2": "frontier",
+   "caption": "“Government of the people, by the people, for the people”\nAbraham Lincoln · Gettysburg Address, 1863"
+  },
+  {
+   "id": "text-union",
+   "s1": "We the People",
+   "s2": "of the United States,",
+   "closer": "in Order to form a more perfect *Union*",
+   "sub": "U.S. Constitution · Preamble, 1787",
+   "img1": "industry",
+   "img2": "industry",
+   "caption": "“We the People of the United States, in Order to form a more perfect Union”\nU.S. Constitution · Preamble, 1787"
+  },
+  {
+   "id": "text-genesis",
+   "s1": "In the beginning",
+   "s2": "God created the heaven",
+   "closer": "and the *earth.*",
+   "sub": "Genesis 1:1 · KJV",
+   "img1": "earth",
+   "img2": "earth",
+   "caption": "“In the beginning God created the heaven and the earth.”\nGenesis 1:1 · KJV"
+  },
+  {
+   "id": "text-rise",
+   "s1": "Let us rise up",
+   "s2": "and *build.*",
+   "closer": "Nehemiah *2:18*",
+   "sub": "Nehemiah 2:18 · KJV",
+   "img1": "craft",
+   "img2": "craft",
+   "caption": "“Let us rise up and build.”\nNehemiah 2:18 · KJV"
+  },
+  {
+   "id": "text-psalm",
+   "s1": "Except the LORD build the house,",
+   "s2": "they labour in vain",
+   "closer": "that *build it.*",
+   "sub": "Psalm 127:1 · KJV",
+   "img1": "craft",
+   "img2": "craft",
+   "caption": "“Except the LORD build the house, they labour in vain that build it.”\nPsalm 127:1 · KJV"
   }
  ],
- "formulas": [
-  "WELDERS + CODERS = *BUILDERS*",
-  "FAITH + GRIT = *BUILD*",
-  "RANCHERS + ROCKETEERS = *BUILDERS*",
-  "IDEAS + REPS = *COMPANIES*",
-  "PROVEN FOUNDERS + BRILLIANT STUDENTS = *WORLD-CHANGING COMPANIES*",
-  "STEEL + SWEAT = *SKYLINES*",
-  "STUDENTS + FOUNDERS = *BUILDERS*",
-  "HANDS + HEART = *CRAFT*"
- ]
+ "formulas": []
 }

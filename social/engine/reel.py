@@ -5,7 +5,7 @@ Two layers:
    photography rule), framed on white or carbon or full-bleed; solid grounds for title cards;
    2-frame hi-vis orange hits on the big cuts.
 2. Brand layer (headless Chrome, one PNG per frame): Zuume Edge titles whose outlined words
-   scramble in like the site's titles, a blinking orange cursor, B&W photo walls that blink in
+   scramble in like the site's titles, B&W photo walls that blink in
    tile by tile like the home page hero, the BUILD wordmark, Archivo labels and a running
    timecode, and the end card.
 
@@ -14,7 +14,7 @@ Script: {"bpm": 126, "segments": [{"clip": id | None | "flash" | "wall", "beats"
           "text": "CALLING ALL *BUILDERS.*", "pos": "center"|"low"|"high", "tiles": [paths]}],
          "endcard": {"line": "IT'S TIME TO *BUILD.*", "beats": 4}}
 """
-import json, os, pathlib, subprocess, tempfile
+import hashlib, json, os, pathlib, subprocess, tempfile
 from html_render import CACHE, Renderer, rich, img_uri, INK, WHITE, SIGNAL
 
 FPS = 30
@@ -37,7 +37,7 @@ def label_for(c):
             return v
     return c["credit"].upper()
 
-GRADE = "hue=s=0,eq=contrast=1.28:brightness=-0.02:gamma=0.97"
+GRADE = "hue=s=0,eq=contrast=1.11:brightness=0.01:gamma=1.05"
 
 def _enc(out):
     return ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", "-y", out]
@@ -55,11 +55,14 @@ def segment(seg, frames, out):
         mode = seg.get("mode") or ("bleed" if c["w"] >= 1280 else "square")
         g = ground.replace("#", "0x")
         if mode == "bleed":
-            fr = f"scale={W}:{HGT}:force_original_aspect_ratio=increase,crop={W}:{HGT},noise=alls=7:allf=t"
+            fr = f"scale={W}:{HGT}:force_original_aspect_ratio=increase,crop={W}:{HGT},noise=alls=3:allf=t"
+        elif mode == "portrait":
+            fr = (f"scale=960:1200:force_original_aspect_ratio=increase,crop=960:1200,"
+                  f"noise=alls=3:allf=t,pad={W}:{HGT}:60:280:color={g}")
         elif mode == "wide":
-            fr = f"scale={W - 120}:-2:flags=lanczos,noise=alls=7:allf=t,pad={W}:{HGT}:(ow-iw)/2:(oh-ih)/2-40:color={g}"
+            fr = f"scale={W - 120}:-2:flags=lanczos,noise=alls=3:allf=t,pad={W}:{HGT}:(ow-iw)/2:(oh-ih)/2-40:color={g}"
         else:  # square window, like a card on the project wall
-            fr = (f"crop='min(iw,ih)':'min(iw,ih)',scale={W - 120}:{W - 120}:flags=lanczos,noise=alls=7:allf=t,"
+            fr = (f"crop='min(iw,ih)':'min(iw,ih)',scale={W - 120}:{W - 120}:flags=lanczos,noise=alls=3:allf=t,"
                   f"pad={W}:{HGT}:(ow-iw)/2:(oh-ih)/2-60:color={g}")
         vf = f"setpts=PTS/{speed},fps={FPS},{GRADE},{fr},setsar=1"
         cmd = ["ffmpeg", "-v", "error", "-ss", f"{start:.3f}", "-stream_loop", "-1", "-i", c["file"], "-vf", vf]
@@ -68,16 +71,21 @@ def segment(seg, frames, out):
 # ---------------- the brand layer ----------------
 OV_CSS = """
 #hud{position:absolute;inset:0}
-#wm{position:absolute;top:58px;left:50%;transform:translateX(-50%);font-size:76px}
+#wm{position:absolute;top:58px;left:50%;transform:translateX(-50%);font-size:68px}
 .hl{position:absolute;left:60px;top:150px;font-size:30px}
 .hr{position:absolute;right:60px;top:150px;font-size:30px;display:flex;gap:12px;align-items:center}
 .hb{position:absolute;left:60px;right:60px;bottom:64px;display:flex;justify-content:space-between;font-size:30px}
 .dot{width:16px;height:16px;background:#ff4f12;display:inline-block}
-.title{position:absolute;left:60px;right:60px;display:none}
+.title{position:absolute;left:70px;right:144px;display:none;--stroke:4px}
+.title[data-fitted]::before{content:"";position:absolute;inset:-90px -144px -90px -70px;background:linear-gradient(transparent,rgba(14,14,12,.83) 22% 78%,transparent);z-index:-1}
+.title{isolation:isolate}
+#hud .hl,#hud .hr,#hud .hb{display:none}
+#wm{top:210px;font-size:68px}
+.meta{left:70px;right:145px;font-size:26px}
 .meta{position:absolute;left:60px;right:60px;font-size:32px;display:none}
 .wall{position:absolute;left:60px;right:60px;top:760px;height:860px;display:none;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:14px}
 .wall div{background-size:cover;background-position:center;visibility:hidden;filter:grayscale(1) contrast(1.12)}
-#end{position:absolute;inset:0;display:none}
+.endcard{position:absolute;inset:0;display:none}
 """
 
 def _overlay_html(cues, seg_tone, total, seed):
@@ -88,8 +96,8 @@ def _overlay_html(cues, seg_tone, total, seed):
         if c["kind"] == "title":
             top = {"high": "300px", "center": "50%", "low": "auto"}[c.get("pos", "center")]
             tr = "transform:translateY(-50%);" if c.get("pos", "center") == "center" else ""
-            bottom = "bottom:190px;" if c.get("pos") == "low" else ""
-            parts.append(f"<div class='title z' id='c{i}' style='top:{top};{bottom}{tr}font-size:{c.get('size', 190)}px'>{rich(c['text'])}<span class='cur'></span></div>")
+            bottom = "bottom:405px;" if c.get("pos") == "low" else ""
+            parts.append(f"<div class='title z' data-fit='530' data-min='86' id='c{i}' style='top:{top};{bottom}{tr}font-size:{c.get('size', 190)}px'>{rich(c['text'])}</div>")
         elif c["kind"] == "meta":
             parts.append(f"<div class='meta lab' id='c{i}' style='top:{c['y']}px'>{c['text']}</div>")
         elif c["kind"] == "wall":
@@ -97,17 +105,14 @@ def _overlay_html(cues, seg_tone, total, seed):
             tiles = "".join(f"<div style='grid-column:{a};grid-row:{b};background-image:url({img_uri(t)})'></div>"
                             for (a, b), t in zip(spots, c["tiles"]))
             parts.append(f"<div class='wall' id='c{i}'>{tiles}</div>")
-            parts.append(f"<div class='title z' id='c{i}t' style='top:300px;font-size:{c.get('size', 170)}px'>{rich(c['text'])}<span class='cur'></span></div>")
+            parts.append(f"<div class='title z' data-fit='530' data-min='86' id='c{i}t' style='top:300px;font-size:{c.get('size', 170)}px'>{rich(c['text'])}</div>")
         elif c["kind"] == "end":
             parts.append(
-                f"<div id='end'><div class='z' style='position:absolute;left:60px;right:60px;top:430px;font-size:210px'>{rich(c['line'])}<span class='cur'></span></div>"
-                f"<div class='z' style='position:absolute;left:60px;right:60px;top:1110px;font-size:74px;line-height:.92'>{rich('Proven founders + brilliant students = *world-changing companies*')}</div>"
-                f"<div style='position:absolute;left:60px;right:60px;bottom:190px;border-top:3px solid currentColor;padding-top:30px;display:flex;justify-content:space-between;align-items:flex-end'>"
-                f"<span class='wm' style='font-size:170px'>BUILD</span><span class='z' style='font-size:64px'>build-ventures.com →</span></div></div>")
+                f"<div class='endcard' id='c{i}'><div class='z' data-fit='640' data-min='86' style='position:absolute;left:72px;right:130px;top:480px;font-size:215px'>{rich(c['line'])}</div>"
+                f"<div style='position:absolute;left:72px;right:130px;bottom:480px;border-top:6px solid {SIGNAL};padding-top:25px;display:flex;justify-content:space-between;align-items:center'>"
+                f"<span class='wm' style='font-size:140px'>BUILD</span><span class='lab' style='font-size:40px'>build-ventures.com</span></div></div>")
         js_cues.append({k: v for k, v in c.items() if k in ("kind", "start", "end")})
-    hud = ("<div id='hud'><div id='wm' class='wm'>BUILD</div><div class='hl lab'>Build Ventures</div>"
-           "<div class='hr lab'><span class='dot' id='dot'></span><span id='tc'>00:00:00</span></div>"
-           "<div class='hb lab'><span>build-ventures.com</span><span id='idx'></span></div></div>")
+    hud = "<div id='hud'><div id='wm' class='wm'>BUILD</div></div>"
     js = f"""
 const CUES={json.dumps(js_cues)}, TONE={json.dumps(seg_tone)}, TOTAL={total}, SEED={seed};
 const pad=n=>String(n).padStart(2,'0');
@@ -115,9 +120,6 @@ window.__frame=function(f){{
   const dark=TONE[f]==='dark', fg=dark?'#ffffff':'#0e0e0c';
   document.body.style.color=fg; document.body.style.setProperty('--fg',fg);
   document.body.style.textShadow=dark?'0 2px 18px rgba(0,0,0,.35)':'none';
-  const s=Math.floor(f/30), fr=f%30;
-  document.getElementById('tc').textContent=pad(Math.floor(s/60))+':'+pad(s%60)+':'+pad(fr);
-  document.getElementById('dot').style.visibility=(Math.floor(f/8)%2)?'hidden':'visible';
   let endOn=false;
   CUES.forEach((c,i)=>{{
     const on=f>=c.start&&f<c.end, el=document.getElementById('c'+i);
@@ -129,38 +131,57 @@ window.__frame=function(f){{
       if(on){{[...el.children].forEach((d,k)=>d.style.visibility=(f-c.start)>=k*2?'visible':'hidden');
         const k=f-c.start-6; t.style.visibility=k>=0?'visible':'hidden';
         t.querySelectorAll('em').forEach((em,j)=>window.__scramble(em,(k)/14,f*3+j+SEED));
-        const cur=t.querySelector('.cur'); cur.style.visibility=(Math.floor(f/8)%2)?'hidden':'visible';}}
+        }}
       return;}}
     if(c.kind==='end'){{el.style.display=on?'block':'none';
-      if(on){{const k=f-c.start; el.querySelectorAll('em').forEach((em,j)=>window.__scramble(em,k/16,f*5+j+SEED));
-        el.querySelector('.cur').style.visibility=(Math.floor(f/8)%2)?'hidden':'visible';}}
+      if(on){{window.__fit(el.querySelector('[data-fit]'));const k=f-c.start; el.querySelectorAll('em').forEach((em,j)=>window.__scramble(em,k/9,f*5+j+SEED));
+        }}
       return;}}
     el.style.display=on?'block':'none';
-    if(on&&c.kind==='title'){{const k=f-c.start;
-      el.querySelectorAll('em').forEach((em,j)=>window.__scramble(em,k/14,f*7+j+SEED));
-      el.querySelector('.cur').style.visibility=(Math.floor(f/8)%2)?'hidden':'visible';}}
+    if(on&&c.kind==='title'){{window.__fit(el);const k=f-c.start;
+      el.querySelectorAll('em').forEach((em,j)=>window.__scramble(em,k/8,f*7+j+SEED));
+      }}
   }});
   document.getElementById('hud').style.display=endOn?'none':'block';
-  document.getElementById('idx').textContent=pad(Math.min(99,Math.floor(f/TOTAL*12)+1))+' / 12';
-}};
-document.getElementById('end')&&(document.getElementById('end').id='c'+{next((i for i, c in enumerate(cues) if c['kind'] == 'end'), -1)});
+ }};
 """
     return "".join(parts) + hud + f"<script>{js}</script>"
 
 def render(script, out, r):
-    bpm = script["bpm"]; tmp = tempfile.mkdtemp(prefix="reel_")
+    with tempfile.TemporaryDirectory(prefix="reel_") as tmp:
+        return _render(script, out, r, tmp)
+
+def _render(script, out, r, tmp):
+    bpm = script["bpm"]
     segs = list(script["segments"])
     if script.get("endcard"):
         segs.append({"clip": "end", "ground": "white", "beats": script["endcard"].get("beats", 4), "line": script["endcard"]["line"]})
     files, cues, tone = [], [], []
     t_beats = 0.0; t_frames = 0
+    reserved = {s.get("clip") for s in segs}
     for i, s in enumerate(segs):
         if s.get("clip") == "flash":
             frames = 2
         else:
             t_beats += s["beats"]; frames = round(t_beats * 60 / bpm * FPS) - t_frames
         start = t_frames; t_frames += frames
-        f = f"{tmp}/s{i:03d}.mp4"; segment(s, frames, f); files.append(f)
+        f = f"{tmp}/s{i:03d}.mp4"
+        try:
+            segment(s, frames, f)
+        except subprocess.CalledProcessError:
+            # Keep the beat and the credit accurate when a cached clip fails to decode.
+            failed = BYID.get(s.get("clip"))
+            if not failed:
+                raise
+            spare = next((c for c in LIB if c["theme"] == failed["theme"]
+                          and c["id"] not in reserved and c["dur"] >= frames / FPS), None)
+            if not spare:
+                raise
+            print(f"Replacing unreadable {failed['id']} with {spare['id']}")
+            reserved.add(spare["id"])
+            s["clip"] = spare["id"]
+            segment(s, frames, f)
+        files.append(f)
         cid = s.get("clip")
         ground = s.get("ground", "white")
         if cid == "flash":
@@ -180,18 +201,27 @@ def render(script, out, r):
                 cues.append({"kind": "title", "start": start, "end": t_frames, "text": s["text"], "pos": s.get("pos", "center"), "size": s.get("size", 190)})
             if cid not in (None, "flash"):
                 mode = s.get("mode") or ("bleed" if BYID[cid]["w"] >= 1280 else "square")
-                y = 1600 if mode != "bleed" else 1700
-                if not (s.get("text") and s.get("pos") == "low"):
+                y = 1430
+                if mode in ("square", "wide") and not s.get("text"):
                     cues.append({"kind": "meta", "start": start, "end": t_frames, "y": y, "text": f"FIG. {i + 1:02d} — {label_for(BYID[cid])}"})
-    lst = f"{tmp}/list.txt"; open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
+    lst = f"{tmp}/list.txt"
+    pathlib.Path(lst).write_text("".join(f"file '{f}'\n" for f in files))
     base = f"{tmp}/base.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", "-y", base], check=True)
     # brand layer
-    ov_html = _overlay_html(cues, tone, t_frames, abs(hash(out)) % 997)
+    ov_html = _overlay_html(cues, tone, t_frames, int(hashlib.sha256(json.dumps(script).encode()).hexdigest()[:6], 16))
     pattern = r.frames(ov_html, f"{tmp}/ov", W, HGT, t_frames, OV_CSS, bg="transparent")
-    subprocess.run(["ffmpeg", "-v", "error", "-i", base, "-framerate", str(FPS), "-i", pattern,
-                    "-filter_complex", "[0:v][1:v]overlay=0:0:format=auto,format=yuv420p",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-movflags", "+faststart", "-an", "-y", out], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-reinit_filter", "0", "-i", base, "-framerate", str(FPS), "-i", pattern,
+                    "-filter_complex", "[0:v]setpts=N/(30*TB)[v];[v][1:v]overlay=0:0:format=auto,format=yuv420p",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-r", str(FPS), "-frames:v", str(t_frames), "-movflags", "+faststart", "-an", "-y", out], check=True)
+    info = json.loads(subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_streams", "-of", "json", out]))
+    streams = info["streams"]
+    if len(streams) != 1 or streams[0].get("codec_type") != "video":
+        raise RuntimeError("Expected one silent video stream")
+    video = streams[0]
+    if (video["width"], video["height"], video["avg_frame_rate"], int(video["nb_frames"])) != (W, HGT, "30/1", t_frames):
+        raise RuntimeError(f"Incorrect size, frame rate or frame count in {out}")
     return out, t_frames / FPS
 
 if __name__ == "__main__":
