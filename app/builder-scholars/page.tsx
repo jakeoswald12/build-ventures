@@ -13,7 +13,7 @@ import styles from '@/components/bv/bv.module.css'
 
 export const metadata: Metadata = {
   title: 'Builder Scholars',
-  description: 'Builder Scholars: 100 of the highest-potential juniors and seniors in the country, building real companies alongside Christian founders.',
+  description: 'Builder Scholars: 100 of the highest-potential students in the country, from high school juniors through college seniors, building real companies alongside Christian founders.',
 }
 
 const STATS = [
@@ -24,7 +24,7 @@ const STATS = [
 ]
 
 const PERKS = [
-  { t: 'An elite portfolio', d: 'Real projects, real companies, real results. A portfolio that sets students apart long before college applications.' },
+  { t: 'An elite portfolio', d: 'Real projects, real companies, real results. A portfolio that sets students apart long before graduation.' },
   { t: 'A powerful network', d: 'Direct access to founders, investors and mentors: the kind of relationships that open doors for decades.' },
   { t: 'Scholarship money', d: 'Students selected as Builder Scholars receive $10,000 ACU tuition scholarships. Every nominee is awarded a $1,000 scholarship toward Austin Christian University tuition.' },
   { t: 'College credit', d: 'Fully remote, project-based learning: 3 transferable college credits through Austin Christian University.' },
@@ -32,7 +32,7 @@ const PERKS = [
 ]
 
 const STEPS = [
-  { t: 'Nominate', d: 'A teacher, administrator or student ministry leader nominates up to three students.' },
+  { t: 'Nominate', d: 'A teacher, administrator or student ministry leader nominates up to three students, from high school juniors through college seniors.' },
   { t: 'Interview', d: 'Each nominee completes a short, asynchronous interview.' },
   { t: 'Selection', d: '100 Builder Scholars are selected nationwide each term.' },
   { t: 'Build', d: 'Scholars join studio teams and work on a real company, roughly 5 hrs/wk.' },
@@ -62,10 +62,10 @@ export default function BuilderScholarsPage() {
       <div className={`${styles.fold} ${styles.foldRule}`}>
         <PageHero
           label="(Program) Builder Scholars"
-          meta={['100 students nationwide', 'Juniors & seniors', 'Hosted by Build Ventures']}
+          meta={['100 students nationwide', 'High school juniors through college seniors', 'Hosted by Build Ventures']}
           oneLine
           title={<>Builder <em>Scholars</em></>}
-          lede="An honorary seat in the Build Ventures studio for 100 of the highest-potential Christian high school juniors and seniors in the country, building real companies shoulder to shoulder with proven Christian founders."
+          lede="An honorary seat in the Build Ventures studio for 100 of the highest-potential Christian students in the country, from high school juniors through college seniors, building real companies shoulder to shoulder with proven Christian founders."
         />
 
         <section className={`${styles.stats} ${styles.statsSignal} keep-dark`}>
@@ -159,7 +159,7 @@ export default function BuilderScholarsPage() {
               <em>your students.</em>
             </h2>
             <p className={styles.splitSide} data-reveal>
-              Nominate up to three of your best and brightest students. We&apos;ll reach out to each student by email and text to walk them through next
+              Nominate up to three of your best and brightest, from high school juniors through college seniors. We&apos;ll reach out to each student by email and text to walk them through next
               steps.
             </p>
           </div>

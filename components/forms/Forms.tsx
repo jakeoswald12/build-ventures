@@ -147,15 +147,15 @@ export function NominationForm() {
             <Field label="Email" name={`s${i}-email`} type="email" required />
             <Field label="Phone" name={`s${i}-phone`} type="tel" required />
           </div>
-          <div className={styles.row}>
-            <Field label="School" name={`s${i}-school`} required />
-            <Field label="Grade" name={`s${i}-grade`} as="select" required>
-              <option value="" disabled>Choose one</option>
-              <option>Junior (11th)</option>
-              <option>Senior (12th)</option>
-              <option>College student</option>
-            </Field>
-          </div>
+          <Field label="Grade" name={`s${i}-grade`} as="select" required>
+            <option value="" disabled>Choose one</option>
+            <option>High school junior</option>
+            <option>High school senior</option>
+            <option>College freshman</option>
+            <option>College sophomore</option>
+            <option>College junior</option>
+            <option>College senior</option>
+          </Field>
         </fieldset>
       ))}
       {students < 3 && status.state !== 'sent' && (

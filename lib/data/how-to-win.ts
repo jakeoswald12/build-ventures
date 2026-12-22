@@ -114,7 +114,7 @@ export const PRIZES = [
   {
     award: 'Every student on a Top 10 team',
     prize: 'Builder Scholars invitation',
-    d: 'Students on all ten winning teams are invited to become Builder Scholars: 100 juniors and seniors nationwide who build real companies alongside proven founders, earn college credit and receive scholarships.',
+    d: 'Students on all ten winning teams are invited to become Builder Scholars: 100 students nationwide, from high school juniors through college seniors, who build real companies alongside proven founders, earn college credit and receive scholarships.',
   },
   {
     award: 'Every Top 10 team',
