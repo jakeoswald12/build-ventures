@@ -107,7 +107,7 @@ export function Field({ label, type = 'text', name, as, children, placeholder, r
   )
 }
 
-/** Builder Scholars: a teacher or administrator nominates up to three juniors or seniors. */
+/** Builder Scholars: a teacher, administrator, student ministry leader or parent nominates up to three students. */
 export function NominationForm() {
   const [students, setStudents] = useState(1)
   const { status, onSubmit } = useSubmit('nomination')
@@ -121,13 +121,20 @@ export function NominationForm() {
           <Field label="Last name" name="last" required autoComplete="family-name" />
         </div>
         <div className={styles.row}>
-          <Field label="Work email" name="email" type="email" required autoComplete="email" />
+          <Field label="Email" name="email" type="email" required autoComplete="email" />
           <Field label="Phone" name="phone" type="tel" autoComplete="tel" />
         </div>
         <div className={styles.row}>
-          <Field label="Job title" name="title" required autoComplete="organization-title" />
-          <Field label="School" name="school" required autoComplete="organization" />
+          <Field label="I am a…" name="persona" as="select" required>
+            <option value="" disabled>Choose one</option>
+            <option>Teacher or administrator</option>
+            <option>Student ministry leader</option>
+            <option>Parent</option>
+            <option>Other</option>
+          </Field>
+          <Field label="Job title or role" name="title" required autoComplete="organization-title" />
         </div>
+        <Field label="School, church or organization" name="school" required autoComplete="organization" />
       </fieldset>
       {Array.from({ length: students }, (_, i) => (
         <fieldset key={i} className={styles.fieldset}>
@@ -138,10 +145,15 @@ export function NominationForm() {
           </div>
           <div className={styles.row}>
             <Field label="Email" name={`s${i}-email`} type="email" required />
+            <Field label="Phone" name={`s${i}-phone`} type="tel" required />
+          </div>
+          <div className={styles.row}>
+            <Field label="School" name={`s${i}-school`} required />
             <Field label="Grade" name={`s${i}-grade`} as="select" required>
               <option value="" disabled>Choose one</option>
               <option>Junior (11th)</option>
               <option>Senior (12th)</option>
+              <option>College student</option>
             </Field>
           </div>
         </fieldset>

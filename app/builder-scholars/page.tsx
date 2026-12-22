@@ -28,11 +28,11 @@ const PERKS = [
   { t: 'A powerful network', d: 'Direct access to founders, investors and mentors: the kind of relationships that open doors for decades.' },
   { t: 'Scholarship money', d: 'Students selected as Builder Scholars receive $10,000 ACU tuition scholarships. Every nominee is awarded a $1,000 scholarship toward Austin Christian University tuition.' },
   { t: 'College credit', d: 'Fully remote, project-based learning: 3 transferable college credits through Austin Christian University.' },
-  { t: 'Zero admin burden', d: 'All schools have to do is nominate their best and brightest. Build Ventures runs the program end to end.' },
+  { t: 'Zero admin burden', d: 'All you have to do is nominate your best and brightest. Build Ventures runs the program end to end.' },
 ]
 
 const STEPS = [
-  { t: 'Nominate', d: 'A teacher or administrator nominates up to three juniors and seniors.' },
+  { t: 'Nominate', d: 'A teacher, administrator or student ministry leader nominates up to three students.' },
   { t: 'Interview', d: 'Each nominee completes a short, asynchronous interview.' },
   { t: 'Selection', d: '100 Builder Scholars are selected nationwide each term.' },
   { t: 'Build', d: 'Scholars join studio teams and work on a real company, roughly 5 hrs/wk.' },
@@ -150,7 +150,7 @@ export default function BuilderScholarsPage() {
         </AdvisorsMore>
       </Section>
 
-      <Section id="nominate" n="05" label="For schools" tone="signal">
+      <Section id="nominate" n="05" label="For schools and ministries" tone="signal">
         <div className={`${styles.split} ${styles.nominateSplit}`}>
           <div>
             <h2 className={styles.secTitle} data-reveal>
@@ -159,7 +159,7 @@ export default function BuilderScholarsPage() {
               <em>your students.</em>
             </h2>
             <p className={styles.splitSide} data-reveal>
-              Nominate up to three of your best and brightest juniors or seniors. We&apos;ll reach out to each student by email and text to walk them through next
+              Nominate up to three of your best and brightest students. We&apos;ll reach out to each student by email and text to walk them through next
               steps.
             </p>
           </div>
