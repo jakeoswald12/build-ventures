@@ -48,6 +48,15 @@ const MORE_ADVISORS = ADVISORS.filter((a) => !FEATURED.includes(a.name))
 const MORE_ADVISORS_ALL = [...FEATURED_ADVISORS.slice(6), ...MORE_ADVISORS]
 
 
+/** Spring 2027 cohort, laid out like the Pitch page's key dates. */
+const TIMELINE = [
+  { milestone: 'Nominations due', date: 'Thu, Jan 14, 2027' },
+  { milestone: 'Interviews due', date: 'Mon, Jan 18, 2027 (MLK Day)' },
+  { milestone: 'Scholars announced', date: 'Wed, Jan 20, 2027' },
+  { milestone: 'Program kicks off', date: 'Mon, Jan 25, 2027' },
+  { milestone: 'Program concludes', date: 'Fri, Apr 30, 2027' },
+]
+
 /**
  * /builder-scholars2: /builder-scholars as full-screen panels (see
  * app/(v2)/layout.tsx), with its own edits: a hairline under the hero, the
@@ -132,9 +141,35 @@ export default function BuilderScholarsPage() {
         </div>
       </Section>
 
+      <Section id="timeline" n="04" label="Timeline" tone="paper" title={<>Key <em>dates.</em></>}>
+        <div className={`${styles.tableWrap} ${styles.tableDrop}`} data-reveal>
+          <table className={`${styles.table} ${styles.dates}`}>
+            <thead>
+              <tr>
+                <th scope="col">Milestone</th>
+                <th scope="col">Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {TIMELINE.map((t) => (
+                <tr key={t.milestone}>
+                  <td>{t.milestone}</td>
+                  <td>{t.date}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className={styles.sectionCta} data-reveal>
+          <a className={styles.stepCta} href="#nominate">
+            Nominate students <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </Section>
+
       <Section
         id="advisors"
-        n="04"
+        n="05"
         label="Project advisors"
        
         title={<>Mentorship from a <em>proven professional.</em></>}
@@ -150,7 +185,7 @@ export default function BuilderScholarsPage() {
         </AdvisorsMore>
       </Section>
 
-      <Section id="nominate" n="05" label="For schools and ministries" tone="signal">
+      <Section id="nominate" n="06" label="For schools and ministries" tone="signal">
         <div className={`${styles.split} ${styles.nominateSplit}`}>
           <div>
             <h2 className={styles.secTitle} data-reveal>
